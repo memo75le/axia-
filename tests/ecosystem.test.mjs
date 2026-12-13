@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {platformSuites,domains,financeModules,sharedServices} from "../src/ecosystem.js";
 import {paymentCore,paymentState} from "../src/payment-architecture.js";
+import {commerceSystems,commercePaymentRules} from "../src/commerce-modules.js";
 
 test("the consolidated ecosystem contains 10 suites and preserves 20 original domains",()=>{
   assert.equal(platformSuites.length,10);
@@ -24,6 +25,9 @@ test("Finance preserves the eight documented sub-platforms",()=>{
 test("the commercial suite contains an end-to-end operating module set",()=>{
   const commerce=platformSuites.find(s=>s.id==="commerce-services");
   for(const module of ["Marketplace et e-commerce","Boutiques et points de vente (POS)","Catalogue produits et services","Gestion vendeurs et commerçants","Stocks et inventaires","Panier et commandes","Facturation commerciale","Restaurants et commandes de repas","Hôtels et hébergements","Réservations et billetterie","Livraison et suivi des colis"]) assert.ok(commerce.modules.includes(module),module);
+  assert.equal(commerceSystems.length,9);
+  assert.ok(commerceSystems.some(s=>s.id==="sales"&&s.dependsOn.includes("AXIA Finance · Payment Core")));
+  assert.ok(commercePaymentRules.length>=5);
 });
 
 test("AXIA Finance is the single payment system of record for all suites",()=>{
