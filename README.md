@@ -25,10 +25,10 @@ Aucune dépendance d'exécution n'est nécessaire. Ouvrir `index.html` dans un n
 Le projet est compatible avec un hébergement statique. Un déploiement réel nécessite les accès et validations du propriétaire. Voir `docs/`.
 
 ## Architecture consolidée AXIA
-Le catalogue du premier lot expose maintenant une architecture cible de **10 plateformes regroupant les 20 mégapôles**, avec les domaines d'origine conservés comme modules métier :
+Le catalogue du premier lot expose maintenant une architecture cible de **4 plateformes KIMIA regroupant les 20 mégapôles**, avec les domaines d'origine conservés comme modules métier :
 - [Architecture et matrice des 20 mégapôles](docs/ECOSYSTEM-ARCHITECTURE.md)
 - [Registre des raccordements et conditions d'activation](docs/PLATFORM-INTEGRATION-REGISTER.md)
 
-Le registre frontend est dans `src/ecosystem.js`. Le contrat central de paiement est défini dans `src/payment-architecture.js` : tous les paiements métier passent par AXIA Finance. La navigation `#/ecosystem`, `#/suite/<id>` et `#/domaine/<id>` permet d'explorer les regroupements et le portefeuille Finance documenté. Le détail des 138 sous-plateformes reste à importer depuis le catalogue source complet.
+Le registre frontend est dans `src/ecosystem.js`. Le contrat central de paiement est défini dans `src/payment-architecture.js` : tous les paiements métier passent par AXIA Finance. La navigation `#/ecosystem`, `#/suite/kimia-1` à `#/suite/kimia-4` et `#/domaine/<id>` permet d'explorer les regroupements et le portefeuille Finance documenté. Le détail des 138 sous-plateformes reste à importer depuis le catalogue source complet.
 
 **Important :** ces ajouts créent le catalogue et les liens de navigation du prototype. Ils ne créent pas à eux seuls les APIs, microservices, agents IA, connexions bancaires, fournisseurs de paiement, identités de production ou bases de données. Les raccordements restent inactifs tant que leurs contrats, accès, tests et validations ne sont pas fournis.
