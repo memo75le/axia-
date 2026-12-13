@@ -8,28 +8,52 @@
 
 ## 1. Décision structurante
 
-AXIA conserve ses 20 mégapôles comme unités de gouvernance, de responsabilité et de traçabilité. Ils sont regroupés sous 14 suites de plateformes pour réduire la multiplication des portails et applications.
+AXIA conserve ses 20 mégapôles comme unités de gouvernance, de responsabilité et de traçabilité. Ils sont regroupés sous 10 plateformes de plateformes pour réduire la multiplication des portails et applications.
 
 Une suite n'est pas un monolithe métier : elle fournit une entrée commune, une navigation et des services transverses. Chaque mégapôle conserve ses responsables, ses règles, ses données et ses contrats. Les domaines sensibles ou réglementés gardent des frontières techniques et d'autorisation dédiées.
 
-## 2. Les 14 suites consolidées
+## 2. Les 10 plateformes par domaine d'activité
 
-| Suite visible | Mégapôles rattachés | Décision |
+| Plateforme visible | Mégapôles rattachés | Logique de regroupement |
 |---|---|---|
-| AXIA Finance & Protection | MP01 Finance, MP02 Assurance | Entrée commune et services partagés ; sous-espaces Finance et Assurance distincts. |
-| AXIA Santé | MP03 Santé | Suite autonome, données de santé cloisonnées. |
-| AXIA Savoirs & Recherche | MP04 Science, MP05 Éducation, MP20 Exploration | Portail commun de connaissance ; espaces recherche, enseignement et exploration séparés. |
-| AXIA Tech & Intelligence | MP07 Tech, MP08 Intelligence | Plateforme technique transverse, outillage commun et capacités IA/data. |
-| AXIA Connect & Social | MP09 Connect, MP18 Social | Accès commun ; séparation des dossiers RH, sociaux et communautaires. |
-| AXIA Territoire | MP06 Territoire | Suite métier dédiée. |
-| AXIA Industrie & Énergie | MP10 Industrie, MP11 Énergie | Portail industriel commun ; réseaux industriels et OT segmentés. |
-| AXIA Défense & Souveraineté | MP12 Défense | Domaine autonome et accès renforcé. |
-| AXIA Planète & Ressources | MP13 Planète | Suite métier dédiée. |
-| AXIA Mobilité & Logistique | MP14 Mobilité | Suite métier dédiée. |
-| AXIA Média & Création | MP15 Média | Suite métier dédiée, Film Factory comme module. |
-| AXIA Commerce & Services | MP16 Commerce | Suite métier dédiée ; paiement consommé via Finance. |
+| AXIA Finance & Protection | MP01 Finance, MP02 Assurance | Cœur financier commun ; données, contrats et conformité de l'assurance restent séparés. |
+| AXIA Santé | MP03 Santé | Parcours et données de santé spécialisés. |
+| AXIA Savoirs & Recherche | MP04 Science, MP05 Éducation, MP20 Exploration | Production, transmission et exploration des connaissances. |
+| AXIA Tech & Intelligence | MP07 Tech, MP08 Intelligence | Infrastructure, logiciels, données et IA transverses. |
+| AXIA Communication, Médias & Services | MP09 Connect, MP15 Média, MP18 Social | Télécoms, diffusion de contenus, communautés et services humains ; données cloisonnées. |
+| AXIA Territoire & Mobilité | MP06 Territoire, MP14 Mobilité | Infrastructures physiques, construction, transport et logistique. |
+| AXIA Industrie & Ressources | MP10 Industrie, MP11 Énergie, MP13 Planète | Production, énergie, agriculture, ressources et chaînes d'approvisionnement. |
+| AXIA Défense & Souveraineté | MP12 Défense | Domaine autonome, accès et infrastructure spécialisés. |
+| AXIA Commerce, Distribution & Services | MP16 Commerce, MP19 Loisirs | Vente, réservation, restauration, hôtellerie, tourisme, sport et prestations. |
 | AXIA État & Gouvernance | MP17 État | Domaine institutionnel autonome. |
-| AXIA Loisirs & Sport | MP19 Loisirs | Suite métier dédiée ; réservation et vente via composants partagés. |
+
+Le regroupement est fondé sur les activités et les parcours opérationnels. Il réduit les portails visibles de 14 à 10 sans supprimer les 20 mégapôles de gouvernance.
+
+## 2.1 Règle commerciale
+
+AXIA Commerce, Distribution & Services rassemble les activités de vente, distribution, réservation et prestations. Ses modules couvrent notamment :
+- marketplace, e-commerce, boutiques et points de vente ;
+- catalogue, vendeurs, stocks, prix, promotions et commandes ;
+- approvisionnement, facturation commerciale, CRM, fidélité, retours et SAV ;
+- commerce B2B, grossistes, artisans et prestataires ;
+- restaurants, commandes de repas, hôtels, hébergements, tourisme ;
+- réservations, billetterie, sport, fitness, loisirs ;
+- livraison, suivi, commissions et reversements vendeurs.
+
+La plateforme commerciale gère les opérations métier (produit, commande, stock, réservation, vendeur, livraison et relation client). Elle ne possède pas un système de paiement parallèle.
+
+## 2.2 AXIA Finance : cœur de paiement du groupe
+
+AXIA Finance est le système de référence pour les paiements et règlements de l'écosystème :
+- les modules métier créent une commande, facture, inscription ou réservation ;
+- ils demandent un paiement à AXIA Finance avec une référence métier, un montant entier en unité mineure et une devise ;
+- AXIA Finance orchestre le moyen autorisé et renvoie un identifiant de paiement ;
+- le statut payé n'est confirmé qu'après notification serveur vérifiée ou interrogation serveur ;
+- remboursements, rapprochement, commissions et reversements sont exécutés et comptabilisés par AXIA Finance.
+
+Moyens prévus dans le registre : Mobile Money, virement bancaire, carte, portefeuille AXIA (sous réserve d'autorisation) et paiement en espèces via réseau d'agents agréés. Leur présence dans le catalogue ne signifie pas qu'ils sont activés. Les fournisseurs doivent être contractés, disponibles dans le pays et validés en environnement de test.
+
+Aucune plateforme consommatrice ne stocke les secrets de paiement, les données carte brutes, ne tient un ledger concurrent ou ne considère une redirection navigateur comme preuve de paiement.
 
 ## 3. Matrice des 20 mégapôles
 
@@ -119,7 +143,7 @@ Le dépôt actuel est un socle web de préparation. L'ajout du registre et de la
 | Couche | État après ce lot |
 |---|---|
 | Registre des 20 domaines | Documenté dans le catalogue du frontend |
-| Regroupement en 14 suites | Documenté et navigable |
+| Regroupement en 10 plateformes | Documenté et navigable |
 | Modules Finance | Répertoriés à partir des sources disponibles |
 | Navigation web | Prototype local dans le dépôt |
 | Authentification AXIA ID réelle | À construire et raccorder |
