@@ -142,3 +142,12 @@ Les autres plateformes ne possèdent pas de ledger, de portefeuille ou de passer
 ## 9. Sources et limites
 
 Le document AXIA GROUP — Projet Total confirme l'organisation cible en 20 mégapôles, 138 sous-plateformes annoncées et couches N0 à N12. Les descriptions détaillées disponibles sont reprises ici. Le détail exhaustif des 138 sous-plateformes n'étant pas intégralement présent dans les éléments consultés, aucun nom manquant n'est inventé : le registre doit être complété à partir des catalogues sources originaux.
+
+
+## 10. Audit du nombre de sous-plateformes
+
+Un contrôle arithmétique des volumes indiqués par méga-pôle dans le document source révèle un écart : les 20 nombres annoncés totalisent **140**, alors que le récapitulatif général annonce **138**. Le détail nominatif des huit sous-plateformes MP01 Finance est disponible ; les autres pôles sont encore décrits principalement par leurs capacités et volumes annoncés.
+
+Le dépôt ne présente donc pas les 138 comme un inventaire exhaustif déjà importé. Les totaux KIMIA calculés à partir des nombres par pôle sont : KIMIA 1 = 25, KIMIA 2 = 40, KIMIA 3 = 50, KIMIA 4 = 25, soit 140. L'écart de deux unités doit être arbitré à partir du catalogue métier officiel. Voir [l'audit de réconciliation](INVENTORY-RECONCILIATION.md).
+
+L'arborescence AXIA_IMPERIUM_KIMIA_GLOBAL est conservée comme référentiel technique complémentaire : ses systèmes, applications, composants et dossiers ne sont pas assimilés automatiquement à des sous-plateformes métier.
