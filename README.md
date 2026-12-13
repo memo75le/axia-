@@ -32,3 +32,10 @@ Le catalogue du premier lot expose maintenant une architecture cible de **4 plat
 Le registre frontend est dans `src/ecosystem.js`. Le contrat central de paiement est défini dans `src/payment-architecture.js` : tous les paiements métier passent par AXIA Finance. La navigation `#/ecosystem`, `#/suite/kimia-1` à `#/suite/kimia-4` et `#/domaine/<id>` permet d'explorer les regroupements et le portefeuille Finance documenté. Le détail des 138 sous-plateformes reste à importer depuis le catalogue source complet.
 
 **Important :** ces ajouts créent le catalogue et les liens de navigation du prototype. Ils ne créent pas à eux seuls les APIs, microservices, agents IA, connexions bancaires, fournisseurs de paiement, identités de production ou bases de données. Les raccordements restent inactifs tant que leurs contrats, accès, tests et validations ne sont pas fournis.
+
+
+### Audit d'inventaire ajouté
+- Vérification des 20 volumes par méga-pôle : la somme est de 140, tandis que le récapitulatif général annonce 138.
+- Les huit sous-plateformes de MP01 Finance sont nommées dans la source ; les autres noms doivent être importés depuis le catalogue métier officiel.
+- Ajout de `docs/INVENTORY-RECONCILIATION.md` avec les totaux par KIMIA et les règles pour éviter les doublons et les inventions.
+- L'arborescence technique AXIA_IMPERIUM_KIMIA_GLOBAL est distinguée du catalogue des sous-plateformes métier.
