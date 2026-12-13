@@ -64,20 +64,20 @@ Aucune plateforme consommatrice ne stocke les secrets de paiement, les données 
 | MP03 | Santé | Santé | Hôpitaux, médecine, pharmacie, imagerie, laboratoires, télémédecine, psychologie, vétérinaire | Données de santé et consentements |
 | MP04 | Science | Savoirs & Recherche | Drug design, génomique, biotech, clinique, recherche, humanités | Données de recherche et dossiers cliniques |
 | MP05 | Éducation | Savoirs & Recherche | Scolaire, supérieur, formation, EdTech, inclusion, petite enfance | Dossiers scolaires, mineurs et établissements |
-| MP06 | Territoire | Territoire | BTP, génie civil, immobilier, urbanisme, architecture, artisanat, matériaux | Foncier, contrats et données territoriales |
+| MP06 | Territoire & Mobilité | Territoire & Mobilité | BTP, génie civil, immobilier, urbanisme, architecture, artisanat, matériaux | Foncier, contrats et données territoriales |
 | MP07 | Tech | Tech & Intelligence | IT, cloud, cyber, DevTools, réseaux, open source, quantique | Infrastructure et habilitations techniques |
 | MP08 | Intelligence | Tech & Intelligence | Data, IA, AI Studio, 3D, ingénierie, neurotech | Gouvernance des modèles, données et agents |
-| MP09 | Connect | Connect & Social | Télécoms, super-app, XR, spatial | Données de communication et opérateurs |
-| MP10 | Industrie | Industrie & Énergie | Usines 4.0, naval, automobile, rail, textile, agro, robotique | Réseaux OT et données industrielles |
-| MP11 | Énergie | Industrie & Énergie | Énergie, réseaux, oil & gas, e-fuels, mines, chimie, matériaux | Infrastructures critiques et données énergétiques |
+| MP09 | Connect | Communication, Médias & Services | Télécoms, super-app, XR, spatial | Données de communication et opérateurs |
+| MP10 | Industrie | Industrie & Ressources | Usines 4.0, naval, automobile, rail, textile, agro, robotique | Réseaux OT et données industrielles |
+| MP11 | Énergie | Industrie & Ressources | Énergie, réseaux, oil & gas, e-fuels, mines, chimie, matériaux | Infrastructures critiques et données énergétiques |
 | MP12 | Défense | Défense & Souveraineté | Aérospatial, défense, renseignement, souveraineté | Domaine isolé, habilitations spécifiques |
-| MP13 | Planète | Planète & Ressources | Agriculture, pêche, forêt, alimentation, environnement, climat, eau, déchets | Données terrain, environnement et capteurs |
-| MP14 | Mobilité | Mobilité & Logistique | Route, rail, air, mer, urbain, logistique, autonome | Opérations, sécurité et données opérateurs |
-| MP15 | Média | Média & Création | Presse, édition, cinéma, streaming, audio, gaming, culture, créateurs, publicité, Film Factory | Droits, licences, contenus et transparence |
-| MP16 | Commerce | Commerce & Services | Retail, e-commerce, mode, restauration, hôtel, artisanat, pro, B2B | Commandes, stocks, vendeurs et relation client |
+| MP13 | Planète | Industrie & Ressources | Agriculture, pêche, forêt, alimentation, environnement, climat, eau, déchets | Données terrain, environnement et capteurs |
+| MP14 | Mobilité | Territoire & Mobilité | Route, rail, air, mer, urbain, logistique, autonome | Opérations, sécurité et données opérateurs |
+| MP15 | Média | Communication, Médias & Services | Presse, édition, cinéma, streaming, audio, gaming, culture, créateurs, publicité, Film Factory | Droits, licences, contenus et transparence |
+| MP16 | Commerce | Commerce, Distribution & Services | Retail, e-commerce, mode, restauration, hôtel, artisanat, pro, B2B | Commandes, stocks, vendeurs et relation client |
 | MP17 | État | État & Gouvernance | Administration, élections, diplomatie, police, justice, international | Données institutionnelles et séparation des autorités |
-| MP18 | Social | Connect & Social | RH, retraite, famille, handicap, seniors, logement, insertion, associations | Dossiers sociaux et données RH |
-| MP19 | Loisirs | Loisirs & Sport | Tourisme, loisirs, sport, forme, services | Réservations, profils et données d'activité |
+| MP18 | Social | Communication, Médias & Services | RH, retraite, famille, handicap, seniors, logement, insertion, associations | Dossiers sociaux et données RH |
+| MP19 | Loisirs | Commerce, Distribution & Services | Tourisme, loisirs, sport, forme, services | Réservations, profils et données d'activité |
 | MP20 | Exploration | Savoirs & Recherche | Physique, espace, océans, archéologie, sociétés, éthique | Projets scientifiques et données d'exploration |
 
 ## 4. Portefeuille AXIA Finance
