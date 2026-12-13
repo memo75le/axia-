@@ -1,136 +1,99 @@
-# Registre des systèmes et raccordements AXIA
+# Registre des systèmes et raccordements AXIA — KIMIA 1 à 4
 
-- Version : 2.0
-- Statut : contrats logiques documentés ; fournisseurs et services de production non activés.
+- Version : 3.0
+- Statut : architecture et contrats logiques documentés ; fournisseurs et services de production non activés.
 
-## 1. Architecture des systèmes
+## 1. Organisation
 
-AXIA fonctionne selon quatre couches :
-
-1. **Suites métier** : 10 plateformes visibles regroupant les 20 mégapôles.
-2. **Modules métier** : vente, stock, réservation, transport, dossiers, production, etc.
-3. **Services transversaux** : identité, API Gateway, recherche, documents, notifications, données, IA, sécurité.
-4. **Systèmes de référence** : AXIA Finance pour les paiements et écritures financières ; systèmes métier propriétaires pour leurs données et opérations.
-
-Le regroupement des interfaces ne fusionne pas les données sensibles, les responsabilités réglementaires ou les droits.
+Les quatre plateformes d'accès sont KIMIA 1 (économie et échanges), KIMIA 2 (personnes, santé et connaissance), KIMIA 3 (technologie et monde physique) et KIMIA 4 (communication et institutions). Elles regroupent les vingt mégapôles d'origine. Les domaines, données, propriétaires et règles restent séparés.
 
 ## 2. AXIA Finance — système central de paiement
 
-**Règle non négociable : tous les modules de l'écosystème qui encaissent, débitent, remboursent ou règlent une transaction passent par AXIA Finance.**
+**AXIA Finance est le seul système de référence pour les paiements et règlements de l'écosystème.** Les modules métier créent une commande, facture, réservation ou inscription, puis appellent AXIA Finance. Celui-ci orchestre les moyens autorisés, vérifie les notifications serveur, comptabilise les opérations, remboursements, commissions et reversements.
 
-Les plateformes consommatrices ne créent pas de passerelle, de portefeuille, de ledger ou de système de règlement parallèle.
+Contrats logiques à implémenter :
+- `CreatePaymentIntent` : créer une demande de paiement liée à une référence métier.
+- `GetPaymentStatus` : lire l'état confirmé côté serveur.
+- `CancelPaymentIntent` : annuler une intention encore annulable.
+- `CreateRefund` : demander un remboursement total ou partiel.
+- `ListPaymentMethods` : lister les moyens disponibles pour pays, devise, montant et profil.
+- `PaymentWebhook` : recevoir et vérifier les notifications fournisseurs.
 
-### Flux standard
+Ces noms décrivent des contrats attendus, pas des routes déjà opérationnelles.
 
-1. Le module métier crée une commande, facture, réservation, inscription ou demande de service.
-2. Il transmet à AXIA Finance : identifiant de référence métier, montant en unité mineure entière, devise, pays, client, motif et URL de retour autorisée.
-3. AXIA Finance vérifie l'éligibilité, les règles, les limites, le profil et les moyens disponibles.
-4. AXIA Finance crée l'intention de paiement et choisit le connecteur autorisé.
-5. Le fournisseur traite le paiement ; sa notification serveur est vérifiée par AXIA Finance.
-6. AXIA Finance publie un état signé/fiable et une référence de transaction.
-7. Le module métier confirme la commande ou la réservation uniquement après vérification serveur.
-8. Les remboursements, commissions, frais, reversements et rapprochements sont exécutés et comptabilisés par AXIA Finance.
+## 3. Matrice des plateformes et dépendances
 
-### Contrats API logiques à implémenter
+| Plateforme | Domaines | Modules dominants | Dépendances |
+|---|---|---|---|
+| KIMIA 1 | Finance, assurance, commerce, loisirs | Banque, assurance, paiement, marketplace, POS, stocks, commandes, hôtels, restauration, tourisme, sport, livraison, CRM | AXIA Finance, ID, Gateway, Documents, Notify, Audit |
+| KIMIA 2 | Santé, science, éducation, social, exploration | Hôpitaux, médecine, pharmacie, universités, formation, recherche, services sociaux, exploration | ID, consentements, Documents, Search, AI Studio, Finance pour frais autorisés |
+| KIMIA 3 | Territoire, tech, intelligence, industrie, énergie, planète, mobilité | Cloud, cyber, data, IA, BTP, usines, énergie, agriculture, eau, transports, logistique, IoT | Gateway, Data, AI Studio, sécurité IT/OT, cartographie, IoT/edge, Finance |
+| KIMIA 4 | Connect, défense, média, État | Télécoms, messagerie, médias, Film Factory, défense, administration, justice, diplomatie | ID renforcée, CMS, Documents, signature, audit, infrastructure dédiée, Finance si autorisé |
 
-| Contrat | Fonction |
-|---|---|
-| CreatePaymentIntent | Créer une demande de paiement liée à une référence métier |
-| GetPaymentStatus | Lire l'état confirmé côté serveur |
-| CancelPaymentIntent | Annuler une intention encore annulable |
-| CreateRefund | Demander un remboursement total ou partiel |
-| ListPaymentMethods | Retourner les moyens autorisés pour pays, devise, montant et profil |
-| PaymentWebhook | Recevoir et vérifier les notifications fournisseurs |
+## 4. Flux de paiement sécurisé
 
-Ces noms définissent les contrats attendus ; ils ne prétendent pas que les routes API existent déjà dans le dépôt.
+1. Le module métier crée une référence unique et calcule le montant à payer.
+2. Il appelle AXIA Finance avec référence, montant en unité mineure entière, devise, pays et motif.
+3. AXIA Finance vérifie les limites, l'éligibilité et les moyens disponibles.
+4. Un fournisseur autorisé traite l'opération.
+5. AXIA Finance vérifie la notification serveur ou interroge le fournisseur.
+6. AXIA Finance publie un statut confirmé et la référence de transaction.
+7. Le module métier confirme alors la commande ou la réservation.
+8. Les remboursements et reversements sont exécutés et comptabilisés par AXIA Finance.
 
-### Moyens de paiement à connecter
+Aucune confirmation n'est fondée uniquement sur une redirection navigateur.
 
-| Moyen | Exemples de connecteurs candidats | Condition |
+## 5. Moyens de paiement candidats
+
+| Moyen | Exemples | Condition préalable |
 |---|---|---|
-| Mobile Money | MTN MoMo, Airtel Money, Moov Money, Orange Money, M-Pesa, Wave | Contrat, disponibilité pays, sandbox et validation fournisseur |
+| Mobile Money | MTN MoMo, Airtel Money, Moov Money, Orange Money, M-Pesa, Wave | Contrat, disponibilité pays, sandbox et validation |
 | Carte | Visa, Mastercard via acquéreur | Contrat acquéreur, conformité et tokenisation |
-| Virement | Banques locales et interbancaires | Partenaire bancaire, rapprochement et notifications |
+| Virement | Banques locales et interbancaires | Partenaire bancaire et rapprochement |
 | Portefeuille AXIA | Solde et transferts internes | Ledger, statut réglementaire et autorisations |
 | Espèces via agent | Réseau de points agréés | Contrat agent, preuve de collecte et rapprochement |
 
-La liste est un inventaire de candidats, pas une liste de connexions actives. Les moyens affichés à un client doivent être filtrés par pays, devise, montant, statut du fournisseur et règles applicables.
+Cette liste est un inventaire de candidats, pas une liste de connexions actives.
 
-## 3. Modules commerciaux et dépendances
+## 6. Services transversaux
 
-| Module commercial | Fonction métier | Système AXIA Finance appelé |
+| Service | Responsabilité | Contrôle requis |
 |---|---|---|
-| Marketplace / e-commerce | Panier, commande, paiement | CreatePaymentIntent, GetPaymentStatus |
-| Point de vente (POS) | Encaissement en magasin | CreatePaymentIntent, GetPaymentStatus |
-| Catalogue et vendeurs | Prix, produits, commissions | ListPaymentMethods pour affichage conditionnel ; règlement via Finance |
-| Stocks et approvisionnement | Achats et factures fournisseurs | Paiement fournisseur, rapprochement |
-| Promotions et coupons | Réductions et règles commerciales | Montant final transmis à Finance |
-| Facturation commerciale | Factures et échéances | CreatePaymentIntent, GetPaymentStatus |
-| Retours et SAV | Retours et remboursements | CreateRefund |
-| Commerce B2B / grossistes | Devis, commandes, règlements | Paiement, crédit autorisé, règlement |
-| Restaurants | Commandes, livraison, additions | CreatePaymentIntent, CreateRefund |
-| Hôtels / hébergements | Réservations, acomptes, cautions autorisées | Paiement et remboursement selon contrat |
-| Tourisme / billetterie | Réservation, billet, annulation | Paiement et remboursement |
-| Sport / loisirs | Abonnements et réservations | Paiement récurrent si autorisé, paiement ponctuel |
-| Livraison | Frais de livraison et reversement | Paiement client et règlement partenaire |
-| Commissions vendeurs | Calcul commercial et reversement | Finance calcule/valide et exécute le règlement |
+| AXIA ID | Identité, authentification, rôles, consentements | MFA et autorisation côté serveur |
+| AXIA Gateway | Routage API, quotas, versionnement | Contrats et politiques d'accès |
+| AXIA Data | Catalogue, schémas, qualité | Propriétaires, classification et rétention |
+| AXIA AI Studio | Agents, modèles et évaluations | Permissions minimales, garde-fous et supervision |
+| AXIA Search | Recherche transverse | Filtrage des résultats par droits |
+| AXIA Notify | SMS, email, push, in-app | Fournisseurs et consentements |
+| AXIA Documents | Contrats, factures, signatures | Chiffrement et règles de conservation |
+| AXIA Audit & Security | Journaux, détection et incidents | Intégrité et réponse aux incidents |
 
-## 4. Autres suites et systèmes raccordés
-
-| Plateforme | Modules dominants | Dépendances transverses |
-|---|---|---|
-| Finance & Protection | Banque, paiements, marchés, crédit, investissement, assurance | AXIA ID, Gateway, Audit, conformité |
-| Santé | Hôpitaux, médecine, pharmacie, imagerie, laboratoires, télémédecine | Identité, consentement, documents, Finance pour factures autorisées |
-| Savoirs & Recherche | Écoles, universités, formation, recherche, exploration | Identité, contenus, recherche, IA, Finance pour frais |
-| Tech & Intelligence | Cloud, cyber, data, IA, DevTools, ingénierie | Gateway, Data, observabilité, sécurité |
-| Communication, Médias & Services | Télécoms, social, presse, streaming, culture, RH et services sociaux | Identité, messagerie, CMS, Finance pour abonnements |
-| Territoire & Mobilité | Construction, immobilier, transport, logistique, flotte | Cartographie, IoT, documents, Finance pour billets/factures |
-| Industrie & Ressources | Industrie, énergie, agriculture, environnement, eau, ressources | IoT/edge, OT security, supply chain, Finance pour achats |
-| Défense & Souveraineté | Défense, aérospatial, renseignement, souveraineté | Infrastructure dédiée, identité renforcée, journaux protégés |
-| Commerce, Distribution & Services | Retail, e-commerce, restauration, hôtels, tourisme, sport, services | Finance obligatoire pour paiements, remboursements et règlements |
-| État & Gouvernance | Administration, élections, diplomatie, police, justice | Identité institutionnelle, documents, signature, audit ; paiement seulement si autorisé |
-
-## 5. Services transversaux
-
-| Service | Responsabilité | Raccordement requis |
-|---|---|---|
-| AXIA ID | Identité, authentification, rôles, consentements | OIDC/OAuth ou protocole retenu, MFA, rôles serveur |
-| AXIA Gateway | Entrée API, quotas, routage | Contrats versionnés, auth, limites |
-| AXIA Data | Catalogue, schémas, qualité et gouvernance | Propriétaires, classification, rétention |
-| AXIA AI Studio | Agents, modèles, évaluations et garde-fous | Registre, permissions minimales, supervision |
-| AXIA Search | Recherche transverse | Filtrage par droits au niveau des résultats |
-| AXIA Notify | SMS, email, push, in-app | Fournisseurs, consentement, quotas |
-| AXIA Documents | Contrats, factures, signatures et archivage | Chiffrement, accès, durée de conservation |
-| AXIA Audit & Security | Journaux, détection et réponse | Intégrité, alertes, rétention, procédures |
-
-## 6. Statuts de raccordement
+## 7. Statuts de raccordement
 
 - **Documenté** : dépendance prévue dans le catalogue.
 - **Prototype UI** : interface de démonstration présente.
-- **Contrat à importer** : spécification et propriétaire manquants.
 - **Connecté en test** : sandbox raccordée, tests incomplets.
 - **Actif en production** : contrats, secrets, contrôles, tests, supervision et autorisations validés.
 
-État du dépôt : les contrats logiques et la visualisation de l'architecture sont documentés. Aucun fournisseur de paiement n'est connecté ; aucune opération financière réelle n'est activée.
+État actuel : registre et navigation documentés ; aucun fournisseur de paiement connecté ; aucune opération financière réelle activée.
 
-## 7. Conditions de sécurité
+## 8. Exigences de sécurité
 
-- Secrets exclusivement côté serveur ; aucune clé dans le frontend.
+- Secrets exclusivement côté serveur.
 - Webhooks signés, vérifiés et protégés contre le rejeu.
 - Idempotence pour paiements, captures et remboursements.
 - Montants en unités mineures entières et devise ISO 4217.
-- Aucune confirmation de paiement basée uniquement sur une redirection navigateur.
-- Réconciliation systématique entre AXIA Finance et les fournisseurs.
-- Séparation des rôles commerçant, opérateur, finance, support et administrateur.
-- Journaux d'audit des changements d'état et remboursements.
-- Les données carte brutes ne transitent pas par les applications métier.
+- Aucun statut payé basé sur une redirection navigateur.
+- Rapprochement des paiements, frais, commissions et reversements.
+- Séparation des rôles clients, vendeurs, opérateurs, finance, support et administrateurs.
+- Journalisation des changements d'état et remboursements.
+- Données carte brutes exclues des applications métier.
 - Tests de contrat, intégration, sécurité, charge et bout en bout avant activation.
 
-## 8. Éléments sources à importer
+## 9. Éléments sources à importer
 
-- Catalogue détaillé des 138 sous-plateformes et propriétaires.
-- Archive originale des routes API et contrats.
-- Schémas de données et événements.
+- Catalogue détaillé des 138 sous-plateformes avec propriétaires et descriptions.
+- Routes API originales, schémas de données et événements.
+- Applications existantes à maintenir, fusionner ou retirer.
 - Fournisseurs réellement contractés, environnements sandbox et secrets gérés.
 - Matrice pays, devises, licences, plafonds et autorisations.
-- Liste des applications existantes à maintenir, fusionner ou retirer.
