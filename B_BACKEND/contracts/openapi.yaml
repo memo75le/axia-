@@ -1,0 +1,18 @@
+openapi: 3.1.0
+info:
+  title: AXIA API
+  version: 0.1.0-draft
+  description: >-
+    Contrat racine préparatoire. Les chemins métier ne sont volontairement
+    pas déclarés tant que les exports des simulations AXIA n'ont pas été
+    importés, dédupliqués et validés par domaine.
+servers: []
+paths: {}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+x-axia-status: draft
+x-axia-source: pending-import-of-simulated-api-inventory

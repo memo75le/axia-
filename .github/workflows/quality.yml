@@ -1,0 +1,25 @@
+name: AXIA repository quality
+
+on:
+  push:
+    branches:
+      - main
+      - "architecture/**"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate AXIA repository structure
+        run: python scripts/validation/validate_repo.py
