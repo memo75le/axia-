@@ -1,0 +1,1 @@
+const status=document.querySelector("#status");if(status){status.textContent="Mode préparation actif — aucun service financier connecté.";}
