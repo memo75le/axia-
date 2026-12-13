@@ -12,26 +12,26 @@ export const platformSuites = [
 ];
 
 export const domains = [
-  ["mp01-finance","MP01","AXIA Finance","Finance & Protection","Banque, marchés, crédit, investissement, crypto, fintech, comptabilité et économie.","Catalogue détaillé disponible : 8 sous-plateformes."],
-  ["mp02-assurance","MP02","AXIA Assurance","Finance & Protection","Assurance vie, non-vie, réassurance et courtage.","4 sous-plateformes annoncées ; détail à importer."],
-  ["mp03-sante","MP03","AXIA Santé","Santé","Hôpitaux, médecine, pharmacie, imagerie, laboratoires, télémédecine, psychologie et vétérinaire.","10 sous-plateformes annoncées ; détail à importer."],
-  ["mp04-science","MP04","AXIA Science","Savoirs & Recherche","Drug design, génomique, biotechnologie, clinique, recherche et humanités.","7 sous-plateformes annoncées ; détail à importer."],
-  ["mp05-education","MP05","AXIA Éducation","Savoirs & Recherche","Scolaire, supérieur, formation, EdTech, inclusion et petite enfance.","6 sous-plateformes annoncées ; détail à importer."],
-  ["mp06-territoire","MP06","AXIA Territoire","Territoire & Mobilité","BTP, génie civil, immobilier, urbanisme, architecture, artisanat et matériaux.","7 sous-plateformes annoncées ; détail à importer."],
-  ["mp07-tech","MP07","AXIA Tech","Tech & Intelligence","IT, cloud, cybersécurité, DevTools, réseaux, open source et quantique.","7 sous-plateformes annoncées ; détail à importer."],
-  ["mp08-intelligence","MP08","AXIA Intelligence","Tech & Intelligence","Data, IA, AI Studio, 3D, ingénierie et neurotech.","6 sous-plateformes annoncées ; détail à importer."],
-  ["mp09-connect","MP09","AXIA Connect","Communication, Médias & Services","Télécommunications, super-app, XR et spatial.","4 sous-plateformes annoncées ; détail à importer."],
-  ["mp10-industrie","MP10","AXIA Industrie","Industrie & Ressources","Usines 4.0, naval, automobile, ferroviaire, textile, agro-industrie et robotique.","7 sous-plateformes annoncées ; détail à importer."],
-  ["mp11-energie","MP11","AXIA Énergie","Industrie & Ressources","Énergie, réseaux, oil & gas, e-fuels, mines, chimie et matériaux.","7 sous-plateformes annoncées ; détail à importer."],
-  ["mp12-defense","MP12","AXIA Défense","Défense & Souveraineté","Aérospatial, défense, renseignement et souveraineté.","4 sous-plateformes annoncées ; détail à importer."],
-  ["mp13-planete","MP13","AXIA Planète","Industrie & Ressources","Agriculture, pêche, forêt, alimentation, environnement, climat, eau et déchets.","9 sous-plateformes annoncées ; détail à importer."],
-  ["mp14-mobilite","MP14","AXIA Mobilité","Territoire & Mobilité","Route, rail, air, mer, urbain, logistique et mobilité autonome.","7 sous-plateformes annoncées ; détail à importer."],
-  ["mp15-media","MP15","AXIA Média","Communication, Médias & Services","Presse, édition, cinéma, streaming, audio, gaming, culture, créateurs et publicité.","11 sous-plateformes annoncées ; détail à importer."],
-  ["mp16-commerce","MP16","AXIA Commerce","Commerce, Distribution & Services","Retail, e-commerce, mode, restauration, hôtel, artisanat, services pro et B2B.","8 sous-plateformes annoncées ; détail à importer."],
-  ["mp17-etat","MP17","AXIA État","État & Gouvernance","Administration, élections, diplomatie, police, justice et international.","6 sous-plateformes annoncées ; détail à importer."],
-  ["mp18-social","MP18","AXIA Social","Communication, Médias & Services","RH, retraite, famille, handicap, seniors, logement, insertion et associations.","11 sous-plateformes annoncées ; détail à importer."],
-  ["mp19-loisirs","MP19","AXIA Loisirs","Commerce, Distribution & Services","Tourisme, loisirs, sport, forme et services.","5 sous-plateformes annoncées ; détail à importer."],
-  ["mp20-exploration","MP20","AXIA Exploration","Savoirs & Recherche","Physique, espace, océans, archéologie, sociétés et éthique.","6 sous-plateformes annoncées ; détail à importer."]
+  ["mp01-finance","MP01","AXIA Finance","KIMIA 1","Banque, marchés, crédit, investissement, crypto, fintech, comptabilité et économie.","Catalogue détaillé disponible : 8 sous-plateformes."],
+  ["mp02-assurance","MP02","AXIA Assurance","KIMIA 1","Assurance vie, non-vie, réassurance et courtage.","4 sous-plateformes annoncées ; détail à importer."],
+  ["mp03-sante","MP03","AXIA Santé","KIMIA 2","Hôpitaux, médecine, pharmacie, imagerie, laboratoires, télémédecine, psychologie et vétérinaire.","10 sous-plateformes annoncées ; détail à importer."],
+  ["mp04-science","MP04","AXIA Science","KIMIA 2","Drug design, génomique, biotechnologie, clinique, recherche et humanités.","7 sous-plateformes annoncées ; détail à importer."],
+  ["mp05-education","MP05","AXIA Éducation","KIMIA 2","Scolaire, supérieur, formation, EdTech, inclusion et petite enfance.","6 sous-plateformes annoncées ; détail à importer."],
+  ["mp06-territoire","MP06","AXIA Territoire","KIMIA 3","BTP, génie civil, immobilier, urbanisme, architecture, artisanat et matériaux.","7 sous-plateformes annoncées ; détail à importer."],
+  ["mp07-tech","MP07","AXIA Tech","KIMIA 3","IT, cloud, cybersécurité, DevTools, réseaux, open source et quantique.","7 sous-plateformes annoncées ; détail à importer."],
+  ["mp08-intelligence","MP08","AXIA Intelligence","KIMIA 3","Data, IA, AI Studio, 3D, ingénierie et neurotech.","6 sous-plateformes annoncées ; détail à importer."],
+  ["mp09-connect","MP09","AXIA Connect","KIMIA 4","Télécommunications, super-app, XR et spatial.","4 sous-plateformes annoncées ; détail à importer."],
+  ["mp10-industrie","MP10","AXIA Industrie","KIMIA 3","Usines 4.0, naval, automobile, ferroviaire, textile, agro-industrie et robotique.","7 sous-plateformes annoncées ; détail à importer."],
+  ["mp11-energie","MP11","AXIA Énergie","KIMIA 3","Énergie, réseaux, oil & gas, e-fuels, mines, chimie et matériaux.","7 sous-plateformes annoncées ; détail à importer."],
+  ["mp12-defense","MP12","AXIA Défense","KIMIA 4","Aérospatial, défense, renseignement et souveraineté.","4 sous-plateformes annoncées ; détail à importer."],
+  ["mp13-planete","MP13","AXIA Planète","KIMIA 3","Agriculture, pêche, forêt, alimentation, environnement, climat, eau et déchets.","9 sous-plateformes annoncées ; détail à importer."],
+  ["mp14-mobilite","MP14","AXIA Mobilité","KIMIA 3","Route, rail, air, mer, urbain, logistique et mobilité autonome.","7 sous-plateformes annoncées ; détail à importer."],
+  ["mp15-media","MP15","AXIA Média","KIMIA 4","Presse, édition, cinéma, streaming, audio, gaming, culture, créateurs et publicité.","11 sous-plateformes annoncées ; détail à importer."],
+  ["mp16-commerce","MP16","AXIA Commerce","KIMIA 1","Retail, e-commerce, mode, restauration, hôtel, artisanat, services pro et B2B.","8 sous-plateformes annoncées ; détail à importer."],
+  ["mp17-etat","MP17","AXIA État","KIMIA 4","Administration, élections, diplomatie, police, justice et international.","6 sous-plateformes annoncées ; détail à importer."],
+  ["mp18-social","MP18","AXIA Social","KIMIA 4","RH, retraite, famille, handicap, seniors, logement, insertion et associations.","11 sous-plateformes annoncées ; détail à importer."],
+  ["mp19-loisirs","MP19","AXIA Loisirs","KIMIA 1","Tourisme, loisirs, sport, forme et services.","5 sous-plateformes annoncées ; détail à importer."],
+  ["mp20-exploration","MP20","AXIA Exploration","KIMIA 2","Physique, espace, océans, archéologie, sociétés et éthique.","6 sous-plateformes annoncées ; détail à importer."]
 ].map(([id,code,name,suite,description,inventory])=>({id,code,name,suite,description,inventory}));
 
 export const financeModules = [
