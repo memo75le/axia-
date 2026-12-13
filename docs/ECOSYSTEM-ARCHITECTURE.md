@@ -1,159 +1,144 @@
-# Architecture consolidée de l’écosystème AXIA
+# Architecture des quatre plateformes KIMIA
 
-- Statut : architecture cible validée pour préparation
-- Version : 1.0
+- Version : 2.0
+- Statut : architecture cible documentée ; réalisation technique progressive
 - Date : 2026-12-13
-- Source de gouvernance : AXIA GROUP — Projet Total
-- Portée : regroupement des surfaces visibles, conservation des 20 domaines métier
+- Source métier : AXIA GROUP — Projet Total
+- Décision : quatre plateformes visibles KIMIA 1 à KIMIA 4, vingt mégapôles conservés.
 
-## 1. Décision structurante
+## 1. Principe directeur
 
-AXIA conserve ses 20 mégapôles comme unités de gouvernance, de responsabilité et de traçabilité. Ils sont regroupés sous 10 plateformes pour réduire la multiplication des portails et applications.
+Le catalogue source décrit une holding numérique organisée en 20 mégapôles, 138 sous-plateformes annoncées et des couches transverses N0 à N12. Le présent dépôt organise l'accès utilisateur autour de **quatre plateformes KIMIA**. Cette simplification ne supprime aucun mégapôle : les vingt domaines d'origine restent identifiés, gouvernés et séparables.
 
-Une plateforme n'est pas un monolithe métier : elle fournit une entrée commune, une navigation et des services transverses. Chaque mégapôle conserve ses responsables, ses règles, ses données et ses contrats. Les domaines sensibles ou réglementés gardent des frontières techniques et d'autorisation dédiées.
+Les quatre plateformes sont des portes d'entrée et des ensembles de parcours. Elles ne sont pas quatre monolithes de données. Chaque mégapôle conserve son propriétaire, ses règles, ses données, ses habilitations, ses contrats et sa feuille de route.
 
-## 2. Les 10 plateformes par domaine d'activité
+## 2. Les quatre plateformes
 
-| Plateforme visible | Mégapôles rattachés | Logique de regroupement |
+| Plateforme | Périmètre | Mégapôles |
 |---|---|---|
-| AXIA Finance & Protection | MP01 Finance, MP02 Assurance | Cœur financier commun ; données, contrats et conformité de l'assurance restent séparés. |
-| AXIA Santé | MP03 Santé | Parcours et données de santé spécialisés. |
-| AXIA Savoirs & Recherche | MP04 Science, MP05 Éducation, MP20 Exploration | Production, transmission et exploration des connaissances. |
-| AXIA Tech & Intelligence | MP07 Tech, MP08 Intelligence | Infrastructure, logiciels, données et IA transverses. |
-| AXIA Communication, Médias & Services | MP09 Connect, MP15 Média, MP18 Social | Télécoms, diffusion de contenus, communautés et services humains ; données cloisonnées. |
-| AXIA Territoire & Mobilité | MP06 Territoire, MP14 Mobilité | Infrastructures physiques, construction, transport et logistique. |
-| AXIA Industrie & Ressources | MP10 Industrie, MP11 Énergie, MP13 Planète | Production, énergie, agriculture, ressources et chaînes d'approvisionnement. |
-| AXIA Défense & Souveraineté | MP12 Défense | Domaine autonome, accès et infrastructure spécialisés. |
-| AXIA Commerce, Distribution & Services | MP16 Commerce, MP19 Loisirs | Vente, réservation, restauration, hôtellerie, tourisme, sport et prestations. |
-| AXIA État & Gouvernance | MP17 État | Domaine institutionnel autonome. |
+| KIMIA 1 | Économie, finance, assurance, commerce et loisirs | MP01, MP02, MP16, MP19 |
+| KIMIA 2 | Santé, science, éducation, social et exploration | MP03, MP04, MP05, MP18, MP20 |
+| KIMIA 3 | Technologie, intelligence, territoire, industrie, énergie, planète et mobilité | MP06, MP07, MP08, MP10, MP11, MP13, MP14 |
+| KIMIA 4 | Communication, médias, défense, souveraineté et institutions | MP09, MP12, MP15, MP17 |
 
-Le regroupement est fondé sur les activités et les parcours opérationnels. Il réduit les portails visibles de 14 à 10 sans supprimer les 20 mégapôles de gouvernance.
+## 3. Missions et modules
 
-## 2.1 Règle commerciale
+### KIMIA 1 — Économie et échanges
 
-AXIA Commerce, Distribution & Services rassemble les activités de vente, distribution, réservation et prestations. Ses modules couvrent notamment :
-- marketplace, e-commerce, boutiques et points de vente ;
-- catalogue, vendeurs, stocks, prix, promotions et commandes ;
-- approvisionnement, facturation commerciale, CRM, fidélité, retours et SAV ;
-- commerce B2B, grossistes, artisans et prestataires ;
-- restaurants, commandes de repas, hôtels, hébergements, tourisme ;
-- réservations, billetterie, sport, fitness, loisirs ;
-- livraison, suivi, commissions et reversements vendeurs.
+**Mission :** organiser les services financiers, assurantiels et commerciaux dans une expérience commune.
 
-La plateforme commerciale gère les opérations métier (produit, commande, stock, réservation, vendeur, livraison et relation client). Elle ne possède pas un système de paiement parallèle.
+- Finance : banque, comptes, paiements, cartes, Mobile Money, virements, marchés, crédit, investissement, fintech, comptabilité, trésorerie et économie.
+- Assurance : vie, non-vie, réassurance et courtage.
+- Commerce : marketplace, e-commerce, POS, catalogue, vendeurs, stocks, prix, commandes, achats, facturation, CRM, fidélité, retours, SAV, B2B, restauration, hôtellerie, tourisme, réservation, billetterie, livraison et commissions.
+- Loisirs : sport, fitness, tourisme, activités et services de loisirs.
 
-## 2.2 AXIA Finance : cœur de paiement du groupe
+**Frontières :** Finance reste l'unique système de référence des paiements, écritures, remboursements et règlements. Commerce gère les opérations marchandes, pas les fonds. Assurance conserve ses contrats, sinistres et règles propres.
 
-AXIA Finance est le système de référence pour les paiements et règlements de l'écosystème :
-- les modules métier créent une commande, facture, inscription ou réservation ;
-- ils demandent un paiement à AXIA Finance avec une référence métier, un montant entier en unité mineure et une devise ;
-- AXIA Finance orchestre le moyen autorisé et renvoie un identifiant de paiement ;
-- le statut payé n'est confirmé qu'après notification serveur vérifiée ou interrogation serveur ;
-- remboursements, rapprochement, commissions et reversements sont exécutés et comptabilisés par AXIA Finance.
+### KIMIA 2 — Personnes, santé et connaissance
 
-Moyens prévus dans le registre : Mobile Money, virement bancaire, carte, portefeuille AXIA (sous réserve d'autorisation) et paiement en espèces via réseau d'agents agréés. Leur présence dans le catalogue ne signifie pas qu'ils sont activés. Les fournisseurs doivent être contractés, disponibles dans le pays et validés en environnement de test.
+**Mission :** réunir les parcours de santé, d'apprentissage, de recherche et d'accompagnement humain.
 
-Aucune plateforme consommatrice ne stocke les secrets de paiement, les données carte brutes, ne tient un ledger concurrent ou ne considère une redirection navigateur comme preuve de paiement.
+- Santé : établissements, médecine, pharmacie, imagerie, laboratoires, télémédecine, psychologie, vétérinaire et dossiers patients.
+- Science : génomique, biotechnologie, recherche clinique et fondamentale, drug design et humanités.
+- Éducation : scolaire, universités, formation professionnelle, EdTech, inclusion et petite enfance.
+- Social : RH, retraite, famille, handicap, seniors, logement, insertion et associations.
+- Exploration : physique, espace, océans, archéologie, sociétés et éthique.
 
-## 3. Matrice des 20 mégapôles
+**Frontières :** les dossiers de santé, scolaires, sociaux et scientifiques restent cloisonnés. Consentement, habilitations, confidentialité, protection des mineurs et gouvernance de recherche sont définis séparément.
 
-| Code | Domaine d'origine | Suite d'accueil | Modules visibles | Frontière conservée |
-|---|---|---|---|---|
-| MP01 | Finance | Finance & Protection | Banque, marchés, crédit, investissement, crypto, fintech, comptabilité, économie | Ledger, transactions, KYC/AML, risque et conformité financiers |
-| MP02 | Assurance | Finance & Protection | Vie, non-vie, réassurance, courtage | Contrats, sinistres, réserves et données assurance |
-| MP03 | Santé | Santé | Hôpitaux, médecine, pharmacie, imagerie, laboratoires, télémédecine, psychologie, vétérinaire | Données de santé et consentements |
-| MP04 | Science | Savoirs & Recherche | Drug design, génomique, biotech, clinique, recherche, humanités | Données de recherche et dossiers cliniques |
-| MP05 | Éducation | Savoirs & Recherche | Scolaire, supérieur, formation, EdTech, inclusion, petite enfance | Dossiers scolaires, mineurs et établissements |
-| MP06 | Territoire & Mobilité | Territoire & Mobilité | BTP, génie civil, immobilier, urbanisme, architecture, artisanat, matériaux | Foncier, contrats et données territoriales |
-| MP07 | Tech | Tech & Intelligence | IT, cloud, cyber, DevTools, réseaux, open source, quantique | Infrastructure et habilitations techniques |
-| MP08 | Intelligence | Tech & Intelligence | Data, IA, AI Studio, 3D, ingénierie, neurotech | Gouvernance des modèles, données et agents |
-| MP09 | Connect | Communication, Médias & Services | Télécoms, super-app, XR, spatial | Données de communication et opérateurs |
-| MP10 | Industrie | Industrie & Ressources | Usines 4.0, naval, automobile, rail, textile, agro, robotique | Réseaux OT et données industrielles |
-| MP11 | Énergie | Industrie & Ressources | Énergie, réseaux, oil & gas, e-fuels, mines, chimie, matériaux | Infrastructures critiques et données énergétiques |
-| MP12 | Défense | Défense & Souveraineté | Aérospatial, défense, renseignement, souveraineté | Domaine isolé, habilitations spécifiques |
-| MP13 | Planète | Industrie & Ressources | Agriculture, pêche, forêt, alimentation, environnement, climat, eau, déchets | Données terrain, environnement et capteurs |
-| MP14 | Mobilité | Territoire & Mobilité | Route, rail, air, mer, urbain, logistique, autonome | Opérations, sécurité et données opérateurs |
-| MP15 | Média | Communication, Médias & Services | Presse, édition, cinéma, streaming, audio, gaming, culture, créateurs, publicité, Film Factory | Droits, licences, contenus et transparence |
-| MP16 | Commerce | Commerce, Distribution & Services | Retail, e-commerce, mode, restauration, hôtel, artisanat, pro, B2B | Commandes, stocks, vendeurs et relation client |
-| MP17 | État | État & Gouvernance | Administration, élections, diplomatie, police, justice, international | Données institutionnelles et séparation des autorités |
-| MP18 | Social | Communication, Médias & Services | RH, retraite, famille, handicap, seniors, logement, insertion, associations | Dossiers sociaux et données RH |
-| MP19 | Loisirs | Commerce, Distribution & Services | Tourisme, loisirs, sport, forme, services | Réservations, profils et données d'activité |
-| MP20 | Exploration | Savoirs & Recherche | Physique, espace, océans, archéologie, sociétés, éthique | Projets scientifiques et données d'exploration |
+### KIMIA 3 — Technologie et monde physique
 
-## 4. Portefeuille AXIA Finance
+**Mission :** fournir les outils numériques et les systèmes nécessaires à la conception, la construction, la production, l'énergie et la mobilité.
 
-Le catalogue de référence du projet déclare huit sous-plateformes. Elles restent huit modules métier sous une entrée AXIA Finance ; elles ne deviennent pas huit applications indépendantes par défaut.
+- Tech : IT, réseaux, cloud souverain, cybersécurité, DevTools, open source et quantique.
+- Intelligence : données, IA, AI Studio, agents, 3D, ingénierie, neurotech et observabilité.
+- Territoire : BTP, génie civil, immobilier, urbanisme, architecture, artisanat et matériaux.
+- Industrie : usines 4.0, naval, automobile, ferroviaire, textile, agro-industrie et robotique.
+- Énergie : réseaux, oil & gas, e-fuels, mines, chimie et matériaux.
+- Planète : agriculture, pêche, forêt, alimentation, environnement, climat, eau et déchets.
+- Mobilité : route, rail, air, mer, transport urbain, logistique, autonomie, cartographie et flottes.
 
-1. Banque
-2. Marchés
-3. Crédit
-4. Investissement
-5. Crypto
-6. Fintech
-7. Comptabilité
-8. Économie
+**Frontières :** segmentation stricte entre IT et OT, protection des infrastructures critiques, séparation des données opérateurs, géographiques, industrielles et énergétiques.
 
-### Éléments historiques complémentaires à raccorder après vérification
+### KIMIA 4 — Communication et institutions
 
-- Banque digitale : comptes, virements, prêts, épargne.
-- Paiements : Mobile Money (MTN MoMo, Wave, Orange Money, Moov Money, Airtel Money, M-Pesa), cartes Visa/Mastercard et cartes virtuelles.
-- Crypto : Bitcoin, Ethereum et USDT.
-- Finance d'entreprise : audit et contrôle interne, communication financière, comptabilité, contrôle de gestion, fiscalité, trésorerie, analyse financière, crédit, back-office et système d'information financier.
-- IA et opérations : KYC, AML, détection de fraude, conseil, analyse, support et orchestration.
+**Mission :** fournir les espaces de communication, de création, de diffusion et de gouvernance collective.
 
-Ces éléments sont repris comme inventaire de conception historique. Leur présence dans l'arborescence n'atteste ni contrat fournisseur, ni disponibilité dans un pays, ni connexion technique, ni autorisation réglementaire. Les taux, frais, intérêts et rendements figurant dans des notes historiques ne sont pas repris comme tarifs actifs.
+- Connect : télécommunications, messagerie, communautés, super-app, XR et spatial.
+- Média : presse, édition, cinéma, Film Factory, streaming, audio, gaming, culture, créateurs et publicité.
+- Défense : aérospatial, défense, renseignement et souveraineté.
+- État : administration, élections, diplomatie, police, justice et relations internationales.
 
-## 5. Canaux et applications
+**Frontières :** les espaces médias, communications, administratifs et défense sont isolés par rôle, finalité, habilitation et infrastructure. Aucun accès automatique entre espaces publics et systèmes sensibles.
 
-- Un AXIA Hub constitue le point d'entrée global.
-- Chaque suite dispose d'une interface web responsive et d'un espace dédié dans le Hub.
-- Une application mobile autonome n'est créée que si un usage terrain, hors-ligne, matériel ou réglementaire le justifie.
-- Les sous-plateformes deviennent des modules navigables, et non automatiquement des applications séparées.
-- Les mini-applications sont réservées aux parcours courts et réutilisables.
-- Les consoles d'administration, opérateurs et partenaires sont des vues à rôles contrôlés.
+## 4. Matrice de conservation des 20 mégapôles
 
-La consolidation des interfaces ne signifie pas fusionner les bases de données, les comptes de service, les journaux ou les permissions.
+| Code | Domaine source | Plateforme KIMIA | Sous-domaines identifiés |
+|---|---|---|---|
+| MP01 | Finance | KIMIA 1 | Banque, marchés, crédit, investissement, crypto, fintech, comptabilité, économie |
+| MP02 | Assurance | KIMIA 1 | Vie, non-vie, réassurance, courtage |
+| MP03 | Santé | KIMIA 2 | Hôpitaux, médecine, pharmacie, imagerie, laboratoires, télémédecine, psychologie, vétérinaire |
+| MP04 | Science | KIMIA 2 | Drug design, génomique, biotech, clinique, recherche, humanités |
+| MP05 | Éducation | KIMIA 2 | Scolaire, supérieur, formation, EdTech, inclusion, petite enfance |
+| MP06 | Territoire | KIMIA 3 | BTP, génie civil, immobilier, urbanisme, architecture, artisanat, matériaux |
+| MP07 | Tech | KIMIA 3 | IT, cloud, cybersécurité, DevTools, réseaux, open source, quantique |
+| MP08 | Intelligence | KIMIA 3 | Data, IA, AI Studio, 3D, ingénierie, neurotech |
+| MP09 | Connect | KIMIA 4 | Télécommunications, super-app, XR et spatial |
+| MP10 | Industrie | KIMIA 3 | Usines 4.0, naval, automobile, ferroviaire, textile, agro-industrie, robotique |
+| MP11 | Énergie | KIMIA 3 | Énergie, réseaux, oil & gas, e-fuels, mines, chimie, matériaux |
+| MP12 | Défense | KIMIA 4 | Aérospatial, défense, renseignement, souveraineté |
+| MP13 | Planète | KIMIA 3 | Agriculture, pêche, forêt, alimentation, environnement, climat, eau, déchets |
+| MP14 | Mobilité | KIMIA 3 | Route, rail, air, mer, urbain, logistique, mobilité autonome |
+| MP15 | Média | KIMIA 4 | Presse, édition, cinéma, streaming, audio, gaming, culture, créateurs, publicité |
+| MP16 | Commerce | KIMIA 1 | Retail, e-commerce, mode, restauration, hôtel, artisanat, services pro, B2B |
+| MP17 | État | KIMIA 4 | Administration, élections, diplomatie, police, justice, international |
+| MP18 | Social | KIMIA 2 | RH, retraite, famille, handicap, seniors, logement, insertion, associations |
+| MP19 | Loisirs | KIMIA 1 | Tourisme, loisirs, sport, forme et services |
+| MP20 | Exploration | KIMIA 2 | Physique, espace, océans, archéologie, sociétés, éthique |
 
-## 6. Services transverses
+## 5. Architecture transverse
 
-| Service | Fonction commune | Règle |
-|---|---|---|
-| AXIA ID | Authentification, identité, rôles, consentements | Autorisation vérifiée côté serveur |
-| AXIA Gateway | Routage, versionnement et quotas API | Contrats explicites ; pas d'URL inventée |
-| AXIA Data | Catalogue, schémas, qualité, gouvernance | Propriété et classification par domaine |
-| AXIA AI Studio | Registre d'agents, modèles, évaluations, garde-fous | Agents à permissions minimales, supervision humaine |
-| AXIA Search | Recherche transverse | Filtrage des résultats selon les droits |
-| AXIA Notify | Email, SMS, push, in-app | Préférences et consentements |
-| AXIA Documents | Documents, contrats, signatures, archivage | Conservation et accès selon le domaine |
-| AXIA Audit & Security | Journaux, détection, réponse, observabilité | Traces protégées et auditables |
+Les quatre plateformes réutilisent les services communs du groupe sans fusionner leurs données :
 
-## 7. Principes de raccordement
+- **AXIA ID** : identité, authentification, rôles, consentements et MFA.
+- **AXIA Gateway** : routage API, versionnement, quotas et politiques d'accès.
+- **AXIA Data** : catalogues, schémas, qualité, classification et gouvernance.
+- **AXIA AI Studio** : modèles, agents, évaluations, garde-fous et supervision.
+- **AXIA Search** : recherche avec filtrage des résultats selon les autorisations.
+- **AXIA Notify** : notifications et préférences.
+- **AXIA Documents** : contrats, factures, signatures et archivage.
+- **AXIA Audit & Security** : journaux, détection, incidents et observabilité.
 
-1. Un identifiant canonique par domaine, suite, module, application et service.
-2. Les dépendances sont déclarées dans un registre ; aucune liaison n'est considérée active sans endpoint, contrat, propriétaire, authentification et test.
-3. Les appels inter-domaines passent par des contrats versionnés et des politiques d'accès.
-4. Les données ne sont pas copiées dans un référentiel commun sans justification, classification et règles de rétention.
-5. Les intégrations de paiement, santé, défense et services publics restent désactivées tant que les validations techniques, contractuelles et réglementaires ne sont pas acquises.
-6. L'interface affiche explicitement les états : prévu, prototype, connecté en test, actif en production, suspendu.
+## 6. Cœur financier central
 
-## 8. État de réalisation
+Tous les parcours payants passent par AXIA Finance : commande, réservation, facture ou inscription → intention de paiement → fournisseur autorisé → notification serveur vérifiée → statut confirmé → rapprochement et écriture.
 
-Le dépôt actuel est un socle web de préparation. L'ajout du registre et de la navigation ne crée pas automatiquement les microservices, agents IA, APIs, applications mobiles, bases de données ou fournisseurs annoncés dans les documents d'architecture.
+Les autres plateformes ne possèdent pas de ledger, de portefeuille ou de passerelle de paiement concurrente. Mobile Money, cartes, virements, portefeuille et réseau d'agents sont des moyens candidats à connecter ; aucun n'est déclaré actif dans ce dépôt.
 
-| Couche | État après ce lot |
+## 7. Canaux et produits
+
+- AXIA Hub : point d'entrée global.
+- Chaque KIMIA dispose d'une interface web responsive et d'un espace dans le Hub.
+- Les sous-plateformes sont des modules métier ; elles ne deviennent pas automatiquement des applications indépendantes.
+- Une application dédiée est créée lorsqu'un besoin mobile, terrain, hors-ligne, matériel ou réglementaire le justifie.
+- Les agents IA sont enregistrés avec identité, capacités, outils, permissions, garde-fous, tests et supervision.
+
+## 8. État réel de réalisation
+
+| Élément | État |
 |---|---|
-| Registre des 20 domaines | Documenté dans le catalogue du frontend |
-| Regroupement en 10 plateformes | Documenté et navigable |
-| Modules Finance | Répertoriés à partir des sources disponibles |
-| Navigation web | Prototype local dans le dépôt |
-| Authentification AXIA ID réelle | À construire et raccorder |
-| API Gateway et microservices métier | Contrats et implémentations à importer |
-| Paiements et fournisseurs | Non connectés |
-| Agents IA de production | Non connectés |
-| Déploiement public | Nécessite domaine, hébergement et configuration |
+| Catalogue des 20 mégapôles | Présent dans le registre |
+| 4 plateformes KIMIA | Modélisées dans le frontend et la documentation |
+| 138 sous-plateformes annoncées | Total déclaré par le document source ; inventaire détaillé à importer et vérifier |
+| Finance et modules commerciaux | Modélisés ; fournisseurs non connectés |
+| Interfaces web | Prototype de navigation |
+| APIs, bases de données et microservices métier | À construire ou importer |
+| Agents IA opérationnels | Non connectés |
+| Paiements réels | Désactivés |
+| Déploiement public | Non effectué par ce commit |
 
-## 9. Source et limites du catalogue
+**Règle de vérité :** un module listé ou une connexion documentée n'est pas un service opérationnel. Aucun service n'est déclaré actif sans propriétaire, contrat, endpoint, authentification, tests, supervision et validation requise.
 
-Le document AXIA GROUP — Projet Total confirme les 20 mégapôles, leurs volumes annoncés et les huit sous-plateformes Finance. Il ne fournit pas le détail complet des 138 sous-plateformes dans sa version consultée. La matrice conserve donc les capacités documentées et marque les inventaires manquants comme « à importer », sans fabriquer leurs noms.
+## 9. Sources et limites
 
-L'arborescence historique AXIA IMPERIUM KIMIA GLOBAL complète le contexte avec des exemples de banque digitale, Mobile Money, cartes, crypto, finance d'entreprise et agents. Ces éléments restent à valider contre les catalogues originaux avant activation.
+Le document AXIA GROUP — Projet Total confirme l'organisation cible en 20 mégapôles, 138 sous-plateformes annoncées et couches N0 à N12. Les descriptions détaillées disponibles sont reprises ici. Le détail exhaustif des 138 sous-plateformes n'étant pas intégralement présent dans les éléments consultés, aucun nom manquant n'est inventé : le registre doit être complété à partir des catalogues sources originaux.
