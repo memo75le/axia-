@@ -39,3 +39,8 @@ Le registre frontend est dans `src/ecosystem.js`. Le contrat central de paiement
 - Les huit sous-plateformes de MP01 Finance sont nommées dans la source ; les autres noms doivent être importés depuis le catalogue métier officiel.
 - Ajout de `docs/INVENTORY-RECONCILIATION.md` avec les totaux par KIMIA et les règles pour éviter les doublons et les inventions.
 - L'arborescence technique AXIA_IMPERIUM_KIMIA_GLOBAL est distinguée du catalogue des sous-plateformes métier.
+
+### Identité visuelle 3D
+- [Identité visuelle 3D des 20 mégapôles](docs/3D-VISUAL-IDENTITY.md) — style mixte et interactions animées.
+- Le registre `src/visual-identity.js` définit un univers visuel spécifique pour chacun des 20 domaines.
+- Les pages de domaine affichent un aperçu CSS interactif ; les scènes WebGL/3D finales, les modèles et leurs intégrations métier restent à réaliser.
