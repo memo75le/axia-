@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {platformSuites,domains,financeModules,sharedServices} from "../src/ecosystem.js";
 import {paymentCore,paymentState} from "../src/payment-architecture.js";
 import {commerceSystems,commercePaymentRules} from "../src/commerce-modules.js";
+import {visualIdentity} from "../src/visual-identity.js";
 
 test("the consolidated ecosystem contains 4 plateformes KIMIA and preserves 20 original domains",()=>{
   assert.equal(platformSuites.length,4);
@@ -41,4 +42,16 @@ test("AXIA Finance is the single payment system of record for all suites",()=>{
 test("shared services are present and uniquely named",()=>{
   assert.ok(sharedServices.length>=8);
   assert.equal(new Set(sharedServices.map(s=>s[0])).size,sharedServices.length);
+});
+
+test("every original megahub has its own domain-specific 3D visual identity",()=>{
+  assert.equal(Object.keys(visualIdentity).length,20);
+  for(const domain of domains){
+    const scene=visualIdentity[domain.id];
+    assert.ok(scene,domain.id+" must have a 3D scene");
+    assert.ok(scene.scene.length>0);
+    assert.ok(scene.objects.length>=3);
+    assert.ok(scene.motion.length>0);
+    assert.ok(scene.interaction.length>0);
+  }
 });
