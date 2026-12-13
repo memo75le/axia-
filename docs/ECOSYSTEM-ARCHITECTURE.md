@@ -8,9 +8,9 @@
 
 ## 1. Décision structurante
 
-AXIA conserve ses 20 mégapôles comme unités de gouvernance, de responsabilité et de traçabilité. Ils sont regroupés sous 10 plateformes de plateformes pour réduire la multiplication des portails et applications.
+AXIA conserve ses 20 mégapôles comme unités de gouvernance, de responsabilité et de traçabilité. Ils sont regroupés sous 10 plateformes pour réduire la multiplication des portails et applications.
 
-Une suite n'est pas un monolithe métier : elle fournit une entrée commune, une navigation et des services transverses. Chaque mégapôle conserve ses responsables, ses règles, ses données et ses contrats. Les domaines sensibles ou réglementés gardent des frontières techniques et d'autorisation dédiées.
+Une plateforme n'est pas un monolithe métier : elle fournit une entrée commune, une navigation et des services transverses. Chaque mégapôle conserve ses responsables, ses règles, ses données et ses contrats. Les domaines sensibles ou réglementés gardent des frontières techniques et d'autorisation dédiées.
 
 ## 2. Les 10 plateformes par domaine d'activité
 
