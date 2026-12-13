@@ -1,9 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {platformSuites,domains,financeModules,sharedServices} from "../src/ecosystem.js";
+import {paymentCore,paymentState} from "../src/payment-architecture.js";
 
-test("the consolidated ecosystem contains 14 suites and preserves 20 original domains",()=>{
-  assert.equal(platformSuites.length,14);
+test("the consolidated ecosystem contains 10 suites and preserves 20 original domains",()=>{
+  assert.equal(platformSuites.length,10);
   assert.equal(domains.length,20);
   assert.equal(new Set(domains.map(d=>d.id)).size,20);
 });
@@ -13,12 +14,24 @@ test("every original domain belongs to exactly one suite",()=>{
     const matches=platformSuites.filter(s=>s.domains.includes(domain.id));
     assert.equal(matches.length,1,domain.id+" must belong to one suite");
   }
-  const assigned=platformSuites.flatMap(s=>s.domains);
-  assert.equal(assigned.length,20);
+  assert.equal(platformSuites.flatMap(s=>s.domains).length,20);
 });
 
 test("Finance preserves the eight documented sub-platforms",()=>{
   assert.deepEqual(financeModules.map(m=>m.name),["Banque","Marchés","Crédit","Investissement","Crypto","Fintech","Comptabilité","Économie"]);
+});
+
+test("the commercial suite contains an end-to-end operating module set",()=>{
+  const commerce=platformSuites.find(s=>s.id==="commerce-services");
+  for(const module of ["Marketplace et e-commerce","Boutiques et points de vente (POS)","Catalogue produits et services","Gestion vendeurs et commerçants","Stocks et inventaires","Panier et commandes","Facturation commerciale","Restaurants et commandes de repas","Hôtels et hébergements","Réservations et billetterie","Livraison et suivi des colis"]) assert.ok(commerce.modules.includes(module),module);
+});
+
+test("AXIA Finance is the single payment system of record for all suites",()=>{
+  assert.equal(paymentCore.owner,"MP01 Finance");
+  assert.equal(paymentCore.systemOfRecord,"AXIA Finance");
+  assert.equal(paymentState.productionEnabled,false);
+  assert.equal(paymentState.liveProviders.length,0);
+  assert.ok(paymentCore.consumers.some(x=>x.suite==="Commerce, Distribution & Services"));
 });
 
 test("shared services are present and uniquely named",()=>{
