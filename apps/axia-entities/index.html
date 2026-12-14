@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>Espaces des entités — AXIA</title>
+<style>
+:root{font:15px/1.55 system-ui,sans-serif;color:#edf2f7;background:#0d1421}*{box-sizing:border-box}body{margin:0}header{padding:20px 5vw;border-bottom:1px solid #263449;display:flex;gap:16px;align-items:center}header a{color:#d8b96a;text-decoration:none}.brand{font-weight:800;letter-spacing:.18em}main{max-width:1080px;margin:auto;padding:48px 5vw}.eyebrow{color:#d8b96a;text-transform:uppercase;letter-spacing:.14em;font-size:12px}h1{font-size:clamp(28px,5vw,48px);line-height:1.1;margin:10px 0}p{color:#b8c4d4}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:30px}.card{border:1px solid #2b3a50;border-radius:14px;padding:20px;background:#131f30}.card h2{font-size:18px;margin:0 0 6px}.tag{display:inline-block;color:#e2c879;border:1px solid #62532e;border-radius:20px;padding:3px 9px;font-size:12px}.modules{padding-left:18px;color:#c5d0df;font-size:13px}.notice{margin-top:26px;padding:16px;border:1px solid #5a4c2e;border-radius:12px;background:#211e18;color:#e8d8ae;font-size:13px}a.button{display:inline-block;margin-top:12px;padding:9px 13px;background:#d8b96a;color:#111827;border-radius:8px;text-decoration:none;font-weight:650}
+</style></head><body>
+<header><span class="brand">AXIA</span><span>AXIA IMPERIUM KIMIA GLOBAL</span><a href="../axia-console/index.html">Console</a><a href="../axia-nolva/index.html">AXIA Nolva</a></header>
+<main><div class="eyebrow">Portefeuille officiel</div><h1 id="title">Espaces des entités AXIA</h1><p id="intro">Sélectionnez l'une des douze entités du Groupe.</p><div id="grid" class="grid"></div><div class="notice">Espace de préparation : les modules affichés décrivent les capacités prévues. Les comptes, données métier, paiements et API ne sont pas activés sans backend validé.</div></main>
+<script type="module">
+const entities=[
+["banques","AXIA Banques","Finance","Paiements, comptes, trésorerie et services financiers.",["Comptes et services bancaires","Paiements et transferts","Cartes et moyens de paiement","Trésorerie et rapprochement"]],
+["imna","IMNA Services","Immobilier et services","Gestion immobilière, location, vente et services associés.",["Gestion des biens","Locations et contrats","Ventes et mandats","Suivi des interventions"]],
+["solar","A-I Kimia Solar","Énergie solaire","Solutions solaires, installation, maintenance et suivi de production.",["Catalogue solaire","Devis et installations","Suivi de production","Maintenance"]],
+["ia","AXIA IA","Intelligence artificielle","Assistants métiers, agents, recherche et gouvernance des modèles.",["Atelier d’agents","Catalogue de modèles","Évaluations et garde-fous","Supervision"]],
+["asj","Africa Services Juridiques","Services juridiques","Accompagnement juridique, contrats et conformité.",["Dossiers juridiques","Contrats et modèles","Échéances","Conformité"]],
+["invest","AXIA Investissements","Investissement","Suivi des participations, projets et reporting.",["Portefeuille de projets","Due diligence","Suivi des participations","Reporting"]],
+["dev","Africa Développement AXIA","Éducation et développement","Formation, accompagnement et développement de projets.",["Formations","Parcours pédagogiques","Accompagnement","Suivi des projets"]],
+["adt","AXIA Dev Technologie (ADT)","Technologie et recherche","Technologies, recherche, biologie et solutions numériques.",["Laboratoire de projets","Recherche et documentation","Solutions numériques","Partenariats"]],
+["shop","AFRI-K Shop","Commerce","Catalogue, vendeurs, commandes et marketplace.",["Catalogue produits","Vendeurs","Commandes","Stocks et livraison"]],
+["agri","AXIA Agri-Tech","Agriculture","Outils agricoles, production et information de marché.",["Exploitations","Cultures et récoltes","Intrants","Prix et débouchés"]],
+["btp","AXIA Énergie et BTP","Énergie et construction","Projets énergétiques, construction et infrastructures.",["Projets BTP","Chantiers","Équipements","Énergie et maintenance"]],
+["media","AXIA Média et Finance","Médias et information financière","Médias, analyses, publications et veille financière.",["Publications","Média et contenus","Analyses","Veille"]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const chosen=new URLSearchParams(location.search).get("entity");
+const selected=entities.find(e=>e[0]===chosen);
+document.getElementById("title").textContent=selected?selected[1]:"Les douze entités AXIA";
+document.getElementById("intro").textContent=selected?selected[3]: "Chaque entité dispose de son espace métier. Les capacités seront activées après raccordement et validation.";
+document.getElementById("grid").innerHTML=(selected?[selected]:entities).map(e=>'<article class="card"><span class="tag">'+esc(e[2])+'</span><h2>'+esc(e[1])+'</h2><p>'+esc(e[3])+'</p><ul class="modules">'+e[4].map(m=>'<li>'+esc(m)+'</li>').join("")+'</ul><a class="button" href="?entity='+encodeURIComponent(e[0])+'">Ouvrir cet espace</a></article>').join("");
+</script></body></html>
