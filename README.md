@@ -44,3 +44,8 @@ Le registre frontend est dans `src/ecosystem.js`. Le contrat central de paiement
 - [Identité visuelle 3D des 20 mégapôles](docs/3D-VISUAL-IDENTITY.md) — style mixte et interactions animées.
 - Le registre `src/visual-identity.js` définit un univers visuel spécifique pour chacun des 20 domaines.
 - Les pages de domaine affichent un aperçu CSS interactif ; les scènes WebGL/3D finales, les modèles et leurs intégrations métier restent à réaliser.
+
+### Organisation des pages et ambiance visuelle
+- Les pages métier privilégient le texte, les informations, les modules et les services.
+- Les objets 3D sont regroupés dans une zone d'attraction facultative, après le contenu principal.
+- Des arrière-plans vivants discrets (halos et particules) donnent une ambiance aux pages, avec adaptation mobile et respect de la réduction des animations.
