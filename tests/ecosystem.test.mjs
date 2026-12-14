@@ -75,3 +75,12 @@ test("domain attraction markup exposes accessible start and object-switch contro
   assert.ok(app.includes('closest(".visual-next")'));
   assert.ok(css.includes("prefers-reduced-motion"));
 });
+
+test("AXIA Console provides the four KIMIA workspaces and clearly gates unconnected services",()=>{
+  const consolePage=readFileSync(new URL("../apps/axia-console/index.html",import.meta.url),"utf8");
+  for(const suite of ["KIMIA 1","KIMIA 2","KIMIA 3","KIMIA 4"]) assert.ok(consolePage.includes(suite),suite);
+  for(const section of ["Atelier Kimia","Catalogue de services","Demandes et clés d’accès","Utilisation","Coûts","Limites","Membres","Facturation","Journaux","Documentation","Support"]) assert.ok(consolePage.includes(section),section);
+  assert.ok(consolePage.includes("Assistant non connecté"));
+  assert.ok(consolePage.includes("Aucun chiffre fictif"));
+  assert.ok(consolePage.includes("Brouillon local"));
+});
