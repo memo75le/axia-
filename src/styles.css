@@ -31,3 +31,32 @@ input{width:100%;background:#101722;color:#f5f4f0;border:1px solid #ffffff2b;bor
 @keyframes axia-orbit{to{transform:rotateX(68deg) rotateZ(336deg)}}
 @media(max-width:720px){.visual-identity{grid-template-columns:1fr;padding:18px}.visual-stage{min-height:220px}}
 @media(prefers-reduced-motion:reduce){.visual-orb,.visual-stage.is-active .visual-orb,.visual-stage.is-active .visual-ring{animation:none!important}}
+
+
+/* AXIA — contenu prioritaire, attractions facultatives et fonds vivants */
+body{position:relative;isolation:isolate}
+body::before,body::after{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none}
+body::before{background:radial-gradient(ellipse at 16% 18%,rgba(61,133,175,.13),transparent 34%),radial-gradient(ellipse at 83% 72%,rgba(126,91,176,.11),transparent 38%),radial-gradient(ellipse at 55% 4%,rgba(212,166,42,.07),transparent 32%);animation:axia-atmosphere 32s ease-in-out infinite alternate}
+body::after{inset:0;background-image:radial-gradient(circle,rgba(180,218,255,.28) 1px,transparent 1.6px);background-size:83px 83px;opacity:.15;mask-image:linear-gradient(to bottom,black,transparent 85%);animation:axia-stars 75s linear infinite}
+.domain-content{padding-top:42px}
+.domain-body,.domain-details{max-width:900px;margin:0 auto 44px}
+.domain-body h2,.domain-details h2{font-size:clamp(24px,3vw,34px);margin:9px 0 12px}
+.domain-body>p,.domain-details>p{color:#bdc7d4;line-height:1.9;font-size:14px}
+.domain-body .notice{margin-top:22px}
+.attraction-zone{margin:54px 0 38px;padding:24px;border:1px solid rgba(130,177,211,.2);border-radius:20px;background:linear-gradient(145deg,rgba(22,34,51,.88),rgba(13,20,31,.76));box-shadow:0 18px 55px rgba(0,0,0,.15)}
+.attraction-heading{display:flex;align-items:start;justify-content:space-between;gap:16px;margin-bottom:17px}
+.attraction-heading h2{font-size:clamp(23px,3vw,32px);margin:7px 0}
+.attraction-heading p{max-width:650px;color:var(--muted);font-size:13px}
+.visual-identity{grid-template-columns:minmax(0,1.2fr) minmax(190px,.8fr);gap:18px;margin:0;padding:0;border:0;background:transparent}
+.visual-copy h3{font-size:20px;margin:8px 0}
+.visual-copy .module-list{margin:12px 0}
+.visual-stage{min-height:205px}
+.visual-orb{width:94px;height:94px}
+.visual-ring{width:145px;height:145px}
+.vr-two{width:178px;height:178px}
+.visual-object{font-size:10px;bottom:12px;right:12px}
+.visual-toggle{min-height:38px;padding:9px 14px}
+@keyframes axia-atmosphere{0%{transform:translate3d(-1%,0,0) scale(1)}100%{transform:translate3d(1.5%,2%,0) scale(1.06)}}
+@keyframes axia-stars{to{background-position:83px 166px}}
+@media(max-width:720px){.attraction-zone{padding:17px}.attraction-heading{display:block}.attraction-heading .tag{display:inline-block;margin-top:8px}.visual-identity{grid-template-columns:1fr}.visual-stage{min-height:185px}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}.visual-orb,.visual-stage.is-active .visual-orb,.visual-stage.is-active .visual-ring{animation:none!important}}
