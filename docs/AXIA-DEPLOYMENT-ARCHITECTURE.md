@@ -1,5 +1,14 @@
 # AXIA — Architecture de déploiement et prochaine étape
 
+## Identité officielle
+
+- **Dénomination juridique du groupe :** AXIA Imperium Kimia Global.
+- **Marque principale et identité publique :** AXIA.
+- **Plateformes publiques :** AXIA Finance, AXIA Assurance, AXIA Santé, AXIA Science, AXIA Éducation, AXIA Territoire, AXIA Tech, AXIA Intelligence, AXIA Connect, AXIA Industrie, AXIA Énergie, AXIA Défense, AXIA Planète, AXIA Mobilité, AXIA Média, AXIA Commerce, AXIA État, AXIA Social, AXIA Loisirs et AXIA Exploration.
+- **Règle de marque :** KIMIA fait partie de la dénomination juridique complète ; ce n'est pas une marque concurrente, une plateforme ni un pôle public autonome. Les interfaces, produits et communications utilisent AXIA.
+- **Structure juridique et produits :** les 12 entités commerciales restent distinctes des 20 plateformes AXIA. Une plateforme n'est pas automatiquement une société, et une société ne doit pas être présentée comme une plateforme.
+- **Organisation interne :** les quatre regroupements de plateformes sont des pôles internes neutres (Pôle A à Pôle D), pas des marques destinées au public.
+
 ## Décision de départ
 
 Le projet Railway `AXIA-IMPERIUM-KIMIA` est créé dans l'espace personnel, avec un environnement `development` privé. Aucun service, domaine public, base de données, secret ou déploiement n'a été créé.
@@ -61,7 +70,7 @@ Aucun prestataire, compte marchand, webhook, clé ou transaction réelle n'est a
 
 ## État actuel
 
-- Projet Railway : créé.
+- Projet Railway : créé sous le nom technique `AXIA-IMPERIUM-KIMIA`, cohérent avec la dénomination juridique complète.
 - Environnement Railway : `development`, privé et vide.
 - Services et bases de données : aucun.
 - Domaines publics : aucun.
