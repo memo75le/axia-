@@ -44,9 +44,11 @@
 
 ### Phase 1 — Socle visuel
 - Registre central `src/visual-identity.js` : une fiche de direction artistique par mégapôle.
-- Aperçu interactif CSS dans chaque page de domaine.
+- Le contenu métier reste prioritaire : présentation, informations, modules, services et pages détaillées.
+- Les objets 3D sont regroupés dans une zone d'attraction facultative, compacte et placée après le contenu principal.
+- Arrière-plans vivants discrets : halos lumineux, particules et mouvements d'ambiance, sans gêner la lecture.
 - Bouton d'activation des mouvements interactifs.
-- Mise en page responsive et réduction des animations si le système le demande.
+- Mise en page responsive et réduction des animations si le système ou l'utilisateur le demande.
 
 ### Phase 2 — Scènes 3D réelles
 - Choisir Three.js ou Babylon.js après un prototype comparatif de performance.
