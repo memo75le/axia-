@@ -60,3 +60,11 @@ body::after{inset:0;background-image:radial-gradient(circle,rgba(180,218,255,.28
 @keyframes axia-stars{to{background-position:83px 166px}}
 @media(max-width:720px){.attraction-zone{padding:17px}.attraction-heading{display:block}.attraction-heading .tag{display:inline-block;margin-top:8px}.visual-identity{grid-template-columns:1fr}.visual-stage{min-height:185px}}
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}.visual-orb,.visual-stage.is-active .visual-orb,.visual-stage.is-active .visual-ring{animation:none!important}}
+
+/* Interactions réelles du module d'attraction */
+.visual-next{font:inherit;cursor:pointer}
+.visual-next:hover{filter:brightness(1.2);transform:translateY(-2px)}
+.visual-next:focus-visible,.visual-toggle:focus-visible{outline:2px solid var(--scene-accent,var(--gold2));outline-offset:4px}
+.visual-object-count{position:absolute;z-index:3;left:14px;bottom:13px;color:#c6d4e3;font-size:10px;font-variant-numeric:tabular-nums}
+.visual-stage.is-active .visual-next{box-shadow:0 0 22px color-mix(in srgb,var(--scene-accent) 28%,transparent)}
+@media(hover:none){.visual-next:hover{transform:none}}
