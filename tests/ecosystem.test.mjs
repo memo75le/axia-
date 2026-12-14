@@ -57,4 +57,11 @@ test("every original megahub has its own domain-specific 3D visual identity",()=
 });
 
 
-test("domain attraction markup exposes accessible start and object-switch controls",()=>{\n  const app=readFileSync(new URL("../src/app.js",import.meta.url),"utf8");\n  assert.match(app,/class="visual-toggle"[^>]*aria-pressed="false"/);\n  assert.match(app,/class="visual-object visual-next"[^>]*aria-label=/);\n  assert.match(app,/data-object-index="0"/);\n  assert.match(app,/closest\("\\.visual-next"\)/);\n  assert.match(app,/prefers-reduced-motion/);\n});\n
+test("domain attraction markup exposes accessible start and object-switch controls",()=>{
+  const app=readFileSync(new URL("../src/app.js",import.meta.url),"utf8");
+  assert.match(app,/class="visual-toggle"[^>]*aria-pressed="false"/);
+  assert.match(app,/class="visual-object visual-next"[^>]*aria-label=/);
+  assert.match(app,/data-object-index="0"/);
+  assert.match(app,/closest\("\\.visual-next"\)/);
+  assert.match(app,/prefers-reduced-motion/);
+});
