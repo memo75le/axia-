@@ -46,7 +46,7 @@ test("key decoder rejects missing or incorrectly sized key material", () => {
 test("inline JavaScript in the AXIA console, entity portal and Nolva parses cleanly", () => {
   for (const file of ["../apps/axia-console/index.html","../apps/axia-entities/index.html","../apps/axia-nolva/index.html"]) {
     const html = readFileSync(new URL(file, import.meta.url), "utf8");
-    const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)];
+    const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
     assert.ok(scripts.length > 0, file + " must contain an inline script");
     for (const script of scripts) new Script(script[1], { filename: file });
   }
