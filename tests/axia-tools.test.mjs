@@ -1,4 +1,5 @@
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import { Script } from "node:vm";
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
