@@ -33,6 +33,12 @@ test("the commercial suite contains an end-to-end operating module set",()=>{
   assert.ok(commercePaymentRules.length>=5);
 });
 
+test("KIMIA 1 renders commerce systems and every suite exposes the central payment panel",()=>{
+  const app=readFileSync(new URL("../src/app.js",import.meta.url),"utf8");
+  assert.ok(app.includes('s.id==="kimia-1"?commerceSystemsPanel():""'));
+  assert.ok(app.includes("${paymentPanel()}"));
+});
+
 test("AXIA Finance is the single payment system of record for all suites",()=>{
   assert.equal(paymentCore.owner,"MP01 Finance");
   assert.equal(paymentCore.systemOfRecord,"AXIA Finance");
