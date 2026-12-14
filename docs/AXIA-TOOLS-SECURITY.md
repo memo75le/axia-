@@ -15,7 +15,7 @@ Le module serveur `src/security/crypto.js` utilise AES-256-GCM fourni par Node.j
 - Aucun stockage de mots de passe n'est implémenté ici. Ajouter Argon2id via une bibliothèque maintenue et revue avant d'activer les comptes.
 - Ed25519, X25519, ML-KEM-768 et ML-DSA ne sont pas déclarés disponibles tant qu'une implémentation maintenue, testée et approuvée n'est pas intégrée.
 - Ne jamais réutiliser un nonce avec la même clé. Ne pas placer les clés dans le frontend, Git ou les journaux.
-- Faire auditer l'implémentation et la configuration avant toute donnée réelle ou mise en production.
+- Faire auditer l'implémentation et la configuration avant toute donnée réelle ou mise en production. Les scripts embarqués des interfaces sont également analysés par le contrôle de syntaxe automatisé.
 
 ## Modèle de données
 Tout enregistrement métier doit porter un `entity_id` validé contre le registre officiel des 12 entités. Le chiffrement authentifié peut inclure cette valeur comme AAD pour empêcher le déplacement silencieux d'un enregistrement entre entités.
