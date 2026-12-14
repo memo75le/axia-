@@ -91,7 +91,7 @@ test("each KIMIA platform has a dedicated web entry point",()=>{
     assert.ok(platformPage.includes(`KIMIA ${id}`));
     assert.ok(platformPage.includes("Domaines de la plateforme"));
     assert.ok(platformPage.includes("Retour à AXIA Console"));
-    assert.ok(platformPage.includes("reste à raccorder"));
+    assert.ok(platformPage.includes("restent à raccorder"));
   }
   const consolePage=readFileSync(new URL("../apps/axia-console/index.html",import.meta.url),"utf8");
   assert.ok(consolePage.includes("Ouvrir l’espace ${p.name}"));
