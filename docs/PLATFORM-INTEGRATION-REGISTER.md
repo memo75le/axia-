@@ -1,11 +1,11 @@
-# Registre des systèmes et raccordements AXIA — KIMIA 1 à 4
+# Registre des systèmes et raccordements AXIA — Pôle A à 4
 
 - Version : 3.0
 - Statut : architecture et contrats logiques documentés ; fournisseurs et services de production non activés.
 
 ## 1. Organisation
 
-Les quatre plateformes d'accès sont KIMIA 1 (économie et échanges), KIMIA 2 (personnes, santé et connaissance), KIMIA 3 (technologie et monde physique) et KIMIA 4 (communication et institutions). Elles regroupent les vingt mégapôles d'origine. Les domaines, données, propriétaires et règles restent séparés.
+Les quatre plateformes d'accès sont Pôle A (économie et échanges), Pôle B (personnes, santé et connaissance), Pôle C (technologie et monde physique) et Pôle D (communication et institutions). Elles regroupent les vingt mégapôles d'origine. Les domaines, données, propriétaires et règles restent séparés.
 
 ## 2. AXIA Finance — système central de paiement
 
@@ -25,10 +25,10 @@ Ces noms décrivent des contrats attendus, pas des routes déjà opérationnelle
 
 | Plateforme | Domaines | Modules dominants | Dépendances |
 |---|---|---|---|
-| KIMIA 1 | Finance, assurance, commerce, loisirs | Banque, assurance, paiement, marketplace, POS, stocks, commandes, hôtels, restauration, tourisme, sport, livraison, CRM | AXIA Finance, ID, Gateway, Documents, Notify, Audit |
-| KIMIA 2 | Santé, science, éducation, social, exploration | Hôpitaux, médecine, pharmacie, universités, formation, recherche, services sociaux, exploration | ID, consentements, Documents, Search, AI Studio, Finance pour frais autorisés |
-| KIMIA 3 | Territoire, tech, intelligence, industrie, énergie, planète, mobilité | Cloud, cyber, data, IA, BTP, usines, énergie, agriculture, eau, transports, logistique, IoT | Gateway, Data, AI Studio, sécurité IT/OT, cartographie, IoT/edge, Finance |
-| KIMIA 4 | Connect, défense, média, État | Télécoms, messagerie, médias, Film Factory, défense, administration, justice, diplomatie | ID renforcée, CMS, Documents, signature, audit, infrastructure dédiée, Finance si autorisé |
+| Pôle A | Finance, assurance, commerce, loisirs | Banque, assurance, paiement, marketplace, POS, stocks, commandes, hôtels, restauration, tourisme, sport, livraison, CRM | AXIA Finance, ID, Gateway, Documents, Notify, Audit |
+| Pôle B | Santé, science, éducation, social, exploration | Hôpitaux, médecine, pharmacie, universités, formation, recherche, services sociaux, exploration | ID, consentements, Documents, Search, AI Studio, Finance pour frais autorisés |
+| Pôle C | Territoire, tech, intelligence, industrie, énergie, planète, mobilité | Cloud, cyber, data, IA, BTP, usines, énergie, agriculture, eau, transports, logistique, IoT | Gateway, Data, AI Studio, sécurité IT/OT, cartographie, IoT/edge, Finance |
+| Pôle D | Connect, défense, média, État | Télécoms, messagerie, médias, Film Factory, défense, administration, justice, diplomatie | ID renforcée, CMS, Documents, signature, audit, infrastructure dédiée, Finance si autorisé |
 
 ## 4. Flux de paiement sécurisé
 

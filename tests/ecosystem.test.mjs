@@ -6,7 +6,7 @@ import {paymentCore,paymentState} from "../src/payment-architecture.js";
 import {commerceSystems,commercePaymentRules} from "../src/commerce-modules.js";
 import {visualIdentity} from "../src/visual-identity.js";
 
-test("the consolidated ecosystem contains 4 plateformes KIMIA and preserves 20 original domains",()=>{
+test("the technical registry contains four internal groupings and preserves 20 original domains",()=>{
   assert.equal(platformSuites.length,4);
   assert.equal(domains.length,20);
   assert.equal(new Set(domains.map(d=>d.id)).size,20);
@@ -33,7 +33,7 @@ test("the commercial suite contains an end-to-end operating module set",()=>{
   assert.ok(commercePaymentRules.length>=5);
 });
 
-test("KIMIA 1 renders commerce systems and every suite exposes the central payment panel",()=>{
+test("Pôle A renders commerce systems and every suite exposes the central payment panel",()=>{
   const app=readFileSync(new URL("../src/app.js",import.meta.url),"utf8");
   assert.ok(app.includes('s.id==="kimia-1"?commerceSystemsPanel():""'));
   assert.ok(app.includes("${paymentPanel()}"));
@@ -44,7 +44,7 @@ test("AXIA Finance is the single payment system of record for all suites",()=>{
   assert.equal(paymentCore.systemOfRecord,"AXIA Finance");
   assert.equal(paymentState.productionEnabled,false);
   assert.equal(paymentState.liveProviders.length,0);
-  assert.ok(paymentCore.consumers.some(x=>x.suite==="KIMIA 1"));
+  assert.ok(paymentCore.consumers.some(x=>x.suite==="Pôle A"));
 });
 
 test("shared services are present and uniquely named",()=>{

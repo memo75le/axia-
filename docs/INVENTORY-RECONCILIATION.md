@@ -2,7 +2,7 @@
 
 - Date : 2026-12-13
 - Statut : audit de source ; inventaire détaillé incomplet
-- Périmètre d’affichage : KIMIA 1 à KIMIA 4
+- Périmètre technique : quatre regroupements internes (Pôles A à D)
 - Règle : ne pas transformer des fonctions, dossiers techniques ou microservices en sous-plateformes sans validation.
 
 ## 1. Résultat de la vérification
@@ -11,36 +11,36 @@ Le document « AXIA GROUP — Projet Total » annonce 138 sous-plateformes et do
 
 | Méga-pôle | Plateforme KIMIA | Nombre annoncé dans la source |
 |---|---|---:|
-| MP01 Finance | KIMIA 1 | 8 |
-| MP02 Assurance | KIMIA 1 | 4 |
-| MP03 Santé | KIMIA 2 | 10 |
-| MP04 Science | KIMIA 2 | 7 |
-| MP05 Éducation | KIMIA 2 | 6 |
-| MP06 Territoire | KIMIA 3 | 7 |
-| MP07 Tech | KIMIA 3 | 7 |
-| MP08 Intelligence | KIMIA 3 | 6 |
-| MP09 Connect | KIMIA 4 | 4 |
-| MP10 Industrie | KIMIA 3 | 7 |
-| MP11 Énergie | KIMIA 3 | 7 |
-| MP12 Défense | KIMIA 4 | 4 |
-| MP13 Planète | KIMIA 3 | 9 |
-| MP14 Mobilité | KIMIA 3 | 7 |
-| MP15 Média | KIMIA 4 | 11 |
-| MP16 Commerce | KIMIA 1 | 8 |
-| MP17 État | KIMIA 4 | 6 |
-| MP18 Social | KIMIA 2 | 11 |
-| MP19 Loisirs | KIMIA 1 | 5 |
-| MP20 Exploration | KIMIA 2 | 6 |
+| MP01 Finance | Pôle A | 8 |
+| MP02 Assurance | Pôle A | 4 |
+| MP03 Santé | Pôle B | 10 |
+| MP04 Science | Pôle B | 7 |
+| MP05 Éducation | Pôle B | 6 |
+| MP06 Territoire | Pôle C | 7 |
+| MP07 Tech | Pôle C | 7 |
+| MP08 Intelligence | Pôle C | 6 |
+| MP09 Connect | Pôle D | 4 |
+| MP10 Industrie | Pôle C | 7 |
+| MP11 Énergie | Pôle C | 7 |
+| MP12 Défense | Pôle D | 4 |
+| MP13 Planète | Pôle C | 9 |
+| MP14 Mobilité | Pôle C | 7 |
+| MP15 Média | Pôle D | 11 |
+| MP16 Commerce | Pôle A | 8 |
+| MP17 État | Pôle D | 6 |
+| MP18 Social | Pôle B | 11 |
+| MP19 Loisirs | Pôle A | 5 |
+| MP20 Exploration | Pôle B | 6 |
 | **Total recalculé** | | **140** |
 
 ### Totaux par plateforme
 
 | Plateforme | Méga-pôles regroupés | Total des nombres annoncés |
 |---|---|---:|
-| KIMIA 1 | MP01, MP02, MP16, MP19 | 25 |
-| KIMIA 2 | MP03, MP04, MP05, MP18, MP20 | 40 |
-| KIMIA 3 | MP06, MP07, MP08, MP10, MP11, MP13, MP14 | 50 |
-| KIMIA 4 | MP09, MP12, MP15, MP17 | 25 |
+| Pôle A | MP01, MP02, MP16, MP19 | 25 |
+| Pôle B | MP03, MP04, MP05, MP18, MP20 | 40 |
+| Pôle C | MP06, MP07, MP08, MP10, MP11, MP13, MP14 | 50 |
+| Pôle D | MP09, MP12, MP15, MP17 | 25 |
 | **Total** | **20 méga-pôles** | **140** |
 
 ## 2. Niveau de détail réellement disponible

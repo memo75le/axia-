@@ -4,7 +4,7 @@
 - Statut : architecture cible documentée ; réalisation technique progressive
 - Date : 2026-12-13
 - Source métier : AXIA GROUP — Projet Total
-- Décision : quatre plateformes visibles KIMIA 1 à KIMIA 4, vingt mégapôles conservés.
+- Décision : quatre regroupements techniques internes (Pôles A à D), vingt mégapôles conservés.
 
 ## 1. Principe directeur
 
@@ -16,14 +16,14 @@ Les quatre plateformes sont des portes d'entrée et des ensembles de parcours. E
 
 | Plateforme | Périmètre | Mégapôles |
 |---|---|---|
-| KIMIA 1 | Économie, finance, assurance, commerce et loisirs | MP01, MP02, MP16, MP19 |
-| KIMIA 2 | Santé, science, éducation, social et exploration | MP03, MP04, MP05, MP18, MP20 |
-| KIMIA 3 | Technologie, intelligence, territoire, industrie, énergie, planète et mobilité | MP06, MP07, MP08, MP10, MP11, MP13, MP14 |
-| KIMIA 4 | Communication, médias, défense, souveraineté et institutions | MP09, MP12, MP15, MP17 |
+| Pôle A | Économie, finance, assurance, commerce et loisirs | MP01, MP02, MP16, MP19 |
+| Pôle B | Santé, science, éducation, social et exploration | MP03, MP04, MP05, MP18, MP20 |
+| Pôle C | Technologie, intelligence, territoire, industrie, énergie, planète et mobilité | MP06, MP07, MP08, MP10, MP11, MP13, MP14 |
+| Pôle D | Communication, médias, défense, souveraineté et institutions | MP09, MP12, MP15, MP17 |
 
 ## 3. Missions et modules
 
-### KIMIA 1 — Économie et échanges
+### Pôle A — Économie et échanges
 
 **Mission :** organiser les services financiers, assurantiels et commerciaux dans une expérience commune.
 
@@ -34,7 +34,7 @@ Les quatre plateformes sont des portes d'entrée et des ensembles de parcours. E
 
 **Frontières :** Finance reste l'unique système de référence des paiements, écritures, remboursements et règlements. Commerce gère les opérations marchandes, pas les fonds. Assurance conserve ses contrats, sinistres et règles propres.
 
-### KIMIA 2 — Personnes, santé et connaissance
+### Pôle B — Personnes, santé et connaissance
 
 **Mission :** réunir les parcours de santé, d'apprentissage, de recherche et d'accompagnement humain.
 
@@ -46,7 +46,7 @@ Les quatre plateformes sont des portes d'entrée et des ensembles de parcours. E
 
 **Frontières :** les dossiers de santé, scolaires, sociaux et scientifiques restent cloisonnés. Consentement, habilitations, confidentialité, protection des mineurs et gouvernance de recherche sont définis séparément.
 
-### KIMIA 3 — Technologie et monde physique
+### Pôle C — Technologie et monde physique
 
 **Mission :** fournir les outils numériques et les systèmes nécessaires à la conception, la construction, la production, l'énergie et la mobilité.
 
@@ -60,7 +60,7 @@ Les quatre plateformes sont des portes d'entrée et des ensembles de parcours. E
 
 **Frontières :** segmentation stricte entre IT et OT, protection des infrastructures critiques, séparation des données opérateurs, géographiques, industrielles et énergétiques.
 
-### KIMIA 4 — Communication et institutions
+### Pôle D — Communication et institutions
 
 **Mission :** fournir les espaces de communication, de création, de diffusion et de gouvernance collective.
 
@@ -75,26 +75,26 @@ Les quatre plateformes sont des portes d'entrée et des ensembles de parcours. E
 
 | Code | Domaine source | Plateforme KIMIA | Sous-domaines identifiés |
 |---|---|---|---|
-| MP01 | Finance | KIMIA 1 | Banque, marchés, crédit, investissement, crypto, fintech, comptabilité, économie |
-| MP02 | Assurance | KIMIA 1 | Vie, non-vie, réassurance, courtage |
-| MP03 | Santé | KIMIA 2 | Hôpitaux, médecine, pharmacie, imagerie, laboratoires, télémédecine, psychologie, vétérinaire |
-| MP04 | Science | KIMIA 2 | Drug design, génomique, biotech, clinique, recherche, humanités |
-| MP05 | Éducation | KIMIA 2 | Scolaire, supérieur, formation, EdTech, inclusion, petite enfance |
-| MP06 | Territoire | KIMIA 3 | BTP, génie civil, immobilier, urbanisme, architecture, artisanat, matériaux |
-| MP07 | Tech | KIMIA 3 | IT, cloud, cybersécurité, DevTools, réseaux, open source, quantique |
-| MP08 | Intelligence | KIMIA 3 | Data, IA, AI Studio, 3D, ingénierie, neurotech |
-| MP09 | Connect | KIMIA 4 | Télécommunications, super-app, XR et spatial |
-| MP10 | Industrie | KIMIA 3 | Usines 4.0, naval, automobile, ferroviaire, textile, agro-industrie, robotique |
-| MP11 | Énergie | KIMIA 3 | Énergie, réseaux, oil & gas, e-fuels, mines, chimie, matériaux |
-| MP12 | Défense | KIMIA 4 | Aérospatial, défense, renseignement, souveraineté |
-| MP13 | Planète | KIMIA 3 | Agriculture, pêche, forêt, alimentation, environnement, climat, eau, déchets |
-| MP14 | Mobilité | KIMIA 3 | Route, rail, air, mer, urbain, logistique, mobilité autonome |
-| MP15 | Média | KIMIA 4 | Presse, édition, cinéma, streaming, audio, gaming, culture, créateurs, publicité |
-| MP16 | Commerce | KIMIA 1 | Retail, e-commerce, mode, restauration, hôtel, artisanat, services pro, B2B |
-| MP17 | État | KIMIA 4 | Administration, élections, diplomatie, police, justice, international |
-| MP18 | Social | KIMIA 2 | RH, retraite, famille, handicap, seniors, logement, insertion, associations |
-| MP19 | Loisirs | KIMIA 1 | Tourisme, loisirs, sport, forme et services |
-| MP20 | Exploration | KIMIA 2 | Physique, espace, océans, archéologie, sociétés, éthique |
+| MP01 | Finance | Pôle A | Banque, marchés, crédit, investissement, crypto, fintech, comptabilité, économie |
+| MP02 | Assurance | Pôle A | Vie, non-vie, réassurance, courtage |
+| MP03 | Santé | Pôle B | Hôpitaux, médecine, pharmacie, imagerie, laboratoires, télémédecine, psychologie, vétérinaire |
+| MP04 | Science | Pôle B | Drug design, génomique, biotech, clinique, recherche, humanités |
+| MP05 | Éducation | Pôle B | Scolaire, supérieur, formation, EdTech, inclusion, petite enfance |
+| MP06 | Territoire | Pôle C | BTP, génie civil, immobilier, urbanisme, architecture, artisanat, matériaux |
+| MP07 | Tech | Pôle C | IT, cloud, cybersécurité, DevTools, réseaux, open source, quantique |
+| MP08 | Intelligence | Pôle C | Data, IA, AI Studio, 3D, ingénierie, neurotech |
+| MP09 | Connect | Pôle D | Télécommunications, super-app, XR et spatial |
+| MP10 | Industrie | Pôle C | Usines 4.0, naval, automobile, ferroviaire, textile, agro-industrie, robotique |
+| MP11 | Énergie | Pôle C | Énergie, réseaux, oil & gas, e-fuels, mines, chimie, matériaux |
+| MP12 | Défense | Pôle D | Aérospatial, défense, renseignement, souveraineté |
+| MP13 | Planète | Pôle C | Agriculture, pêche, forêt, alimentation, environnement, climat, eau, déchets |
+| MP14 | Mobilité | Pôle C | Route, rail, air, mer, urbain, logistique, mobilité autonome |
+| MP15 | Média | Pôle D | Presse, édition, cinéma, streaming, audio, gaming, culture, créateurs, publicité |
+| MP16 | Commerce | Pôle A | Retail, e-commerce, mode, restauration, hôtel, artisanat, services pro, B2B |
+| MP17 | État | Pôle D | Administration, élections, diplomatie, police, justice, international |
+| MP18 | Social | Pôle B | RH, retraite, famille, handicap, seniors, logement, insertion, associations |
+| MP19 | Loisirs | Pôle A | Tourisme, loisirs, sport, forme et services |
+| MP20 | Exploration | Pôle B | Physique, espace, océans, archéologie, sociétés, éthique |
 
 ## 5. Architecture transverse
 
@@ -148,6 +148,6 @@ Le document AXIA GROUP — Projet Total confirme l'organisation cible en 20 még
 
 Un contrôle arithmétique des volumes indiqués par méga-pôle dans le document source révèle un écart : les 20 nombres annoncés totalisent **140**, alors que le récapitulatif général annonce **138**. Le détail nominatif des huit sous-plateformes MP01 Finance est disponible ; les autres pôles sont encore décrits principalement par leurs capacités et volumes annoncés.
 
-Le dépôt ne présente donc pas les 138 comme un inventaire exhaustif déjà importé. Les totaux KIMIA calculés à partir des nombres par pôle sont : KIMIA 1 = 25, KIMIA 2 = 40, KIMIA 3 = 50, KIMIA 4 = 25, soit 140. L'écart de deux unités doit être arbitré à partir du catalogue métier officiel. Voir [l'audit de réconciliation](INVENTORY-RECONCILIATION.md).
+Le dépôt ne présente donc pas les 138 comme un inventaire exhaustif déjà importé. Les totaux KIMIA calculés à partir des nombres par pôle sont : Pôle A = 25, Pôle B = 40, Pôle C = 50, Pôle D = 25, soit 140. L'écart de deux unités doit être arbitré à partir du catalogue métier officiel. Voir [l'audit de réconciliation](INVENTORY-RECONCILIATION.md).
 
 L'arborescence AXIA_IMPERIUM_KIMIA_GLOBAL est conservée comme référentiel technique complémentaire : ses systèmes, applications, composants et dossiers ne sont pas assimilés automatiquement à des sous-plateformes métier.

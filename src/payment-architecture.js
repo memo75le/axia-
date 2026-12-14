@@ -38,13 +38,13 @@ export const paymentCore = {
     {name:"PaymentWebhook",purpose:"Recevoir et vérifier les notifications serveur des fournisseurs."}
   ],
   consumers:[
-    {suite:"KIMIA 1",use:"Paiement de panier, commande, réservation, facture, remboursement et reversement vendeur."},
-    {suite:"KIMIA 3",use:"Billets, trajets, livraisons, réservations et factures."},
-    {suite:"KIMIA 3",use:"Achats fournisseurs, factures, contrats et règlements B2B."},
-    {suite:"KIMIA 2",use:"Frais d'inscription, formations, publications et services payants."},
-    {suite:"KIMIA 2",use:"Factures, consultations et prestations autorisées."},
-    {suite:"KIMIA 4",use:"Abonnements, publicité, contenus et services payants."},
-    {suite:"KIMIA 4",use:"Frais administratifs uniquement si le cadre institutionnel et l'intégration l'autorisent."}
+    {suite:"Pôle A",use:"Paiement de panier, commande, réservation, facture, remboursement et reversement vendeur."},
+    {suite:"Pôle C",use:"Billets, trajets, livraisons, réservations et factures."},
+    {suite:"Pôle C",use:"Achats fournisseurs, factures, contrats et règlements B2B."},
+    {suite:"Pôle B",use:"Frais d'inscription, formations, publications et services payants."},
+    {suite:"Pôle B",use:"Factures, consultations et prestations autorisées."},
+    {suite:"Pôle D",use:"Abonnements, publicité, contenus et services payants."},
+    {suite:"Pôle D",use:"Frais administratifs uniquement si le cadre institutionnel et l'intégration l'autorisent."}
   ],
   security:[
     "Aucune clé secrète ou donnée carte brute dans le navigateur.",
