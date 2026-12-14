@@ -84,3 +84,15 @@ test("AXIA Console provides the four KIMIA workspaces and clearly gates unconnec
   assert.ok(consolePage.includes("Aucun chiffre fictif"));
   assert.ok(consolePage.includes("Brouillon local"));
 });
+
+test("each KIMIA platform has a dedicated web entry point",()=>{
+  for(const id of [1,2,3,4]){
+    const platformPage=readFileSync(new URL(`../apps/kimia-${id}/index.html`,import.meta.url),"utf8");
+    assert.ok(platformPage.includes(`KIMIA ${id}`));
+    assert.ok(platformPage.includes("Domaines de la plateforme"));
+    assert.ok(platformPage.includes("Retour à AXIA Console"));
+    assert.ok(platformPage.includes("reste à raccorder"));
+  }
+  const consolePage=readFileSync(new URL("../apps/axia-console/index.html",import.meta.url),"utf8");
+  assert.ok(consolePage.includes("Ouvrir l’espace ${p.name}"));
+});
