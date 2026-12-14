@@ -1,3 +1,4 @@
+import {readFileSync} from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {platformSuites,domains,financeModules,sharedServices} from "../src/ecosystem.js";
