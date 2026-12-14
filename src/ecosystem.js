@@ -23,7 +23,7 @@ export const domains = [
   ["mp15-media","MP15","AXIA Média","KIMIA 4","Presse, édition, cinéma, streaming, audio, gaming, culture, créateurs et publicité.","11 sous-plateformes annoncées ; détail à importer."],
   ["mp16-commerce","MP16","AXIA Commerce","KIMIA 1","Retail, e-commerce, mode, restauration, hôtel, artisanat, services pro et B2B.","8 sous-plateformes annoncées ; détail à importer."],
   ["mp17-etat","MP17","AXIA État","KIMIA 4","Administration, élections, diplomatie, police, justice et international.","6 sous-plateformes annoncées ; détail à importer."],
-  ["mp18-social","MP18","AXIA Social","KIMIA 4","RH, retraite, famille, handicap, seniors, logement, insertion et associations.","11 sous-plateformes annoncées ; détail à importer."],
+  ["mp18-social","MP18","AXIA Social","KIMIA 2","RH, retraite, famille, handicap, seniors, logement, insertion et associations.","11 sous-plateformes annoncées ; détail à importer."],
   ["mp19-loisirs","MP19","AXIA Loisirs","KIMIA 1","Tourisme, loisirs, sport, forme et services.","5 sous-plateformes annoncées ; détail à importer."],
   ["mp20-exploration","MP20","AXIA Exploration","KIMIA 2","Physique, espace, océans, archéologie, sociétés et éthique.","6 sous-plateformes annoncées ; détail à importer."]
 ].map(([id,code,name,suite,description,inventory])=>({id,code,name,suite,description,inventory}));
