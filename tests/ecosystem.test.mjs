@@ -16,6 +16,7 @@ test("every original domain belongs to exactly one suite",()=>{
   for(const domain of domains){
     const matches=platformSuites.filter(s=>s.domains.includes(domain.id));
     assert.equal(matches.length,1,domain.id+" must belong to one suite");
+    assert.equal(domain.suite,matches[0].name,domain.id+" suite label must match its owner");
   }
   assert.equal(platformSuites.flatMap(s=>s.domains).length,20);
 });
