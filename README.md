@@ -24,21 +24,19 @@ Aucune dépendance d'exécution n'est nécessaire. Ouvrir `index.html` dans un n
 
 Le projet est compatible avec un hébergement statique. Un déploiement réel nécessite les accès et validations du propriétaire. Voir `docs/`.
 
-## Architecture consolidée AXIA
-Le catalogue du premier lot expose maintenant une architecture cible de **4 plateformes KIMIA regroupant les 20 mégapôles**, avec les domaines d'origine conservés comme modules métier :
-- [Architecture et matrice des 20 mégapôles](docs/ECOSYSTEM-ARCHITECTURE.md)
-- [Registre des raccordements et conditions d'activation](docs/PLATFORM-INTEGRATION-REGISTER.md)
+## Architecture et entités AXIA
+Le portefeuille comprend douze entités commerciales officielles ; le registre technique conserve séparément les vingt mégapôles et leurs dépendances internes.
+- `src/business-entities.js` — registre des douze entités et identifiants `entity_id`.
+- `apps/axia-entities/index.html` — portail des espaces métier.
+- `apps/axia-console/index.html` — console AXIA avec sélecteur des douze entités.
+- `src/ecosystem.js` — catalogue technique des vingt mégapôles, non utilisé comme nomenclature commerciale.
+- `src/payment-architecture.js` — architecture de paiement centralisée ; aucun prestataire réel n'est activé.
 
-Le registre frontend est dans `src/ecosystem.js`. Le contrat central de paiement est défini dans `src/payment-architecture.js` : tous les paiements métier passent par AXIA Finance. La navigation `#/ecosystem`, `#/suite/kimia-1` à `#/suite/kimia-4` et `#/domaine/<id>` permet d'explorer les regroupements et le portefeuille Finance documenté. Le détail des 138 sous-plateformes reste à importer depuis le catalogue source complet.
-
-**Important :** ces ajouts créent le catalogue et les liens de navigation du prototype. Ils ne créent pas à eux seuls les APIs, microservices, agents IA, connexions bancaires, fournisseurs de paiement, identités de production ou bases de données. Les raccordements restent inactifs tant que leurs contrats, accès, tests et validations ne sont pas fournis.
-
-
-### Audit d'inventaire ajouté
-- Vérification des 20 volumes par méga-pôle : la somme est de 140, tandis que le récapitulatif général annonce 138.
-- Les huit sous-plateformes de MP01 Finance sont nommées dans la source ; les autres noms doivent être importés depuis le catalogue métier officiel.
-- Ajout de `docs/INVENTORY-RECONCILIATION.md` avec les totaux par KIMIA et les règles pour éviter les doublons et les inventions.
-- L'arborescence technique AXIA_IMPERIUM_KIMIA_GLOBAL est distinguée du catalogue des sous-plateformes métier.
+### Outils créatifs et sécurité
+- `apps/axia-nolva/index.html` — atelier SVG avec import d'images et export SVG/PNG.
+- Bibliothèque AXIA — ressources conservées dans IndexedDB sur l'appareil courant, sans synchronisation distante.
+- `src/security/crypto.js` — chiffrement serveur AES-256-GCM, clé injectée par secret manager.
+- Voir `docs/AXIA-TOOLS-SECURITY.md` pour les limites et les exigences avant production.
 
 ### Identité visuelle 3D
 - [Identité visuelle 3D des 20 mégapôles](docs/3D-VISUAL-IDENTITY.md) — style mixte et interactions animées.

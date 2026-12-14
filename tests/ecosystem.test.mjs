@@ -76,23 +76,27 @@ test("domain attraction markup exposes accessible start and object-switch contro
   assert.ok(css.includes("prefers-reduced-motion"));
 });
 
-test("AXIA Console provides the four KIMIA workspaces and clearly gates unconnected services",()=>{
+test("AXIA Console exposes the twelve official entities and connected tool entry points",()=>{
   const consolePage=readFileSync(new URL("../apps/axia-console/index.html",import.meta.url),"utf8");
-  for(const suite of ["KIMIA 1","KIMIA 2","KIMIA 3","KIMIA 4"]) assert.ok(consolePage.includes(suite),suite);
-  for(const section of ["Atelier Kimia","Catalogue de services","Demandes et clés d’accès","Utilisation","Coûts","Limites","Membres","Facturation","Journaux","Documentation","Support"]) assert.ok(consolePage.includes(section),section);
-  assert.ok(consolePage.includes("Assistant non connecté"));
+  for(const name of ["AXIA Banques","IMNA Services","A-I Kimia Solar","AXIA IA","Africa Services Juridiques","AXIA Investissements","Africa Développement AXIA","AXIA Dev Technologie (ADT)","AFRI-K Shop","AXIA Agri-Tech","AXIA Énergie et BTP","AXIA Média et Finance"]) assert.ok(consolePage.includes(name),name);
+  for(const section of ["AXIA Nolva","Bibliothèque AXIA","AXIA Security","Demandes et clés d’accès","Utilisation","Coûts","Limites","Membres","Facturation","Journaux","Documentation","Support"]) assert.ok(consolePage.includes(section),section);
+  assert.ok(consolePage.includes("entity_id:state.platform"));
   assert.ok(consolePage.includes("Aucun chiffre fictif"));
-  assert.ok(consolePage.includes("Brouillon local"));
 });
-
-test("each KIMIA platform has a dedicated web entry point",()=>{
-  for(const id of [1,2,3,4]){
-    const platformPage=readFileSync(new URL(`../apps/kimia-${id}/index.html`,import.meta.url),"utf8");
-    assert.ok(platformPage.includes(`KIMIA ${id}`));
-    assert.ok(platformPage.includes("Domaines de la plateforme"));
-    assert.ok(platformPage.includes("Retour à AXIA Console"));
-    assert.ok(platformPage.includes("restent à raccorder"));
-  }
-  const consolePage=readFileSync(new URL("../apps/axia-console/index.html",import.meta.url),"utf8");
-  assert.ok(consolePage.includes("Ouvrir l’espace ${p.name}"));
+test("AXIA Nolva contains a vector editor, SVG/PNG export and a local IndexedDB asset library",()=>{
+  const nolva=readFileSync(new URL("../apps/axia-nolva/index.html",import.meta.url),"utf8");
+  for(const feature of ["addText","addRect","addCircle","exportSvg","exportPng","indexedDB.open","Bibliothèque AXIA"]) assert.ok(nolva.includes(feature),feature);
+  assert.ok(nolva.includes("Pas de synchronisation cloud"));
+});
+test("the AXIA entity portal renders all twelve named business spaces",()=>{
+  const portal=readFileSync(new URL("../apps/axia-entities/index.html",import.meta.url),"utf8");
+  for(const name of ["AXIA Banques","IMNA Services","A-I Kimia Solar","AXIA IA","Africa Services Juridiques","AXIA Investissements","Africa Développement AXIA","AXIA Dev Technologie (ADT)","AFRI-K Shop","AXIA Agri-Tech","AXIA Énergie et BTP","AXIA Média et Finance"]) assert.ok(portal.includes(name),name);
+});
+test("AXIA server crypto uses authenticated AES-GCM and rejects missing key material",()=>{
+  const crypto=readFileSync(new URL("../src/security/crypto.js",import.meta.url),"utf8");
+  assert.ok(crypto.includes("aes-256-gcm"));
+  assert.ok(crypto.includes("randomBytes(NONCE_BYTES)"));
+  assert.ok(crypto.includes("getAuthTag"));
+  assert.ok(crypto.includes("decipher.final()"));
+  assert.ok(!crypto.includes("DEFAULT_KEY"));
 });
