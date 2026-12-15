@@ -31,3 +31,12 @@ test("official platform names and pole assignments are preserved", () => {
   assert.equal(byCode.MP10.poleId, "pole-c");
   assert.equal(byCode.MP15.poleId, "pole-d");
 });
+
+test("the public catalogue is rendered separately from internal governance poles", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const app = await readFile(new URL("../src/app.js", import.meta.url), "utf8");
+  assert.ok(app.includes("publicPlatforms.map(publicPlatformCard)"));
+  assert.ok(app.includes("internalPoles.map((p,index)=>poleSummary(p,index))"));
+  assert.ok(app.includes("20 plateformes publiques"));
+  assert.ok(app.includes("4 pôles internes"));
+});
