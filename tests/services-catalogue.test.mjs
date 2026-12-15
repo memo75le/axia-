@@ -20,7 +20,7 @@ test("imports all 385 canonical services and excludes generated variants", () =>
 test("preserves source IDs, application and microservice mapping", () => {
   assert.equal(getServiceById("SVC-0029").name, "Création wallet");
   assert.equal(getServiceById("SVC-0029").microservice, "wallet-service");
-  assert.equal(getServicesByApplication("KimiaPay").length, 0 + 0 + getServicesByApplication("KimiaPay").length);
+  assert.equal(getServicesByApplication("KimiaPay").length, 42);
   assert.ok(getServicesByMicroservice("mobilemoney-adapter").some((s) => s.id === "SVC-0043"));
 });
 
@@ -34,6 +34,8 @@ test("catalogue validation detects duplicate IDs and incomplete rows", () => {
   assert.deepEqual(validateServiceCatalogue(), { valid: true, errors: [] });
   const broken = validateServiceCatalogue([{ id: "bad", name: "", application: "", microservice: "", priority: "P1", status: "later" }]);
   assert.equal(broken.valid, false);
-  assert.ok(broken.errors.includes("duplicate_service_id") === false);
+  assert.ok(broken.errors.includes("invalid_service_id:bad"));
+  assert.ok(broken.errors.includes("incomplete_service:bad"));
+  assert.ok(broken.errors.includes("priority_status_mismatch:bad"));
   assert.ok(broken.errors.length >= 2);
 });
