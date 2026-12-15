@@ -40,7 +40,7 @@ export function validateServiceCatalogue(catalogue = SERVICE_CATALOGUE) {
   const ids = catalogue.map((service) => service.id);
   if (new Set(ids).size !== ids.length) errors.push("duplicate_service_id");
   for (const service of catalogue) {
-    if (!/^SVC-\\d{4}$/.test(service.id)) errors.push(`invalid_service_id:${service.id}`);
+    if (!/^SVC-\d{4}$/.test(service.id)) errors.push(`invalid_service_id:${service.id}`);
     if (!service.name || !service.application || !service.microservice) errors.push(`incomplete_service:${service.id}`);
     if (service.priority === "P1" && service.status !== "Réel pilote (janv. 2027)") errors.push(`priority_status_mismatch:${service.id}`);
   }
