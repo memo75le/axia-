@@ -79,3 +79,57 @@ test("HTTP runtime exposes health, enqueue, list and worker lifecycle", async ()
 test("HTTP runtime refuses non-loopback binding", () => {
   assert.throws(() => createAxiaHttpServer({ host: "0.0.0.0" }), /loopback/);
 });
+
+test("HTTP runtime reads task details and supports failure transition", async () => {
+  const directory = mkdtempSync(join(tmpdir(), "axia-http-fail-"));
+  const queue = new PersistentTaskQueue({ filePath: join(directory, "tasks.json") });
+  const server = createAxiaHttpServer({ queue });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const base = "http://127.0.0.1:" + server.address().port;
+  try {
+    const created = await fetch(base + "/v1/tasks", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ type: "agent.review" })
+    });
+    const task = (await created.json()).task;
+    const detail = await fetch(base + "/v1/tasks/" + task.id);
+    assert.equal((await detail.json()).task.id, task.id);
+    await fetch(base + "/v1/workers/worker-fail/claim", { method: "POST" });
+    const failed = await fetch(base + "/v1/tasks/" + task.id + "/fail", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ workerId: "worker-fail", error: "Test failure" })
+    });
+    assert.equal((await failed.json()).task.status, "failed");
+    assert.equal((await fetch(base + "/v1/tasks/not-a-task")).status, 404);
+  } finally {
+    server.close();
+    await once(server, "close");
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("HTTP runtime rejects malformed JSON and invalid list filters", async () => {
+  const directory = mkdtempSync(join(tmpdir(), "axia-http-invalid-"));
+  const queue = new PersistentTaskQueue({ filePath: join(directory, "tasks.json") });
+  const server = createAxiaHttpServer({ queue });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  const base = "http://127.0.0.1:" + server.address().port;
+  try {
+    const malformed = await fetch(base + "/v1/tasks", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: "{invalid"
+    });
+    assert.equal(malformed.status, 400);
+    const invalidFilter = await fetch(base + "/v1/tasks?status=unknown");
+    assert.equal(invalidFilter.status, 400);
+  } finally {
+    server.close();
+    await once(server, "close");
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
