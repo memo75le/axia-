@@ -33,25 +33,31 @@ export function createAxiaHttpServer({
         });
         return send(response, 201, { task });
       }
-      const taskMatch = url.pathname.match(/^\/v1\/tasks\/([a-zA-Z0-9-]+)$/);
+      const taskMatch = url.pathname.match(/^\\/v1\\/tasks\\/([a-zA-Z0-9-]+)$/);
       if (request.method === "GET" && taskMatch) {
         const task = queue.get(taskMatch[1]);
         return task ? send(response, 200, { task }) : send(response, 404, { error: "Task not found." });
       }
-      const claimMatch = url.pathname.match(/^\/v1\/workers\/([a-zA-Z0-9_-]+)\/claim$/);
+      const claimMatch = url.pathname.match(/^\\/v1\\/workers\\/([a-zA-Z0-9_-]+)\\/claim$/);
       if (request.method === "POST" && claimMatch) {
         const task = queue.claimNext(claimMatch[1]);
         return send(response, task ? 200 : 204, task ? { task } : null);
       }
-      const completeMatch = url.pathname.match(/^\/v1\/tasks\/([a-zA-Z0-9-]+)\/complete$/);
+      const completeMatch = url.pathname.match(/^\\/v1\\/tasks\\/([a-zA-Z0-9-]+)\\/complete$/);
       if (request.method === "POST" && completeMatch) {
         const body = await readJson(request);
+        if (typeof body.workerId !== "string" || !body.workerId.trim()) {
+          throw new Error("workerId is required.");
+        }
         return send(response, 200, { task: queue.complete(completeMatch[1], body.result ?? null, body.workerId) });
       }
-      const failMatch = url.pathname.match(/^\/v1\/tasks\/([a-zA-Z0-9-]+)\/fail$/);
+      const failMatch = url.pathname.match(/^\\/v1\\/tasks\\/([a-zA-Z0-9-]+)\\/fail$/);
       if (request.method === "POST" && failMatch) {
         const body = await readJson(request);
-        return send(response, 200, { task: queue.fail(completeMatch?.[1] ?? failMatch[1], body.error, body.workerId) });
+        if (typeof body.workerId !== "string" || !body.workerId.trim()) {
+          throw new Error("workerId is required.");
+        }
+        return send(response, 200, { task: queue.fail(failMatch[1], body.error, body.workerId) });
       }
       return send(response, 404, { error: "Route not found." });
     } catch (error) {
