@@ -2,7 +2,7 @@
 
 **AXIA** est un projet d'écosystème technologique et de services conçu avec une priorité africaine. Son ambition est de relier des plateformes numériques, des applications, des services métier et des outils d'intelligence artificielle dans une architecture cohérente.
 
-> **Statut : projet en construction.** Ce dépôt contient des registres, des prototypes et des fondations logicielles. Il ne prouve pas que toutes les activités sont lancées, agréées, connectées ou disponibles au public.
+> **Statut : projet en construction.** Ce dépôt contient des registres, des prototypes et des fondations logicielles. Ce dépôt ne prouve pas la mise en production, l'agrément, la connexion ou la disponibilité publique de toutes les activités.
 
 ## Identité et périmètre
 
