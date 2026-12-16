@@ -50,7 +50,8 @@ Les quatre pôles sont des regroupements internes et ne remplacent pas les marqu
 - Registres canoniques des plateformes, entités, services et agents.
 - API et contrats de services documentés.
 - Identité, contrôle d'accès, sécurité et audit.
-- Orchestration des tâches et des agents IA.
+- Orchestration locale déterministe des agents spécialisés et journal d'audit.
+- Garde-fous de consommation de tokens par tâche, agent et budget global (sans appel fournisseur activé).
 - Connecteurs externes isolés derrière des adaptateurs.
 - Mesure des tokens, budgets, quotas et coûts avant tout appel payant.
 - Tests automatisés et intégration continue.
