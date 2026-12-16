@@ -29,12 +29,16 @@ export class AgentWorker {
     }
   }
 
-  async start({ signal, onTask = () => {}, onError = () => {} } = {}) {
+  start({ signal, onTask = () => {}, onError = () => {} } = {}) {
     if (this.#running) throw new Error("This worker is already running.");
-    if (!signal || typeof signal.addEventListener !== "function") {
+    if (!signal || typeof signal.addEventListener !== "function" || typeof signal.aborted !== "boolean") {
       throw new Error("An AbortSignal is required for controlled worker shutdown.");
     }
     this.#running = true;
+    return this.#runLoop({ signal, onTask, onError });
+  }
+
+  async #runLoop({ signal, onTask, onError }) {
     try {
       while (!signal.aborted) {
         try {
@@ -43,7 +47,7 @@ export class AgentWorker {
           else await delay(this.#idleMs, signal);
         } catch (error) {
           onError(error);
-          await delay(this.#idleMs, signal);
+          if (!signal.aborted) await delay(this.#idleMs, signal);
         }
       }
     } finally {
