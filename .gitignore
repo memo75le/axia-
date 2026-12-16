@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+# Database dumps and local data
+backups/
+*.dump
+*.sql.gz
+*.backup
+*.sqlite
+*.db
+data/
+# Python / Node / IDE
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+node_modules/
+dist/
+build/
+.DS_Store
+.vscode/
+.idea/
