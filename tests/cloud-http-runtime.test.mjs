@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { once } from "node:events";
@@ -33,7 +33,6 @@ test("persistent queue refuses corrupt data and validates filters", () => {
     queue.enqueue({ type: "test" });
     assert.throws(() => queue.list({ status: "unknown" }), /Unknown task status/);
     assert.throws(() => queue.list({ limit: 501 }), /between 1 and 500/);
-    const { writeFileSync } = awaitImportFs();
     writeFileSync(filePath, "{broken");
     assert.throws(() => new PersistentTaskQueue({ filePath }), /not valid JSON/);
   } finally {
@@ -42,9 +41,8 @@ test("persistent queue refuses corrupt data and validates filters", () => {
 });
 
 test("HTTP runtime exposes health, enqueue, list and worker lifecycle", async () => {
-  const queue = new PersistentTaskQueue({
-    filePath: join(mkdtempSync(join(tmpdir(), "axia-http-")), "tasks.json")
-  });
+  const directory = mkdtempSync(join(tmpdir(), "axia-http-"));
+  const queue = new PersistentTaskQueue({ filePath: join(directory, "tasks.json") });
   const server = createAxiaHttpServer({ queue });
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
@@ -74,13 +72,10 @@ test("HTTP runtime exposes health, enqueue, list and worker lifecycle", async ()
   } finally {
     server.close();
     await once(server, "close");
+    rmSync(directory, { recursive: true, force: true });
   }
 });
 
 test("HTTP runtime refuses non-loopback binding", () => {
   assert.throws(() => createAxiaHttpServer({ host: "0.0.0.0" }), /loopback/);
 });
-
-function awaitImportFs() {
-  return { writeFileSync: globalThis.__axiaTestWriteFileSync };
-}
