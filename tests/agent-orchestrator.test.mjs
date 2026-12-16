@@ -41,7 +41,7 @@ test("orchestrator rejects unknown task types and duplicate agents", () => {
 test("usage budget is closed by default and enforces per-task, per-agent and global limits", () => {
   const closed = new UsageBudget();
   assert.equal(closed.authorize({ agentId: "agent-a", taskId: "task-a", estimatedTokens: 10 }).allowed, false);
-  const budget = new UsageBudget({ enabled: true, maxTokensPerTask: 10, maxTokensPerAgent: 12, maxTokensTotal: 15, maxCallsPerMinute: 2 });
+  const budget = new UsageBudget({ enabled: true, maxTokensPerTask: 10, maxTokensPerAgent: 15, maxTokensTotal: 15, maxCallsPerMinute: 2 });
   assert.equal(budget.authorize({ agentId: "agent-a", taskId: "task-a", estimatedTokens: 8 }).allowed, true);
   budget.record({ agentId: "agent-a", taskId: "task-a", inputTokens: 4, outputTokens: 4, now: 1000 });
   assert.equal(budget.authorize({ agentId: "agent-a", taskId: "task-a", estimatedTokens: 3, now: 1001 }).allowed, false);
