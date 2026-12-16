@@ -1,10 +1,10 @@
 import { createServer } from "node:http";
-import { InMemoryTaskQueue } from "./task-queue.js";
+import { PersistentTaskQueue } from "./persistent-task-queue.js";
 
 const MAX_BODY_BYTES = 64 * 1024;
 
 export function createAxiaHttpServer({
-  queue = new InMemoryTaskQueue(),
+  queue = new PersistentTaskQueue(),
   host = "127.0.0.1"
 } = {}) {
   if (host !== "127.0.0.1" && host !== "::1" && host !== "localhost") {
