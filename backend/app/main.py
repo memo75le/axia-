@@ -1,13 +1,16 @@
 """AXIA Core HTTP entrypoint."""
 from contextlib import asynccontextmanager
+
 from fastapi import Depends, FastAPI, HTTPException
+
+from . import db
 from .config import settings
-from .core.kernel import KimiaKernel
 from .core.authentication import Principal, get_current_principal, require
 from .core.authorization import Permission
-from . import db
+from .core.kernel import KimiaKernel
 
 kernel = KimiaKernel.build()
+
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
@@ -15,11 +18,14 @@ async def lifespan(_: FastAPI):
     yield
     await kernel.stop()
 
+
 app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
+
 
 @app.get("/health/live", tags=["health"])
 def liveness():
     return {"status": "alive", "service": "axia-core"}
+
 
 @app.get("/health/ready", tags=["health"])
 def readiness():
@@ -29,22 +35,34 @@ def readiness():
         raise HTTPException(status_code=503, detail="database unavailable") from exc
     if not database_ready:
         raise HTTPException(status_code=503, detail="database unavailable")
-    return {"status": "ready", "database": "connected", "kernel": "started" if kernel.started else "stopped"}
+    return {
+        "status": "ready",
+        "database": "connected",
+        "kernel": "started" if kernel.started else "stopped",
+    }
+
 
 @app.get(settings.api_prefix + "/system", tags=["system"])
 def system_status(_: Principal = Depends(require(Permission.SYSTEM_OPERATE))):
     assessment = kernel.sandra.assess(kernel.agents)
-    return {"kernel": "started" if kernel.started else "stopped", "supervisor": assessment.__dict__, "agents": [agent.__dict__ for agent in kernel.agents.list()], "memory": "volatile-process-local"}
+    return {
+        "kernel": "started" if kernel.started else "stopped",
+        "supervisor": assessment.__dict__,
+        "agents": [agent.__dict__ for agent in kernel.agents.list()],
+        "memory": "volatile-process-local",
+    }
+
 
 @app.get(settings.api_prefix + "/platforms", tags=["platforms"])
-def platforms(_: Principal = __import__("fastapi").Depends(require(Permission.PLATFORM_READ))):
+def platforms(_: Principal = Depends(require(Permission.PLATFORM_READ))):
     try:
         return {"items": db.list_platforms()}
     except Exception as exc:
         raise HTTPException(status_code=503, detail="platform registry unavailable") from exc
 
+
 @app.get(settings.api_prefix + "/me", tags=["identity"])
-def me(principal: Principal = __import__("fastapi").Depends(get_current_principal)):
+def me(principal: Principal = Depends(get_current_principal)):
     return {
         "identity_id": principal.identity_id,
         "subject": principal.subject,
