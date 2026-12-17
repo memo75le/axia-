@@ -103,7 +103,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 async function loadPlatform() {
-  if (!/^MP\\d{2}$/.test(code || "")) {
+  if (!/^MP\d{2}$/.test(code || "")) {
     title.textContent = "Plateforme inconnue";
     status.textContent = "Code de plateforme invalide.";
     disableUnimplementedControls();
@@ -121,6 +121,7 @@ async function loadPlatform() {
     try {
       const navigation = await readJson(`/api/v1/platforms/${code}/navigation`);
       status.textContent = `Statut réel : ${navigation.implementation_status}.`;
+      disableUnimplementedControls();
       if (breadcrumbs) {
         breadcrumbs.replaceChildren();
         for (const [index, item] of navigation.breadcrumbs.entries()) {
