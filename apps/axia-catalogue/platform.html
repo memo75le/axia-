@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Navigation et paramètres AXIA des plateformes.">
     <title>Plateforme AXIA</title>
     <link rel="stylesheet" href="./catalogue.css">
     <script type="module" src="./platform.js"></script>
@@ -11,36 +12,106 @@
     <header class="site-header">
       <a class="brand" href="/catalogue/">AXIA</a>
       <p id="platform-name">Plateforme</p>
+      <button id="command-open" type="button" aria-keyshortcuts="Control+K">⌕ Recherche <kbd>Ctrl K</kbd></button>
+      <label class="space-picker">Espace
+        <select id="space-picker" aria-label="Sélecteur d’espace">
+          <option>Personnel</option>
+          <option>Organisation</option>
+          <option>Projet</option>
+          <option>Environnement</option>
+        </select>
+      </label>
+      <button id="notifications-button" type="button" aria-label="Notifications">♢</button>
+      <details class="help-menu">
+        <summary aria-label="Aide et statut">Aide</summary>
+        <a href="/catalogue/">Documentation catalogue</a>
+        <a href="/health/live">Statut technique</a>
+        <p>Support et changelog non connectés.</p>
+      </details>
+      <details class="profile-menu">
+        <summary aria-label="Menu du profil">Profil</summary>
+        <p>Compte et préférences</p>
+        <a href="/catalogue/">Connexion / déconnexion indisponible</a>
+      </details>
     </header>
-    <main>
-      <nav class="platform-nav" aria-label="Navigation plateforme">
-        <a href="/catalogue/">Catalogue</a>
-        <button type="button" data-section="overview">Vue générale</button>
-        <button type="button" data-section="implementation">Implémentation</button>
-        <button type="button" data-section="settings">Paramètres</button>
-      </nav>
-      <section id="overview" class="platform-section">
-        <p class="eyebrow">PLATEFORME AXIA</p>
-        <h1 id="platform-title">Chargement…</h1>
-        <p id="platform-status" class="message"></p>
-      </section>
-      <section id="implementation" class="platform-section" hidden>
-        <h2>Implémentation</h2>
-        <pre id="implementation-data" class="code-panel">Chargement…</pre>
-      </section>
-      <section id="settings" class="platform-section" hidden>
-        <h2>Paramètres</h2>
-        <p>Les paramètres sont réservés aux identités disposant de <code>platform:manage</code>.</p>
-        <form id="settings-form" class="settings-form">
-          <label>Nom affiché <input name="display_name" required minlength="2" maxlength="160"></label>
-          <label>Locale <input name="locale" required pattern="[a-z]{2}(-[A-Z]{2})?" value="fr"></label>
-          <label><input type="checkbox" name="enabled"> Plateforme activée dans le sandbox</label>
-          <label><input type="checkbox" name="notifications"> Notifications</label>
-          <label>Notes <textarea name="notes" maxlength="2000"></textarea></label>
-          <button type="submit">Enregistrer</button>
-        </form>
-        <p id="settings-message" class="message" role="status"></p>
-      </section>
-    </main>
+    <div class="app-layout">
+      <aside id="global-sidebar" class="global-sidebar">
+        <nav aria-label="Navigation principale">
+          <a href="/catalogue/">⌂ Accueil</a>
+          <a href="/catalogue/" aria-current="page">▦ Produits / Services</a>
+          <button type="button" disabled>▣ Projets / Workspaces</button>
+          <button type="button" disabled>◷ Data / Analytique</button>
+          <button type="button" disabled>⟳ Automatisations</button>
+          <button type="button" disabled>♧ Sécurité / Accès</button>
+          <details class="sidebar-group">
+            <summary>⚙ Opérations</summary>
+            <button type="button" disabled>＄ Facturation / Coûts</button>
+            <button type="button" disabled>⚙ Administration</button>
+            <button type="button" disabled>✉ Support / Tickets</button>
+          </details>
+        </nav>
+      </aside>
+      <main>
+        <nav id="breadcrumbs" class="breadcrumbs" aria-label="Fil d’Ariane"></nav>
+        <nav id="platform-nav" class="platform-nav" aria-label="Navigation de la plateforme"></nav>
+        <nav class="module-tabs" aria-label="Navigation secondaire">
+          <button type="button" data-section="overview" aria-current="page">Vue d’ensemble</button>
+          <button type="button" data-section="implementation">Détail</button>
+          <button type="button" data-section="history" disabled>Historique</button>
+          <button type="button" data-section="settings">Paramètres</button>
+        </nav>
+        <section id="overview" class="platform-section">
+          <p class="eyebrow">PLATEFORME AXIA</p>
+          <h1 id="platform-title">Chargement…</h1>
+          <p id="platform-status" class="message" role="status" aria-live="polite"></p>
+        </section>
+        <section id="implementation" class="platform-section" hidden>
+          <h2>Implémentation</h2>
+          <pre id="implementation-data" class="code-panel">Chargement…</pre>
+        </section>
+        <section id="history" class="platform-section" hidden>
+          <h2>Historique</h2>
+          <p>L’historique d’activité n’est pas encore connecté.</p>
+        </section>
+        <section id="settings" class="platform-section" hidden>
+          <h2>Paramètres</h2>
+          <p>Les niveaux Personnel, Projet, Organisation et Système sont décrits mais ne sont pas encore connectés.</p>
+          <nav class="settings-levels" aria-label="Niveaux des paramètres">
+            <button type="button" data-setting-level="personal">Personnel</button>
+            <button type="button" data-setting-level="project">Projet / Espace</button>
+            <button type="button" data-setting-level="organization">Organisation</button>
+            <button type="button" data-setting-level="system">Système</button>
+            <button type="button" data-setting-level="module" aria-current="page">Module / Plateforme</button>
+          </nav>
+          <p id="settings-level-description" class="message" aria-live="polite"></p>
+          <p>Les paramètres globaux de plateforme exigent <code>system:operate</code>. Le stockage est temporaire, en mémoire de processus; l’indicateur activé ne démarre aucun service.</p>
+          <form id="settings-form" class="settings-form">
+            <label>Nom affiché <input name="display_name" required minlength="2" maxlength="160"></label>
+            <label>Locale <input name="locale" required pattern="[a-z]{2}(-[A-Z]{2})?" value="fr"></label>
+            <label><input type="checkbox" name="enabled"> Marquer activée dans l’interface (indicateur uniquement)</label>
+            <label><input type="checkbox" name="notifications"> Notifications</label>
+            <label>Notes <textarea name="notes" maxlength="2000"></textarea></label>
+            <button type="submit">Enregistrer</button>
+          </form>
+          <p id="settings-message" class="message" role="status" aria-live="polite"></p>
+        </section>
+      </main>
+    </div>
+    <nav class="mobile-bottom-nav" aria-label="Navigation mobile">
+      <a href="/catalogue/">⌂<span>Accueil</span></a>
+      <button id="mobile-search" type="button">⌕<span>Recherche</span></button>
+      <button id="mobile-notifications" type="button">♢<span>Alertes</span></button>
+      <button type="button" data-section="settings">◉<span>Profil</span></button>
+      <button id="mobile-menu" type="button" aria-label="Ouvrir navigation" aria-controls="global-sidebar" aria-expanded="false">☰<span>Menu</span></button>
+    </nav>
+    <dialog id="command-dialog" aria-labelledby="command-title">
+      <form method="dialog"><button class="dialog-close" aria-label="Fermer">×</button></form>
+      <h2 id="command-title">Recherche et raccourcis</h2>
+      <label>Rechercher une plateforme
+        <input id="command-search" type="search" autocomplete="off" placeholder="Nom, code…">
+      </label>
+      <ul id="command-results" class="command-results"></ul>
+      <p>Ctrl+K : recherche · G puis D : accueil · G puis P : plateformes · G puis S : paramètres · ? : aide · Échap : fermer</p>
+    </dialog>
   </body>
 </html>

@@ -15,7 +15,8 @@ Date : 17 décembre 2026 · Branche : `foundation/axia-core-v1`
 - [x] Matrice polyglotte AXIA versionnée pour les familles backend/API, web, mobile, data/IA, DevOps, tests, sécurité, blockchain, IoT, legacy et DSL/configuration ; des smoke tests exécutables existent pour les outils disponibles, sans intégrer d'action réelle.
 - [x] CRUD sandbox local typé pour MP01–MP20, désactivé par défaut, avec validation Pydantic et mémoire processuelle uniquement.
 - [x] Inventaire d'implémentation MP01–MP20 avec composants typés, opérations sandbox et frontière explicite désactivant les opérations réelles.
-- [x] Navigation et paramètres de base pour MP01–MP20 ; paramètres processuels uniquement, aucune activation réelle.
+- [x] Shell global catalogue avec sidebar, menus plateforme, fil d'Ariane, palette Ctrl+K, raccourcis et navigation mobile.
+- [x] Paramètres plateforme accessibles par RBAC et cinq niveaux affichés ; seuls les paramètres de module sont modifiables, en mémoire uniquement.
 - [x] Arborescence de référence et fiches MP01–MP20.
 - [x] Registre canonique des 20 plateformes et migration PostgreSQL initiale.
 - [x] Migration runtime : composants et journal d'événements.

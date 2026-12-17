@@ -29,7 +29,11 @@ Les réponses indiquent le composant typé, les opérations sandbox disponibles 
 Chaque plateforme dispose d'une navigation canonique et de paramètres sandbox :
 `GET /api/v1/platforms/{code}/navigation`, `GET/PUT /api/v1/platforms/{code}/settings`.
 La navigation est publique dans le catalogue. Les paramètres exigent `platform:read` en lecture
-et `platform:manage` en écriture. Ils restent volatiles jusqu'à l'ajout d'une persistance PostgreSQL.
+et `system:operate` en écriture car ils sont globaux. Ils restent volatiles jusqu'à l'ajout d'une persistance PostgreSQL.
+
+Les menus globaux authentifiés et filtrés par rôle sont exposés via `GET /api/v1/navigation`;
+`GET /api/v1/platforms/{code}/navigation/menu` filtre les entrées de plateforme et précise
+`can_manage`. Voir [Navigation et paramètres](NAVIGATION-SETTINGS.md).
 
 Les plateformes MP01–MP20 disposent aussi d'un registre sandbox commun :
 `POST/GET/DELETE /api/v1/platforms/{code}/sandbox/items`. Il valide le payload avec le contrat dédié,

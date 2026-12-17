@@ -1,6 +1,7 @@
 import pytest
 
 from app.core.authorization import Permission, has_permission, require_permission
+from app.core.navigation import navigation_for_role
 
 
 def test_owner_has_all_declared_permissions():
@@ -34,3 +35,26 @@ def test_unknown_role_and_permission_are_denied():
 def test_require_permission_raises_on_denial():
     with pytest.raises(PermissionError):
         require_permission("viewer", Permission.SYSTEM_OPERATE)
+
+
+def test_global_navigation_filters_items_by_role_and_keeps_three_levels_max():
+    viewer_items = navigation_for_role("viewer")
+    owner_items = navigation_for_role("owner")
+    assert {item["key"] for item in viewer_items} == {
+        "dashboard",
+        "products",
+        "workspaces",
+    }
+    assert {item["key"] for item in owner_items} >= {
+        "dashboard",
+        "products",
+        "workspaces",
+        "analytics",
+        "workflows",
+        "security",
+        "operations",
+    }
+    assert len(owner_items) <= 7
+    operations = next(item for item in owner_items if item["key"] == "operations")
+    assert len(operations["children"]) <= 7
+    assert all("permission" not in item for item in owner_items)

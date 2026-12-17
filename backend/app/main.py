@@ -14,12 +14,13 @@ from . import db
 from .config import settings
 from .core.agent_catalog import AGENTS, AGENT_BY_ID
 from .core.authentication import Principal, get_current_principal, require
-from .core.authorization import Permission
+from .core.authorization import Permission, has_permission
 from .core.gemini import GeminiNotConfigured, GeminiProviderError, generate_text
 from .core.kernel import KimiaKernel
 from .core.platform_tools import PLATFORM_REFERENCES, PLATFORM_TOOLS, list_platform_tools
 from .core.platform_engineering import build_platform_engineering_profile
 from .core.polyglot_catalog import list_polyglot_languages
+from .core.navigation import navigation_for_role
 from .platforms.domain_registry import DOMAIN_MODELS, preview_domain_payload
 from .platforms.sandbox_registry import (
     PlatformSandboxRegistry,
@@ -377,6 +378,48 @@ def platform_navigation(code: str):
         raise HTTPException(status_code=404, detail="platform not found") from exc
 
 
+@app.get(settings.api_prefix + "/navigation", tags=["navigation"])
+def global_navigation(
+    principal: Principal = Depends(require(Permission.PLATFORM_READ)),
+):
+    return {
+        "items": navigation_for_role(principal.role),
+        "max_depth": 3,
+        "max_items_per_level": 7,
+    }
+
+
+@app.get(
+    settings.api_prefix + "/platforms/{code}/navigation/menu",
+    tags=["platform navigation"],
+)
+def platform_navigation_menu(
+    code: str,
+    principal: Principal = Depends(require(Permission.PLATFORM_READ)),
+):
+    try:
+        menu = platform_navigation_settings.navigation(code)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="platform not found") from exc
+    items = []
+    for item in menu["items"]:
+        permission = item["permission"]
+        if not has_permission(principal.role, permission):
+            continue
+        write_permission = item.get("write_permission")
+        items.append(
+            {
+                **item,
+                "can_manage": (
+                    has_permission(principal.role, write_permission)
+                    if write_permission
+                    else False
+                ),
+            }
+        )
+    return {"platform_code": menu["platform_code"], "items": items}
+
+
 @app.get(
     settings.api_prefix + "/platforms/{code}/settings",
     tags=["platform settings"],
@@ -398,7 +441,7 @@ def get_platform_settings(
 def update_platform_settings(
     code: str,
     payload: PlatformSettingsInput,
-    _: Principal = Depends(require(Permission.PLATFORM_MANAGE)),
+    _: Principal = Depends(require(Permission.SYSTEM_OPERATE)),
 ):
     try:
         return asdict(platform_navigation_settings.update(code, payload))

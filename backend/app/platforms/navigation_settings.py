@@ -50,18 +50,32 @@ class PlatformNavigationSettings:
         implementation = get_platform_implementation(normalized)
         settings = self.get(normalized)
         items = (
-            {"key": "overview", "label": "Vue générale", "path": f"/catalogue/platform.html?code={normalized}"},
-            {"key": "implementation", "label": "Implémentation", "path": f"/api/v1/platforms/{normalized}/implementation"},
-            {"key": "domain", "label": "Contrat domaine", "path": f"/api/v1/platforms/{normalized}/domain/preview"},
-            {"key": "sandbox", "label": "Sandbox", "path": f"/api/v1/platforms/{normalized}/sandbox/items"},
-            {"key": "settings", "label": "Paramètres", "path": f"/api/v1/platforms/{normalized}/settings"},
+            {"key": "overview", "label": "Vue générale", "icon": "⌂", "path": "#overview", "status": "available", "permission": "platform:read"},
+            {"key": "catalogue", "label": "Catalogue", "icon": "▦", "path": "#catalogue", "status": "planned", "permission": "platform:read"},
+            {"key": "activity", "label": "Activité", "icon": "◷", "path": "#activity", "status": "planned", "permission": "audit:read"},
+            {"key": "domain", "label": "Domaine", "icon": "◇", "path": "#domain", "status": "available", "permission": "platform:read"},
+            {"key": "sandbox", "label": "Sandbox", "icon": "▣", "path": "#sandbox", "status": "development-only", "permission": "platform:read"},
+            {"key": "history", "label": "Historique", "icon": "↶", "path": "#history", "status": "planned", "permission": "audit:read"},
+            {"key": "settings", "label": "Paramètres", "icon": "⚙", "path": "#settings", "status": "available", "permission": "platform:read", "write_permission": "system:operate"},
         )
         return {
             "platform_code": normalized,
             "display_name": settings.display_name,
             "enabled": settings.enabled,
             "implementation_status": implementation["implementation_status"],
+            "breadcrumbs": [
+                {"label": "Accueil", "path": "/catalogue/"},
+                {"label": "Plateformes", "path": "/catalogue/"},
+                {"label": settings.display_name, "path": f"/catalogue/platform.html?code={normalized}"},
+            ],
             "items": items,
+            "settings_levels": [
+                {"key": "personal", "label": "Personnel", "configurable": False},
+                {"key": "project", "label": "Espace / Projet", "configurable": False},
+                {"key": "organization", "label": "Organisation", "configurable": False},
+                {"key": "system", "label": "Système", "configurable": False},
+                {"key": "module", "label": "Module / Plateforme", "configurable": True},
+            ],
         }
 
     def get(self, code: str) -> PlatformSettings:

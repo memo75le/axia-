@@ -62,6 +62,18 @@ def test_platform_endpoint_requires_authentication():
     assert response.status_code == 401
 
 
+def test_global_navigation_is_filtered_for_viewer_role():
+    app.dependency_overrides[get_current_principal] = lambda: _principal("viewer")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/navigation")
+        assert response.status_code == 200
+        keys = {item["key"] for item in response.json()["items"]}
+        assert keys == {"dashboard", "products", "workspaces"}
+    finally:
+        app.dependency_overrides.clear()
+
+
 def test_public_catalogue_endpoint_returns_only_platform_display_fields(monkeypatch):
     platforms = [
         {
@@ -97,6 +109,17 @@ def test_public_catalogue_page_serves_html():
     assert response.status_code == 200
     assert "text/html" in response.headers["content-type"]
     assert "AXIA Catalogue" in response.text
+
+
+def test_platform_navigation_page_and_script_are_served():
+    with TestClient(app) as client:
+        page = client.get("/catalogue/platform.html")
+        script = client.get("/catalogue/platform.js")
+    assert page.status_code == 200
+    assert 'id="global-sidebar"' in page.text
+    assert 'id="command-dialog"' in page.text
+    assert script.status_code == 200
+    assert "openCommandPalette" in script.text
 
 
 def test_system_endpoint_denies_viewer():

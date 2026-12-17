@@ -371,11 +371,18 @@ def test_navigation_covers_every_platform(code):
         assert body["enabled"] is False
         assert {item["key"] for item in body["items"]} == {
             "overview",
-            "implementation",
+            "catalogue",
+            "activity",
             "domain",
             "sandbox",
+            "history",
             "settings",
         }
+        assert len(body["items"]) <= 7
+        assert all(item["icon"] and item["label"] for item in body["items"])
+        assert len(body["breadcrumbs"]) <= 3
+        assert len(body["settings_levels"]) == 5
+        assert body["settings_levels"][-1]["configurable"] is True
     finally:
         app.dependency_overrides.clear()
 
@@ -414,6 +421,49 @@ def test_platform_settings_get_and_update(monkeypatch):
         app.dependency_overrides.clear()
 
 
+def test_viewer_cannot_update_platform_settings():
+    app.dependency_overrides[get_current_principal] = lambda: _viewer()
+    try:
+        with TestClient(app) as client:
+            response = client.put(
+                "/api/v1/platforms/MP01/settings",
+                json={
+                    "display_name": "AXIA Finance",
+                    "enabled": True,
+                    "locale": "fr",
+                    "notifications": True,
+                    "notes": "",
+                },
+            )
+        assert response.status_code == 403
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_admin_cannot_change_system_wide_platform_settings():
+    app.dependency_overrides[get_current_principal] = lambda: Principal(
+        identity_id="00000000-0000-0000-0000-000000000001",
+        subject="settings-admin",
+        organization_id="00000000-0000-0000-0000-000000000002",
+        role="admin",
+    )
+    try:
+        with TestClient(app) as client:
+            response = client.put(
+                "/api/v1/platforms/MP01/settings",
+                json={
+                    "display_name": "AXIA Finance",
+                    "enabled": False,
+                    "locale": "fr",
+                    "notifications": False,
+                    "notes": "",
+                },
+            )
+        assert response.status_code == 403
+    finally:
+        app.dependency_overrides.clear()
+
+
 def test_unknown_navigation_and_settings_return_404():
     app.dependency_overrides[get_current_principal] = lambda: _viewer()
     try:
@@ -422,3 +472,50 @@ def test_unknown_navigation_and_settings_return_404():
             assert client.get("/api/v1/platforms/MP99/settings").status_code == 404
     finally:
         app.dependency_overrides.clear()
+
+
+def test_platform_navigation_menu_filters_by_role_and_marks_manage_access():
+    app.dependency_overrides[get_current_principal] = lambda: _viewer()
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/platforms/MP01/navigation/menu")
+        assert response.status_code == 200
+        items = response.json()["items"]
+        assert all(item["permission"] == "platform:read" for item in items)
+        settings = next(item for item in items if item["key"] == "settings")
+        assert settings["can_manage"] is False
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_platform_navigation_menu_marks_owner_manage_access():
+    app.dependency_overrides[get_current_principal] = lambda: _owner()
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/platforms/MP01/navigation/menu")
+        assert response.status_code == 200
+        settings = next(
+            item for item in response.json()["items"] if item["key"] == "settings"
+        )
+        assert settings["can_manage"] is True
+        assert settings["write_permission"] == "system:operate"
+    finally:
+        app.dependency_overrides.clear()
+
+
+@pytest.mark.parametrize("code", [f"MP{i:02}" for i in range(1, 21)])
+def test_settings_are_available_for_every_platform(code):
+    app.dependency_overrides[get_current_principal] = lambda: _viewer()
+    try:
+        with TestClient(app) as client:
+            response = client.get(f"/api/v1/platforms/{code}/settings")
+        assert response.status_code == 200
+        assert response.json()["platform_code"] == code
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_global_navigation_api_requires_authenticated_platform_reader():
+    with TestClient(app) as client:
+        response = client.get("/api/v1/navigation")
+    assert response.status_code == 401
