@@ -12,6 +12,7 @@
 - Prototype MP01 du registre de portefeuille en mémoire avec transferts internes idempotents ; non connecté à une base durable ou un fournisseur de paiement.
 - API sandbox MP01 activable explicitement en environnement `development` par `AXIA_MP01_WALLET_SANDBOX=true` : comptes fictifs et transferts internes en mémoire ; désactivée par défaut, sans paiement réel ni persistance.
 - Page du catalogue web statique à `/catalogue/`, connectée au registre public ; client Go standard library dans `packages/go/axia-client`.
+- MP16 : catalogue sandbox d'annonces temporaires et négociation d'offres en mémoire ; sans paiement/livraison, persistance ou activation par défaut.
 
 ## Lancer en local
 À la racine : `cp .env.example .env`, définir un mot de passe local, puis `docker compose up --build`.

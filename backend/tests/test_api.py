@@ -3,6 +3,7 @@ from fastapi.testclient import TestClient
 from app.main import app, db
 from app.core.authentication import Principal, get_current_principal
 from app.platforms.mp01.wallet import WalletLedger
+from app.platforms.mp16.marketplace import Marketplace
 
 
 def _principal(role="owner"):
@@ -323,5 +324,55 @@ def test_mp01_wallet_sandbox_api_is_disabled_by_default(monkeypatch):
             )
         assert response.status_code == 404
         assert response.json()["detail"] == "wallet sandbox is disabled"
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_mp16_market_sandbox_api_creates_listing_and_negotiates_without_payment(monkeypatch):
+    monkeypatch.setenv("AXIA_MP16_MARKET_SANDBOX", "true")
+    monkeypatch.setattr("app.main.mp16_market_sandbox", Marketplace())
+    app.dependency_overrides[get_current_principal] = lambda: _principal("owner")
+    try:
+        with TestClient(app) as client:
+            listing = client.post(
+                "/api/v1/platforms/MP16/market/sandbox/listings",
+                json={
+                    "seller_id": "seller-1",
+                    "title": "Bicyclette",
+                    "description": "Vélo en bon état",
+                    "price_units": 80_000,
+                    "currency": "XAF",
+                    "duration_days": 7,
+                },
+            )
+            assert listing.status_code == 200
+            listing_body = listing.json()
+            offer = client.post(
+                f"/api/v1/platforms/MP16/market/sandbox/listings/{listing_body['listing_id']}/offers",
+                json={"buyer_id": "buyer-1", "amount_units": 70_000},
+            )
+            assert offer.status_code == 200
+            decision = client.post(
+                f"/api/v1/platforms/MP16/market/sandbox/listings/{listing_body['listing_id']}"
+                f"/offers/{offer.json()['offer_id']}/decision",
+                json={"seller_id": "seller-1", "accept": True},
+            )
+
+        assert decision.status_code == 200
+        assert decision.json()["status"] == "accepted"
+        assert listing_body["duration_days"] == 7
+        assert listing_body["status"] == "active"
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_mp16_market_sandbox_api_is_disabled_by_default(monkeypatch):
+    monkeypatch.delenv("AXIA_MP16_MARKET_SANDBOX", raising=False)
+    app.dependency_overrides[get_current_principal] = lambda: _principal("owner")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/platforms/MP16/market/sandbox/listings")
+        assert response.status_code == 404
+        assert response.json()["detail"] == "market sandbox is disabled"
     finally:
         app.dependency_overrides.clear()

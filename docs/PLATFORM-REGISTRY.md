@@ -22,6 +22,11 @@ MP01 dispose d'un prototype wallet en mémoire exposé par
 owner, `AXIA_ENV=development` et `AXIA_MP01_WALLET_SANDBOX=true`. Elles sont désactivées par défaut ;
 les comptes sont fictifs, les données volatiles et aucun paiement réel n'est connecté.
 
+MP16 dispose également d'un prototype sandbox de petites annonces temporaires et de négociation
+(`GET/POST /api/v1/platforms/MP16/market/sandbox/listings`, offres et décision d'offre). Il est
+activable uniquement en développement avec `AXIA_MP16_MARKET_SANDBOX=true`. Il ne prend aucun paiement
+et ne déclenche aucune livraison.
+
 | Code | Plateforme | État réel | Fiche |
 |---|---|---|---|
 | MP01 | AXIA Finance | Prototype wallet en mémoire ; non opérationnel | [README](../platforms/MP01/README.md) |
@@ -39,7 +44,7 @@ les comptes sont fictifs, les données volatiles et aucun paiement réel n'est c
 | MP13 | AXIA Planète | Registre générique seulement | [README](../platforms/MP13/README.md) |
 | MP14 | AXIA Mobilité | Registre générique seulement | [README](../platforms/MP14/README.md) |
 | MP15 | AXIA Média | Registre générique seulement | [README](../platforms/MP15/README.md) |
-| MP16 | AXIA Commerce | Registre générique seulement | [README](../platforms/MP16/README.md) |
+| MP16 | AXIA Commerce | Prototype marketplace sandbox en mémoire ; non opérationnel | [README](../platforms/MP16/README.md) |
 | MP17 | AXIA État | Registre générique seulement | [README](../platforms/MP17/README.md) |
 | MP18 | AXIA Social | Registre générique seulement | [README](../platforms/MP18/README.md) |
 | MP19 | AXIA Loisirs | Registre générique seulement | [README](../platforms/MP19/README.md) |

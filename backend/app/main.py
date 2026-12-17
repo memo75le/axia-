@@ -27,9 +27,17 @@ from .platforms.mp01.wallet import (
     WalletDomainError,
     WalletLedger,
 )
+from .platforms.mp16.marketplace import (
+    Marketplace,
+    MarketplaceConflict,
+    MarketplaceError,
+    UnknownListing,
+    UnknownOffer,
+)
 
 kernel = KimiaKernel.build()
 mp01_wallet_sandbox = WalletLedger()
+mp16_market_sandbox = Marketplace()
 
 
 @asynccontextmanager
@@ -81,12 +89,39 @@ class SandboxTransferInput(BaseModel):
     idempotency_key: str = Field(min_length=3, max_length=128)
 
 
+class SandboxListingInput(BaseModel):
+    seller_id: str = Field(min_length=3, max_length=80)
+    title: str = Field(min_length=1, max_length=160)
+    description: str = Field(default="", max_length=5000)
+    price_units: int = Field(ge=0)
+    currency: str = Field(pattern=r"^[A-Z]{3}$")
+    duration_days: Literal[7, 15, 30]
+
+
+class SandboxOfferInput(BaseModel):
+    buyer_id: str = Field(min_length=3, max_length=80)
+    amount_units: int = Field(gt=0)
+
+
+class SandboxOfferDecisionInput(BaseModel):
+    seller_id: str = Field(min_length=3, max_length=80)
+    accept: bool
+
+
 def _require_mp01_wallet_sandbox() -> None:
     if (
         settings.environment != "development"
         or os.getenv("AXIA_MP01_WALLET_SANDBOX", "false").lower() != "true"
     ):
         raise HTTPException(status_code=404, detail="wallet sandbox is disabled")
+
+
+def _require_mp16_market_sandbox() -> None:
+    if (
+        settings.environment != "development"
+        or os.getenv("AXIA_MP16_MARKET_SANDBOX", "false").lower() != "true"
+    ):
+        raise HTTPException(status_code=404, detail="market sandbox is disabled")
 
 
 @app.get("/health/live", tags=["health"])
@@ -251,6 +286,81 @@ def transfer_mp01_sandbox_wallet(
         "destination": asdict(mp01_wallet_sandbox.get_account(transfer.destination_account_id)),
         "mode": "sandbox",
     }
+
+
+@app.get(
+    settings.api_prefix + "/platforms/MP16/market/sandbox/listings",
+    tags=["MP16 Commerce"],
+)
+def list_mp16_sandbox_listings(
+    _: Principal = Depends(require(Permission.SYSTEM_OPERATE)),
+):
+    _require_mp16_market_sandbox()
+    return {"items": [asdict(item) for item in mp16_market_sandbox.list_active()]}
+
+
+@app.post(
+    settings.api_prefix + "/platforms/MP16/market/sandbox/listings",
+    tags=["MP16 Commerce"],
+)
+def create_mp16_sandbox_listing(
+    payload: SandboxListingInput,
+    _: Principal = Depends(require(Permission.SYSTEM_OPERATE)),
+):
+    _require_mp16_market_sandbox()
+    try:
+        listing = mp16_market_sandbox.create_listing(**payload.model_dump())
+    except MarketplaceError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return asdict(listing)
+
+
+@app.post(
+    settings.api_prefix + "/platforms/MP16/market/sandbox/listings/{listing_id}/offers",
+    tags=["MP16 Commerce"],
+)
+def create_mp16_sandbox_offer(
+    listing_id: str,
+    payload: SandboxOfferInput,
+    _: Principal = Depends(require(Permission.SYSTEM_OPERATE)),
+):
+    _require_mp16_market_sandbox()
+    try:
+        offer = mp16_market_sandbox.create_offer(listing_id=listing_id, **payload.model_dump())
+    except UnknownListing as exc:
+        raise HTTPException(status_code=404, detail="listing not found") from exc
+    except MarketplaceConflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except MarketplaceError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return asdict(offer)
+
+
+@app.post(
+    settings.api_prefix
+    + "/platforms/MP16/market/sandbox/listings/{listing_id}/offers/{offer_id}/decision",
+    tags=["MP16 Commerce"],
+)
+def decide_mp16_sandbox_offer(
+    listing_id: str,
+    offer_id: str,
+    payload: SandboxOfferDecisionInput,
+    _: Principal = Depends(require(Permission.SYSTEM_OPERATE)),
+):
+    _require_mp16_market_sandbox()
+    try:
+        offer = mp16_market_sandbox.decide_offer(
+            listing_id=listing_id,
+            offer_id=offer_id,
+            **payload.model_dump(),
+        )
+    except UnknownListing as exc:
+        raise HTTPException(status_code=404, detail="listing not found") from exc
+    except UnknownOffer as exc:
+        raise HTTPException(status_code=404, detail="offer not found") from exc
+    except MarketplaceConflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return asdict(offer)
 
 
 @app.get(settings.api_prefix + "/audit", tags=["audit"])

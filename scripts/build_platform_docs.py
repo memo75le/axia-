@@ -112,6 +112,15 @@ def render_platform(code: str, name: str, scope: str) -> str:
             "**Prototype sandbox limité.** Le noyau wallet est relié à des routes de développement "
             "désactivées par défaut ; pas de persistance ni d'intégration financière."
         )
+    elif code == "MP16":
+        implementation_links.insert(
+            0,
+            f"- {markdown_link(platform_dir, 'Logique métier marketplace en mémoire', 'backend/app/platforms/mp16/marketplace.py')}",
+        )
+        platform_status = (
+            "**Prototype sandbox limité.** Les annonces temporaires et offres sont reliées au backend, "
+            "sans paiement, livraison automatisée ni stockage durable."
+        )
     else:
         platform_status = (
             "**Structure + README — fonctions métier non implémentées dans ce dossier.** "

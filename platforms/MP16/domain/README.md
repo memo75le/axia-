@@ -8,7 +8,9 @@ Modèle métier et règles du domaine AXIA Commerce.
 - Décisions réglementaires ou métier à documenter.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+La logique des annonces temporaires et des offres est dans [`backend/app/platforms/mp16/marketplace.py`](../../../backend/app/platforms/mp16/marketplace.py).
+
+**Limite :** prototype en mémoire ; les routes sandbox sont réservées au développement et désactivées par défaut. Aucun paiement, livraison ou stockage durable n'est connecté.
 
 ## Fiche plateforme
 
