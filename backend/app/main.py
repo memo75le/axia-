@@ -1,7 +1,10 @@
 """AXIA Core HTTP entrypoint."""
 from contextlib import asynccontextmanager
 
+from typing import Literal
+
 from fastapi import Depends, FastAPI, HTTPException, Query
+from pydantic import BaseModel, Field
 
 from . import db
 from .config import settings
@@ -20,6 +23,14 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
+
+
+class LabComponentInput(BaseModel):
+    component_key: str = Field(min_length=2, max_length=100, pattern=r"^[a-z0-9][a-z0-9._-]+$")
+    component_type: Literal["kernel", "agent", "service", "platform"]
+    display_name: str = Field(min_length=2, max_length=120)
+    lifecycle_status: Literal["planned", "development", "beta", "operational", "disabled"] = "planned"
+    metadata: dict = Field(default_factory=dict)
 
 
 @app.get("/health/live", tags=["health"])
@@ -98,3 +109,35 @@ def me(principal: Principal = Depends(get_current_principal)):
         "organization_id": principal.organization_id,
         "role": principal.role,
     }
+
+
+
+@app.get(settings.api_prefix + "/lab/components", tags=["AXIA Lab"])
+def lab_components(_: Principal = Depends(require(Permission.COMPONENT_READ))):
+    """Read the persistent component registry used by AXIA Lab."""
+    try:
+        return {"items": db.list_runtime_components()}
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="AXIA Lab registry unavailable") from exc
+
+
+@app.put(settings.api_prefix + "/lab/components/{component_key}", tags=["AXIA Lab"])
+def register_lab_component(
+    component_key: str,
+    payload: LabComponentInput,
+    _: Principal = Depends(require(Permission.COMPONENT_MANAGE)),
+):
+    """Register or update a component; only authorized administrators may write."""
+    if component_key != payload.component_key:
+        raise HTTPException(status_code=422, detail="component key mismatch")
+    try:
+        item = db.upsert_runtime_component(
+            payload.component_key,
+            payload.component_type,
+            payload.display_name,
+            payload.lifecycle_status,
+            payload.metadata,
+        )
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="AXIA Lab registry unavailable") from exc
+    return item
