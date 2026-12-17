@@ -1,7 +1,10 @@
 """Small synchronous PostgreSQL adapter; no implicit schema creation."""
 from contextlib import contextmanager
+
 import psycopg
+
 from .config import settings
+
 
 @contextmanager
 def connection():
@@ -13,17 +16,25 @@ def connection():
     finally:
         conn.close()
 
+
 def check_database() -> bool:
     with connection() as conn:
         with conn.cursor() as cur:
             cur.execute("SELECT 1")
             return cur.fetchone() == (1,)
 
+
 def list_platforms() -> list[dict]:
     with connection() as conn:
         with conn.cursor() as cur:
-            cur.execute("SELECT code, name, description, lifecycle_status FROM axia.platform_catalog ORDER BY code")
-            return [dict(zip(("code", "name", "description", "status"), row)) for row in cur.fetchall()]
+            cur.execute(
+                "SELECT code, name, description, lifecycle_status "
+                "FROM axia.platform_catalog ORDER BY code"
+            )
+            return [
+                dict(zip(("code", "name", "description", "status"), row))
+                for row in cur.fetchall()
+            ]
 
 
 def find_membership(auth_provider: str, provider_subject: str, organization_id: str) -> dict | None:
@@ -49,3 +60,26 @@ def find_membership(auth_provider: str, provider_subject: str, organization_id: 
             if row is None:
                 return None
             return {"identity_id": row[0], "role": row[1]}
+
+
+def list_audit_events(organization_id: str, limit: int = 100) -> list[dict]:
+    """Return audit events scoped to one organization, newest first."""
+    safe_limit = max(1, min(int(limit), 200))
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT id, actor_identity_id::text, event_type, resource_type,
+                       resource_id, occurred_at, metadata
+                FROM axia.audit_events
+                WHERE organization_id = %s::uuid
+                ORDER BY occurred_at DESC, id DESC
+                LIMIT %s
+                """,
+                (organization_id, safe_limit),
+            )
+            columns = (
+                "id", "actor_identity_id", "event_type", "resource_type",
+                "resource_id", "occurred_at", "metadata",
+            )
+            return [dict(zip(columns, row)) for row in cur.fetchall()]
