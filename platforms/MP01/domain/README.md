@@ -8,9 +8,9 @@ Modèle métier et règles du domaine AXIA Finance.
 - Décisions réglementaires ou métier à documenter.
 
 ## État
-Le premier noyau de portefeuille est dans [`backend/app/platforms/mp01/wallet.py`](../../../backend/app/platforms/mp01/wallet.py) : comptes immuables et transferts internes idempotents en mémoire.
+Le noyau de portefeuille est dans [`backend/app/platforms/mp01/wallet.py`](../../../backend/app/platforms/mp01/wallet.py) : comptes immuables et transferts internes idempotents en mémoire. Les routes sandbox sont définies dans [`backend/app/main.py`](../../../backend/app/main.py).
 
-**Limite importante :** ce noyau est un prototype de domaine, sans persistance, API ni intégration Mobile Money/banque. Il ne déplace pas d'argent réel et n'est pas prêt pour la production.
+**Limite importante :** ce noyau est un prototype sandbox, sans persistance ni intégration Mobile Money/banque. Les routes sont désactivées par défaut. Il ne déplace pas d'argent réel et n'est pas prêt pour la production.
 
 ## Fiche plateforme
 

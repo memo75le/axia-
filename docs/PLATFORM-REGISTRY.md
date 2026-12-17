@@ -15,6 +15,13 @@ canonique de la plateforme et les outils connus pour son périmètre. Chaque out
 Les opérations financières, médicales et autres fonctions métier doivent être conçues, validées et testées
 avant de recevoir une implémentation ou d'être activées.
 
+MP01 dispose d'un prototype wallet en mémoire exposé par
+`POST /api/v1/platforms/MP01/wallet/sandbox/accounts`,
+`GET /api/v1/platforms/MP01/wallet/sandbox/accounts/{account_id}` et
+`POST /api/v1/platforms/MP01/wallet/sandbox/transfers`. Ces routes exigent `system:operate` et le rôle
+owner, `AXIA_ENV=development` et `AXIA_MP01_WALLET_SANDBOX=true`. Elles sont désactivées par défaut ;
+les comptes sont fictifs, les données volatiles et aucun paiement réel n'est connecté.
+
 | Code | Plateforme | État réel | Fiche |
 |---|---|---|---|
 | MP01 | AXIA Finance | Prototype wallet en mémoire ; non opérationnel | [README](../platforms/MP01/README.md) |

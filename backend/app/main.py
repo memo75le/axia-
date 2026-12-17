@@ -1,5 +1,7 @@
 """AXIA Core HTTP entrypoint."""
 from contextlib import asynccontextmanager
+from dataclasses import asdict
+import os
 
 from typing import Literal
 
@@ -14,8 +16,18 @@ from .core.authorization import Permission
 from .core.gemini import GeminiNotConfigured, GeminiProviderError, generate_text
 from .core.kernel import KimiaKernel
 from .core.platform_tools import PLATFORM_REFERENCES, PLATFORM_TOOLS, list_platform_tools
+from .platforms.mp01.wallet import (
+    DuplicateWallet,
+    IdempotencyConflict,
+    InsufficientFunds,
+    UnknownWallet,
+    WalletAccount,
+    WalletDomainError,
+    WalletLedger,
+)
 
 kernel = KimiaKernel.build()
+mp01_wallet_sandbox = WalletLedger()
 
 
 @asynccontextmanager
@@ -38,6 +50,28 @@ class LabComponentInput(BaseModel):
 
 class AgentRunInput(BaseModel):
     task: str = Field(min_length=3, max_length=12000)
+
+
+class SandboxWalletInput(BaseModel):
+    account_id: str = Field(min_length=3, max_length=80, pattern=r"^[a-zA-Z0-9._-]+$")
+    owner_id: str = Field(min_length=3, max_length=80)
+    currency: str = Field(pattern=r"^[A-Z]{3}$")
+    opening_balance_units: int = Field(default=0, ge=0)
+
+
+class SandboxTransferInput(BaseModel):
+    source_account_id: str = Field(min_length=3, max_length=80)
+    destination_account_id: str = Field(min_length=3, max_length=80)
+    amount_units: int = Field(gt=0)
+    idempotency_key: str = Field(min_length=3, max_length=128)
+
+
+def _require_mp01_wallet_sandbox() -> None:
+    if (
+        settings.environment != "development"
+        or os.getenv("AXIA_MP01_WALLET_SANDBOX", "false").lower() != "true"
+    ):
+        raise HTTPException(status_code=404, detail="wallet sandbox is disabled")
 
 
 @app.get("/health/live", tags=["health"])
@@ -115,6 +149,73 @@ def platform_tools(
         "tools": list_platform_tools(normalized),
         "references": PLATFORM_REFERENCES[normalized],
         "execution_enabled": False,
+    }
+
+
+@app.post(
+    settings.api_prefix + "/platforms/MP01/wallet/sandbox/accounts",
+    tags=["MP01 Finance"],
+)
+def create_mp01_sandbox_wallet(
+    payload: SandboxWalletInput,
+    _: Principal = Depends(require(Permission.SYSTEM_OPERATE)),
+):
+    _require_mp01_wallet_sandbox()
+    account = WalletAccount(
+        account_id=payload.account_id,
+        owner_id=payload.owner_id,
+        currency=payload.currency,
+        balance_units=payload.opening_balance_units,
+    )
+    try:
+        mp01_wallet_sandbox.add_account(account)
+    except DuplicateWallet as exc:
+        raise HTTPException(status_code=409, detail="wallet already exists") from exc
+    return asdict(account)
+
+
+@app.get(
+    settings.api_prefix + "/platforms/MP01/wallet/sandbox/accounts/{account_id}",
+    tags=["MP01 Finance"],
+)
+def get_mp01_sandbox_wallet(
+    account_id: str,
+    _: Principal = Depends(require(Permission.SYSTEM_OPERATE)),
+):
+    _require_mp01_wallet_sandbox()
+    try:
+        return asdict(mp01_wallet_sandbox.get_account(account_id))
+    except UnknownWallet as exc:
+        raise HTTPException(status_code=404, detail="wallet not found") from exc
+
+
+@app.post(
+    settings.api_prefix + "/platforms/MP01/wallet/sandbox/transfers",
+    tags=["MP01 Finance"],
+)
+def transfer_mp01_sandbox_wallet(
+    payload: SandboxTransferInput,
+    _: Principal = Depends(require(Permission.SYSTEM_OPERATE)),
+):
+    _require_mp01_wallet_sandbox()
+    try:
+        transfer = mp01_wallet_sandbox.transfer(
+            source_account_id=payload.source_account_id,
+            destination_account_id=payload.destination_account_id,
+            amount_units=payload.amount_units,
+            idempotency_key=payload.idempotency_key,
+        )
+    except UnknownWallet as exc:
+        raise HTTPException(status_code=404, detail="wallet not found") from exc
+    except (InsufficientFunds, IdempotencyConflict) as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except WalletDomainError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return {
+        "transfer": asdict(transfer),
+        "source": asdict(mp01_wallet_sandbox.get_account(transfer.source_account_id)),
+        "destination": asdict(mp01_wallet_sandbox.get_account(transfer.destination_account_id)),
+        "mode": "sandbox",
     }
 
 

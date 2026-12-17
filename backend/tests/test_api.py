@@ -2,6 +2,7 @@ from fastapi.testclient import TestClient
 
 from app.main import app, db
 from app.core.authentication import Principal, get_current_principal
+from app.platforms.mp01.wallet import WalletLedger
 
 
 def _principal(role="owner"):
@@ -220,5 +221,70 @@ def test_platform_tools_return_service_unavailable_when_registry_fails(monkeypat
             response = client.get("/api/v1/platforms/MP01/tools")
         assert response.status_code == 503
         assert response.json()["detail"] == "platform registry unavailable"
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_mp01_wallet_sandbox_api_creates_accounts_and_processes_idempotent_transfer(monkeypatch):
+    monkeypatch.setenv("AXIA_MP01_WALLET_SANDBOX", "true")
+    monkeypatch.setattr("app.main.mp01_wallet_sandbox", WalletLedger())
+    app.dependency_overrides[get_current_principal] = lambda: _principal("owner")
+    try:
+        with TestClient(app) as client:
+            source = client.post(
+                "/api/v1/platforms/MP01/wallet/sandbox/accounts",
+                json={
+                    "account_id": "test-wallet-a",
+                    "owner_id": "test-owner-a",
+                    "currency": "XAF",
+                    "opening_balance_units": 10_000,
+                },
+            )
+            destination = client.post(
+                "/api/v1/platforms/MP01/wallet/sandbox/accounts",
+                json={
+                    "account_id": "test-wallet-b",
+                    "owner_id": "test-owner-b",
+                    "currency": "XAF",
+                },
+            )
+            payload = {
+                "source_account_id": "test-wallet-a",
+                "destination_account_id": "test-wallet-b",
+                "amount_units": 1_500,
+                "idempotency_key": "test-transfer-001",
+            }
+            first = client.post(
+                "/api/v1/platforms/MP01/wallet/sandbox/transfers", json=payload
+            )
+            retry = client.post(
+                "/api/v1/platforms/MP01/wallet/sandbox/transfers", json=payload
+            )
+
+        assert source.status_code == destination.status_code == 200
+        assert first.status_code == retry.status_code == 200
+        assert first.json()["transfer"] == retry.json()["transfer"]
+        assert first.json()["source"]["balance_units"] == 8_500
+        assert first.json()["destination"]["balance_units"] == 1_500
+        assert first.json()["mode"] == "sandbox"
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_mp01_wallet_sandbox_api_is_disabled_by_default(monkeypatch):
+    monkeypatch.delenv("AXIA_MP01_WALLET_SANDBOX", raising=False)
+    app.dependency_overrides[get_current_principal] = lambda: _principal("owner")
+    try:
+        with TestClient(app) as client:
+            response = client.post(
+                "/api/v1/platforms/MP01/wallet/sandbox/accounts",
+                json={
+                    "account_id": "disabled-wallet",
+                    "owner_id": "test-owner",
+                    "currency": "XAF",
+                },
+            )
+        assert response.status_code == 404
+        assert response.json()["detail"] == "wallet sandbox is disabled"
     finally:
         app.dependency_overrides.clear()

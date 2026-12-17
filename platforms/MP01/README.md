@@ -17,7 +17,7 @@ Wallet multidevises, IBAN, Mobile Money, cartes virtuelles, transferts P2P, trad
 
 ## État réel
 
-**Prototype de domaine limité.** Le noyau wallet est un registre interne en mémoire, sans persistance, API ni intégration financière.
+**Prototype sandbox limité.** Le noyau wallet est relié à des routes de développement désactivées par défaut ; pas de persistance ni d'intégration financière.
 
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 

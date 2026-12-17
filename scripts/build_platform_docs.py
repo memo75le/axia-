@@ -109,8 +109,8 @@ def render_platform(code: str, name: str, scope: str) -> str:
             f"- {markdown_link(platform_dir, 'Noyau métier wallet en mémoire', 'backend/app/platforms/mp01/wallet.py')}",
         )
         platform_status = (
-            "**Prototype de domaine limité.** Le noyau wallet est un registre interne en mémoire, "
-            "sans persistance, API ni intégration financière."
+            "**Prototype sandbox limité.** Le noyau wallet est relié à des routes de développement "
+            "désactivées par défaut ; pas de persistance ni d'intégration financière."
         )
     else:
         platform_status = (

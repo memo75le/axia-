@@ -9,7 +9,8 @@
 - Superviseur SANDRA initial : état local uniquement, sans LLM ni action autonome.
 - Registre MP01–MP20 lu depuis PostgreSQL.
 - Découverte authentifiée des outils prévus par plateforme via `/api/v1/platforms/{code}/tools` ; ce catalogue ne rend aucune fonction métier exécutable.
-- Prototype MP01 du registre de portefeuille en mémoire avec transferts internes idempotents ; non connecté à une API, une base durable ou un fournisseur de paiement.
+- Prototype MP01 du registre de portefeuille en mémoire avec transferts internes idempotents ; non connecté à une base durable ou un fournisseur de paiement.
+- API sandbox MP01 activable explicitement en environnement `development` par `AXIA_MP01_WALLET_SANDBOX=true` : comptes fictifs et transferts internes en mémoire ; désactivée par défaut, sans paiement réel ni persistance.
 
 ## Lancer en local
 À la racine : `cp .env.example .env`, définir un mot de passe local, puis `docker compose up --build`.
