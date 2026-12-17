@@ -83,3 +83,21 @@ def list_audit_events(organization_id: str, limit: int = 100) -> list[dict]:
                 "resource_id", "occurred_at", "metadata",
             )
             return [dict(zip(columns, row)) for row in cur.fetchall()]
+
+
+def get_platform(code: str) -> dict | None:
+    """Fetch one canonical platform by its stable MP code."""
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT code, name, description, lifecycle_status
+                FROM axia.platform_catalog
+                WHERE code = %s
+                """,
+                (code.upper(),),
+            )
+            row = cur.fetchone()
+            if row is None:
+                return None
+            return dict(zip(("code", "name", "description", "status"), row))
