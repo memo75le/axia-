@@ -114,3 +114,52 @@ def test_audit_endpoint_rejects_oversized_limit():
         assert response.status_code == 422
     finally:
         app.dependency_overrides.clear()
+
+
+def test_platform_detail_returns_canonical_record(monkeypatch):
+    expected = {
+        "code": "MP01",
+        "name": "AXIA Finance",
+        "description": "Finance platform",
+        "status": "planned",
+    }
+    calls = []
+    def fake_get_platform(code):
+        calls.append(code)
+        return expected
+
+    monkeypatch.setattr(db, "get_platform", fake_get_platform)
+    app.dependency_overrides[get_current_principal] = lambda: _principal("viewer")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/platforms/mp01")
+        assert response.status_code == 200
+        assert response.json() == expected
+        assert calls == ["MP01"]
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_platform_detail_returns_404_for_unknown_platform(monkeypatch):
+    monkeypatch.setattr(db, "get_platform", lambda code: None)
+    app.dependency_overrides[get_current_principal] = lambda: _principal("viewer")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/platforms/MP99")
+        assert response.status_code == 404
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_platform_detail_rejects_malformed_code_without_database_call(monkeypatch):
+    def unexpected_call(code):
+        raise AssertionError("database must not be called for malformed codes")
+
+    monkeypatch.setattr(db, "get_platform", unexpected_call)
+    app.dependency_overrides[get_current_principal] = lambda: _principal("viewer")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/platforms/not-a-code")
+        assert response.status_code == 404
+    finally:
+        app.dependency_overrides.clear()
