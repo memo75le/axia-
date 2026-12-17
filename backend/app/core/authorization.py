@@ -1,8 +1,9 @@
 """Explicit deny-by-default authorization policy for AXIA identities.
 
-This module evaluates trusted role claims only. It does not authenticate callers
-and must not be treated as an HTTP security boundary until wired to verified
-identity/session middleware.
+This module evaluates roles resolved from active organization memberships.
+HTTP authentication and permission enforcement are wired in authentication.py
+and the protected API routes. Production use still requires a real OIDC
+provider, managed key rotation, and deployment security controls.
 """
 from enum import StrEnum
 
