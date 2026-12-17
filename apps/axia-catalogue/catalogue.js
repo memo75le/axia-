@@ -5,6 +5,8 @@ const statusLabels = {
   planned: ["Bientôt opérationnelle", "status-planned"],
 };
 
+const fallbackLogo = "./assets/platform-logos/axia-mark.svg";
+
 async function loadPlatforms() {
   try {
     const response = await fetch("/api/v1/catalogue/platforms", { headers: { Accept: "application/json" } });
@@ -30,8 +32,14 @@ function platformCard(platform) {
   headingLink.className = "platform-link";
   const logo = document.createElement("img");
   logo.className = "platform-logo";
-  logo.src = platform.logo;
-  logo.alt = `Logo ${platform.name}`;
+  const hasSafeLogoPath = typeof platform.logo === "string"
+    && /^\.\/assets\/platform-logos\/[a-z0-9-]+\.svg$/.test(platform.logo);
+  logo.src = hasSafeLogoPath ? platform.logo : fallbackLogo;
+  logo.onerror = () => {
+    logo.onerror = null;
+    logo.src = fallbackLogo;
+  };
+  logo.alt = `Logo ${platform.name || platform.code || "AXIA"}`;
   logo.width = 72;
   logo.height = 72;
   logo.loading = "lazy";
