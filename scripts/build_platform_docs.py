@@ -121,6 +121,15 @@ def render_platform(code: str, name: str, scope: str) -> str:
             "**Prototype sandbox limité.** Les annonces temporaires et offres sont reliées au backend, "
             "sans paiement, livraison automatisée ni stockage durable."
         )
+    elif code == "MP14":
+        implementation_links.insert(
+            0,
+            f"- {markdown_link(platform_dir, 'Machine d’état de livraison en mémoire', 'backend/app/platforms/mp14/delivery.py')}",
+        )
+        platform_status = (
+            "**Prototype sandbox limité.** Le suivi des livraisons est relié au backend, "
+            "sans GPS, dispatch ni stockage durable."
+        )
     else:
         platform_status = (
             "**Structure + README — fonctions métier non implémentées dans ce dossier.** "

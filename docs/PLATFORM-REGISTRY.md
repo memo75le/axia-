@@ -27,6 +27,10 @@ MP16 dispose également d'un prototype sandbox de petites annonces temporaires e
 activable uniquement en développement avec `AXIA_MP16_MARKET_SANDBOX=true`. Il ne prend aucun paiement
 et ne déclenche aucune livraison.
 
+MP14 dispose d'un suivi sandbox de colis par transitions d'état via
+`POST /api/v1/platforms/MP14/mobility/sandbox/deliveries` et les routes `.../{delivery_id}`.
+Il requiert `AXIA_MP14_MOBILITY_SANDBOX=true` en développement ; aucun GPS, dispatch ou drone n'est connecté.
+
 | Code | Plateforme | État réel | Fiche |
 |---|---|---|---|
 | MP01 | AXIA Finance | Prototype wallet en mémoire ; non opérationnel | [README](../platforms/MP01/README.md) |
@@ -42,7 +46,7 @@ et ne déclenche aucune livraison.
 | MP11 | AXIA Énergie | Registre générique seulement | [README](../platforms/MP11/README.md) |
 | MP12 | AXIA Défense | Registre générique seulement | [README](../platforms/MP12/README.md) |
 | MP13 | AXIA Planète | Registre générique seulement | [README](../platforms/MP13/README.md) |
-| MP14 | AXIA Mobilité | Registre générique seulement | [README](../platforms/MP14/README.md) |
+| MP14 | AXIA Mobilité | Prototype suivi colis sandbox en mémoire ; non opérationnel | [README](../platforms/MP14/README.md) |
 | MP15 | AXIA Média | Registre générique seulement | [README](../platforms/MP15/README.md) |
 | MP16 | AXIA Commerce | Prototype marketplace sandbox en mémoire ; non opérationnel | [README](../platforms/MP16/README.md) |
 | MP17 | AXIA État | Registre générique seulement | [README](../platforms/MP17/README.md) |

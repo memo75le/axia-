@@ -4,6 +4,7 @@ from app.main import app, db
 from app.core.authentication import Principal, get_current_principal
 from app.platforms.mp01.wallet import WalletLedger
 from app.platforms.mp16.marketplace import Marketplace
+from app.platforms.mp14.delivery import DeliveryTracker
 
 
 def _principal(role="owner"):
@@ -374,5 +375,55 @@ def test_mp16_market_sandbox_api_is_disabled_by_default(monkeypatch):
             response = client.get("/api/v1/platforms/MP16/market/sandbox/listings")
         assert response.status_code == 404
         assert response.json()["detail"] == "market sandbox is disabled"
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_mp14_mobility_sandbox_api_tracks_delivery_status(monkeypatch):
+    monkeypatch.setenv("AXIA_MP14_MOBILITY_SANDBOX", "true")
+    monkeypatch.setattr("app.main.mp14_delivery_sandbox", DeliveryTracker())
+    app.dependency_overrides[get_current_principal] = lambda: _principal("owner")
+    try:
+        with TestClient(app) as client:
+            created = client.post(
+                "/api/v1/platforms/MP14/mobility/sandbox/deliveries",
+                json={
+                    "sender_id": "sender-1",
+                    "recipient_id": "recipient-1",
+                    "actor_id": "sender-1",
+                },
+            )
+            delivery_id = created.json()["delivery_id"]
+            accepted = client.post(
+                f"/api/v1/platforms/MP14/mobility/sandbox/deliveries/{delivery_id}/status",
+                json={"status": "accepted", "actor_id": "courier-1"},
+            )
+            skipped_state = client.post(
+                f"/api/v1/platforms/MP14/mobility/sandbox/deliveries/{delivery_id}/status",
+                json={"status": "delivered", "actor_id": "recipient-1"},
+            )
+
+        assert created.status_code == accepted.status_code == 200
+        assert accepted.json()["status"] == "accepted"
+        assert skipped_state.status_code == 409
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_mp14_mobility_sandbox_api_is_disabled_by_default(monkeypatch):
+    monkeypatch.delenv("AXIA_MP14_MOBILITY_SANDBOX", raising=False)
+    app.dependency_overrides[get_current_principal] = lambda: _principal("owner")
+    try:
+        with TestClient(app) as client:
+            response = client.post(
+                "/api/v1/platforms/MP14/mobility/sandbox/deliveries",
+                json={
+                    "sender_id": "sender-1",
+                    "recipient_id": "recipient-1",
+                    "actor_id": "sender-1",
+                },
+            )
+        assert response.status_code == 404
+        assert response.json()["detail"] == "mobility sandbox is disabled"
     finally:
         app.dependency_overrides.clear()

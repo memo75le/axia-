@@ -30,6 +30,7 @@ services:
       DATABASE_URL: postgresql://${POSTGRES_USER:-axia_dev}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-axia_dev}
       AXIA_MP01_WALLET_SANDBOX: ${AXIA_MP01_WALLET_SANDBOX:-false}
       AXIA_MP16_MARKET_SANDBOX: ${AXIA_MP16_MARKET_SANDBOX:-false}
+      AXIA_MP14_MOBILITY_SANDBOX: ${AXIA_MP14_MOBILITY_SANDBOX:-false}
     ports:
       - "${AXIA_API_PORT:-8000}:8000"
     depends_on:

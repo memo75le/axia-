@@ -34,10 +34,17 @@ from .platforms.mp16.marketplace import (
     UnknownListing,
     UnknownOffer,
 )
+from .platforms.mp14.delivery import (
+    DeliveryError,
+    DeliveryTracker,
+    InvalidDeliveryTransition,
+    UnknownDelivery,
+)
 
 kernel = KimiaKernel.build()
 mp01_wallet_sandbox = WalletLedger()
 mp16_market_sandbox = Marketplace()
+mp14_delivery_sandbox = DeliveryTracker()
 
 
 @asynccontextmanager
@@ -108,6 +115,17 @@ class SandboxOfferDecisionInput(BaseModel):
     accept: bool
 
 
+class SandboxDeliveryCreateInput(BaseModel):
+    sender_id: str = Field(min_length=3, max_length=80)
+    recipient_id: str = Field(min_length=3, max_length=80)
+    actor_id: str = Field(min_length=3, max_length=80)
+
+
+class SandboxDeliveryTransitionInput(BaseModel):
+    status: Literal["accepted", "picked_up", "in_transit", "delivered", "cancelled"]
+    actor_id: str = Field(min_length=3, max_length=80)
+
+
 def _require_mp01_wallet_sandbox() -> None:
     if (
         settings.environment != "development"
@@ -122,6 +140,14 @@ def _require_mp16_market_sandbox() -> None:
         or os.getenv("AXIA_MP16_MARKET_SANDBOX", "false").lower() != "true"
     ):
         raise HTTPException(status_code=404, detail="market sandbox is disabled")
+
+
+def _require_mp14_mobility_sandbox() -> None:
+    if (
+        settings.environment != "development"
+        or os.getenv("AXIA_MP14_MOBILITY_SANDBOX", "false").lower() != "true"
+    ):
+        raise HTTPException(status_code=404, detail="mobility sandbox is disabled")
 
 
 @app.get("/health/live", tags=["health"])
@@ -361,6 +387,62 @@ def decide_mp16_sandbox_offer(
     except MarketplaceConflict as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     return asdict(offer)
+
+
+@app.post(
+    settings.api_prefix + "/platforms/MP14/mobility/sandbox/deliveries",
+    tags=["MP14 Mobility"],
+)
+def create_mp14_sandbox_delivery(
+    payload: SandboxDeliveryCreateInput,
+    _: Principal = Depends(require(Permission.SYSTEM_OPERATE)),
+):
+    _require_mp14_mobility_sandbox()
+    try:
+        delivery = mp14_delivery_sandbox.create(**payload.model_dump())
+    except DeliveryError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return asdict(delivery)
+
+
+@app.get(
+    settings.api_prefix + "/platforms/MP14/mobility/sandbox/deliveries/{delivery_id}",
+    tags=["MP14 Mobility"],
+)
+def get_mp14_sandbox_delivery(
+    delivery_id: str,
+    _: Principal = Depends(require(Permission.SYSTEM_OPERATE)),
+):
+    _require_mp14_mobility_sandbox()
+    try:
+        delivery = mp14_delivery_sandbox.get(delivery_id)
+    except UnknownDelivery as exc:
+        raise HTTPException(status_code=404, detail="delivery not found") from exc
+    return asdict(delivery)
+
+
+@app.post(
+    settings.api_prefix + "/platforms/MP14/mobility/sandbox/deliveries/{delivery_id}/status",
+    tags=["MP14 Mobility"],
+)
+def transition_mp14_sandbox_delivery(
+    delivery_id: str,
+    payload: SandboxDeliveryTransitionInput,
+    _: Principal = Depends(require(Permission.SYSTEM_OPERATE)),
+):
+    _require_mp14_mobility_sandbox()
+    try:
+        delivery = mp14_delivery_sandbox.transition(
+            delivery_id=delivery_id,
+            **payload.model_dump(),
+        )
+    except UnknownDelivery as exc:
+        raise HTTPException(status_code=404, detail="delivery not found") from exc
+    except InvalidDeliveryTransition as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except DeliveryError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return asdict(delivery)
 
 
 @app.get(settings.api_prefix + "/audit", tags=["audit"])

@@ -17,12 +17,13 @@ Taxi/VTC, livraison, suivi de colis et usages de drones.
 
 ## État réel
 
-**Structure + README — fonctions métier non implémentées dans ce dossier.** L'API expose le registre générique et un catalogue de capacités prévues ; elle ne réalise pas les opérations métier décrites ci-dessus.
+**Prototype sandbox limité.** Le suivi des livraisons est relié au backend, sans GPS, dispatch ni stockage durable.
 
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt
 
+- [Machine d’état de livraison en mémoire](../../backend/app/platforms/mp14/delivery.py)
 - [Source détaillée des périmètres proposés](../../docs/AXIA-PLATEFORMES-MP01-MP20.md)
 - [Registre des 20 plateformes](../../database/seeds/0001_platforms.sql)
 - [Schéma canonique](../../database/migrations/0001_core.sql)
