@@ -3,6 +3,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from .config import settings
 from .core.kernel import KimiaKernel
+from .core.authentication import Principal, get_current_principal, require
+from .core.authorization import Permission
 from . import db
 
 kernel = KimiaKernel.build()
@@ -30,13 +32,22 @@ def readiness():
     return {"status": "ready", "database": "connected", "kernel": "started" if kernel.started else "stopped"}
 
 @app.get(settings.api_prefix + "/system", tags=["system"])
-def system_status():
+def system_status(_: Principal = __import__("fastapi").Depends(require(Permission.SYSTEM_OPERATE))):
     assessment = kernel.sandra.assess(kernel.agents)
     return {"kernel": "started" if kernel.started else "stopped", "supervisor": assessment.__dict__, "agents": [agent.__dict__ for agent in kernel.agents.list()], "memory": "volatile-process-local"}
 
 @app.get(settings.api_prefix + "/platforms", tags=["platforms"])
-def platforms():
+def platforms(_: Principal = __import__("fastapi").Depends(require(Permission.PLATFORM_READ))):
     try:
         return {"items": db.list_platforms()}
     except Exception as exc:
         raise HTTPException(status_code=503, detail="platform registry unavailable") from exc
+
+@app.get(settings.api_prefix + "/me", tags=["identity"])
+def me(principal: Principal = __import__("fastapi").Depends(get_current_principal)):
+    return {
+        "identity_id": principal.identity_id,
+        "subject": principal.subject,
+        "organization_id": principal.organization_id,
+        "role": principal.role,
+    }
