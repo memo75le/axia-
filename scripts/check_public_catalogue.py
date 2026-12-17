@@ -61,7 +61,7 @@ def main() -> None:
     assert 'href="/health/live"' not in platform_html, (
         "La vitrine statique ne doit pas exposer un endpoint backend inexistant."
     )
-    assert 'href="./platform.html?code=' in catalogue_js, "Les fiches doivent utiliser une navigation relative."
+    assert './platform.html?code=${encodeURIComponent(platform.code)}' in catalogue_js, "Les fiches doivent utiliser une navigation relative."
     assert 'fetch("./platforms.json"' in catalogue_js and 'fetch("./platforms.json"' in platform_js, (
         "Le registre statique doit rester disponible sans API."
     )
