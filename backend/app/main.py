@@ -1,7 +1,7 @@
 """AXIA Core HTTP entrypoint."""
 from contextlib import asynccontextmanager
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Query
 
 from . import db
 from .config import settings
@@ -59,6 +59,18 @@ def platforms(_: Principal = Depends(require(Permission.PLATFORM_READ))):
         return {"items": db.list_platforms()}
     except Exception as exc:
         raise HTTPException(status_code=503, detail="platform registry unavailable") from exc
+
+
+@app.get(settings.api_prefix + "/audit", tags=["audit"])
+def audit_events(
+    limit: int = Query(default=100, ge=1, le=200),
+    principal: Principal = Depends(require(Permission.AUDIT_READ)),
+):
+    try:
+        items = db.list_audit_events(principal.organization_id, limit)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="audit service unavailable") from exc
+    return {"items": items, "limit": limit}
 
 
 @app.get(settings.api_prefix + "/me", tags=["identity"])
