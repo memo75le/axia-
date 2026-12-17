@@ -1,0 +1,42 @@
+"""AXIA Core HTTP entrypoint."""
+from contextlib import asynccontextmanager
+from fastapi import FastAPI, HTTPException
+from .config import settings
+from .core.kernel import KimiaKernel
+from . import db
+
+kernel = KimiaKernel.build()
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    await kernel.start()
+    yield
+    await kernel.stop()
+
+app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
+
+@app.get("/health/live", tags=["health"])
+def liveness():
+    return {"status": "alive", "service": "axia-core"}
+
+@app.get("/health/ready", tags=["health"])
+def readiness():
+    try:
+        database_ready = db.check_database()
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="database unavailable") from exc
+    if not database_ready:
+        raise HTTPException(status_code=503, detail="database unavailable")
+    return {"status": "ready", "database": "connected", "kernel": "started" if kernel.started else "stopped"}
+
+@app.get(settings.api_prefix + "/system", tags=["system"])
+def system_status():
+    assessment = kernel.sandra.assess(kernel.agents)
+    return {"kernel": "started" if kernel.started else "stopped", "supervisor": assessment.__dict__, "agents": [agent.__dict__ for agent in kernel.agents.list()], "memory": "volatile-process-local"}
+
+@app.get(settings.api_prefix + "/platforms", tags=["platforms"])
+def platforms():
+    try:
+        return {"items": db.list_platforms()}
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="platform registry unavailable") from exc
