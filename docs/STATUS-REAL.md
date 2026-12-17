@@ -3,6 +3,7 @@
 Date : 17 décembre 2026 · Branche : `foundation/axia-core-v1`
 
 ## Implémenté dans le dépôt
+- [x] Arborescence versionnée des systèmes canoniques 00–55 sous [`architecture/`](../architecture/README.md), avec statut et chemins vers les composants présents.
 - [x] Arborescence de référence et fiches MP01–MP20.
 - [x] Registre canonique des 20 plateformes et migration PostgreSQL initiale.
 - [x] Migration runtime : composants et journal d'événements.
