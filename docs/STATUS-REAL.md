@@ -24,7 +24,7 @@ Date : 17 décembre 2026 · Branche : `foundation/axia-core-v1`
 - [x] GitHub Actions « AXIA structure check » : succès sur le commit `bdfd969`.
 - [x] GitHub Actions « AXIA backend tests » : succès sur le commit `eea0f7e`, incluant démarrage PostgreSQL 16, application des deux migrations, seed MP01–MP20 et exécution des tests unitaires/API/intégration PostgreSQL.
 - [x] GitHub Actions « AXIA backend tests » : succès sur le commit `bdfd969`, incluant les tests de politique RBAC. PostgreSQL 16, migrations, seed, tests unitaires, API et intégration ont tous terminé avec succès.
-- [ ] Nouvelle exécution incluant JWT et routes protégées : lancée sur le commit `81dd924` ; en cours lors de la mise à jour.
+- [x] GitHub Actions « AXIA backend tests » : succès sur le commit `81dd924`, incluant l'installation de PyJWT, les migrations PostgreSQL, les tests unitaires, API et intégration ainsi que les cas d'authentification/autorisation.
 
 ## Non réalisé / non vérifié
 - [ ] Raccordement à un fournisseur OIDC réel, configuration de ses clés publiques/issuer/audience, cycle de vie des sessions et tests contre un fournisseur réel.
