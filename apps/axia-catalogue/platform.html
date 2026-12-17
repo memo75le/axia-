@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Plateforme AXIA</title>
+    <link rel="stylesheet" href="./catalogue.css">
+    <script type="module" src="./platform.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/catalogue/">AXIA</a>
+      <p id="platform-name">Plateforme</p>
+    </header>
+    <main>
+      <nav class="platform-nav" aria-label="Navigation plateforme">
+        <a href="/catalogue/">Catalogue</a>
+        <button type="button" data-section="overview">Vue générale</button>
+        <button type="button" data-section="implementation">Implémentation</button>
+        <button type="button" data-section="settings">Paramètres</button>
+      </nav>
+      <section id="overview" class="platform-section">
+        <p class="eyebrow">PLATEFORME AXIA</p>
+        <h1 id="platform-title">Chargement…</h1>
+        <p id="platform-status" class="message"></p>
+      </section>
+      <section id="implementation" class="platform-section" hidden>
+        <h2>Implémentation</h2>
+        <pre id="implementation-data" class="code-panel">Chargement…</pre>
+      </section>
+      <section id="settings" class="platform-section" hidden>
+        <h2>Paramètres</h2>
+        <p>Les paramètres sont réservés aux identités disposant de <code>platform:manage</code>.</p>
+        <form id="settings-form" class="settings-form">
+          <label>Nom affiché <input name="display_name" required minlength="2" maxlength="160"></label>
+          <label>Locale <input name="locale" required pattern="[a-z]{2}(-[A-Z]{2})?" value="fr"></label>
+          <label><input type="checkbox" name="enabled"> Plateforme activée dans le sandbox</label>
+          <label><input type="checkbox" name="notifications"> Notifications</label>
+          <label>Notes <textarea name="notes" maxlength="2000"></textarea></label>
+          <button type="submit">Enregistrer</button>
+        </form>
+        <p id="settings-message" class="message" role="status"></p>
+      </section>
+    </main>
+  </body>
+</html>

@@ -357,3 +357,68 @@ def test_implementation_endpoint_returns_canonical_sandbox_inventory(monkeypatch
 
 def test_unknown_platform_implementation_returns_none():
     assert get_platform_implementation("MP99") is None
+
+
+@pytest.mark.parametrize("code", [f"MP{i:02}" for i in range(1, 21)])
+def test_navigation_covers_every_platform(code):
+    app.dependency_overrides[get_current_principal] = lambda: _viewer()
+    try:
+        with TestClient(app) as client:
+            response = client.get(f"/api/v1/platforms/{code}/navigation")
+        assert response.status_code == 200
+        body = response.json()
+        assert body["platform_code"] == code
+        assert body["enabled"] is False
+        assert {item["key"] for item in body["items"]} == {
+            "overview",
+            "implementation",
+            "domain",
+            "sandbox",
+            "settings",
+        }
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_platform_settings_get_and_update(monkeypatch):
+    app.dependency_overrides[get_current_principal] = lambda: Principal(
+        identity_id="00000000-0000-0000-0000-000000000001",
+        subject="settings-owner",
+        organization_id="00000000-0000-0000-0000-000000000002",
+        role="owner",
+    )
+    try:
+        with TestClient(app) as client:
+            before = client.get("/api/v1/platforms/MP01/settings")
+            assert before.status_code == 200
+            assert before.json()["enabled"] is False
+
+            updated = client.put(
+                "/api/v1/platforms/MP01/settings",
+                json={
+                    "display_name": "AXIA Finance",
+                    "enabled": True,
+                    "locale": "fr",
+                    "notifications": True,
+                    "notes": "Sandbox local",
+                },
+            )
+            assert updated.status_code == 200
+            assert updated.json()["enabled"] is True
+            assert updated.json()["notifications"] is True
+
+            navigation = client.get("/api/v1/platforms/MP01/navigation")
+            assert navigation.status_code == 200
+            assert navigation.json()["enabled"] is True
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_unknown_navigation_and_settings_return_404():
+    app.dependency_overrides[get_current_principal] = lambda: _viewer()
+    try:
+        with TestClient(app) as client:
+            assert client.get("/api/v1/platforms/MP99/navigation").status_code == 404
+            assert client.get("/api/v1/platforms/MP99/settings").status_code == 404
+    finally:
+        app.dependency_overrides.clear()

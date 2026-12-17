@@ -26,6 +26,11 @@ Chaque plateforme dispose aussi d'un inventaire d'implémentation vérifiable :
 Les réponses indiquent le composant typé, les opérations sandbox disponibles et
 `real_world_operations_enabled: false`. Cet inventaire ne transforme pas les contrats en intégrations réelles.
 
+Chaque plateforme dispose d'une navigation canonique et de paramètres sandbox :
+`GET /api/v1/platforms/{code}/navigation`, `GET/PUT /api/v1/platforms/{code}/settings`.
+La navigation est publique dans le catalogue. Les paramètres exigent `platform:read` en lecture
+et `platform:manage` en écriture. Ils restent volatiles jusqu'à l'ajout d'une persistance PostgreSQL.
+
 Les plateformes MP01–MP20 disposent aussi d'un registre sandbox commun :
 `POST/GET/DELETE /api/v1/platforms/{code}/sandbox/items`. Il valide le payload avec le contrat dédié,
 stocke les données seulement en mémoire dans le processus, exige le rôle admin/owner pour écrire et

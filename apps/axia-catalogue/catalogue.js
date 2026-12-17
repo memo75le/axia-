@@ -9,8 +9,12 @@ function platformCard(platform) {
   const article = document.createElement("article");
   article.className = "platform-card";
 
+  const headingLink = document.createElement("a");
+  headingLink.href = `./platform.html?code=${encodeURIComponent(platform.code)}`;
+  headingLink.className = "platform-link";
   const title = document.createElement("h3");
   title.textContent = `${platform.code} — ${platform.name}`;
+  headingLink.append(title);
 
   const description = document.createElement("p");
   description.className = "platform-description";
@@ -22,7 +26,7 @@ function platformCard(platform) {
   status.classList.add(className);
   status.textContent = label;
 
-  article.append(title, description, status);
+  article.append(headingLink, description, status);
   return article;
 }
 

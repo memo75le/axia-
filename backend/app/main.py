@@ -30,6 +30,10 @@ from .platforms.implementation_registry import (
     get_platform_implementation,
     list_platform_implementations,
 )
+from .platforms.navigation_settings import (
+    PlatformSettingsInput,
+    platform_navigation_settings,
+)
 from .platforms.mp01.wallet import (
     DuplicateWallet,
     IdempotencyConflict,
@@ -360,6 +364,46 @@ def platform_implementations(
         "items": list_platform_implementations(),
         "count": 20,
     }
+
+
+@app.get(
+    settings.api_prefix + "/platforms/{code}/navigation",
+    tags=["platform navigation"],
+)
+def platform_navigation(code: str):
+    try:
+        return platform_navigation_settings.navigation(code)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="platform not found") from exc
+
+
+@app.get(
+    settings.api_prefix + "/platforms/{code}/settings",
+    tags=["platform settings"],
+)
+def get_platform_settings(
+    code: str,
+    _: Principal = Depends(require(Permission.PLATFORM_READ)),
+):
+    try:
+        return asdict(platform_navigation_settings.get(code))
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="platform not found") from exc
+
+
+@app.put(
+    settings.api_prefix + "/platforms/{code}/settings",
+    tags=["platform settings"],
+)
+def update_platform_settings(
+    code: str,
+    payload: PlatformSettingsInput,
+    _: Principal = Depends(require(Permission.PLATFORM_MANAGE)),
+):
+    try:
+        return asdict(platform_navigation_settings.update(code, payload))
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="platform not found") from exc
 
 
 @app.get(
