@@ -8,7 +8,7 @@ from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from . import db
 from .config import settings
@@ -18,6 +18,7 @@ from .core.authorization import Permission
 from .core.gemini import GeminiNotConfigured, GeminiProviderError, generate_text
 from .core.kernel import KimiaKernel
 from .core.platform_tools import PLATFORM_REFERENCES, PLATFORM_TOOLS, list_platform_tools
+from .platforms.domain_registry import DOMAIN_MODELS, preview_domain_payload
 from .platforms.mp01.wallet import (
     DuplicateWallet,
     IdempotencyConflict,
@@ -205,6 +206,34 @@ def public_catalogue_platforms():
             }
             for item in items
         ]
+    }
+
+
+@app.post(
+    settings.api_prefix + "/platforms/{code}/domain/preview",
+    tags=["platform domain"],
+)
+def preview_platform_domain(
+    code: str,
+    payload: dict,
+    _: Principal = Depends(require(Permission.PLATFORM_READ)),
+):
+    normalized = code.upper()
+    if normalized not in DOMAIN_MODELS:
+        raise HTTPException(status_code=404, detail="platform domain not found")
+    try:
+        component, validated = preview_domain_payload(normalized, payload)
+    except ValidationError as exc:
+        errors = [
+            {"loc": error["loc"], "msg": error["msg"], "type": error["type"]}
+            for error in exc.errors()
+        ]
+        raise HTTPException(status_code=422, detail=errors) from exc
+    return {
+        "platform_code": normalized,
+        "component": component,
+        "validated": validated,
+        "persisted": False,
     }
 
 

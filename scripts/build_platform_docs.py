@@ -78,6 +78,7 @@ IMPLEMENTATION_PATHS = [
     ("Registre des 20 plateformes", "database/seeds/0001_platforms.sql"),
     ("Schéma canonique", "database/migrations/0001_core.sql"),
     ("Routes génériques de liste et détail", "backend/app/main.py"),
+    ("Contrats validables sans persistance", "backend/app/platforms/domain_registry.py"),
     ("Accès au registre PostgreSQL", "backend/app/db.py"),
     ("Tests d'intégration du registre", "backend/tests/test_db_integration.py"),
     ("État réel du dépôt", "docs/STATUS-REAL.md"),
@@ -103,6 +104,10 @@ def render_platform(code: str, name: str, scope: str) -> str:
         f"- {markdown_link(platform_dir, label, target)}"
         for label, target in IMPLEMENTATION_PATHS
     ]
+    implementation_links.insert(
+        0,
+        f"- {markdown_link(platform_dir, 'Contrat métier de cette plateforme', f'backend/app/platforms/{code.lower()}/domain.py')}",
+    )
     if code == "MP01":
         implementation_links.insert(
             0,
@@ -110,7 +115,8 @@ def render_platform(code: str, name: str, scope: str) -> str:
         )
         platform_status = (
             "**Prototype sandbox limité.** Le noyau wallet est relié à des routes de développement "
-            "désactivées par défaut ; pas de persistance ni d'intégration financière."
+            "désactivées par défaut ; pas de persistance ni d'intégration financière. Le contrat "
+            "métier peut aussi être prévisualisé sans sauvegarde."
         )
     elif code == "MP16":
         implementation_links.insert(
@@ -119,7 +125,8 @@ def render_platform(code: str, name: str, scope: str) -> str:
         )
         platform_status = (
             "**Prototype sandbox limité.** Les annonces temporaires et offres sont reliées au backend, "
-            "sans paiement, livraison automatisée ni stockage durable."
+            "sans paiement, livraison automatisée ni stockage durable. Le contrat métier peut aussi "
+            "être prévisualisé sans sauvegarde."
         )
     elif code == "MP14":
         implementation_links.insert(
@@ -128,13 +135,14 @@ def render_platform(code: str, name: str, scope: str) -> str:
         )
         platform_status = (
             "**Prototype sandbox limité.** Le suivi des livraisons est relié au backend, "
-            "sans GPS, dispatch ni stockage durable."
+            "sans GPS, dispatch ni stockage durable. Le contrat métier peut aussi être prévisualisé "
+            "sans sauvegarde."
         )
     else:
         platform_status = (
-            "**Structure + README — fonctions métier non implémentées dans ce dossier.** "
-            "L'API expose le registre générique et un catalogue de capacités prévues ; elle ne réalise "
-            "pas les opérations métier décrites ci-dessus."
+            "**Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les "
+            "données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus "
+            "ne sont pas implémentés."
         )
     return "\n".join(
         [

@@ -17,16 +17,18 @@ AXIA Pulse, chat, groupes, communautés et parrainage.
 
 ## État réel
 
-**Structure + README — fonctions métier non implémentées dans ce dossier.** L'API expose le registre générique et un catalogue de capacités prévues ; elle ne réalise pas les opérations métier décrites ci-dessus.
+**Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
 
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt
 
+- [Contrat métier de cette plateforme](../../backend/app/platforms/mp18/domain.py)
 - [Source détaillée des périmètres proposés](../../docs/AXIA-PLATEFORMES-MP01-MP20.md)
 - [Registre des 20 plateformes](../../database/seeds/0001_platforms.sql)
 - [Schéma canonique](../../database/migrations/0001_core.sql)
 - [Routes génériques de liste et détail](../../backend/app/main.py)
+- [Contrats validables sans persistance](../../backend/app/platforms/domain_registry.py)
 - [Accès au registre PostgreSQL](../../backend/app/db.py)
 - [Tests d'intégration du registre](../../backend/tests/test_db_integration.py)
 - [État réel du dépôt](../../docs/STATUS-REAL.md)

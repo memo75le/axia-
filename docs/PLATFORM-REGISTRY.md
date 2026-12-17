@@ -2,7 +2,9 @@
 
 Les 20 plateformes retenues. Ces identifiants sont des repères de cadrage, pas une preuve de réalisation.
 Chaque fiche décrit le périmètre métier proposé, l'état réel et les chemins mutualisés déjà présents.
-Les fonctions spécifiques aux plateformes ne sont pas encore implémentées. L'API expose le registre canonique
+Chaque plateforme dispose d'un contrat Pydantic dédié. L'endpoint authentifié
+`POST /api/v1/platforms/{code}/domain/preview` valide et normalise un payload sans le sauvegarder ;
+il s'agit d'une prévisualisation, pas d'un workflow métier. L'API expose aussi le registre canonique
 via `/api/v1/platforms` et `/api/v1/platforms/{code}`, et les capacités prévues (sans exécution) via
 `/api/v1/platforms/{code}/tools`.
 Les [références publiques](PLATFORM-REFERENCE-RESEARCH.md) aident à cadrer les domaines encore imprécis ; elles ne sont pas des décisions produit.
@@ -14,6 +16,10 @@ canonique de la plateforme et les outils connus pour son périmètre. Chaque out
 `planned`, `implemented: false` et `execution_enabled: false` ; cette route ne déclenche aucune action.
 Les opérations financières, médicales et autres fonctions métier doivent être conçues, validées et testées
 avant de recevoir une implémentation ou d'être activées.
+
+La prévisualisation des contrats exige `platform:read`. Les erreurs de validation retournent les chemins
+et types de champs invalides, sans renvoyer les valeurs soumises. Cette route ne crée, ne modifie et ne
+persiste aucune donnée.
 
 MP01 dispose d'un prototype wallet en mémoire exposé par
 `POST /api/v1/platforms/MP01/wallet/sandbox/accounts`,
@@ -34,24 +40,24 @@ Il requiert `AXIA_MP14_MOBILITY_SANDBOX=true` en développement ; aucun GPS, dis
 | Code | Plateforme | État réel | Fiche |
 |---|---|---|---|
 | MP01 | AXIA Finance | Prototype wallet en mémoire ; non opérationnel | [README](../platforms/MP01/README.md) |
-| MP02 | AXIA Assurance | Registre générique seulement | [README](../platforms/MP02/README.md) |
-| MP03 | AXIA Santé | Registre générique seulement | [README](../platforms/MP03/README.md) |
-| MP04 | AXIA Science | Registre générique seulement | [README](../platforms/MP04/README.md) |
-| MP05 | AXIA Éducation | Registre générique seulement | [README](../platforms/MP05/README.md) |
-| MP06 | AXIA Territoire | Registre générique seulement | [README](../platforms/MP06/README.md) |
-| MP07 | AXIA Tech | Registre générique seulement | [README](../platforms/MP07/README.md) |
-| MP08 | AXIA Intelligence | Registre générique seulement | [README](../platforms/MP08/README.md) |
-| MP09 | AXIA Connect | Registre générique seulement | [README](../platforms/MP09/README.md) |
-| MP10 | AXIA Industrie | Registre générique seulement | [README](../platforms/MP10/README.md) |
-| MP11 | AXIA Énergie | Registre générique seulement | [README](../platforms/MP11/README.md) |
-| MP12 | AXIA Défense | Registre générique seulement | [README](../platforms/MP12/README.md) |
-| MP13 | AXIA Planète | Registre générique seulement | [README](../platforms/MP13/README.md) |
+| MP02 | AXIA Assurance | Contrat validable ; workflows non implémentés | [README](../platforms/MP02/README.md) |
+| MP03 | AXIA Santé | Contrat validable ; workflows non implémentés | [README](../platforms/MP03/README.md) |
+| MP04 | AXIA Science | Contrat validable ; workflows non implémentés | [README](../platforms/MP04/README.md) |
+| MP05 | AXIA Éducation | Contrat validable ; workflows non implémentés | [README](../platforms/MP05/README.md) |
+| MP06 | AXIA Territoire | Contrat validable ; workflows non implémentés | [README](../platforms/MP06/README.md) |
+| MP07 | AXIA Tech | Contrat validable ; workflows non implémentés | [README](../platforms/MP07/README.md) |
+| MP08 | AXIA Intelligence | Contrat validable ; workflows non implémentés | [README](../platforms/MP08/README.md) |
+| MP09 | AXIA Connect | Contrat validable ; workflows non implémentés | [README](../platforms/MP09/README.md) |
+| MP10 | AXIA Industrie | Contrat validable ; workflows non implémentés | [README](../platforms/MP10/README.md) |
+| MP11 | AXIA Énergie | Contrat validable ; workflows non implémentés | [README](../platforms/MP11/README.md) |
+| MP12 | AXIA Défense | Contrat validable ; workflows non implémentés | [README](../platforms/MP12/README.md) |
+| MP13 | AXIA Planète | Contrat validable ; workflows non implémentés | [README](../platforms/MP13/README.md) |
 | MP14 | AXIA Mobilité | Prototype suivi colis sandbox en mémoire ; non opérationnel | [README](../platforms/MP14/README.md) |
-| MP15 | AXIA Média | Registre générique seulement | [README](../platforms/MP15/README.md) |
+| MP15 | AXIA Média | Contrat validable ; workflows non implémentés | [README](../platforms/MP15/README.md) |
 | MP16 | AXIA Commerce | Prototype marketplace sandbox en mémoire ; non opérationnel | [README](../platforms/MP16/README.md) |
-| MP17 | AXIA État | Registre générique seulement | [README](../platforms/MP17/README.md) |
-| MP18 | AXIA Social | Registre générique seulement | [README](../platforms/MP18/README.md) |
-| MP19 | AXIA Loisirs | Registre générique seulement | [README](../platforms/MP19/README.md) |
-| MP20 | AXIA Exploration | Registre générique seulement | [README](../platforms/MP20/README.md) |
+| MP17 | AXIA État | Contrat validable ; workflows non implémentés | [README](../platforms/MP17/README.md) |
+| MP18 | AXIA Social | Contrat validable ; workflows non implémentés | [README](../platforms/MP18/README.md) |
+| MP19 | AXIA Loisirs | Contrat validable ; workflows non implémentés | [README](../platforms/MP19/README.md) |
+| MP20 | AXIA Exploration | Contrat validable ; workflows non implémentés | [README](../platforms/MP20/README.md) |
 
 Toute modification de cet inventaire doit être documentée et validée.
