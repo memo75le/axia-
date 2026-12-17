@@ -26,6 +26,10 @@ from .platforms.sandbox_registry import (
     SandboxItem,
     UnknownSandboxItem,
 )
+from .platforms.implementation_registry import (
+    get_platform_implementation,
+    list_platform_implementations,
+)
 from .platforms.mp01.wallet import (
     DuplicateWallet,
     IdempotencyConflict,
@@ -343,6 +347,33 @@ def delete_platform_sandbox_item(
     except UnknownSandboxItem as exc:
         raise HTTPException(status_code=404, detail="sandbox item not found") from exc
     return {"deleted": True, "item_id": item_id}
+
+
+@app.get(
+    settings.api_prefix + "/platforms/implementations",
+    tags=["platform implementation"],
+)
+def platform_implementations(
+    _: Principal = Depends(require(Permission.PLATFORM_READ)),
+):
+    return {
+        "items": list_platform_implementations(),
+        "count": 20,
+    }
+
+
+@app.get(
+    settings.api_prefix + "/platforms/{code}/implementation",
+    tags=["platform implementation"],
+)
+def platform_implementation(
+    code: str,
+    _: Principal = Depends(require(Permission.PLATFORM_READ)),
+):
+    implementation = get_platform_implementation(code)
+    if implementation is None:
+        raise HTTPException(status_code=404, detail="platform not found")
+    return implementation
 
 
 @app.get(settings.api_prefix + "/platforms/{code}", tags=["platforms"])

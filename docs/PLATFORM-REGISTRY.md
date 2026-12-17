@@ -21,6 +21,11 @@ La prévisualisation des contrats exige `platform:read`. Les erreurs de validati
 et types de champs invalides, sans renvoyer les valeurs soumises. Cette route ne crée, ne modifie et ne
 persiste aucune donnée.
 
+Chaque plateforme dispose aussi d'un inventaire d'implémentation vérifiable :
+`GET /api/v1/platforms/{code}/implementation` et `GET /api/v1/platforms/implementations`.
+Les réponses indiquent le composant typé, les opérations sandbox disponibles et
+`real_world_operations_enabled: false`. Cet inventaire ne transforme pas les contrats en intégrations réelles.
+
 Les plateformes MP01–MP20 disposent aussi d'un registre sandbox commun :
 `POST/GET/DELETE /api/v1/platforms/{code}/sandbox/items`. Il valide le payload avec le contrat dédié,
 stocke les données seulement en mémoire dans le processus, exige le rôle admin/owner pour écrire et

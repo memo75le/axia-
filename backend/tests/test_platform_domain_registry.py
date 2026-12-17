@@ -6,6 +6,10 @@ import os
 from app.core.authentication import Principal, get_current_principal
 from app.main import app
 from app.main import platform_sandbox
+from app.platforms.implementation_registry import (
+    get_platform_implementation,
+    list_platform_implementations,
+)
 from app.platforms.domain_registry import DOMAIN_MODELS, preview_domain_payload
 
 
@@ -317,3 +321,39 @@ def test_platform_sandbox_is_disabled_by_default(monkeypatch):
         assert response.status_code == 404
     finally:
         app.dependency_overrides.clear()
+
+
+def test_implementation_registry_covers_all_twenty_platforms():
+    items = list_platform_implementations()
+    assert len(items) == 20
+    assert {item["code"] for item in items} == {
+        f"MP{number:02}" for number in range(1, 21)
+    }
+    for item in items:
+        assert item["domain_component"]
+        assert item["sandbox_operations"]
+        assert item["real_world_operations_enabled"] is False
+        assert item["implementation_status"] == "sandbox-only"
+
+
+def test_implementation_endpoint_returns_canonical_sandbox_inventory(monkeypatch):
+    monkeypatch.setattr(
+        "app.main.db.get_platform",
+        lambda code: {"code": code, "name": "Test"},
+    )
+    app.dependency_overrides[get_current_principal] = lambda: _viewer()
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/platforms/MP20/implementation")
+            inventory = client.get("/api/v1/platforms/implementations")
+        assert response.status_code == 200
+        assert response.json()["code"] == "MP20"
+        assert response.json()["implementation_status"] == "sandbox-only"
+        assert inventory.status_code == 200
+        assert inventory.json()["count"] == 20
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_unknown_platform_implementation_returns_none():
+    assert get_platform_implementation("MP99") is None
