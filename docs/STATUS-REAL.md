@@ -20,13 +20,15 @@ Date : 17 décembre 2026 · Branche : `foundation/axia-core-v1`
 - [x] Tests API couvrant l'absence de jeton et le refus d'un viewer sur la route système.
 - [x] Variables d'environnement documentées dans `.env.example` ; aucun secret réel ajouté au dépôt.
 - [x] Nettoyage de l'injection des dépendances FastAPI et correction de la documentation de la frontière RBAC.
+- [x] Endpoint `/api/v1/audit` protégé par `audit:read`, avec requête SQL limitée à l'organisation du principal et plafond de 200 événements.
+- [x] Tests API ajoutés pour le cloisonnement organisationnel, le refus viewer et la validation de la limite.
 
 ## Vérifications observées
 - [x] GitHub Actions « AXIA structure check » : succès sur le commit `bdfd969`.
 - [x] GitHub Actions « AXIA backend tests » : succès sur le commit `eea0f7e`, avec PostgreSQL 16, migrations, seed MP01–MP20 et tests unitaires/API/intégration.
 - [x] GitHub Actions « AXIA backend tests » : succès sur le commit `bdfd969`, incluant les tests RBAC.
 - [x] GitHub Actions « AXIA backend tests » : succès sur le commit `81dd924`, incluant les tests d'authentification et d'autorisation.
-- [ ] Les deux derniers commits de nettoyage (`c2c5ba7` et `4d1ea9d`) n'ont pas encore de résultat CI observé dans la vérification effectuée.
+- [ ] Les commits d'audit et de nettoyage récents n'ont pas encore de résultat CI observé dans la vérification effectuée.
 
 ## Non réalisé / non vérifié
 - [ ] Raccordement à un fournisseur OIDC réel, configuration de ses clés publiques/issuer/audience, rotation des clés et cycle de vie des sessions.
