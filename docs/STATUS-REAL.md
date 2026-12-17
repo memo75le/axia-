@@ -18,7 +18,7 @@ Date : 17 décembre 2026 · Branche : `foundation/axia-core-v1`
 ## Vérifications observées
 - [x] GitHub Actions « AXIA structure check » : succès sur le commit `bdfd969`.
 - [x] GitHub Actions « AXIA backend tests » : succès sur le commit `eea0f7e`, incluant démarrage PostgreSQL 16, application des deux migrations, seed MP01–MP20 et exécution des tests unitaires/API/intégration PostgreSQL.
-- [ ] Nouvelle exécution backend incluant les derniers tests RBAC : en cours au moment de cette mise à jour.
+- [x] GitHub Actions « AXIA backend tests » : succès sur le commit `bdfd969`, incluant les tests de politique RBAC. PostgreSQL 16, migrations, seed, tests unitaires, API et intégration ont tous terminé avec succès.
 
 ## Non réalisé / non vérifié
 - [ ] Authentification réelle, middleware de session, branchement RBAC aux routes HTTP et RLS PostgreSQL.
