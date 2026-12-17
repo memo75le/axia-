@@ -72,6 +72,42 @@ PLATFORM_TOOLS: dict[str, tuple[PlatformTool, ...]] = {
     "MP20": (PlatformTool("exploration_catalog", "Catalogue Exploration", "Périmètre et données à définir."),),
 }
 
+PLATFORM_REFERENCES: dict[str, tuple[dict[str, str], ...]] = {
+    "MP01": ({"name": "Open Banking UK API standards (design reference)", "url": "https://standards.openbanking.org.uk/"},
+             {"name": "PCI Security Standards Council", "url": "https://www.pcisecuritystandards.org/"}),
+    "MP02": ({"name": "ACORD standards and architecture", "url": "https://www.acord.org/standards-architecture"},),
+    "MP03": ({"name": "HL7 FHIR specification source", "url": "https://github.com/HL7/fhir"},),
+    "MP04": ({"name": "RO-Crate research data packaging specification", "url": "https://github.com/ResearchObject/ro-crate"},
+             {"name": "Crossref REST API documentation", "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/"}),
+    "MP05": ({"name": "1EdTech Learning Tools Interoperability", "url": "https://www.1edtech.org/standards/lti"},),
+    "MP06": ({"name": "OGC API Features standard source", "url": "https://github.com/opengeospatial/ogcapi-features"},),
+    "MP07": ({"name": "OpenAPI Specification", "url": "https://github.com/OAI/OpenAPI-Specification"},
+             {"name": "Backstage developer service catalog", "url": "https://github.com/backstage/backstage"}),
+    "MP08": ({"name": "Gemini function calling documentation", "url": "https://ai.google.dev/gemini-api/docs/function-calling"},),
+    "MP09": ({"name": "W3C ActivityPub specification source", "url": "https://github.com/w3c/activitypub"},
+             {"name": "CNCF CloudEvents specification source", "url": "https://github.com/cloudevents/spec"}),
+    "MP10": ({"name": "OPC UA overview", "url": "https://opcfoundation.org/about/opc-technologies/opc-ua/"},
+             {"name": "Eclipse Milo OPC UA implementation", "url": "https://github.com/eclipse-milo/milo"}),
+    "MP11": ({"name": "OpenADR Alliance", "url": "https://www.openadr.org/"},),
+    "MP12": ({"name": "NIST SP 800-53 Rev. 5 (governance reference only)", "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"},
+             {"name": "OpenFEMA public safety data API", "url": "https://www.fema.gov/about/openfema/api"}),
+    "MP13": ({"name": "farmOS reference implementation", "url": "https://github.com/farmOS/farmOS"},
+             {"name": "Open-Meteo API documentation", "url": "https://open-meteo.com/en/docs"}),
+    "MP14": ({"name": "MobilityData GTFS standard source", "url": "https://github.com/MobilityData/gtfs"},),
+    "MP15": ({"name": "IPTC NewsML-G2 news exchange standard", "url": "https://github.com/iptc/newsml-g2"},
+             {"name": "W3C ActivityPub specification source", "url": "https://github.com/w3c/activitypub"}),
+    "MP16": ({"name": "Shopify Admin GraphQL API", "url": "https://shopify.dev/docs/api/admin-graphql"},
+             {"name": "Shopify API reference client", "url": "https://github.com/Shopify/shopify-api-ruby"}),
+    "MP17": ({"name": "Open311 GeoReport standard", "url": "https://github.com/open311/open311.github.io/blob/master/GeoReport/v2/index.md"},
+             {"name": "Code for America Open311 implementation example", "url": "https://github.com/codeforamerica/open-311-api-server"}),
+    "MP18": ({"name": "W3C ActivityPub specification source", "url": "https://github.com/w3c/activitypub"},
+             {"name": "Matrix protocol specification source", "url": "https://github.com/matrix-org/matrix-spec"}),
+    "MP19": ({"name": "Schema.org Event vocabulary", "url": "https://schema.org/Event"},
+             {"name": "pretix event-ticketing reference implementation", "url": "https://github.com/pretix/pretix"}),
+    "MP20": ({"name": "STAC spatiotemporal asset catalog specification", "url": "https://github.com/radiantearth/stac-spec"},
+             {"name": "NASA Open APIs", "url": "https://api.nasa.gov/"}),
+}
+
 
 def list_platform_tools(code: str) -> list[dict[str, object]]:
     """Return descriptive metadata only; this function never executes a tool."""

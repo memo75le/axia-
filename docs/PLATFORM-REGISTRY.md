@@ -5,6 +5,7 @@ Chaque fiche décrit le périmètre métier proposé, l'état réel et les chemi
 Les fonctions spécifiques aux plateformes ne sont pas encore implémentées. L'API expose le registre canonique
 via `/api/v1/platforms` et `/api/v1/platforms/{code}`, et les capacités prévues (sans exécution) via
 `/api/v1/platforms/{code}/tools`.
+Les [références publiques](PLATFORM-REFERENCE-RESEARCH.md) aident à cadrer les domaines encore imprécis ; elles ne sont pas des décisions produit.
 
 ## Découverte des outils
 

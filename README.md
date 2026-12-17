@@ -25,6 +25,7 @@ Ce dépôt héberge le socle commun : registre des plateformes, base PostgreSQL,
 - [Parcours client](docs/AXIA-PARCOURS-CLIENT.md)
 - [Code existant dans le projet](docs/AXIA-CODE-EXISTANT.md)
 - [Documents juridiques et business](docs/AXIA-JURIDIQUE-BUSINESS.md)
+- [Références sectorielles des plateformes](docs/PLATFORM-REFERENCE-RESEARCH.md)
 
 ## Démarrage local
 1. Copier `.env.example` vers `.env` et remplacer le mot de passe local.

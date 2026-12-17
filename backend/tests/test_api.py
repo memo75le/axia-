@@ -180,6 +180,7 @@ def test_platform_tools_returns_discovery_catalog_without_enabling_execution(mon
         assert response.status_code == 200
         body = response.json()
         assert body["platform"] == expected_platform
+        assert body["references"]
         assert body["execution_enabled"] is False
         assert {tool["tool_id"] for tool in body["tools"]} >= {"wallet_balance", "transfer"}
         assert all(tool["status"] == "planned" for tool in body["tools"])

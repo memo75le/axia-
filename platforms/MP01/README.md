@@ -33,3 +33,7 @@ Les mouvements financiers réels, paiements et transferts restent désactivés t
 - [Registre documentaire](../../docs/PLATFORM-REGISTRY.md)
 
 Ces composants sont mutualisés : leur présence ne signifie pas que les fonctions propres à cette plateforme sont disponibles.
+
+## Références sectorielles
+
+Voir les [références d'étude sectorielles](../../docs/PLATFORM-REFERENCE-RESEARCH.md). Elles ne sont ni des exigences validées ni des intégrations effectuées.

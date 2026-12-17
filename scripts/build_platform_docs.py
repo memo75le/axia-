@@ -131,6 +131,10 @@ def render_platform(code: str, name: str, scope: str) -> str:
             "",
             "Ces composants sont mutualisés : leur présence ne signifie pas que les fonctions propres à cette plateforme sont disponibles.",
             "",
+            "## Références sectorielles",
+            "",
+            f"Voir les [références d'étude sectorielles](../../docs/PLATFORM-REFERENCE-RESEARCH.md). Elles ne sont ni des exigences validées ni des intégrations effectuées.",
+            "",
         ]
     )
 

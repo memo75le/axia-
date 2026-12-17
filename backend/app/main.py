@@ -13,7 +13,7 @@ from .core.authentication import Principal, get_current_principal, require
 from .core.authorization import Permission
 from .core.gemini import GeminiNotConfigured, GeminiProviderError, generate_text
 from .core.kernel import KimiaKernel
-from .core.platform_tools import PLATFORM_TOOLS, list_platform_tools
+from .core.platform_tools import PLATFORM_REFERENCES, PLATFORM_TOOLS, list_platform_tools
 
 kernel = KimiaKernel.build()
 
@@ -113,6 +113,7 @@ def platform_tools(
     return {
         "platform": platform,
         "tools": list_platform_tools(normalized),
+        "references": PLATFORM_REFERENCES[normalized],
         "execution_enabled": False,
     }
 
