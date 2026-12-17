@@ -101,3 +101,58 @@ def get_platform(code: str) -> dict | None:
             if row is None:
                 return None
             return dict(zip(("code", "name", "description", "status"), row))
+
+
+def list_runtime_components() -> list[dict]:
+    """List registered AXIA runtime components for AXIA Lab."""
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT component_key, component_type, display_name,
+                       lifecycle_status, metadata, created_at, updated_at
+                FROM axia.runtime_components
+                ORDER BY component_type, component_key
+                """
+            )
+            columns = (
+                "component_key", "component_type", "display_name",
+                "lifecycle_status", "metadata", "created_at", "updated_at",
+            )
+            return [dict(zip(columns, row)) for row in cur.fetchall()]
+
+
+def upsert_runtime_component(
+    component_key: str,
+    component_type: str,
+    display_name: str,
+    lifecycle_status: str,
+    metadata: dict,
+) -> dict:
+    """Create or update one component in the AXIA Lab registry."""
+    from psycopg.types.json import Jsonb
+
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                INSERT INTO axia.runtime_components
+                    (component_key, component_type, display_name, lifecycle_status, metadata)
+                VALUES (%s, %s, %s, %s, %s)
+                ON CONFLICT (component_key) DO UPDATE SET
+                    component_type = EXCLUDED.component_type,
+                    display_name = EXCLUDED.display_name,
+                    lifecycle_status = EXCLUDED.lifecycle_status,
+                    metadata = EXCLUDED.metadata,
+                    updated_at = NOW()
+                RETURNING component_key, component_type, display_name,
+                          lifecycle_status, metadata, created_at, updated_at
+                """,
+                (component_key, component_type, display_name, lifecycle_status, Jsonb(metadata)),
+            )
+            row = cur.fetchone()
+            columns = (
+                "component_key", "component_type", "display_name",
+                "lifecycle_status", "metadata", "created_at", "updated_at",
+            )
+            return dict(zip(columns, row))
