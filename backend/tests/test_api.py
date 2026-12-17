@@ -233,7 +233,7 @@ def test_platform_agents_endpoint_returns_300_disabled_blueprints(monkeypatch):
         "status": "planned",
     }
     monkeypatch.setattr(db, "get_platform", lambda code: expected_platform)
-    app.dependency_overrides[get_current_principal] = lambda: _principal("operator")
+    app.dependency_overrides[get_current_principal] = lambda: _principal("owner")
     try:
         with TestClient(app) as client:
             response = client.get("/api/v1/platforms/mp01/agents")
@@ -264,10 +264,54 @@ def test_platform_agents_endpoint_returns_404_for_unknown_platform_without_datab
         raise AssertionError("database must not be called for unknown platform codes")
 
     monkeypatch.setattr(db, "get_platform", unexpected_call)
-    app.dependency_overrides[get_current_principal] = lambda: _principal("operator")
+    app.dependency_overrides[get_current_principal] = lambda: _principal("owner")
     try:
         with TestClient(app) as client:
             response = client.get("/api/v1/platforms/MP99/agents")
         assert response.status_code == 404
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_platform_agent_code_endpoint_returns_scoped_proposal_without_applying_it(monkeypatch):
+    monkeypatch.setattr(
+        "app.main.generate_text",
+        lambda **kwargs: (
+            '{"summary":"Add wallet domain","files":'
+            '[{"path":"domain/wallet.py","content":"class Wallet: pass"}]}'
+        ),
+    )
+    app.dependency_overrides[get_current_principal] = lambda: _principal("owner")
+    try:
+        with TestClient(app) as client:
+            response = client.post(
+                "/api/v1/platforms/MP01/agents/MP01-BUILD-S01-DOMAIN/code",
+                json={"task": "Create a minimal wallet domain entity with a focused unit test."},
+            )
+        assert response.status_code == 200
+        body = response.json()
+        assert body["proposal"]["files"][0]["path"] == "platforms/MP01/domain/wallet.py"
+        assert body["proposal_only"] is True
+        assert body["applied"] is False
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_platform_agent_code_endpoint_rejects_model_generated_path_escape(monkeypatch):
+    monkeypatch.setattr(
+        "app.main.generate_text",
+        lambda **kwargs: (
+            '{"summary":"Bad path","files":'
+            '[{"path":"../../main.py","content":"overwritten"}]}'
+        ),
+    )
+    app.dependency_overrides[get_current_principal] = lambda: _principal("owner")
+    try:
+        with TestClient(app) as client:
+            response = client.post(
+                "/api/v1/platforms/MP01/agents/MP01-BUILD-S01-DOMAIN/code",
+                json={"task": "Create a wallet domain model and its focused tests."},
+            )
+        assert response.status_code == 502
     finally:
         app.dependency_overrides.clear()

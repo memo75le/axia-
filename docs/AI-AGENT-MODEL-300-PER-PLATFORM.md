@@ -5,7 +5,8 @@
 - 300 profils d'agents IA spécialisés pour chaque plateforme MP01–MP20, soit **6 000 profils** au total.
 - Il s'agit de profils/rôles logiques générés à la demande, pas de 6 000 processus LLM lancés en permanence.
 - Le dépôt contient déjà 54 définitions d'agents génériques KIMIA. Le catalogue plateforme les complète par des profils propres à chaque domaine.
-- Les profils plateforme exposés par l'API sont des plans de rôle : **aucun n'est exécutable**, aucun outil n'est accordé, aucune modification GitHub ni aucun déploiement n'est déclenché.
+- Chaque profil peut être invoqué à la demande pour proposer du code via l'API de génération. Cette API n'écrit pas de fichier et n'exécute pas de commande ; elle retourne un brouillon borné à la plateforme, à relire et appliquer.
+- Aucun profil n'a d'outil d'écriture GitHub, d'accès aux secrets ni de droit de déploiement. L'exécution des appels dépend du runtime Gemini et de sa configuration.
 - Le modèle, les quotas, l'orchestration, la mémoire, les autorisations d'outils et l'audit d'exécution restent à provisionner avant d'activer ces agents.
 
 ## Répartition par plateforme
@@ -63,3 +64,4 @@ Les domaines encore imprécis s'appuient sur les [références publiques étudi�
 - Pas d'accès implicite aux secrets, à GitHub en écriture, au déploiement, aux paiements, aux systèmes médicaux ou aux équipements industriels.
 - Avant tout appel LLM : authentification, quotas/coûts, journalisation, isolation des tâches et politiques d'outils doivent être vérifiés.
 - La génération de 300 profils par plateforme ne signifie pas que 300 appels LLM peuvent être lancés simultanément.
+- L'endpoint de génération est `POST /api/v1/platforms/{code}/agents/{agent_id}/code` et requiert `agent:run` ainsi qu'une configuration Gemini.

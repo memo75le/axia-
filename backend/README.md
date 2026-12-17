@@ -9,11 +9,12 @@
 - Superviseur SANDRA initial : état local uniquement, sans LLM ni action autonome.
 - Registre MP01–MP20 lu depuis PostgreSQL.
 - Découverte authentifiée des outils prévus par plateforme via `/api/v1/platforms/{code}/tools` ; ce catalogue ne rend aucune fonction métier exécutable.
-- 300 profils d'agents IA générés à la demande par plateforme via `/api/v1/platforms/{code}/agents` ; profils non exécutables, sans outils ni processus LLM actif.
+- Catalogue de 300 profils spécialisés par plateforme via `/api/v1/platforms/{code}/agents`.
+- Génération réelle de propositions de code par profil via `POST /api/v1/platforms/{code}/agents/{agent_id}/code` ; requiert `agent:run` et `GEMINI_API_KEY`/`GEMINI_MODEL`. Les réponses sont bornées aux quatre dossiers de la plateforme et ne sont pas appliquées automatiquement.
 
 ## Lancer en local
 À la racine : `cp .env.example .env`, définir un mot de passe local, puis `docker compose up --build`.
 L'API écoute sur `http://localhost:8000`; documentation OpenAPI sur `/docs`.
 
 ## Limites connues
-Le bus et la mémoire sont locaux au processus (pas distribués). L'authentification, RBAC, RLS, files persistantes, IA/LLM, exécution d'agents, chiffrement applicatif et déploiement de production ne sont pas inclus. Ne pas exposer publiquement avant revue sécurité.
+Le bus et la mémoire sont locaux au processus (pas distribués). Le runtime ne donne pas aux agents d'accès en écriture au dépôt, d'exécution de commandes ou de déploiement. L'authentification, RBAC, RLS, files persistantes, quotas LLM, chiffrement applicatif et déploiement de production restent à compléter. Ne pas exposer publiquement avant revue sécurité.
