@@ -8,6 +8,7 @@
 - Mémoire de travail volatile, bornée ; PostgreSQL reste la mémoire durable.
 - Superviseur SANDRA initial : état local uniquement, sans LLM ni action autonome.
 - Registre MP01–MP20 lu depuis PostgreSQL.
+- Découverte authentifiée des outils prévus par plateforme via `/api/v1/platforms/{code}/tools` ; ce catalogue ne rend aucune fonction métier exécutable.
 
 ## Lancer en local
 À la racine : `cp .env.example .env`, définir un mot de passe local, puis `docker compose up --build`.

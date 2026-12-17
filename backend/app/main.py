@@ -13,6 +13,7 @@ from .core.authentication import Principal, get_current_principal, require
 from .core.authorization import Permission
 from .core.gemini import GeminiNotConfigured, GeminiProviderError, generate_text
 from .core.kernel import KimiaKernel
+from .core.platform_tools import PLATFORM_TOOLS, list_platform_tools
 
 kernel = KimiaKernel.build()
 
@@ -93,6 +94,27 @@ def platform_detail(
     if item is None:
         raise HTTPException(status_code=404, detail="platform not found")
     return item
+
+
+@app.get(settings.api_prefix + "/platforms/{code}/tools", tags=["platforms"])
+def platform_tools(
+    code: str,
+    _: Principal = Depends(require(Permission.PLATFORM_READ)),
+):
+    normalized = code.upper()
+    if normalized not in PLATFORM_TOOLS:
+        raise HTTPException(status_code=404, detail="platform not found")
+    try:
+        platform = db.get_platform(normalized)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="platform registry unavailable") from exc
+    if platform is None:
+        raise HTTPException(status_code=404, detail="platform not found")
+    return {
+        "platform": platform,
+        "tools": list_platform_tools(normalized),
+        "execution_enabled": False,
+    }
 
 
 @app.get(settings.api_prefix + "/audit", tags=["audit"])

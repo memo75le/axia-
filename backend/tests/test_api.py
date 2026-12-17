@@ -163,3 +163,62 @@ def test_platform_detail_rejects_malformed_code_without_database_call(monkeypatc
         assert response.status_code == 404
     finally:
         app.dependency_overrides.clear()
+
+
+def test_platform_tools_returns_discovery_catalog_without_enabling_execution(monkeypatch):
+    expected_platform = {
+        "code": "MP01",
+        "name": "AXIA Finance",
+        "description": "Finance platform",
+        "status": "planned",
+    }
+    monkeypatch.setattr(db, "get_platform", lambda code: expected_platform)
+    app.dependency_overrides[get_current_principal] = lambda: _principal("viewer")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/platforms/mp01/tools")
+        assert response.status_code == 200
+        body = response.json()
+        assert body["platform"] == expected_platform
+        assert body["execution_enabled"] is False
+        assert {tool["tool_id"] for tool in body["tools"]} >= {"wallet_balance", "transfer"}
+        assert all(tool["status"] == "planned" for tool in body["tools"])
+        assert all(tool["implemented"] is False for tool in body["tools"])
+        assert all(tool["execution_enabled"] is False for tool in body["tools"])
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_platform_tools_require_authentication():
+    with TestClient(app) as client:
+        response = client.get("/api/v1/platforms/MP01/tools")
+    assert response.status_code == 401
+
+
+def test_platform_tools_return_404_for_unknown_platform_without_database_call(monkeypatch):
+    def unexpected_call(code):
+        raise AssertionError("database must not be called for unknown platform codes")
+
+    monkeypatch.setattr(db, "get_platform", unexpected_call)
+    app.dependency_overrides[get_current_principal] = lambda: _principal("viewer")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/platforms/MP99/tools")
+        assert response.status_code == 404
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_platform_tools_return_service_unavailable_when_registry_fails(monkeypatch):
+    def failed_lookup(code):
+        raise RuntimeError("database unavailable")
+
+    monkeypatch.setattr(db, "get_platform", failed_lookup)
+    app.dependency_overrides[get_current_principal] = lambda: _principal("viewer")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/platforms/MP01/tools")
+        assert response.status_code == 503
+        assert response.json()["detail"] == "platform registry unavailable"
+    finally:
+        app.dependency_overrides.clear()

@@ -2,8 +2,17 @@
 
 Les 20 plateformes retenues. Ces identifiants sont des repères de cadrage, pas une preuve de réalisation.
 Chaque fiche décrit le périmètre métier proposé, l'état réel et les chemins mutualisés déjà présents.
-Les fonctions spécifiques aux plateformes ne sont pas encore implémentées. L'API existante lit uniquement
-le registre canonique via `/api/v1/platforms` et `/api/v1/platforms/{code}`.
+Les fonctions spécifiques aux plateformes ne sont pas encore implémentées. L'API expose le registre canonique
+via `/api/v1/platforms` et `/api/v1/platforms/{code}`, et les capacités prévues (sans exécution) via
+`/api/v1/platforms/{code}/tools`.
+
+## Découverte des outils
+
+`GET /api/v1/platforms/{code}/tools` exige la permission `platform:read`. La réponse contient la fiche
+canonique de la plateforme et les outils connus pour son périmètre. Chaque outil est actuellement marqué
+`planned`, `implemented: false` et `execution_enabled: false` ; cette route ne déclenche aucune action.
+Les opérations financières, médicales et autres fonctions métier doivent être conçues, validées et testées
+avant de recevoir une implémentation ou d'être activées.
 
 | Code | Plateforme | État réel | Fiche |
 |---|---|---|---|

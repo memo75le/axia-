@@ -17,7 +17,7 @@ AXIA Academy, cours, évaluations, certificats Bronze à Diamant et récompenses
 
 ## État réel
 
-**Structure + README — fonctions métier non implémentées dans ce dossier.** L'API existante expose uniquement le registre générique des plateformes ; elle ne réalise pas les opérations métier décrites ci-dessus.
+**Structure + README — fonctions métier non implémentées dans ce dossier.** L'API expose le registre générique et un catalogue de capacités prévues ; elle ne réalise pas les opérations métier décrites ci-dessus.
 
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
