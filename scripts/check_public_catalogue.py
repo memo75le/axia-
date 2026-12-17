@@ -46,6 +46,26 @@ def main() -> None:
     catalogue_js = (CATALOGUE / "catalogue.js").read_text(encoding="utf-8")
     assert "fallbackLogo" in catalogue_js, "Le catalogue doit prévoir un logo de secours."
     assert "loading = \"lazy\"" in catalogue_js, "Les logos doivent être chargés de façon différée."
+
+    index_html = (CATALOGUE / "index.html").read_text(encoding="utf-8")
+    platform_html = (CATALOGUE / "platform.html").read_text(encoding="utf-8")
+    platform_js = (CATALOGUE / "platform.js").read_text(encoding="utf-8")
+    assert 'src="./catalogue.js"' in index_html, "Le catalogue doit charger son script local."
+    assert 'src="./platform.js"' in platform_html, "La fiche plateforme doit charger son script local."
+    assert 'href="./"' in index_html and 'href="./"' in platform_html, (
+        "Les retours à l’accueil doivent fonctionner à la racine et sous un sous-chemin."
+    )
+    assert 'href="/catalogue/"' not in index_html + platform_html, (
+        "Les liens absolus /catalogue/ cassent sur un hébergement statique à la racine."
+    )
+    assert 'href="/health/live"' not in platform_html, (
+        "La vitrine statique ne doit pas exposer un endpoint backend inexistant."
+    )
+    assert 'href="./platform.html?code=' in catalogue_js, "Les fiches doivent utiliser une navigation relative."
+    assert 'fetch("./platforms.json"' in catalogue_js and 'fetch("./platforms.json"' in platform_js, (
+        "Le registre statique doit rester disponible sans API."
+    )
+    print("Navigation statique validée : accueil, fiches et repli sans API.")
     print("Catalogue AXIA valide : 20 plateformes, statuts autorisés, 20 SVG accessibles et logo de secours.")
 
 
