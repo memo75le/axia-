@@ -17,12 +17,13 @@ Wallet multidevises, IBAN, Mobile Money, cartes virtuelles, transferts P2P, trad
 
 ## État réel
 
-**Structure + README — fonctions métier non implémentées dans ce dossier.** L'API expose le registre générique et un catalogue de capacités prévues ; elle ne réalise pas les opérations métier décrites ci-dessus.
+**Prototype de domaine limité.** Le noyau wallet est un registre interne en mémoire, sans persistance, API ni intégration financière.
 
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt
 
+- [Noyau métier wallet en mémoire](../../backend/app/platforms/mp01/wallet.py)
 - [Source détaillée des périmètres proposés](../../docs/AXIA-PLATEFORMES-MP01-MP20.md)
 - [Registre des 20 plateformes](../../database/seeds/0001_platforms.sql)
 - [Schéma canonique](../../database/migrations/0001_core.sql)
@@ -37,7 +38,3 @@ Ces composants sont mutualisés : leur présence ne signifie pas que les fonctio
 ## Références sectorielles
 
 Voir les [références d'étude sectorielles](../../docs/PLATFORM-REFERENCE-RESEARCH.md). Elles ne sont ni des exigences validées ni des intégrations effectuées.
-
-## Agents IA prévus
-
-**Cible : 300 profils d'agents IA par plateforme**, pas 300 personnes. Voir le [modèle de rôles et les règles d'activation](../../docs/AI-AGENT-MODEL-300-PER-PLATFORM.md). Les profils ne sont pas des processus actifs.

@@ -26,8 +26,6 @@ services:
     environment:
       AXIA_ENV: development
       DATABASE_URL: postgresql://${POSTGRES_USER:-axia_dev}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-axia_dev}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-}
     ports:
       - "${AXIA_API_PORT:-8000}:8000"
     depends_on:

@@ -5,8 +5,8 @@ Date : 17 décembre 2026 · Branche : `foundation/axia-core-v1`
 ## Implémenté dans le dépôt
 - [x] Arborescence versionnée des systèmes canoniques 00–55 sous [`architecture/`](../architecture/README.md), avec statut et chemins vers les composants présents.
 - [x] Fiches métier MP01–MP20 renseignées avec statut honnête et liens vers le registre/API génériques ; aucune fonction métier n'est déclarée implémentée par erreur.
+- [x] MP01 : premier prototype du domaine wallet en mémoire, avec contrôles d'idempotence et de solde ; pas de persistance, API ou intégration financière.
 - [x] Catalogue API des outils/capacités prévus MP01–MP20 ; endpoint de découverte authentifié, exécution de ces outils explicitement désactivée.
-- [x] Catalogue déterministe de 300 profils d'agents IA par plateforme (6 000 profils possibles), sans exécution LLM, accès outils ou modifications GitHub activés.
 - [x] Arborescence de référence et fiches MP01–MP20.
 - [x] Registre canonique des 20 plateformes et migration PostgreSQL initiale.
 - [x] Migration runtime : composants et journal d'événements.

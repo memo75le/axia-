@@ -5,7 +5,6 @@ Chaque fiche décrit le périmètre métier proposé, l'état réel et les chemi
 Les fonctions spécifiques aux plateformes ne sont pas encore implémentées. L'API expose le registre canonique
 via `/api/v1/platforms` et `/api/v1/platforms/{code}`, et les capacités prévues (sans exécution) via
 `/api/v1/platforms/{code}/tools`.
-Les profils d'agents IA par plateforme sont listés via `/api/v1/platforms/{code}/agents`.
 Les [références publiques](PLATFORM-REFERENCE-RESEARCH.md) aident à cadrer les domaines encore imprécis ; elles ne sont pas des décisions produit.
 
 ## Découverte des outils
@@ -16,19 +15,9 @@ canonique de la plateforme et les outils connus pour son périmètre. Chaque out
 Les opérations financières, médicales et autres fonctions métier doivent être conçues, validées et testées
 avant de recevoir une implémentation ou d'être activées.
 
-`GET /api/v1/platforms/{code}/agents` exige `agent:read` et génère 300 profils déterministes pour le code
-de plateforme : 210 rôles de construction, 45 de coordination, 30 d'ingénierie plateforme/SRE et 15 spécialistes.
-Le catalogue lui-même n'appelle pas Gemini. Les profils n'ont aucun outil accordé et ne peuvent pas modifier
-le dépôt directement.
-
-Un profil peut générer un brouillon de code à la demande via
-`POST /api/v1/platforms/{code}/agents/{agent_id}/code` (`agent:run`, Gemini configuré requis). La réponse
-est une proposition JSON limitée aux dossiers `api/`, `web/`, `domain/` et `tests/` de la plateforme.
-L'API ne modifie aucun fichier et n'exécute aucune commande : la proposition doit encore être revue et appliquée.
-
 | Code | Plateforme | État réel | Fiche |
 |---|---|---|---|
-| MP01 | AXIA Finance | Registre générique seulement | [README](../platforms/MP01/README.md) |
+| MP01 | AXIA Finance | Prototype wallet en mémoire ; non opérationnel | [README](../platforms/MP01/README.md) |
 | MP02 | AXIA Assurance | Registre générique seulement | [README](../platforms/MP02/README.md) |
 | MP03 | AXIA Santé | Registre générique seulement | [README](../platforms/MP03/README.md) |
 | MP04 | AXIA Science | Registre générique seulement | [README](../platforms/MP04/README.md) |

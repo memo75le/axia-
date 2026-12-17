@@ -37,7 +37,3 @@ Ces composants sont mutualisés : leur présence ne signifie pas que les fonctio
 ## Références sectorielles
 
 Voir les [références d'étude sectorielles](../../docs/PLATFORM-REFERENCE-RESEARCH.md). Elles ne sont ni des exigences validées ni des intégrations effectuées.
-
-## Agents IA prévus
-
-**Cible : 300 profils d'agents IA par plateforme**, pas 300 personnes. Voir le [modèle de rôles et les règles d'activation](../../docs/AI-AGENT-MODEL-300-PER-PLATFORM.md). Les profils ne sont pas des processus actifs.

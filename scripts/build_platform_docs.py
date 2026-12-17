@@ -103,6 +103,21 @@ def render_platform(code: str, name: str, scope: str) -> str:
         f"- {markdown_link(platform_dir, label, target)}"
         for label, target in IMPLEMENTATION_PATHS
     ]
+    if code == "MP01":
+        implementation_links.insert(
+            0,
+            f"- {markdown_link(platform_dir, 'Noyau métier wallet en mémoire', 'backend/app/platforms/mp01/wallet.py')}",
+        )
+        platform_status = (
+            "**Prototype de domaine limité.** Le noyau wallet est un registre interne en mémoire, "
+            "sans persistance, API ni intégration financière."
+        )
+    else:
+        platform_status = (
+            "**Structure + README — fonctions métier non implémentées dans ce dossier.** "
+            "L'API expose le registre générique et un catalogue de capacités prévues ; elle ne réalise "
+            "pas les opérations métier décrites ci-dessus."
+        )
     return "\n".join(
         [
             f"# {code} — AXIA {name}",
@@ -121,7 +136,7 @@ def render_platform(code: str, name: str, scope: str) -> str:
             "",
             "## État réel",
             "",
-            "**Structure + README — fonctions métier non implémentées dans ce dossier.** L'API expose le registre générique et un catalogue de capacités prévues ; elle ne réalise pas les opérations métier décrites ci-dessus.",
+            platform_status,
             "",
             "Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.",
             "",
@@ -134,10 +149,6 @@ def render_platform(code: str, name: str, scope: str) -> str:
             "## Références sectorielles",
             "",
             f"Voir les [références d'étude sectorielles](../../docs/PLATFORM-REFERENCE-RESEARCH.md). Elles ne sont ni des exigences validées ni des intégrations effectuées.",
-            "",
-            "## Agents IA prévus",
-            "",
-            "**Cible : 300 profils d'agents IA par plateforme**, pas 300 personnes. Voir le [modèle de rôles et les règles d'activation](../../docs/AI-AGENT-MODEL-300-PER-PLATFORM.md). Les profils ne sont pas des processus actifs.",
             "",
         ]
     )
@@ -163,7 +174,7 @@ def main() -> None:
             render_platform(code, name, scope),
             encoding="utf-8",
         )
-    print(f"Generated platform profiles: {len(PLATFORMS)}")
+    print(f"Generated platform docs: {len(PLATFORMS)}")
 
 
 if __name__ == "__main__":
