@@ -223,3 +223,51 @@ def test_platform_tools_return_service_unavailable_when_registry_fails(monkeypat
         assert response.json()["detail"] == "platform registry unavailable"
     finally:
         app.dependency_overrides.clear()
+
+
+def test_platform_agents_endpoint_returns_300_disabled_blueprints(monkeypatch):
+    expected_platform = {
+        "code": "MP01",
+        "name": "AXIA Finance",
+        "description": "Finance platform",
+        "status": "planned",
+    }
+    monkeypatch.setattr(db, "get_platform", lambda code: expected_platform)
+    app.dependency_overrides[get_current_principal] = lambda: _principal("operator")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/platforms/mp01/agents")
+        assert response.status_code == 200
+        body = response.json()
+        assert body["platform"] == expected_platform
+        assert body["count"] == len(body["items"]) == 300
+        assert body["references"]
+        assert body["execution_enabled"] is False
+        assert all(agent["execution_enabled"] is False for agent in body["items"])
+        assert all(agent["allowed_tools"] == [] for agent in body["items"])
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_platform_agents_endpoint_requires_agent_read_permission():
+    app.dependency_overrides[get_current_principal] = lambda: _principal("viewer")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/platforms/MP01/agents")
+        assert response.status_code == 403
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_platform_agents_endpoint_returns_404_for_unknown_platform_without_database_call(monkeypatch):
+    def unexpected_call(code):
+        raise AssertionError("database must not be called for unknown platform codes")
+
+    monkeypatch.setattr(db, "get_platform", unexpected_call)
+    app.dependency_overrides[get_current_principal] = lambda: _principal("operator")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/platforms/MP99/agents")
+        assert response.status_code == 404
+    finally:
+        app.dependency_overrides.clear()

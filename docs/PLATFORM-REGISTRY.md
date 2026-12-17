@@ -5,6 +5,7 @@ Chaque fiche décrit le périmètre métier proposé, l'état réel et les chemi
 Les fonctions spécifiques aux plateformes ne sont pas encore implémentées. L'API expose le registre canonique
 via `/api/v1/platforms` et `/api/v1/platforms/{code}`, et les capacités prévues (sans exécution) via
 `/api/v1/platforms/{code}/tools`.
+Les profils d'agents IA par plateforme sont listés via `/api/v1/platforms/{code}/agents`.
 Les [références publiques](PLATFORM-REFERENCE-RESEARCH.md) aident à cadrer les domaines encore imprécis ; elles ne sont pas des décisions produit.
 
 ## Découverte des outils
@@ -14,6 +15,11 @@ canonique de la plateforme et les outils connus pour son périmètre. Chaque out
 `planned`, `implemented: false` et `execution_enabled: false` ; cette route ne déclenche aucune action.
 Les opérations financières, médicales et autres fonctions métier doivent être conçues, validées et testées
 avant de recevoir une implémentation ou d'être activées.
+
+`GET /api/v1/platforms/{code}/agents` exige `agent:read` et génère 300 profils déterministes pour le code
+de plateforme : 210 rôles de construction, 45 de coordination, 30 d'ingénierie plateforme/SRE et 15 spécialistes.
+Ils ont `status: planned`, `execution_enabled: false` et aucun outil accordé. Ce sont des profils, pas des
+processus Gemini lancés ni une capacité à modifier le dépôt.
 
 | Code | Plateforme | État réel | Fiche |
 |---|---|---|---|

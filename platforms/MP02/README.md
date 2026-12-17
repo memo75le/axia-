@@ -38,6 +38,6 @@ Ces composants sont mutualisés : leur présence ne signifie pas que les fonctio
 
 Voir les [références d'étude sectorielles](../../docs/PLATFORM-REFERENCE-RESEARCH.md). Elles ne sont ni des exigences validées ni des intégrations effectuées.
 
-## Organisation cible
+## Agents IA prévus
 
-**Hypothèse de planification : 300 personnes par plateforme**, pas 300 agents logiciels. Voir le [modèle d'organisation et sa répartition exacte](../../docs/OPERATING-MODEL-300-PER-PLATFORM.md). Cela ne décrit pas des effectifs actuellement recrutés.
+**Cible : 300 profils d'agents IA par plateforme**, pas 300 personnes. Voir le [modèle de rôles et les règles d'activation](../../docs/AI-AGENT-MODEL-300-PER-PLATFORM.md). Les profils ne sont pas des processus actifs.

@@ -13,6 +13,11 @@ from .core.authentication import Principal, get_current_principal, require
 from .core.authorization import Permission
 from .core.gemini import GeminiNotConfigured, GeminiProviderError, generate_text
 from .core.kernel import KimiaKernel
+from .core.platform_agent_catalog import (
+    PLATFORM_DOMAINS,
+    list_platform_agent_references,
+    list_platform_agents,
+)
 from .core.platform_tools import PLATFORM_REFERENCES, PLATFORM_TOOLS, list_platform_tools
 
 kernel = KimiaKernel.build()
@@ -114,6 +119,30 @@ def platform_tools(
         "platform": platform,
         "tools": list_platform_tools(normalized),
         "references": PLATFORM_REFERENCES[normalized],
+        "execution_enabled": False,
+    }
+
+
+@app.get(settings.api_prefix + "/platforms/{code}/agents", tags=["platforms", "agents"])
+def platform_agents(
+    code: str,
+    _: Principal = Depends(require(Permission.AGENT_READ)),
+):
+    normalized = code.upper()
+    if normalized not in PLATFORM_DOMAINS:
+        raise HTTPException(status_code=404, detail="platform not found")
+    try:
+        platform = db.get_platform(normalized)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="platform registry unavailable") from exc
+    if platform is None:
+        raise HTTPException(status_code=404, detail="platform not found")
+    items = list_platform_agents(normalized)
+    return {
+        "platform": platform,
+        "items": items,
+        "count": len(items),
+        "references": list_platform_agent_references(normalized),
         "execution_enabled": False,
     }
 
