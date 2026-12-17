@@ -1,6 +1,6 @@
 """AXIA Core HTTP entrypoint."""
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from .config import settings
 from .core.kernel import KimiaKernel
 from .core.authentication import Principal, get_current_principal, require
@@ -32,7 +32,7 @@ def readiness():
     return {"status": "ready", "database": "connected", "kernel": "started" if kernel.started else "stopped"}
 
 @app.get(settings.api_prefix + "/system", tags=["system"])
-def system_status(_: Principal = __import__("fastapi").Depends(require(Permission.SYSTEM_OPERATE))):
+def system_status(_: Principal = Depends(require(Permission.SYSTEM_OPERATE))):
     assessment = kernel.sandra.assess(kernel.agents)
     return {"kernel": "started" if kernel.started else "stopped", "supervisor": assessment.__dict__, "agents": [agent.__dict__ for agent in kernel.agents.list()], "memory": "volatile-process-local"}
 
