@@ -17,6 +17,8 @@ class Permission(StrEnum):
     MEMBER_MANAGE = "member:manage"
     AUDIT_READ = "audit:read"
     SYSTEM_OPERATE = "system:operate"
+    COMPONENT_READ = "component:read"
+    COMPONENT_MANAGE = "component:manage"
 
 
 ROLE_PERMISSIONS: dict[str, frozenset[Permission]] = {
@@ -29,12 +31,15 @@ ROLE_PERMISSIONS: dict[str, frozenset[Permission]] = {
         Permission.MEMBER_READ,
         Permission.MEMBER_MANAGE,
         Permission.AUDIT_READ,
+        Permission.COMPONENT_READ,
+        Permission.COMPONENT_MANAGE,
     }),
     "operator": frozenset({
         Permission.PLATFORM_READ,
         Permission.ORGANIZATION_READ,
         Permission.MEMBER_READ,
         Permission.AUDIT_READ,
+        Permission.COMPONENT_READ,
     }),
     "viewer": frozenset({
         Permission.PLATFORM_READ,
