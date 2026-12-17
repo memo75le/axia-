@@ -1,16 +1,12 @@
-# AXIA Média (MP15)
+# MP15 — AXIA Média
 
-**Type :** plateforme canonique AXIA · **État :** planifiée — non opérationnelle.
+Espace racine du module AXIA Média. L'identifiant MP15 est canonique et doit rester stable.
 
-## Mission
-À définir à partir du dossier fonctionnel validé de AXIA Média.
+## Responsabilités
+- Décrire les cas d'usage validés et les limites du domaine.
+- Conserver les contrats propres à la plateforme sous ce dossier.
+- Réutiliser l'identité visuelle dédiée via packages/design-tokens.
+- Ne pas exposer une fonction comme opérationnelle avant implémentation et tests.
 
-## À construire
-- Parcours utilisateurs et rôles.
-- Modules métier et règles de gestion.
-- Contrats API et événements.
-- Modèle de données du domaine.
-- Interfaces web/mobile.
-- Sécurité, tests, observabilité et documentation.
-
-Aucun statut beta ou opérationnel avant tests, revue de sécurité, intégration réelle et validation explicite.
+## État
+**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
