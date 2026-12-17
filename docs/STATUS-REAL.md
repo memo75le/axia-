@@ -17,6 +17,7 @@ Date : 17 décembre 2026 · Branche : `foundation/axia-core-v1`
 - [x] Inventaire d'implémentation MP01–MP20 avec composants typés, opérations sandbox et frontière explicite désactivant les opérations réelles.
 - [x] Shell global catalogue avec sidebar, menus plateforme, fil d'Ariane, palette Ctrl+K, raccourcis et navigation mobile.
 - [x] Paramètres plateforme accessibles par RBAC et cinq niveaux affichés ; seuls les paramètres de module sont modifiables, en mémoire uniquement.
+- [x] Inventaire d'architecture `/api/v1/architecture` couvrant style, edge, frontend, mobile, backend, données, identité, infrastructure, observabilité, sécurité, résilience, qualité, IDP et FinOps ; aucun déploiement cloud n'est déclaré actif.
 - [x] Arborescence de référence et fiches MP01–MP20.
 - [x] Registre canonique des 20 plateformes et migration PostgreSQL initiale.
 - [x] Migration runtime : composants et journal d'événements.

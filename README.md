@@ -16,6 +16,7 @@ Ce dépôt héberge le socle commun : registre des plateformes, base PostgreSQL,
 - [`docs/ENGINEERING-STANDARDS.md`](docs/ENGINEERING-STANDARDS.md) : pratiques communes aux 20 plateformes.
 - [`docs/POLYGLOT-LANGUAGES.md`](docs/POLYGLOT-LANGUAGES.md) : matrice des langages, usages et statuts.
 - [`docs/NAVIGATION-SETTINGS.md`](docs/NAVIGATION-SETTINGS.md) : navigation, menus, raccourcis et niveaux de paramètres.
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) : architecture technique cible et état réel vérifiable.
 - `backend/` : socle serveur.
 - `database/` : migrations, données de référence et procédures.
 - `scripts/` : sauvegarde et restauration.

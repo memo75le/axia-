@@ -21,6 +21,7 @@ from .core.platform_tools import PLATFORM_REFERENCES, PLATFORM_TOOLS, list_platf
 from .core.platform_engineering import build_platform_engineering_profile
 from .core.polyglot_catalog import list_polyglot_languages
 from .core.navigation import navigation_for_role
+from .core.architecture import architecture_summary
 from .platforms.domain_registry import DOMAIN_MODELS, preview_domain_payload
 from .platforms.sandbox_registry import (
     PlatformSandboxRegistry,
@@ -387,6 +388,13 @@ def global_navigation(
         "max_depth": 3,
         "max_items_per_level": 7,
     }
+
+
+@app.get(settings.api_prefix + "/architecture", tags=["architecture"])
+def architecture(
+    _: Principal = Depends(require(Permission.PLATFORM_READ)),
+):
+    return architecture_summary()
 
 
 @app.get(
