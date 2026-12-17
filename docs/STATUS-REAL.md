@@ -23,13 +23,19 @@ Date : 17 décembre 2026 · Branche : `foundation/axia-core-v1`
 - [x] Endpoint `/api/v1/audit` protégé par `audit:read`, avec requête SQL limitée à l'organisation du principal et plafond de 200 événements.
 - [x] Tests API ajoutés pour le cloisonnement organisationnel, le refus viewer et la validation de la limite.
 - [x] Endpoint de détail plateforme protégé, normalisation MPxx, réponse 404 pour code invalide/inconnu et tests API associés.
+- [x] Première brique backend d'AXIA Lab : registre PostgreSQL persistant des composants (noyau, agents, services, plateformes), lecture protégée par `component:read` et création/mise à jour par `component:manage`.
+- [x] API AXIA Lab : `GET /api/v1/lab/components` et `PUT /api/v1/lab/components/{component_key}`, avec validation des types, états, métadonnées et correspondance de clé.
+- [x] Tests API ajoutés pour la lecture opérateur, le refus d'écriture opérateur et l'enregistrement administrateur.
 
 ## Vérifications observées
 - [x] GitHub Actions « AXIA structure check » : succès sur le commit `bdfd969`.
 - [x] GitHub Actions « AXIA backend tests » : succès sur le commit `eea0f7e`, avec PostgreSQL 16, migrations, seed MP01–MP20 et tests unitaires/API/intégration.
 - [x] GitHub Actions « AXIA backend tests » : succès sur le commit `bdfd969`, incluant les tests RBAC.
 - [x] GitHub Actions « AXIA backend tests » : succès sur le commit `81dd924`, incluant les tests d'authentification et d'autorisation.
-- [ ] Les commits récents ajoutant l'audit et le détail plateforme n'ont pas encore de résultat CI observé dans la vérification effectuée.
+- [ ] Les commits ajoutant l'audit, le détail plateforme et AXIA Lab n'ont pas encore de résultat CI observé ; aucun run push ni statut de contrôle n'a été retourné pour le commit `77be3b5` lors de la vérification.
+
+## AXIA Lab — périmètre actuel
+La première brique livrée est un registre technique backend, pas encore l'application complète. Restent à construire : interface de laboratoire, environnements isolés, exécution sandboxée, gestion des projets et expériences, artefacts, pipelines de tests/build, secrets de développement, quotas, journaux d'exécution et raccordement contrôlé aux agents KIMIA/SANDRA. Aucun code utilisateur ni agent n'est exécuté par ce registre.
 
 ## Non réalisé / non vérifié
 - [ ] Raccordement à un fournisseur OIDC réel, configuration de ses clés publiques/issuer/audience, rotation des clés et cycle de vie des sessions.
@@ -37,6 +43,7 @@ Date : 17 décembre 2026 · Branche : `foundation/axia-core-v1`
 - [ ] Bus distribué et mémoire persistante/vectorielle.
 - [ ] Connexion d'un modèle IA à SANDRA et politiques d'outils/sandbox.
 - [ ] Services ERP, gestion commerciale et intégrations de paiement.
+- [ ] Interface web AXIA Lab intégrée à AXIA Console-Dev et connectée au registre backend.
 - [ ] Interfaces web/mobile connectées au backend.
 - [ ] Revue de sécurité complète, observabilité complète et déploiement public.
 
