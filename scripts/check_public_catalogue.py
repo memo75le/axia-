@@ -62,7 +62,7 @@ def main() -> None:
         "La vitrine statique ne doit pas exposer un endpoint backend inexistant."
     )
     assert './platform.html?code=${encodeURIComponent(platform.code)}' in catalogue_js, "Les fiches doivent utiliser une navigation relative."
-    assert 'fetch("./platforms.json"' in catalogue_js and 'fetch("./platforms.json"' in platform_js, (
+    assert 'fetch("./platforms.json"' in catalogue_js and 'readJson("./platforms.json")' in platform_js, (
         "Le registre statique doit rester disponible sans API."
     )
     print("Navigation statique validée : accueil, fiches et repli sans API.")
