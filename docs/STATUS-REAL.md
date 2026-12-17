@@ -12,6 +12,7 @@ Date : 17 décembre 2026 · Branche : `foundation/axia-core-v1`
 - [x] Catalogue API des outils/capacités prévus MP01–MP20 ; endpoint de découverte authentifié, exécution de ces outils explicitement désactivée.
 - [x] Contrat Pydantic dédié pour MP01–MP20 et endpoint authentifié de prévisualisation/validation sans persistance ; ce n'est pas une implémentation des workflows métier.
 - [x] Profil d'ingénierie partagé pour MP01–MP20, avec DDD/API-first, tests, DevSecOps, observabilité, feature flags et exigences de revue ; ce profil ne rend aucune plateforme opérationnelle.
+- [x] Matrice polyglotte AXIA versionnée pour les familles backend/API, web, mobile, data/IA, DevOps, tests, sécurité, blockchain, IoT, legacy et DSL/configuration ; des smoke tests exécutables existent pour les outils disponibles, sans intégrer d'action réelle.
 - [x] Arborescence de référence et fiches MP01–MP20.
 - [x] Registre canonique des 20 plateformes et migration PostgreSQL initiale.
 - [x] Migration runtime : composants et journal d'événements.

@@ -1,6 +1,7 @@
 """Shared engineering baseline for every canonical AXIA platform."""
 
 from dataclasses import asdict, dataclass
+from .polyglot_catalog import list_polyglot_languages
 
 
 @dataclass(frozen=True)
@@ -13,6 +14,7 @@ class PlatformEngineeringProfile:
     quality_gates: tuple[str, ...]
     operational_controls: tuple[str, ...]
     implementation_status: str
+    polyglot_languages: tuple[dict[str, str], ...]
 
 
 COMMON_ARCHITECTURE = (
@@ -84,5 +86,6 @@ def build_platform_engineering_profile(code: str) -> dict[str, object]:
         quality_gates=COMMON_QUALITY,
         operational_controls=COMMON_OPERATIONAL,
         implementation_status="engineering-baseline",
+        polyglot_languages=tuple(list_polyglot_languages()),
     )
     return asdict(profile)

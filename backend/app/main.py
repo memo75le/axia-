@@ -19,6 +19,7 @@ from .core.gemini import GeminiNotConfigured, GeminiProviderError, generate_text
 from .core.kernel import KimiaKernel
 from .core.platform_tools import PLATFORM_REFERENCES, PLATFORM_TOOLS, list_platform_tools
 from .core.platform_engineering import build_platform_engineering_profile
+from .core.polyglot_catalog import list_polyglot_languages
 from .platforms.domain_registry import DOMAIN_MODELS, preview_domain_payload
 from .platforms.mp01.wallet import (
     DuplicateWallet,
@@ -297,6 +298,19 @@ def platform_engineering(
     except KeyError as exc:
         raise HTTPException(status_code=404, detail="platform not found") from exc
     return profile
+
+
+@app.get(
+    settings.api_prefix + "/engineering/languages",
+    tags=["platform engineering"],
+)
+def engineering_languages(
+    _: Principal = Depends(require(Permission.PLATFORM_READ)),
+):
+    return {
+        "items": list_polyglot_languages(),
+        "count": len(list_polyglot_languages()),
+    }
 
 
 @app.post(

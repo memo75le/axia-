@@ -4,6 +4,7 @@ from app.core.authentication import Principal, get_current_principal
 from app.core.platform_engineering import (
     build_platform_engineering_profile,
 )
+from app.core.polyglot_catalog import list_polyglot_languages
 from app.main import app
 
 
@@ -63,3 +64,46 @@ def test_engineering_endpoint_requires_authentication():
     with TestClient(app) as client:
         response = client.get("/api/v1/platforms/MP01/engineering")
     assert response.status_code == 401
+
+
+def test_polyglot_catalog_covers_language_domains():
+    items = list_polyglot_languages()
+    domains = {item["domain"] for item in items}
+    assert {
+        "Backend / API",
+        "Frontend web",
+        "Mobile",
+        "Data / IA",
+        "Infra / DevOps",
+        "Tests",
+        "Sécurité",
+        "Blockchain",
+        "IoT / embarqué",
+        "Legacy / migration",
+        "Sécurité",
+        "DSL / config",
+    }.issubset(domains)
+
+
+def test_polyglot_catalog_endpoint():
+    app.dependency_overrides[get_current_principal] = _viewer
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/engineering/languages")
+        assert response.status_code == 200
+        body = response.json()
+        assert body["count"] == len(body["items"])
+        assert {item["language"] for item in body["items"]} >= {
+            "Python",
+            "Go",
+            "Java",
+            "Rust",
+            "JavaScript",
+            "SQL",
+            "Bash",
+            "HCL",
+            "Solidity",
+            "COBOL",
+        }
+    finally:
+        app.dependency_overrides.clear()

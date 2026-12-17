@@ -81,6 +81,7 @@ IMPLEMENTATION_PATHS = [
     ("Contrats validables sans persistance", "backend/app/platforms/domain_registry.py"),
     ("Profil d'ingénierie partagé", "backend/app/core/platform_engineering.py"),
     ("Standards d'ingénierie", "docs/ENGINEERING-STANDARDS.md"),
+    ("Matrice polyglotte", "docs/POLYGLOT-LANGUAGES.md"),
     ("Accès au registre PostgreSQL", "backend/app/db.py"),
     ("Tests d'intégration du registre", "backend/tests/test_db_integration.py"),
     ("État réel du dépôt", "docs/STATUS-REAL.md"),
