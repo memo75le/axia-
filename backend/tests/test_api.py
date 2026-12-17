@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from app.main import app, db
 from app.core.authentication import Principal, get_current_principal
 
@@ -73,3 +74,43 @@ def test_me_endpoint_requires_authentication():
     with TestClient(app) as client:
         response = client.get("/api/v1/me")
     assert response.status_code == 401
+
+
+def test_audit_endpoint_scopes_query_to_current_organization(monkeypatch):
+    calls = []
+    expected = [{"event_type": "member.created", "resource_type": "member"}]
+
+    def fake_list_audit_events(organization_id, limit):
+        calls.append((organization_id, limit))
+        return expected
+
+    monkeypatch.setattr(db, "list_audit_events", fake_list_audit_events)
+    app.dependency_overrides[get_current_principal] = lambda: _principal("owner")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/audit?limit=25")
+        assert response.status_code == 200
+        assert response.json()["items"] == expected
+        assert calls == [("00000000-0000-0000-0000-000000000002", 25)]
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_audit_endpoint_denies_viewer():
+    app.dependency_overrides[get_current_principal] = lambda: _principal("viewer")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/audit")
+        assert response.status_code == 403
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_audit_endpoint_rejects_oversized_limit():
+    app.dependency_overrides[get_current_principal] = lambda: _principal("owner")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/audit?limit=5000")
+        assert response.status_code == 422
+    finally:
+        app.dependency_overrides.clear()
