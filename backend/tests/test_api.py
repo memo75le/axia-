@@ -60,6 +60,43 @@ def test_platform_endpoint_requires_authentication():
     assert response.status_code == 401
 
 
+def test_public_catalogue_endpoint_returns_only_platform_display_fields(monkeypatch):
+    platforms = [
+        {
+            "code": "MP01",
+            "name": "AXIA Finance",
+            "description": "Wallet and financial services",
+            "status": "planned",
+            "internal_id": "not-public",
+        }
+    ]
+    monkeypatch.setattr(db, "list_platforms", lambda: platforms)
+
+    with TestClient(app) as client:
+        response = client.get("/api/v1/catalogue/platforms")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "items": [
+            {
+                "code": "MP01",
+                "name": "AXIA Finance",
+                "description": "Wallet and financial services",
+                "status": "planned",
+            }
+        ]
+    }
+
+
+def test_public_catalogue_page_serves_html():
+    with TestClient(app) as client:
+        response = client.get("/catalogue/")
+
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert "AXIA Catalogue" in response.text
+
+
 def test_system_endpoint_denies_viewer():
     app.dependency_overrides[get_current_principal] = lambda: _principal("viewer")
     try:

@@ -20,7 +20,9 @@ services:
       timeout: 5s
       retries: 5
   api:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     container_name: axia-core-api-dev
     restart: unless-stopped
     environment:

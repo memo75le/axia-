@@ -6,6 +6,7 @@ Date : 17 décembre 2026 · Branche : `foundation/axia-core-v1`
 - [x] Arborescence versionnée des systèmes canoniques 00–55 sous [`architecture/`](../architecture/README.md), avec statut et chemins vers les composants présents.
 - [x] Fiches métier MP01–MP20 renseignées avec statut honnête et liens vers le registre/API génériques ; aucune fonction métier n'est déclarée implémentée par erreur.
 - [x] MP01 : prototype wallet en mémoire exposé par une API sandbox désactivée par défaut en dehors du développement ; contrôles d'idempotence et de solde, sans persistance ni intégration financière.
+- [x] AXIA Catalogue : page HTML/CSS/JavaScript servie par le backend et reliée au registre public ; client Go du même endpoint.
 - [x] Catalogue API des outils/capacités prévus MP01–MP20 ; endpoint de découverte authentifié, exécution de ces outils explicitement désactivée.
 - [x] Arborescence de référence et fiches MP01–MP20.
 - [x] Registre canonique des 20 plateformes et migration PostgreSQL initiale.

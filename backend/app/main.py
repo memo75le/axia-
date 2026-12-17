@@ -2,10 +2,12 @@
 from contextlib import asynccontextmanager
 from dataclasses import asdict
 import os
+from pathlib import Path
 
 from typing import Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from . import db
@@ -38,6 +40,19 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
+catalogue_dir = Path(
+    os.getenv(
+        "AXIA_CATALOGUE_DIR",
+        str(Path(__file__).resolve().parents[2] / "apps" / "axia-catalogue"),
+    )
+)
+if not (catalogue_dir / "index.html").is_file():
+    raise RuntimeError(f"AXIA Catalogue assets not found: {catalogue_dir}")
+app.mount(
+    "/catalogue",
+    StaticFiles(directory=str(catalogue_dir), html=True),
+    name="axia-catalogue",
+)
 
 
 class LabComponentInput(BaseModel):
@@ -111,6 +126,25 @@ def platforms(_: Principal = Depends(require(Permission.PLATFORM_READ))):
         return {"items": db.list_platforms()}
     except Exception as exc:
         raise HTTPException(status_code=503, detail="platform registry unavailable") from exc
+
+
+@app.get(settings.api_prefix + "/catalogue/platforms", tags=["public catalogue"])
+def public_catalogue_platforms():
+    try:
+        items = db.list_platforms()
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="platform catalogue unavailable") from exc
+    return {
+        "items": [
+            {
+                "code": item["code"],
+                "name": item["name"],
+                "description": item["description"],
+                "status": item["status"],
+            }
+            for item in items
+        ]
+    }
 
 
 @app.get(settings.api_prefix + "/platforms/{code}", tags=["platforms"])
