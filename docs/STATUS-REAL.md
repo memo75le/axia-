@@ -6,7 +6,7 @@ Date : 17 décembre 2026 · Branche : `foundation/axia-core-v1`
 - [x] Arborescence de référence et fiches MP01–MP20.
 - [x] Registre canonique des 20 plateformes et migration PostgreSQL initiale.
 - [x] Migration runtime : composants et journal d'événements.
-- [x] API FastAPI : `/health/live`, `/health/ready`, `/api/v1/system`, `/api/v1/platforms`, `/api/v1/me`.
+- [x] API FastAPI : `/health/live`, `/health/ready`, `/api/v1/system`, `/api/v1/platforms`, `/api/v1/platforms/{code}`, `/api/v1/audit`, `/api/v1/me`.
 - [x] Noyau KIMIA : cycle de vie déterministe et registre d'agents explicite.
 - [x] Bus d'événements et mémoire de travail volatils (instance unique).
 - [x] Coquille de supervision SANDRA, sans modèle IA connecté.
@@ -22,13 +22,14 @@ Date : 17 décembre 2026 · Branche : `foundation/axia-core-v1`
 - [x] Nettoyage de l'injection des dépendances FastAPI et correction de la documentation de la frontière RBAC.
 - [x] Endpoint `/api/v1/audit` protégé par `audit:read`, avec requête SQL limitée à l'organisation du principal et plafond de 200 événements.
 - [x] Tests API ajoutés pour le cloisonnement organisationnel, le refus viewer et la validation de la limite.
+- [x] Endpoint de détail plateforme protégé, normalisation MPxx, réponse 404 pour code invalide/inconnu et tests API associés.
 
 ## Vérifications observées
 - [x] GitHub Actions « AXIA structure check » : succès sur le commit `bdfd969`.
 - [x] GitHub Actions « AXIA backend tests » : succès sur le commit `eea0f7e`, avec PostgreSQL 16, migrations, seed MP01–MP20 et tests unitaires/API/intégration.
 - [x] GitHub Actions « AXIA backend tests » : succès sur le commit `bdfd969`, incluant les tests RBAC.
 - [x] GitHub Actions « AXIA backend tests » : succès sur le commit `81dd924`, incluant les tests d'authentification et d'autorisation.
-- [ ] Les commits d'audit et de nettoyage récents n'ont pas encore de résultat CI observé dans la vérification effectuée.
+- [ ] Les commits récents ajoutant l'audit et le détail plateforme n'ont pas encore de résultat CI observé dans la vérification effectuée.
 
 ## Non réalisé / non vérifié
 - [ ] Raccordement à un fournisseur OIDC réel, configuration de ses clés publiques/issuer/audience, rotation des clés et cycle de vie des sessions.
