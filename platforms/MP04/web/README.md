@@ -9,3 +9,7 @@ Interface web et parcours utilisateurs de AXIA Science.
 
 ## État
 **Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+
+## Fiche plateforme
+
+Fiche plateforme : [MP04 — AXIA Science](../README.md).

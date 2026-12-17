@@ -37,5 +37,10 @@ Ce dépôt héberge le socle commun : registre des plateformes, base PostgreSQL,
 python3 scripts/build_architecture.py
 ```
 
+## Régénérer les fiches plateformes
+```bash
+python3 scripts/build_platform_docs.py
+```
+
 ## Sécurité
 GitHub versionne le code et les migrations, pas les données vivantes. Les sauvegardes chiffrées doivent être stockées hors du dépôt. Ne jamais committer de secrets, dumps ou données personnelles. Authentification, autorisations, RLS, supervision et conformité restent à implémenter et auditer avant production. Aucun paiement ou transfert réel n'est activé.

@@ -9,3 +9,7 @@ Interface web et parcours utilisateurs de AXIA Énergie.
 
 ## État
 **Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+
+## Fiche plateforme
+
+Fiche plateforme : [MP11 — AXIA Énergie](../README.md).

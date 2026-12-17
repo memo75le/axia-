@@ -9,3 +9,7 @@ Modèle métier et règles du domaine AXIA Média.
 
 ## État
 **Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+
+## Fiche plateforme
+
+Fiche plateforme : [MP15 — AXIA Média](../README.md).

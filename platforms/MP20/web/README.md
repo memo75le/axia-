@@ -9,3 +9,7 @@ Interface web et parcours utilisateurs de AXIA Exploration.
 
 ## État
 **Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+
+## Fiche plateforme
+
+Fiche plateforme : [MP20 — AXIA Exploration](../README.md).

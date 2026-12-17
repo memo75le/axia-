@@ -1,12 +1,35 @@
 # MP15 — AXIA Média
 
-Espace racine du module AXIA Média. L'identifiant MP15 est canonique et doit rester stable.
+Identifiant canonique du registre AXIA ; il reste stable.
 
-## Responsabilités
-- Décrire les cas d'usage validés et les limites du domaine.
-- Conserver les contrats propres à la plateforme sous ce dossier.
-- Réutiliser l'identité visuelle dédiée via packages/design-tokens.
-- Ne pas exposer une fonction comme opérationnelle avant implémentation et tests.
+## Périmètre métier documenté
 
-## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+Périmètre métier à définir ; aucun détail spécifique n'est fourni dans les documents de référence.
+
+**Origine et fiabilité :** périmètre repris des documents AXIA fournis. Il s'agit d'une proposition de cadrage, pas d'une spécification métier validée.
+
+## Structure du module
+
+- [api/](api/README.md)
+- [web/](web/README.md)
+- [domain/](domain/README.md)
+- [tests/](tests/README.md)
+
+## État réel
+
+**Structure + README — fonctions métier non implémentées dans ce dossier.** L'API existante expose uniquement le registre générique des plateformes ; elle ne réalise pas les opérations métier décrites ci-dessus.
+
+Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
+
+## Chemins existants dans le dépôt
+
+- [Source détaillée des périmètres proposés](../../docs/AXIA-PLATEFORMES-MP01-MP20.md)
+- [Registre des 20 plateformes](../../database/seeds/0001_platforms.sql)
+- [Schéma canonique](../../database/migrations/0001_core.sql)
+- [Routes génériques de liste et détail](../../backend/app/main.py)
+- [Accès au registre PostgreSQL](../../backend/app/db.py)
+- [Tests d'intégration du registre](../../backend/tests/test_db_integration.py)
+- [État réel du dépôt](../../docs/STATUS-REAL.md)
+- [Registre documentaire](../../docs/PLATFORM-REGISTRY.md)
+
+Ces composants sont mutualisés : leur présence ne signifie pas que les fonctions propres à cette plateforme sont disponibles.

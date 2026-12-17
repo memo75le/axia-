@@ -9,3 +9,7 @@ Tests unitaires, intégration et contrats pour AXIA Connect.
 
 ## État
 **Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+
+## Fiche plateforme
+
+Fiche plateforme : [MP09 — AXIA Connect](../README.md).

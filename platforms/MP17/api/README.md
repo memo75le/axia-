@@ -9,3 +9,7 @@ Contrats et adaptateurs API propres à AXIA État.
 
 ## État
 **Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+
+## Fiche plateforme
+
+Fiche plateforme : [MP17 — AXIA État](../README.md).

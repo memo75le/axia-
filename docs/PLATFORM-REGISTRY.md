@@ -1,28 +1,31 @@
 # Registre canonique des plateformes AXIA
 
 Les 20 plateformes retenues. Ces identifiants sont des repères de cadrage, pas une preuve de réalisation.
+Chaque fiche décrit le périmètre métier proposé, l'état réel et les chemins mutualisés déjà présents.
+Les fonctions spécifiques aux plateformes ne sont pas encore implémentées. L'API existante lit uniquement
+le registre canonique via `/api/v1/platforms` et `/api/v1/platforms/{code}`.
 
-| Code | Plateforme | État initial |
-|---|---|---|
-| MP01 | AXIA Finance | À planifier |
-| MP02 | AXIA Assurance | À planifier |
-| MP03 | AXIA Santé | À planifier |
-| MP04 | AXIA Science | À planifier |
-| MP05 | AXIA Éducation | À planifier |
-| MP06 | AXIA Territoire | À planifier |
-| MP07 | AXIA Tech | À planifier |
-| MP08 | AXIA Intelligence | À planifier |
-| MP09 | AXIA Connect | À planifier |
-| MP10 | AXIA Industrie | À planifier |
-| MP11 | AXIA Énergie | À planifier |
-| MP12 | AXIA Défense | À planifier |
-| MP13 | AXIA Planète | À planifier |
-| MP14 | AXIA Mobilité | À planifier |
-| MP15 | AXIA Média | À planifier |
-| MP16 | AXIA Commerce | À planifier |
-| MP17 | AXIA État | À planifier |
-| MP18 | AXIA Social | À planifier |
-| MP19 | AXIA Loisirs | À planifier |
-| MP20 | AXIA Exploration | À planifier |
+| Code | Plateforme | État réel | Fiche |
+|---|---|---|---|
+| MP01 | AXIA Finance | Registre générique seulement | [README](../platforms/MP01/README.md) |
+| MP02 | AXIA Assurance | Registre générique seulement | [README](../platforms/MP02/README.md) |
+| MP03 | AXIA Santé | Registre générique seulement | [README](../platforms/MP03/README.md) |
+| MP04 | AXIA Science | Registre générique seulement | [README](../platforms/MP04/README.md) |
+| MP05 | AXIA Éducation | Registre générique seulement | [README](../platforms/MP05/README.md) |
+| MP06 | AXIA Territoire | Registre générique seulement | [README](../platforms/MP06/README.md) |
+| MP07 | AXIA Tech | Registre générique seulement | [README](../platforms/MP07/README.md) |
+| MP08 | AXIA Intelligence | Registre générique seulement | [README](../platforms/MP08/README.md) |
+| MP09 | AXIA Connect | Registre générique seulement | [README](../platforms/MP09/README.md) |
+| MP10 | AXIA Industrie | Registre générique seulement | [README](../platforms/MP10/README.md) |
+| MP11 | AXIA Énergie | Registre générique seulement | [README](../platforms/MP11/README.md) |
+| MP12 | AXIA Défense | Registre générique seulement | [README](../platforms/MP12/README.md) |
+| MP13 | AXIA Planète | Registre générique seulement | [README](../platforms/MP13/README.md) |
+| MP14 | AXIA Mobilité | Registre générique seulement | [README](../platforms/MP14/README.md) |
+| MP15 | AXIA Média | Registre générique seulement | [README](../platforms/MP15/README.md) |
+| MP16 | AXIA Commerce | Registre générique seulement | [README](../platforms/MP16/README.md) |
+| MP17 | AXIA État | Registre générique seulement | [README](../platforms/MP17/README.md) |
+| MP18 | AXIA Social | Registre générique seulement | [README](../platforms/MP18/README.md) |
+| MP19 | AXIA Loisirs | Registre générique seulement | [README](../platforms/MP19/README.md) |
+| MP20 | AXIA Exploration | Registre générique seulement | [README](../platforms/MP20/README.md) |
 
 Toute modification de cet inventaire doit être documentée et validée.

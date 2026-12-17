@@ -9,3 +9,7 @@ Tests unitaires, intégration et contrats pour AXIA Santé.
 
 ## État
 **Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+
+## Fiche plateforme
+
+Fiche plateforme : [MP03 — AXIA Santé](../README.md).
