@@ -21,6 +21,11 @@ from .core.platform_tools import PLATFORM_REFERENCES, PLATFORM_TOOLS, list_platf
 from .core.platform_engineering import build_platform_engineering_profile
 from .core.polyglot_catalog import list_polyglot_languages
 from .platforms.domain_registry import DOMAIN_MODELS, preview_domain_payload
+from .platforms.sandbox_registry import (
+    PlatformSandboxRegistry,
+    SandboxItem,
+    UnknownSandboxItem,
+)
 from .platforms.mp01.wallet import (
     DuplicateWallet,
     IdempotencyConflict,
@@ -48,6 +53,7 @@ kernel = KimiaKernel.build()
 mp01_wallet_sandbox = WalletLedger()
 mp16_market_sandbox = Marketplace()
 mp14_delivery_sandbox = DeliveryTracker()
+platform_sandbox = PlatformSandboxRegistry()
 
 
 @asynccontextmanager
@@ -153,6 +159,14 @@ def _require_mp14_mobility_sandbox() -> None:
         raise HTTPException(status_code=404, detail="mobility sandbox is disabled")
 
 
+def _require_platform_sandbox() -> None:
+    if (
+        settings.environment != "development"
+        or os.getenv("AXIA_PLATFORM_SANDBOX", "false").lower() != "true"
+    ):
+        raise HTTPException(status_code=404, detail="platform sandbox is disabled")
+
+
 @app.get("/health/live", tags=["health"])
 def liveness():
     return {"status": "alive", "service": "axia-core"}
@@ -237,6 +251,98 @@ def preview_platform_domain(
         "validated": validated,
         "persisted": False,
     }
+
+
+@app.post(
+    settings.api_prefix + "/platforms/{code}/sandbox/items",
+    tags=["platform sandbox"],
+)
+def create_platform_sandbox_item(
+    code: str,
+    payload: dict,
+    _: Principal = Depends(require(Permission.PLATFORM_MANAGE)),
+):
+    _require_platform_sandbox()
+    normalized = code.upper()
+    if normalized not in DOMAIN_MODELS:
+        raise HTTPException(status_code=404, detail="platform sandbox not found")
+    try:
+        item = platform_sandbox.create(
+            platform_code=normalized,
+            payload=payload,
+        )
+    except ValidationError as exc:
+        errors = [
+            {"loc": error["loc"], "msg": error["msg"], "type": error["type"]}
+            for error in exc.errors()
+        ]
+        raise HTTPException(status_code=422, detail=errors) from exc
+    return asdict(item)
+
+
+@app.get(
+    settings.api_prefix + "/platforms/{code}/sandbox/items",
+    tags=["platform sandbox"],
+)
+def list_platform_sandbox_items(
+    code: str,
+    _: Principal = Depends(require(Permission.PLATFORM_READ)),
+):
+    _require_platform_sandbox()
+    normalized = code.upper()
+    if normalized not in DOMAIN_MODELS:
+        raise HTTPException(status_code=404, detail="platform sandbox not found")
+    return {
+        "items": [asdict(item) for item in platform_sandbox.list(platform_code=normalized)],
+        "persisted": False,
+    }
+
+
+@app.get(
+    settings.api_prefix + "/platforms/{code}/sandbox/items/{item_id}",
+    tags=["platform sandbox"],
+)
+def get_platform_sandbox_item(
+    code: str,
+    item_id: str,
+    _: Principal = Depends(require(Permission.PLATFORM_READ)),
+):
+    _require_platform_sandbox()
+    normalized = code.upper()
+    if normalized not in DOMAIN_MODELS:
+        raise HTTPException(status_code=404, detail="platform sandbox not found")
+    try:
+        return asdict(
+            platform_sandbox.get(
+                platform_code=normalized,
+                item_id=item_id,
+            )
+        )
+    except UnknownSandboxItem as exc:
+        raise HTTPException(status_code=404, detail="sandbox item not found") from exc
+
+
+@app.delete(
+    settings.api_prefix + "/platforms/{code}/sandbox/items/{item_id}",
+    tags=["platform sandbox"],
+)
+def delete_platform_sandbox_item(
+    code: str,
+    item_id: str,
+    _: Principal = Depends(require(Permission.PLATFORM_MANAGE)),
+):
+    _require_platform_sandbox()
+    normalized = code.upper()
+    if normalized not in DOMAIN_MODELS:
+        raise HTTPException(status_code=404, detail="platform sandbox not found")
+    try:
+        platform_sandbox.delete(
+            platform_code=normalized,
+            item_id=item_id,
+        )
+    except UnknownSandboxItem as exc:
+        raise HTTPException(status_code=404, detail="sandbox item not found") from exc
+    return {"deleted": True, "item_id": item_id}
 
 
 @app.get(settings.api_prefix + "/platforms/{code}", tags=["platforms"])

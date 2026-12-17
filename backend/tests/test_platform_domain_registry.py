@@ -1,9 +1,11 @@
 from fastapi.testclient import TestClient
 import pytest
 from pydantic import ValidationError
+import os
 
 from app.core.authentication import Principal, get_current_principal
 from app.main import app
+from app.main import platform_sandbox
 from app.platforms.domain_registry import DOMAIN_MODELS, preview_domain_payload
 
 
@@ -167,6 +169,15 @@ def _viewer():
     )
 
 
+def _owner():
+    return Principal(
+        identity_id="00000000-0000-0000-0000-000000000001",
+        subject="sandbox-owner-test",
+        organization_id="00000000-0000-0000-0000-000000000002",
+        role="owner",
+    )
+
+
 @pytest.mark.parametrize("code", [f"MP{i:02}" for i in range(1, 21)])
 def test_each_platform_has_a_validatable_domain_contract(code):
     assert code in DOMAIN_MODELS
@@ -251,3 +262,58 @@ def test_temporal_domain_constraints_reject_naive_or_reversed_timestamps():
                 "ends_at": "2027-01-01T09:00:00+00:00",
             },
         )
+
+
+def test_platform_sandbox_crud_covers_all_twenty_platforms(monkeypatch):
+    monkeypatch.setenv("AXIA_PLATFORM_SANDBOX", "true")
+    app.dependency_overrides[get_current_principal] = lambda: _owner()
+    try:
+        with TestClient(app) as client:
+            for code, payload in VALID_PAYLOADS.items():
+                created = client.post(
+                    f"/api/v1/platforms/{code}/sandbox/items",
+                    json=payload,
+                )
+                assert created.status_code == 200
+                item = created.json()
+                item_id = item["item_id"]
+                assert item["platform_code"] == code
+                assert item["payload"]
+
+                listed = client.get(
+                    f"/api/v1/platforms/{code}/sandbox/items"
+                )
+                assert listed.status_code == 200
+                assert listed.json()["persisted"] is False
+                assert any(
+                    entry["item_id"] == item_id
+                    for entry in listed.json()["items"]
+                )
+
+                fetched = client.get(
+                    f"/api/v1/platforms/{code}/sandbox/items/{item_id}"
+                )
+                assert fetched.status_code == 200
+                assert fetched.json()["item_id"] == item_id
+
+                deleted = client.delete(
+                    f"/api/v1/platforms/{code}/sandbox/items/{item_id}"
+                )
+                assert deleted.status_code == 200
+                assert deleted.json()["deleted"] is True
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_platform_sandbox_is_disabled_by_default(monkeypatch):
+    monkeypatch.delenv("AXIA_PLATFORM_SANDBOX", raising=False)
+    app.dependency_overrides[get_current_principal] = lambda: _owner()
+    try:
+        with TestClient(app) as client:
+            response = client.post(
+                "/api/v1/platforms/MP01/sandbox/items",
+                json=VALID_PAYLOADS["MP01"],
+            )
+        assert response.status_code == 404
+    finally:
+        app.dependency_overrides.clear()

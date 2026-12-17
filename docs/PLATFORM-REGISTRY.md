@@ -21,6 +21,11 @@ La prévisualisation des contrats exige `platform:read`. Les erreurs de validati
 et types de champs invalides, sans renvoyer les valeurs soumises. Cette route ne crée, ne modifie et ne
 persiste aucune donnée.
 
+Les plateformes MP01–MP20 disposent aussi d'un registre sandbox commun :
+`POST/GET/DELETE /api/v1/platforms/{code}/sandbox/items`. Il valide le payload avec le contrat dédié,
+stocke les données seulement en mémoire dans le processus, exige le rôle admin/owner pour écrire et
+reste désactivé hors de `AXIA_ENV=development` avec `AXIA_PLATFORM_SANDBOX=true`.
+
 Chaque plateforme expose également `GET /api/v1/platforms/{code}/engineering`, protégé par
 `platform:read`. Il décrit un socle commun de langage, architecture, livraison, qualité et exploitation.
 Ce profil est une convention d’ingénierie, pas un niveau opérationnel ni une preuve de déploiement.
