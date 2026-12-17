@@ -61,6 +61,23 @@ def platforms(_: Principal = Depends(require(Permission.PLATFORM_READ))):
         raise HTTPException(status_code=503, detail="platform registry unavailable") from exc
 
 
+@app.get(settings.api_prefix + "/platforms/{code}", tags=["platforms"])
+def platform_detail(
+    code: str,
+    _: Principal = Depends(require(Permission.PLATFORM_READ)),
+):
+    normalized = code.upper()
+    if len(normalized) != 4 or not normalized.startswith("MP") or not normalized[2:].isdigit():
+        raise HTTPException(status_code=404, detail="platform not found")
+    try:
+        item = db.get_platform(normalized)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="platform registry unavailable") from exc
+    if item is None:
+        raise HTTPException(status_code=404, detail="platform not found")
+    return item
+
+
 @app.get(settings.api_prefix + "/audit", tags=["audit"])
 def audit_events(
     limit: int = Query(default=100, ge=1, le=200),
