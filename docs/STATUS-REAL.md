@@ -14,14 +14,21 @@ Date : 17 décembre 2026 · Branche : `foundation/axia-core-v1`
 - [x] Tests unitaires du noyau, du registre, de la mémoire et du bus.
 - [x] Tests d'intégration PostgreSQL : connexion et présence des 20 plateformes canoniques.
 - [x] Politique RBAC explicite à refus par défaut pour owner, admin, operator et viewer, avec tests unitaires dédiés.
+- [x] Vérification des jetons d'accès OIDC/JWT RS256 : signature, expiration, issuer et audience.
+- [x] Résolution du rôle par appartenance active à une organisation en PostgreSQL ; le rôle du jeton n'est pas utilisé comme source d'autorité.
+- [x] Routes `/api/v1/me`, `/api/v1/platforms` et `/api/v1/system` protégées par authentification et permissions.
+- [x] Tests API pour l'absence de jeton et le refus d'un viewer sur la route système.
+- [x] Variables d'environnement documentées dans `.env.example` ; aucune clé privée ni aucun secret réel ajouté au dépôt.
 
 ## Vérifications observées
 - [x] GitHub Actions « AXIA structure check » : succès sur le commit `bdfd969`.
 - [x] GitHub Actions « AXIA backend tests » : succès sur le commit `eea0f7e`, incluant démarrage PostgreSQL 16, application des deux migrations, seed MP01–MP20 et exécution des tests unitaires/API/intégration PostgreSQL.
 - [x] GitHub Actions « AXIA backend tests » : succès sur le commit `bdfd969`, incluant les tests de politique RBAC. PostgreSQL 16, migrations, seed, tests unitaires, API et intégration ont tous terminé avec succès.
+- [ ] Nouvelle exécution incluant JWT et routes protégées : lancée sur le commit `81dd924` ; en cours lors de la mise à jour.
 
 ## Non réalisé / non vérifié
-- [ ] Authentification réelle, middleware de session, branchement RBAC aux routes HTTP et RLS PostgreSQL.
+- [ ] Raccordement à un fournisseur OIDC réel, configuration de ses clés publiques/issuer/audience, cycle de vie des sessions et tests contre un fournisseur réel.
+- [ ] RLS PostgreSQL et tests d'isolation multi-organisation.
 - [ ] Bus distribué et mémoire persistante/vectorielle.
 - [ ] Connexion d'un modèle IA à SANDRA et politiques d'outils/sandbox.
 - [ ] Services ERP, business/revenus, intégrations de paiement.
