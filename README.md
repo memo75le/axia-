@@ -13,6 +13,7 @@ Ce dépôt héberge le socle commun : registre des plateformes, base PostgreSQL,
 ## Structure
 - `platforms/` : fiches des 20 plateformes canoniques.
 - [`architecture/`](architecture/README.md) : systèmes 00 à 55 avec leur statut et les liens vers les composants déjà présents.
+- [`docs/ENGINEERING-STANDARDS.md`](docs/ENGINEERING-STANDARDS.md) : pratiques communes aux 20 plateformes.
 - `backend/` : socle serveur.
 - `database/` : migrations, données de référence et procédures.
 - `scripts/` : sauvegarde et restauration.

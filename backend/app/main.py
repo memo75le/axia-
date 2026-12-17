@@ -18,6 +18,7 @@ from .core.authorization import Permission
 from .core.gemini import GeminiNotConfigured, GeminiProviderError, generate_text
 from .core.kernel import KimiaKernel
 from .core.platform_tools import PLATFORM_REFERENCES, PLATFORM_TOOLS, list_platform_tools
+from .core.platform_engineering import build_platform_engineering_profile
 from .platforms.domain_registry import DOMAIN_MODELS, preview_domain_payload
 from .platforms.mp01.wallet import (
     DuplicateWallet,
@@ -274,6 +275,28 @@ def platform_tools(
         "references": PLATFORM_REFERENCES[normalized],
         "execution_enabled": False,
     }
+
+
+@app.get(
+    settings.api_prefix + "/platforms/{code}/engineering",
+    tags=["platform engineering"],
+)
+def platform_engineering(
+    code: str,
+    _: Principal = Depends(require(Permission.PLATFORM_READ)),
+):
+    normalized = code.upper()
+    try:
+        platform = db.get_platform(normalized)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="platform registry unavailable") from exc
+    if platform is None:
+        raise HTTPException(status_code=404, detail="platform not found")
+    try:
+        profile = build_platform_engineering_profile(normalized)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail="platform not found") from exc
+    return profile
 
 
 @app.post(

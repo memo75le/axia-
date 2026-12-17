@@ -21,6 +21,10 @@ La prévisualisation des contrats exige `platform:read`. Les erreurs de validati
 et types de champs invalides, sans renvoyer les valeurs soumises. Cette route ne crée, ne modifie et ne
 persiste aucune donnée.
 
+Chaque plateforme expose également `GET /api/v1/platforms/{code}/engineering`, protégé par
+`platform:read`. Il décrit un socle commun de langage, architecture, livraison, qualité et exploitation.
+Ce profil est une convention d’ingénierie, pas un niveau opérationnel ni une preuve de déploiement.
+
 MP01 dispose d'un prototype wallet en mémoire exposé par
 `POST /api/v1/platforms/MP01/wallet/sandbox/accounts`,
 `GET /api/v1/platforms/MP01/wallet/sandbox/accounts/{account_id}` et
