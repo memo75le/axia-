@@ -46,7 +46,10 @@ def get_current_principal(
     except (jwt.PyJWTError, KeyError, ValueError, TypeError):
         raise HTTPException(status_code=401, detail="Invalid access token", headers={"WWW-Authenticate": "Bearer"})
 
-    membership = db.find_membership(settings.jwt_issuer, subject, organization_id)
+    try:
+        membership = db.find_membership(settings.jwt_issuer, subject, organization_id)
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Identity membership service unavailable") from exc
     if membership is None:
         raise HTTPException(status_code=403, detail="No active membership for this organization")
     return Principal(
