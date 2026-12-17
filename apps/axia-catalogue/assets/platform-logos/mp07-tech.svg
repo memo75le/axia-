@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">AXIA Tech</title>
+  <desc id="desc">Symbole original de la plateforme AXIA Tech dans l’identité AXIA.</desc>
+  <circle cx="64" cy="64" r="53" fill="#101318" stroke="#D8B65C" stroke-width="2.5"/>
+  <circle cx="64" cy="64" r="45" fill="none" stroke="#D8B65C" stroke-opacity=".22" stroke-width="1"/>
+  <g fill="none" stroke="#6FC4D9" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><rect x="39" y="39" width="50" height="50" rx="8"/><path d="M50 25v14m14-14v14m14-14v14M50 89v14m14-14v14m14-14v14M25 50h14m-14 14h14m-14 14h14M89 50h14M89 64h14M89 78h14"/><path d="m52 64 8 8 17-19"/></g>
+  <path d="M57 9h14" stroke="#D8B65C" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -28,9 +28,18 @@ function platformCard(platform) {
   const headingLink = document.createElement("a");
   headingLink.href = `./platform.html?code=${encodeURIComponent(platform.code)}`;
   headingLink.className = "platform-link";
+  const logo = document.createElement("img");
+  logo.className = "platform-logo";
+  logo.src = platform.logo;
+  logo.alt = `Logo ${platform.name}`;
+  logo.width = 72;
+  logo.height = 72;
+  logo.loading = "lazy";
+  logo.decoding = "async";
+
   const title = document.createElement("h3");
   title.textContent = `${platform.code} — ${platform.name}`;
-  headingLink.append(title);
+  headingLink.append(logo, title);
 
   const description = document.createElement("p");
   description.className = "platform-description";

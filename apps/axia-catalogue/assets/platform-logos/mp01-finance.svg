@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">AXIA Finance</title>
+  <desc id="desc">Symbole original de la plateforme AXIA Finance dans l’identité AXIA.</desc>
+  <circle cx="64" cy="64" r="53" fill="#101318" stroke="#D8B65C" stroke-width="2.5"/>
+  <circle cx="64" cy="64" r="45" fill="none" stroke="#D8B65C" stroke-opacity=".22" stroke-width="1"/>
+  <g fill="none" stroke="#E5B94B" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="64" cy="64" r="25"/><path d="M76 47c-5-7-25-7-25 4 0 14 28 4 28 19 0 12-21 17-32 7M64 34v60"/></g>
+  <path d="M57 9h14" stroke="#D8B65C" stroke-width="3" stroke-linecap="round"/>
+</svg>

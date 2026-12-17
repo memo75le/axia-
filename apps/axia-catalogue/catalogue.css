@@ -473,3 +473,10 @@ kbd {
     text-decoration: none;
   }
 }
+
+
+/* Identité visuelle des 20 plateformes AXIA */
+.platform-link { display: flex; align-items: center; gap: 1rem; }
+.platform-logo { display: block; width: 4.5rem; height: 4.5rem; flex: 0 0 4.5rem; object-fit: contain; }
+.platform-card .platform-link h3 { line-height: 1.3; }
+@media (max-width: 32rem) { .platform-logo { width: 3.75rem; height: 3.75rem; flex-basis: 3.75rem; } }
