@@ -93,3 +93,8 @@ test("revalidates frozen entries before adding them to the journal", () => {
   });
   assert.throws(() => appendLedgerEntry([], forged));
 });
+
+test("rejects malformed existing journal entries", () => {
+  const entry = createLedgerEntry(entryInput);
+  assert.throws(() => appendLedgerEntry([{id: "broken"}], entry));
+});
