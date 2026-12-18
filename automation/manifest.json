@@ -1,0 +1,143 @@
+{
+  "version": "1.0.0",
+  "organization": "AXIA Imperium Kimia Global",
+  "workspaces": [
+    "AXIA Catalogue",
+    "AXIA Console",
+    "AXIA Console-Dev"
+  ],
+  "components": [
+    {
+      "id": "MP01",
+      "name": "AXIA Finance",
+      "path": "platforms/mp01-finance",
+      "status": "development"
+    },
+    {
+      "id": "MP02",
+      "name": "AXIA Assurance",
+      "path": "platforms/mp02-assurance",
+      "status": "planned"
+    },
+    {
+      "id": "MP03",
+      "name": "AXIA Santé",
+      "path": "platforms/mp03-sante",
+      "status": "planned"
+    },
+    {
+      "id": "MP04",
+      "name": "AXIA Science",
+      "path": "platforms/mp04-science",
+      "status": "planned"
+    },
+    {
+      "id": "MP05",
+      "name": "AXIA Éducation",
+      "path": "platforms/mp05-education",
+      "status": "planned"
+    },
+    {
+      "id": "MP06",
+      "name": "AXIA Territoire",
+      "path": "platforms/mp06-territoire",
+      "status": "planned"
+    },
+    {
+      "id": "MP07",
+      "name": "AXIA Tech",
+      "path": "platforms/mp07-tech",
+      "status": "planned"
+    },
+    {
+      "id": "MP08",
+      "name": "AXIA Intelligence",
+      "path": "platforms/mp08-intelligence",
+      "status": "planned"
+    },
+    {
+      "id": "MP09",
+      "name": "AXIA Connect",
+      "path": "platforms/mp09-connect",
+      "status": "planned"
+    },
+    {
+      "id": "MP10",
+      "name": "AXIA Industrie",
+      "path": "platforms/mp10-industrie",
+      "status": "planned"
+    },
+    {
+      "id": "MP11",
+      "name": "AXIA Énergie",
+      "path": "platforms/mp11-energie",
+      "status": "planned"
+    },
+    {
+      "id": "MP12",
+      "name": "AXIA Défense",
+      "path": "platforms/mp12-defense",
+      "status": "planned"
+    },
+    {
+      "id": "MP13",
+      "name": "AXIA Planète",
+      "path": "platforms/mp13-planete",
+      "status": "planned"
+    },
+    {
+      "id": "MP14",
+      "name": "AXIA Mobilité",
+      "path": "platforms/mp14-mobilite",
+      "status": "development"
+    },
+    {
+      "id": "MP15",
+      "name": "AXIA Média",
+      "path": "platforms/mp15-media",
+      "status": "planned"
+    },
+    {
+      "id": "MP16",
+      "name": "AXIA Commerce",
+      "path": "platforms/mp16-commerce",
+      "status": "development"
+    },
+    {
+      "id": "MP17",
+      "name": "AXIA État",
+      "path": "platforms/mp17-etat",
+      "status": "planned"
+    },
+    {
+      "id": "MP18",
+      "name": "AXIA Social",
+      "path": "platforms/mp18-social",
+      "status": "planned"
+    },
+    {
+      "id": "MP19",
+      "name": "AXIA Loisirs",
+      "path": "platforms/mp19-loisirs",
+      "status": "planned"
+    },
+    {
+      "id": "MP20",
+      "name": "AXIA Exploration",
+      "path": "platforms/mp20-exploration",
+      "status": "planned"
+    },
+    {
+      "id": "LAB",
+      "name": "AXIA Lab",
+      "path": "labs/axia-lab",
+      "status": "planned"
+    },
+    {
+      "id": "SOLAR",
+      "name": "A-I Kimia Solar",
+      "path": "ventures/a-i-kimia-solar",
+      "status": "planned"
+    }
+  ]
+}
