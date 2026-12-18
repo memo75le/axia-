@@ -66,3 +66,28 @@ test("does not mutate source accounts or journal", () => {
   buildTrialBalance({accounts, journal});
   assert.deepEqual(journal, before);
 });
+
+test("rejects account aggregation overflow across individually valid entries", () => {
+  const max = Number.MAX_SAFE_INTEGER;
+  const first = createLedgerEntry({
+    id: "entry-overflow-1",
+    idempotencyKey: "request-overflow-1",
+    description: "Large debit one",
+    createdAt: "2026-12-18T10:02:00.000Z",
+    postings: [
+      {accountId: "1000", direction: "debit", amountMinor: max, currency: "XAF"},
+      {accountId: "3000", direction: "credit", amountMinor: max, currency: "XAF"}
+    ]
+  });
+  const second = createLedgerEntry({
+    id: "entry-overflow-2",
+    idempotencyKey: "request-overflow-2",
+    description: "Large debit two",
+    createdAt: "2026-12-18T10:03:00.000Z",
+    postings: [
+      {accountId: "1000", direction: "debit", amountMinor: 1, currency: "XAF"},
+      {accountId: "3000", direction: "credit", amountMinor: 1, currency: "XAF"}
+    ]
+  });
+  assert.throws(() => buildTrialBalance({accounts, journal: [first, second]}), /safe integer range/);
+});
