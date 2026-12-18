@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="AXIA Connect — point d'accès central aux plateformes publiques de l'écosystème AXIA.">
+  <title>AXIA Connect — Accès à l'écosystème</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#directory">Aller au répertoire</a>
+  <header class="topbar">
+    <a class="brand" href="../../index.html" aria-label="AXIA, accueil">
+      <span class="brand-mark">A</span>
+      <span><strong>AXIA</strong><small>IMPERIUM KIMIA GLOBAL</small></span>
+    </a>
+    <nav aria-label="Navigation principale">
+      <a class="active" href="./index.html" aria-current="page">Connect</a>
+      <a href="../../index.html#/ecosystem">Écosystème</a>
+      <a href="../../index.html#/securite">Sécurité</a>
+    </nav>
+    <span class="environment">VERSION PILOTE · PRÉPARATION</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">MP09 · PORTE D’ENTRÉE DE L’ÉCOSYSTÈME</p>
+        <h1>Tout AXIA.<br><span>Un seul point d’accès.</span></h1>
+        <p class="intro">Retrouvez les plateformes publiques du Groupe, explorez leurs domaines et accédez à chaque espace depuis un répertoire commun.</p>
+        <a class="primary-link" href="#directory">Explorer les plateformes <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="orbit" aria-hidden="true">
+        <div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div>
+        <div class="orbit-core"><b>A</b><small>CONNECT</small></div>
+        <span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span><span class="orbit-dot dot-three"></span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Résumé du répertoire">
+      <div><strong id="platform-count">20</strong><span>plateformes publiques</span></div>
+      <div><strong id="pole-count">4</strong><span>pôles internes</span></div>
+      <div><strong>1</strong><span>répertoire commun</span></div>
+    </section>
+
+    <section class="directory-section" id="directory">
+      <div class="section-heading">
+        <div><p class="eyebrow">RÉPERTOIRE AXIA</p><h2>Trouvez votre espace.</h2></div>
+        <p class="result-count" id="result-count" aria-live="polite">20 plateformes</p>
+      </div>
+
+      <div class="filters">
+        <label class="search-field">
+          <span>Rechercher une plateforme</span>
+          <input id="search" type="search" placeholder="Ex. Finance, MP09, Éducation…" autocomplete="off">
+        </label>
+        <label class="pole-field">
+          <span>Filtrer par pôle</span>
+          <select id="pole-filter">
+            <option value="all">Tous les pôles</option>
+            <option value="pole-a">Pôle A</option>
+            <option value="pole-b">Pôle B</option>
+            <option value="pole-c">Pôle C</option>
+            <option value="pole-d">Pôle D</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="platform-grid" id="platform-grid" aria-live="polite"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <strong>Aucun résultat.</strong><p>Modifiez votre recherche ou choisissez un autre pôle.</p>
+        <button id="reset-filters" type="button">Réinitialiser les filtres</button>
+      </div>
+    </section>
+
+    <section class="trust-note">
+      <span class="shield" aria-hidden="true">◇</span>
+      <div><strong>Un accès clair, des responsabilités séparées.</strong>
+        <p>Ce répertoire utilise le registre officiel des 20 plateformes. La connexion SSO, les comptes utilisateurs et les services métier seront activés dans des tranches séparées après leur sécurisation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="footer-brand" href="../../index.html">AXIA IMPERIUM KIMIA GLOBAL</a><span>MP09 · AXIA Connect</span><span>© <span id="year"></span> AXIA</span></footer>
+</body>
+</html>
