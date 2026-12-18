@@ -112,3 +112,8 @@ test("balance calculation rejects corrupted journal postings", () => {
   }];
   assert.throws(() => calculateAccountBalance(corrupted, account, "1000"));
 });
+
+test("balance calculation validates the account definition", () => {
+  const forgedAccount = Object.freeze({id: "invalid id", currency: "xaf", normalSide: "debit"});
+  assert.throws(() => calculateAccountBalance([], forgedAccount, "invalid id"));
+});
