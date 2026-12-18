@@ -17,7 +17,7 @@
 8. Le solde est calculé selon le côté normal explicite du compte.
 
 ## Exécution
-- `npm run check:finance` : suite ciblée du domaine Finance.
+- `npm run check:finance` : suite ciblée du domaine Finance (30 tests dans l'exécution locale isolée du noyau).
 - `npm test` : suite complète du dépôt.
 
 ## Limites — ne pas confondre avec la production
