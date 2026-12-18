@@ -31,3 +31,10 @@
 - [À FOURNIR] Export des contrats API originaux.
 - [À FOURNIR] Politique de devise, précision, arrondi, conversion FX, clôture, corrections et audit.
 - [ALERTE] Avant toute persistance ou opération réelle : revue sécurité, transactions atomiques, contrôles d'accès côté serveur, journal d'audit protégé, sauvegardes/restauration, rapprochement, conformité et tests de bout en bout.
+
+## Référence héritée — KIMIA AXIA API v3
+Le manifeste `src/backend/finance/legacy-route-manifest.js` conserve les 31 couples méthode/chemin déclarés dans le `main.py` FastAPI original référencé dans Notion (page « 1. Backend FastAPI », 18 décembre 2026). Les six noms de prestataires Mobile Money (MTN, Wave, Orange, Moov, Wizall, UBA) sont repris comme références, pas comme intégrations actives.
+
+Les routes historiques couvrent auth, wallet, transferts, Mobile Money, trading, IA, investissements, DeFi, cartes, KYC, IBAN, profil, crédit et santé. Le manifeste les marque toutes `legacy-prototype` et `productionEnabled: false`.
+
+[ALERTE] Le code historique renvoie notamment des soldes, cotations, statuts de transactions, cartes, profils KYC et conseils d'investissement statiques ou de démonstration ; il contient aussi des secrets de repli de test. Il ne doit pas être exposé tel quel. Les routes sont conservées pour traçabilité et migration, pas comme contrat de production approuvé.
