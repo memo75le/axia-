@@ -2,6 +2,11 @@
 # AXIA IMPERIUM KIMIA — Documentation API Complète
 **Author : LESSIKA DELUI-LOGICK | License : Digital Private Property**
 
+> **Prototype hérité non opérationnel.** Les routes `register`, `login` et `refresh`
+> répondent `503` tant que le stockage d’identités, la vérification des mots de passe
+> et la validation des refresh tokens ne sont pas configurés. Ne pas présenter ces
+> routes comme une authentification disponible.
+
 ## Base URL
 - **Dev** : `http://localhost:8080`
 - **Prod** : `https://api.axia-imperium.com/v2`
@@ -15,27 +20,13 @@ Toutes les routes protégées nécessitent : `Authorization: Bearer <token>`
 ## AUTH
 
 ### POST /api/auth/register
-Inscription · Génère AXIA ID (@prenom.axia) · Bonus parrainage 25 000 FCFA
-```json
-{
-  "email": "user@email.com",
-  "phone": "+22507000000",
-  "password": "MotDePasseSecurise",
-  "first_name": "Kouame",
-  "last_name": "Kouassi",
-  "country": "CI",
-  "referral_code": "AXIA-ABC123"
-}
-```
-**Réponse** : `{ token, refresh_token, user: { axia_id, iban, tier } }`
+Désactivée (`503`) jusqu’à la mise en place d’un stockage d’identités persistant.
 
 ### POST /api/auth/login
-```json
-{ "email": "user@email.com", "password": "MotDePasse" }
-```
+Désactivée (`503`) jusqu’à la recherche d’un compte et la vérification de son mot de passe.
 
 ### POST /api/auth/refresh
-Renouvelle le JWT (24h) avec le refresh token (30j)
+Désactivée (`503`) jusqu’à la validation des refresh tokens.
 
 ### POST /api/auth/logout
 Invalide le token courant

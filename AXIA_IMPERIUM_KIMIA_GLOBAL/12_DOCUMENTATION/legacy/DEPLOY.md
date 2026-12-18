@@ -2,6 +2,11 @@
 # AXIA IMPERIUM KIMIA — Guide de Déploiement
 **Author : LESSIKA DELUI-LOGICK | License : Digital Private Property**
 
+> **Avertissement sécurité :** ce backend est un prototype hérité. Ne pas déployer
+> avant d’avoir configuré une authentification persistante et fait auditer le service.
+> Les routes d’authentification incomplètes répondent `503`; les clés secrètes doivent
+> être distinctes, d’au moins 32 octets et fournies par un gestionnaire de secrets.
+
 ---
 
 ## 1. COMPILER L'APK ANDROID
@@ -60,14 +65,17 @@ gcloud run deploy axia-api \
   --image gcr.io/PROJET/axia-api \
   --platform managed \
   --region europe-west1 \
-  --allow-unauthenticated \
   --memory 1Gi --cpu 2 \
   --min-instances 1 \
   --max-instances 50
 ```
 
 ### Variables d'environnement requises
-Copier `.env.example` → `.env` et remplir toutes les clés.
+`AXIA_MASTER_KEY` et `AXIA_JWT_SECRET` doivent être des secrets aléatoires distincts
+d’au moins 32 octets, injectés depuis un gestionnaire de secrets. L’application refuse
+de démarrer si l’un manque, est trop court ou réutilise la même valeur. Ne pas les
+commiter ni utiliser de valeurs de démonstration. L’absence de base d’identités signifie
+que l’inscription, la connexion et le renouvellement des jetons restent désactivés.
 
 ---
 
