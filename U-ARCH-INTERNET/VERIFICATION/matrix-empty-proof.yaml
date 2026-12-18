@@ -1,0 +1,6 @@
+dependencies: []
+contracts: []
+shared_dns: none
+shared_ca: none
+shared_load_balancer: none
+shared_state: none

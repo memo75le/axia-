@@ -1,0 +1,7 @@
+unit: unit-0713
+subsystem: rate-limiting
+invariants:
+  - id: INV-00713-LOCAL
+    description: state remains local to this platform
+  - id: INV-00713-IDEMPOTENT
+    description: replay is safe for the same idempotency key

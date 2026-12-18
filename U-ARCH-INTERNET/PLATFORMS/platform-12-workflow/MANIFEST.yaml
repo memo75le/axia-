@@ -1,0 +1,8 @@
+platform: platform-12-workflow
+phase: 1
+responsibility: workflow
+independent: true
+public_api: false
+exposed_ports: []
+network_subsystems: 14
+target_atomic_units: 1200

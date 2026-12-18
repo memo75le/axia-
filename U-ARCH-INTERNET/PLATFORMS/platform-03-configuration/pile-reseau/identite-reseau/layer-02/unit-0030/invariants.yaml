@@ -1,0 +1,7 @@
+unit: unit-0030
+subsystem: identite-reseau
+invariants:
+  - id: INV-00030-LOCAL
+    description: state remains local to this platform
+  - id: INV-00030-IDEMPOTENT
+    description: replay is safe for the same idempotency key

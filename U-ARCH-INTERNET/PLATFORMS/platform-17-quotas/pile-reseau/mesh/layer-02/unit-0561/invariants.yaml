@@ -1,0 +1,7 @@
+unit: unit-0561
+subsystem: mesh
+invariants:
+  - id: INV-00561-LOCAL
+    description: state remains local to this platform
+  - id: INV-00561-IDEMPOTENT
+    description: replay is safe for the same idempotency key

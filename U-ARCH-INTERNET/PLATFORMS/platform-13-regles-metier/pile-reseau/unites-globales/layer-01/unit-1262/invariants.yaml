@@ -1,0 +1,7 @@
+unit: unit-1262
+subsystem: unites-globales
+invariants:
+  - id: INV-01262-LOCAL
+    description: state remains local to this platform
+  - id: INV-01262-IDEMPOTENT
+    description: replay is safe for the same idempotency key

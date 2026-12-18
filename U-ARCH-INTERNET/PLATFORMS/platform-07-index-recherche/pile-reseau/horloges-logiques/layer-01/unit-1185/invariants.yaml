@@ -1,0 +1,7 @@
+unit: unit-1185
+subsystem: horloges-logiques
+invariants:
+  - id: INV-01185-LOCAL
+    description: state remains local to this platform
+  - id: INV-01185-IDEMPOTENT
+    description: replay is safe for the same idempotency key
