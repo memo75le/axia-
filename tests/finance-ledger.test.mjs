@@ -71,3 +71,11 @@ test("does not retain mutable caller posting objects", () => {
   input.postings[0].amountMinor = 1;
   assert.equal(entry.postings[0].amountMinor, 50000);
 });
+
+test("rejects forged frozen entries instead of trusting Object.freeze alone", () => {
+  assert.throws(() => appendLedgerEntry([], Object.freeze({id: "fake", idempotencyKey: "fake"})));
+});
+
+test("rejects malformed journal inputs", () => {
+  assert.throws(() => appendLedgerEntry(null, createLedgerEntry(entryInput)));
+});
