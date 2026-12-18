@@ -1,0 +1,21 @@
+name: AXIA automation engine
+on:
+  push:
+    branches: ["axia/automation-engine-v1"]
+    paths: ["automation/**", ".github/workflows/axia-automation.yml"]
+  pull_request:
+    paths: ["automation/**", ".github/workflows/axia-automation.yml"]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate manifest and run safe scaffolder tests
+        run: python -m unittest discover -s automation -p 'test_*.py' -v
+      - name: Verify default mode is dry-run
+        run: python automation/axia_scaffold.py
