@@ -3,10 +3,11 @@
 ## Composants livrés
 - `src/backend/finance/money.js` : montants en unités mineures, entiers sûrs, devise explicite.
 - `src/backend/finance/accounts.js` : identifiants de comptes, devise et côté normal débit/crédit.
-- `src/backend/finance/ledger.js` : écritures équilibrées, journal append-only immuable, idempotence et calcul des soldes.
+- `src/backend/finance/ledger.js` : écritures équilibrées, journal append-only immuable, idempotence, validation croisée du journal et du catalogue de comptes, calcul des soldes.
+- `src/backend/finance/reconciliation.js` : balance de vérification multi-devises, agrégation par compte, soldes selon le côté normal, détection des dépassements.
 - `src/backend/finance/wallet.js` : portefeuille relié à un compte comptable ; lecture du solde calculé depuis le journal, jamais depuis une valeur fournie par le client.
 - `src/backend/finance/legacy-route-manifest.js` : inventaire des 31 routes historiques et des six prestataires cités dans le backend original, tous désactivés.
-- `tests/finance-*.test.mjs` : tests automatisés des invariants du noyau.
+- `tests/finance-*.test.mjs` : tests automatisés des invariants du noyau, de la balance multi-devises et des limites numériques.
 
 ## Règles métier appliquées
 1. Un montant est un entier strictement positif et sûr, exprimé en unités mineures.
@@ -17,6 +18,9 @@
 6. Le journal refuse les identifiants d'écriture et clés d'idempotence déjà utilisés.
 7. L'ajout renvoie un nouveau tableau gelé ; le journal précédent n'est pas modifié.
 8. Le solde est calculé selon le côté normal explicite du compte.
+9. La balance de vérification conserve les totaux séparés par devise ; aucune conversion implicite n'est effectuée.
+10. Les agrégations utilisent des entiers sûrs et échouent explicitement en cas de dépassement.
+11. Les comptes sans mouvement restent visibles avec un solde nul.
 
 ## Exécution
 - `npm run check:finance` : suite ciblée du domaine Finance (30 tests dans l'exécution locale isolée du noyau).
@@ -25,7 +29,7 @@
 ## Limites — ne pas confondre avec la production
 - Le journal est en mémoire et n'est pas durable.
 - Aucun endpoint HTTP, compte bancaire, prestataire, paiement, transfert, remboursement ou règlement réel n'est connecté.
-- Ce noyau ne fournit pas d'authentification, de rapprochement bancaire, de contrôle de clôture, de grand livre certifié ou de conformité.
+- La balance de vérification interne ne constitue pas un rapprochement bancaire externe, un contrôle de clôture, un grand livre certifié ou une conformité réglementaire.
 - Les règles FX, taux, arrondis, dates de valeur et devises autorisées restent à valider.
 
 ## Éléments requis pour poursuivre
