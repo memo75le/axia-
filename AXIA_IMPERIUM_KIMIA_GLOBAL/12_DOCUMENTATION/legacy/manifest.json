@@ -1,0 +1,219 @@
+{
+  "title": "AXIA Mega Code Notion import",
+  "source_filename": "AXIA_MEGA_CODE_NOTION.txt",
+  "source_bytes": 282776,
+  "source_lines": 6830,
+  "compiled_at": "2026-12-18",
+  "author_as_stated": "Lessika (Lui-logick)",
+  "marker_count": 34,
+  "declared_file_count_in_notion": 35,
+  "import_status": "legacy_prototypes_unreviewed",
+  "execution_performed": false,
+  "deployment_performed": false,
+  "extracted_files": [
+    {
+      "original_name": "main.py",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.7_API_SYSTEME/prototypes/legacy-v1/main.py",
+      "characters": 15763,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "KIMIA_VAULT_SUPREME.py",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.2_CRYPTAGE/prototypes/legacy-v4/KIMIA_VAULT_SUPREME.py",
+      "characters": 20760,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "kimia_os_complete.py",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.1_KERNEL/prototypes/legacy-v1/kimia_os_complete.py",
+      "characters": 65158,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "KIMIA_Neural_System_jsx_txt.htlm",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.3_CERVEAU/prototypes/legacy-v1/KIMIA_Neural_System.jsx",
+      "characters": 23105,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "WalletScreen.tsx",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/src/screens/legacy/WalletScreen.tsx",
+      "characters": 3237,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "MobileMoneyScreen.tsx",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/src/screens/legacy/MobileMoneyScreen.tsx",
+      "characters": 5130,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "MainActivity.java",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/android/app/src/main/java/com/axia/imperium/kimia/MainActivity.java",
+      "characters": 1571,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "MainApplication.java",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/android/app/src/main/java/com/axia/imperium/kimia/MainApplication.java",
+      "characters": 2403,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "AndroidManifest.xml",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/android/app/src/main/AndroidManifest.xml",
+      "characters": 6101,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "network_security_config.xml",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/android/app/src/main/res/xml/network_security_config.xml",
+      "characters": 1335,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "styles.xml",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/android/app/src/main/res/values/styles.xml",
+      "characters": 2161,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "strings.xml",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/android/app/src/main/res/values/strings.xml",
+      "characters": 1167,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "colors.xml",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/android/app/src/main/res/values/colors.xml",
+      "characters": 1046,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "background_main.xml",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/android/app/src/main/res/drawable/background_main.xml",
+      "characters": 598,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "splash.xml",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/android/app/src/main/res/drawable/splash.xml",
+      "characters": 470,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "fade_in.xml",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/android/app/src/main/res/anim/fade_in.xml",
+      "characters": 396,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "slide_in_right.xml",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/android/app/src/main/res/anim/slide_in_right.xml",
+      "characters": 509,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "slide_out_left.xml",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/android/app/src/main/res/anim/slide_out_left.xml",
+      "characters": 510,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "docker-compose.yml",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.1_DOCKER/prototypes/legacy-v1/docker-compose.yml",
+      "characters": 973,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "requirements.txt",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.1_DOCKER/prototypes/legacy-v1/requirements-legacy.txt",
+      "characters": 239,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "buildozer.spec",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/55_INNOVATION_LAB/prototypes/nextgen-kivy/buildozer.spec",
+      "characters": 167,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "newfile.py",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/55_INNOVATION_LAB/prototypes/nextgen-colab/newfile.py",
+      "characters": 1383,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "index.html",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/05_SITES_INTERNET/5.1_SITE_VITRINE/prototypes/legacy-axia-app/index.html",
+      "characters": 288,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "app.js",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/05_SITES_INTERNET/5.1_SITE_VITRINE/prototypes/legacy-axia-app/app.js",
+      "characters": 62,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "style.css",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/05_SITES_INTERNET/5.1_SITE_VITRINE/prototypes/legacy-axia-app/style.css",
+      "characters": 241,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "API.md",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/legacy/API.md",
+      "characters": 5284,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "DEPLOY.md",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/legacy/DEPLOY.md",
+      "characters": 2832,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "LEGAL.md",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/legacy/LEGAL.md",
+      "characters": 2871,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "README.md",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/legacy/README-source.md",
+      "characters": 9647,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "README_COMPLET.md",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/legacy/README_COMPLET.md",
+      "characters": 2837,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "REPONSE_QUESTIONS.md",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/legacy/REPONSE_QUESTIONS.md",
+      "characters": 2197,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "Arborescence_",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/architecture/legacy/Arborescence-legacy.txt",
+      "characters": 20080,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "Script_arborescence_",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/14_SCRIPTS/legacy/Script_arborescence.sh",
+      "characters": 20002,
+      "status": "prototype_to_audit"
+    },
+    {
+      "original_name": "Parcours_client_",
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/architecture/legacy/Parcours_client-legacy.txt",
+      "characters": 18772,
+      "status": "prototype_to_audit"
+    }
+  ]
+}
