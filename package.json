@@ -1,1 +1,14 @@
-{"name":"axia-global-preparation","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test","check":"node scripts/check-project.mjs"},"engines":{"node":">=20"}}
+{
+  "name": "axia-global-preparation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check-project.mjs",
+    "start:local": "node scripts/run-axia-local.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

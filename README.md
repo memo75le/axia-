@@ -1,49 +1,81 @@
-# AXIA IMPERIUM KIMIA GLOBAL
+# AXIA Imperium Kimia Global
 
-Socle de préparation technique multi-produits du groupe AXIA.
+**AXIA** est un projet d'écosystème technologique et de services conçu avec une priorité africaine. Son ambition est de relier des plateformes numériques, des applications, des services métier et des outils d'intelligence artificielle dans une architecture cohérente.
 
-> Version de travail : présentation web et navigation multi-produits. Ce dépôt ne prouve pas la mise en production des services financiers, de paiement, d'identité ou d'IA.
+> **Statut : projet en construction.** Ce dépôt contient des registres, des prototypes et des fondations logicielles. Ce dépôt ne prouve pas la mise en production, l'agrément, la connexion ou la disponibilité publique de toutes les activités.
 
-## Premier lot
-- AXIA Groupe : site institutionnel.
-- AXIA Hub : portail de navigation.
-- AXIA Pilot : espace de pilotage de démonstration.
-- KimiaPay : parcours informatif, sans opération financière réelle.
-- AFRI-K Shop : vitrine catalogue, sans paiement.
-- AXIA Services : catalogue fonctionnel et domaines d'intégration.
+## Identité et périmètre
 
-## Démarrage
-Aucune dépendance d'exécution n'est nécessaire. Ouvrir `index.html` dans un navigateur. Les contrôles se lancent avec `npm test` et `npm run check` (Node.js 20+).
+- **Nom du projet :** AXIA Imperium Kimia Global
+- **Marque publique :** AXIA
+- **Approche :** écosystème multi-services, modulaire et interopérable
+- **Priorité géographique :** Afrique, avec un pilote envisagé au Congo
+- **Principe :** livrer des composants testés, traçables et activés progressivement
 
-## Règles de travail
-- Ne pas inventer les chemins API : importer et vérifier les sources originales avant de générer les contrats.
-- Ne jamais présenter une transaction simulée comme réelle.
-- Ne jamais placer de secrets dans le frontend.
-- L'arborescence officielle AXIA reste la référence ; ce socle est isolé jusqu'au rapprochement avec la V5.
-- Aucun changement n'est fusionné dans `main` sans revue et validation humaine.
+## Architecture de l'écosystème
 
-Le projet est compatible avec un hébergement statique. Un déploiement réel nécessite les accès et validations du propriétaire. Voir `docs/`.
+Le registre technique distingue :
+- **20 plateformes publiques** (MP01 à MP20) ;
+- **4 pôles internes** de gouvernance ;
+- **12 entités métier** répertoriées séparément des plateformes ;
+- un catalogue source de **385 services canoniques** et **35 microservices référencés**. Ces volumes ne signifient pas que tous les services sont déployés.
 
-## Architecture et entités AXIA
-Le portefeuille comprend **20 plateformes publiques AXIA**, regroupées par **4 pôles internes** ; les **12 entités commerciales** restent un registre séparé. Voir `docs/PUBLIC-PLATFORM-REGISTER.md` et `src/platforms.js`.
-- `src/business-entities.js` — registre des douze entités et identifiants `entity_id`.
-- `apps/axia-entities/index.html` — portail des espaces métier.
-- `apps/axia-console/index.html` — console AXIA avec sélecteur des douze entités.
-- `src/ecosystem.js` — catalogue technique des vingt mégapôles, non utilisé comme nomenclature commerciale.
-- `src/payment-architecture.js` — architecture de paiement centralisée ; aucun prestataire réel n'est activé.
+## Les 20 plateformes
 
-### Outils créatifs et sécurité
-- `apps/axia-nolva/index.html` — atelier SVG avec import d'images et export SVG/PNG.
-- Bibliothèque AXIA — ressources conservées dans IndexedDB sur l'appareil courant, sans synchronisation distante.
-- `src/security/crypto.js` — chiffrement serveur AES-256-GCM, clé injectée par secret manager.
-- Voir `docs/AXIA-TOOLS-SECURITY.md` pour les limites et les exigences avant production.
+1. AXIA Finance
+2. AXIA Assurance
+3. AXIA Santé
+4. AXIA Science
+5. AXIA Éducation
+6. AXIA Territoire
+7. AXIA Tech
+8. AXIA Intelligence
+9. AXIA Connect
+10. AXIA Industrie
+11. AXIA Énergie
+12. AXIA Défense
+13. AXIA Planète
+14. AXIA Mobilité
+15. AXIA Média
+16. AXIA Commerce
+17. AXIA État
+18. AXIA Social
+19. AXIA Loisirs
+20. AXIA Exploration
 
-### Identité visuelle 3D
-- [Identité visuelle 3D des 20 mégapôles](docs/3D-VISUAL-IDENTITY.md) — style mixte et interactions animées.
-- Le registre `src/visual-identity.js` définit un univers visuel spécifique pour chacun des 20 domaines. Les aperçus CSS proposent l'activation/désactivation de l'animation et le changement d'objet présenté, avec contrôles accessibles.
-- Les pages de domaine affichent un aperçu CSS interactif ; les scènes WebGL/3D finales, les modèles et leurs intégrations métier restent à réaliser.
+Les quatre pôles sont des regroupements internes et ne remplacent pas les marques ni les plateformes publiques.
 
-### Organisation des pages et ambiance visuelle
-- Les pages métier privilégient le texte, les informations, les modules et les services.
-- Les objets 3D sont regroupés dans une zone d'attraction facultative, après le contenu principal.
-- Des arrière-plans vivants discrets (halos et particules) donnent une ambiance aux pages, avec adaptation mobile et respect de la réduction des animations.
+## Priorités techniques
+
+- Registres canoniques des plateformes, entités, services et agents.
+- API et contrats de services documentés.
+- Identité, contrôle d'accès, sécurité et audit.
+- Orchestration locale déterministe des agents spécialisés et journal d'audit.
+- Garde-fous de consommation de tokens par tâche, agent et budget global (sans appel fournisseur activé).
+- Connecteurs externes isolés derrière des adaptateurs.
+- Mesure des tokens, budgets, quotas et coûts avant tout appel payant.
+- Tests automatisés et intégration continue.
+- Applications web et mobiles progressivement reliées aux services.
+
+## Sécurité et transparence
+
+- Les fournisseurs IA externes restent désactivés par défaut.
+- Aucun secret ou jeton d'accès ne doit être commité.
+- Les paiements réels restent désactivés tant que les contrats, autorisations et contrôles nécessaires ne sont pas réunis.
+- Les prototypes locaux ne sont pas des services de production.
+- Aucun déploiement payant sans approbation explicite.
+
+## État des livraisons
+
+Consulter [la feuille de route et le tableau de maturité](docs/ROADMAP-AND-MATURITY.md). Ils distinguent les éléments documentés, codés, testés, intégrés et déployés.
+
+## Développement
+
+Node.js 20 ou supérieur :
+
+```bash
+npm test
+npm run check
+```
+
+Les changements sont livrés par tranches avec tests et limites documentées. Une pull request ouverte ou un test réussi ne signifie pas que la fonctionnalité est fusionnée ou déployée.
