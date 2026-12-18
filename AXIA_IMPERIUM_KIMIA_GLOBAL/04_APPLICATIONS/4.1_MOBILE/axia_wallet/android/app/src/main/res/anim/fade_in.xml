@@ -1,0 +1,11 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AXIA IMPERIUM KIMIA
+  Author  : LESSIKA DELUI-LOGICK
+  License : Digital Private Property
+  © 2025 AXIA Global Labs — Tous droits réservés
+-->
+<alpha xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromAlpha="0.0" android:toAlpha="1.0"
+    android:duration="400" android:interpolator="@android:anim/decelerate_interpolator"/>
