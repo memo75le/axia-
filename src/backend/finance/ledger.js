@@ -1,3 +1,5 @@
+import {createAccount} from "./accounts.js";
+
 const IDENTIFIER_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
 const ACCOUNT_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,63}$/;
 const CURRENCY_PATTERN = /^[A-Z]{3}$/;
@@ -94,9 +96,8 @@ export function calculateAccountBalance(journal, account, accountId) {
   if (!Array.isArray(journal) || !account || typeof account !== "object") {
     throw new TypeError("A journal and account definition are required.");
   }
-  if (typeof account.id !== "string" || typeof account.currency !== "string" ||
-      (account.normalSide !== "debit" && account.normalSide !== "credit") ||
-      accountId !== account.id) {
+  const safeAccount = createAccount(account);
+  if (accountId !== safeAccount.id) {
     throw new TypeError("Account identity or definition is invalid.");
   }
 
@@ -106,11 +107,11 @@ export function calculateAccountBalance(journal, account, accountId) {
   for (const entry of safeJournal) {
     for (const posting of entry.postings) {
       if (posting.accountId !== accountId) continue;
-      if (posting.currency !== account.currency) throw new RangeError("Account and posting currencies do not match.");
+      if (posting.currency !== safeAccount.currency) throw new RangeError("Account and posting currencies do not match.");
       if (posting.direction === "debit") debits = safeAdd(debits, posting.amountMinor);
       else if (posting.direction === "credit") credits = safeAdd(credits, posting.amountMinor);
       else throw new TypeError("Journal contains an invalid posting direction.");
     }
   }
-  return account.normalSide === "debit" ? debits - credits : credits - debits;
+  return safeAccount.normalSide === "debit" ? debits - credits : credits - debits;
 }
