@@ -102,8 +102,8 @@ export function calculateAccountBalance(journal, account, accountId) {
 
   let debits = 0;
   let credits = 0;
-  for (const entry of journal) {
-    if (!entry || !Array.isArray(entry.postings)) throw new TypeError("Journal contains an invalid entry.");
+  const safeJournal = journal.map((entry) => createLedgerEntry(entry));
+  for (const entry of safeJournal) {
     for (const posting of entry.postings) {
       if (posting.accountId !== accountId) continue;
       if (posting.currency !== account.currency) throw new RangeError("Account and posting currencies do not match.");
