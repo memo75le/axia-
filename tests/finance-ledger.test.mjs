@@ -98,3 +98,17 @@ test("rejects malformed existing journal entries", () => {
   const entry = createLedgerEntry(entryInput);
   assert.throws(() => appendLedgerEntry([{id: "broken"}], entry));
 });
+
+test("balance calculation rejects corrupted journal postings", () => {
+  const corrupted = [{
+    id: "corrupted",
+    idempotencyKey: "corrupted-request",
+    description: "Corrupted entry",
+    createdAt: "2026-12-18T10:00:00.000Z",
+    postings: [
+      {accountId: "1000", direction: "debit", amountMinor: -5, currency: "XAF"},
+      {accountId: "3000", direction: "credit", amountMinor: -5, currency: "XAF"}
+    ]
+  }];
+  assert.throws(() => calculateAccountBalance(corrupted, account, "1000"));
+});
