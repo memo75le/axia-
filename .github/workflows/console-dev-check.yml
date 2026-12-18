@@ -1,0 +1,22 @@
+name: AXIA Console-Dev checks
+on:
+  push:
+    branches: [axia/console-dev-v1]
+    paths: ["apps/axia-console-dev/**", "scripts/check_console_dev.py", ".github/workflows/console-dev-check.yml"]
+  pull_request:
+    paths: ["apps/axia-console-dev/**", "scripts/check_console_dev.py", ".github/workflows/console-dev-check.yml"]
+jobs:
+  console-dev:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate Console-Dev structure
+        run: python scripts/check_console_dev.py
+      - name: Check JavaScript syntax
+        run: node --check apps/axia-console-dev/console-dev.js
