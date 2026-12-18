@@ -72,8 +72,8 @@ export function createLedgerEntry({id, idempotencyKey, description, createdAt, p
 }
 
 export function appendLedgerEntry(journal, entry) {
-  if (!Array.isArray(journal) || !Object.isFrozen(journal)) {
-    throw new TypeError("Journal must be a frozen journal array.");
+  if (!Array.isArray(journal)) {
+    throw new TypeError("Journal must be an array.");
   }
   if (!entry || !Object.isFrozen(entry) || !Array.isArray(entry.postings) || !Object.isFrozen(entry.postings)) {
     throw new TypeError("Entry must be a validated, frozen ledger entry.");
