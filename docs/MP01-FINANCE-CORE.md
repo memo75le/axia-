@@ -3,7 +3,9 @@
 ## Composants livrés
 - `src/backend/finance/money.js` : montants en unités mineures, entiers sûrs, devise explicite.
 - `src/backend/finance/accounts.js` : identifiants de comptes, devise et côté normal débit/crédit.
-- `src/backend/finance/ledger.js` : écritures équilibrées, journal append-only immuable, idempotence et calcul des soldes.\n- `src/backend/finance/wallet.js` : portefeuille relié à un compte comptable ; lecture du solde calculé depuis le journal, jamais depuis une valeur fournie par le client.\n- `src/backend/finance/legacy-route-manifest.js` : inventaire des 31 routes historiques et des six prestataires cités dans le backend original, tous désactivés.
+- `src/backend/finance/ledger.js` : écritures équilibrées, journal append-only immuable, idempotence et calcul des soldes.
+- `src/backend/finance/wallet.js` : portefeuille relié à un compte comptable ; lecture du solde calculé depuis le journal, jamais depuis une valeur fournie par le client.
+- `src/backend/finance/legacy-route-manifest.js` : inventaire des 31 routes historiques et des six prestataires cités dans le backend original, tous désactivés.
 - `tests/finance-*.test.mjs` : tests automatisés des invariants du noyau.
 
 ## Règles métier appliquées
