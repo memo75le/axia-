@@ -78,14 +78,16 @@ export function appendLedgerEntry(journal, entry) {
   if (!entry || typeof entry !== "object") {
     throw new TypeError("A ledger entry is required.");
   }
+  const safeJournal = journal.map((existing) => createLedgerEntry(existing));
+  const ids = safeJournal.map((existing) => existing.id);
+  const keys = safeJournal.map((existing) => existing.idempotencyKey);
+  if (new Set(ids).size !== ids.length) throw new Error("Journal contains duplicate entry IDs.");
+  if (new Set(keys).size !== keys.length) throw new Error("Journal contains duplicate idempotency keys.");
+
   const safeEntry = createLedgerEntry(entry);
-  if (journal.some((existing) => existing.id === safeEntry.id)) {
-    throw new Error("Duplicate journal entry id.");
-  }
-  if (journal.some((existing) => existing.idempotencyKey === safeEntry.idempotencyKey)) {
-    throw new Error("Duplicate idempotency key.");
-  }
-  return Object.freeze([...journal, safeEntry]);
+  if (ids.includes(safeEntry.id)) throw new Error("Duplicate journal entry id.");
+  if (keys.includes(safeEntry.idempotencyKey)) throw new Error("Duplicate idempotency key.");
+  return Object.freeze([...safeJournal, safeEntry]);
 }
 
 export function calculateAccountBalance(journal, account, accountId) {
