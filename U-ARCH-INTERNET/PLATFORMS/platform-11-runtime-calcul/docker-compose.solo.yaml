@@ -1,0 +1,15 @@
+services:
+  platform:
+    build: .
+    environment:
+      PLATFORM_MODE: solo
+      PLATFORM_PHASE: "1"
+      PLATFORM_ID: "11"
+    volumes:
+      - ./configs/solo-mode.yaml:/etc/platform/solo-mode.yaml:ro
+    networks:
+      - platform-local
+networks:
+  platform-local:
+    internal: true
+    driver: bridge

@@ -1,0 +1,7 @@
+unit: unit-0316
+subsystem: decouverte
+invariants:
+  - id: INV-00316-LOCAL
+    description: state remains local to this platform
+  - id: INV-00316-IDEMPOTENT
+    description: replay is safe for the same idempotency key

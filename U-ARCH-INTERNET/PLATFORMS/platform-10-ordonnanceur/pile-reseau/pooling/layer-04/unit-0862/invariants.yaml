@@ -1,0 +1,7 @@
+unit: unit-0862
+subsystem: pooling
+invariants:
+  - id: INV-00862-LOCAL
+    description: state remains local to this platform
+  - id: INV-00862-IDEMPOTENT
+    description: replay is safe for the same idempotency key

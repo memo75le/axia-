@@ -1,0 +1,7 @@
+unit: unit-1057
+subsystem: tracing-reseau
+invariants:
+  - id: INV-01057-LOCAL
+    description: state remains local to this platform
+  - id: INV-01057-IDEMPOTENT
+    description: replay is safe for the same idempotency key

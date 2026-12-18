@@ -1,0 +1,8 @@
+platform: platform-14-bus-evenements
+phase: 1
+responsibility: bus-evenements
+independent: true
+public_api: false
+exposed_ports: []
+network_subsystems: 14
+target_atomic_units: 1200

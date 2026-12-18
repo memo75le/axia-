@@ -1,0 +1,7 @@
+unit: unit-0389
+subsystem: mtls
+invariants:
+  - id: INV-00389-LOCAL
+    description: state remains local to this platform
+  - id: INV-00389-IDEMPOTENT
+    description: replay is safe for the same idempotency key

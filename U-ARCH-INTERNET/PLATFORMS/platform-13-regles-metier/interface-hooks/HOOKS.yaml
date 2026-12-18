@@ -1,0 +1,6 @@
+phase: 2
+platform: platform-13-regles-metier
+hooks:
+  ui: {status: reserved, implemented: false}
+  api_publique: {status: reserved, implemented: false}
+  frontend: {status: reserved, implemented: false}

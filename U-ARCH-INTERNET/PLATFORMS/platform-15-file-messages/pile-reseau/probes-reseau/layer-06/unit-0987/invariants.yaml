@@ -1,0 +1,7 @@
+unit: unit-0987
+subsystem: probes-reseau
+invariants:
+  - id: INV-00987-LOCAL
+    description: state remains local to this platform
+  - id: INV-00987-IDEMPOTENT
+    description: replay is safe for the same idempotency key
