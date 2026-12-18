@@ -79,3 +79,17 @@ test("rejects forged frozen entries instead of trusting Object.freeze alone", ()
 test("rejects malformed journal inputs", () => {
   assert.throws(() => appendLedgerEntry(null, createLedgerEntry(entryInput)));
 });
+
+test("revalidates frozen entries before adding them to the journal", () => {
+  const forged = Object.freeze({
+    id: "journal-forged",
+    idempotencyKey: "request-forged",
+    description: "Forged",
+    createdAt: "2026-12-18T10:00:00.000Z",
+    postings: Object.freeze([
+      Object.freeze({accountId: "1000", direction: "debit", amountMinor: -5, currency: "XAF"}),
+      Object.freeze({accountId: "3000", direction: "credit", amountMinor: -5, currency: "XAF"})
+    ])
+  });
+  assert.throws(() => appendLedgerEntry([], forged));
+});
