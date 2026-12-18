@@ -61,8 +61,7 @@ test("rejects reuse of an idempotency key for a different transfer", () => {
   assert.throws(() => postWalletTransfer({
     ...command,
     journal: first.journal,
-    toAccountId: "wallet-eur",
-    currency: "XAF"
+    amountMinor: 2000
   }));
 });
 
