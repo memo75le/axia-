@@ -1,0 +1,420 @@
+{
+  "project": "U-ARCH-UOS",
+  "phase": 1,
+  "platform_count": 20,
+  "public_api": false,
+  "frontend": false,
+  "inter_platform_dependencies": [],
+  "skills": [
+    {
+      "name": "generate-atomic-hyperscale-platforms",
+      "lot": "core",
+      "description": "Génère 20 plateformes atomiques hyperscale sans UI ni API publique."
+    },
+    {
+      "name": "u-arch-atomic-universe-platforms",
+      "lot": "core",
+      "description": "Génère 20 plateformes atomiques à l’échelle univers."
+    },
+    {
+      "name": "u-arch-indep-atomic-universe-platforms",
+      "lot": "core",
+      "description": "Génère 20 plateformes strictement indépendantes."
+    },
+    {
+      "name": "u-arch-chantier-internet",
+      "lot": "core",
+      "description": "Conçoit la fondation réseau Phase 1 des 20 plateformes."
+    },
+    {
+      "name": "u-arch-internet-tree",
+      "lot": "core",
+      "description": "Produit l’arborescence de 27 000 feuilles atomiques."
+    },
+    {
+      "name": "u-arch-code-chantier",
+      "lot": "core",
+      "description": "Produit le code réel du chantier internet."
+    },
+    {
+      "name": "u-arch-master",
+      "lot": "core",
+      "description": "Méga-skill maître du projet U-ARCH."
+    },
+    {
+      "name": "uos-master",
+      "lot": "core",
+      "description": "Méga-skill maître du projet UOS."
+    },
+    {
+      "name": "uos-algorithms",
+      "lot": "core",
+      "description": "Catalogue maître des 71 algorithmes UOS."
+    },
+    {
+      "name": "uos-api-catalog",
+      "lot": "core",
+      "description": "Catalogue de 67 000 chemins API UOS."
+    },
+    {
+      "name": "uos-ultimate",
+      "lot": "core",
+      "description": "Méga-skill ultime consolidant U-ARCH and UOS."
+    },
+    {
+      "name": "uos-syscall-format",
+      "lot": "a-specification",
+      "description": "Format exact des 8 000 syscalls — YAML, Rust, JSON Schema, 16 000 tests"
+    },
+    {
+      "name": "uos-api-path-format",
+      "lot": "a-specification",
+      "description": "Format exact des 67 000 chemins API — YAML versionné, contrats, erreurs and tests"
+    },
+    {
+      "name": "uos-uarch-leaf-format",
+      "lot": "a-specification",
+      "description": "Format exact des 27 000 feuilles U-ARCH — spec, invariants, impl, tests and benchmarks"
+    },
+    {
+      "name": "uos-subsystems-400",
+      "lot": "a-specification",
+      "description": "20 tables de 400 syscalls — 8 000 syscalls nommés"
+    },
+    {
+      "name": "uos-200-drivers",
+      "lot": "a-specification",
+      "description": "Catalogue de 200 drivers — 30 implémentations réelles phase 1"
+    },
+    {
+      "name": "uos-5-abi-tables",
+      "lot": "a-specification",
+      "description": "5 tables ABI — Linux, POSIX, WASI, RTOS and UOS-native"
+    },
+    {
+      "name": "uos-12-chaos-scenarios",
+      "lot": "a-specification",
+      "description": "12 scénarios chaos — partition, latence, perte and crash"
+    },
+    {
+      "name": "uos-22-derived-skills",
+      "lot": "a-specification",
+      "description": "Production des 22 skills dérivés — Index complet and SKILL.md"
+    },
+    {
+      "name": "uos-40-new-skills",
+      "lot": "a-specification",
+      "description": "Production des 40 nouveaux skills — Index complet and SKILL.md"
+    },
+    {
+      "name": "uos-30-master-critical",
+      "lot": "a-specification",
+      "description": "Documents critiques du méga-skill — 30 spécifications techniques"
+    },
+    {
+      "name": "uos-kernel-spec",
+      "lot": "b-derived",
+      "description": "Spécification microkernel complète — Architecture, boot, IPC, IRQ and proofs"
+    },
+    {
+      "name": "uos-capabilities-formal",
+      "lot": "b-derived",
+      "description": "Modèle formel des capacités — Coq, Lean, réf. monitor and extraction Rust"
+    },
+    {
+      "name": "uos-ipc-formal",
+      "lot": "b-derived",
+      "description": "Preuves formelles IPC — TLA+, livraision, deadlock, starvation and DLQ"
+    },
+    {
+      "name": "uos-scheduler-rt-formal",
+      "lot": "b-derived",
+      "description": "Scheduler EDF temps réel — Lean and TLA+"
+    },
+    {
+      "name": "uos-memory-model",
+      "lot": "b-derived",
+      "description": "Modèle mémoire formel — SC, TSO, ARM weak and RISC-V"
+    },
+    {
+      "name": "uos-drivers-framework",
+      "lot": "b-derived",
+      "description": "Framework drivers userspace — Driver trait, lifecycle and IOMMU"
+    },
+    {
+      "name": "uos-fs-content-addressed",
+      "lot": "b-derived",
+      "description": "Filesystem content-addressed — BLAKE3, CoW, snapshots and rollback"
+    },
+    {
+      "name": "uos-net-local-first",
+      "lot": "b-derived",
+      "description": "Stack réseau local-first — Zero-copy, firewall and QUIC"
+    },
+    {
+      "name": "uos-wasm-sandbox",
+      "lot": "b-derived",
+      "description": "Runtime WASM capacitaire — Validation, bounds and capability injection"
+    },
+    {
+      "name": "uos-abi-personalities",
+      "lot": "b-derived",
+      "description": "Personnalités ABI — Linux, POSIX, WASI and RTOS"
+    },
+    {
+      "name": "uos-hypervisor",
+      "lot": "b-derived",
+      "description": "Hyperviseur Type-1 intégré — VM, vCPU, IOMMU and isolation"
+    },
+    {
+      "name": "uos-rt-strict",
+      "lot": "b-derived",
+      "description": "Temps réel strict — WCET, EDF, budgets and overrun"
+    },
+    {
+      "name": "uos-measured-boot",
+      "lot": "b-derived",
+      "description": "Measured boot — TPM, PCR, attestation and TOFU"
+    },
+    {
+      "name": "uos-ab-update",
+      "lot": "b-derived",
+      "description": "Mise à jour A/B — Bascule atomique, signature and rollback"
+    },
+    {
+      "name": "uos-recovery",
+      "lot": "b-derived",
+      "description": "Recovery composant — Circuit breaker, health and restart"
+    },
+    {
+      "name": "uos-config",
+      "lot": "b-derived",
+      "description": "Configuration au boot — JSON Schema, layered config and rollback"
+    },
+    {
+      "name": "uos-observability-solo",
+      "lot": "b-derived",
+      "description": "Observabilité locale — Logs, traces and metrics sans UI"
+    },
+    {
+      "name": "uos-tests-harness",
+      "lot": "b-derived",
+      "description": "Harness de tests déterministes — Replay, fuzz and chaos"
+    },
+    {
+      "name": "uos-threat-model",
+      "lot": "b-derived",
+      "description": "Threat model STRIDE — 20 sous-systèmes and mitigations"
+    },
+    {
+      "name": "uos-supply-chain",
+      "lot": "b-derived",
+      "description": "Supply chain sécurisée — SLSA, cosign, SBOM and provenance"
+    },
+    {
+      "name": "uos-hardening",
+      "lot": "b-derived",
+      "description": "Hardening système — CIS, secure boot and mitigations"
+    },
+    {
+      "name": "uos-onboarding",
+      "lot": "b-derived",
+      "description": "Onboarding développeur — Boot QEMU en 10 minutes"
+    },
+    {
+      "name": "uos-syscall-table",
+      "lot": "c-new",
+      "description": "Table complète des syscalls — 20 sous-systèmes × 400"
+    },
+    {
+      "name": "uos-abi-stability",
+      "lot": "c-new",
+      "description": "Stabilité ABI — Semver and dépréciation"
+    },
+    {
+      "name": "uos-driver-model",
+      "lot": "c-new",
+      "description": "Modèle de driver — Trait, manifeste and lifecycle"
+    },
+    {
+      "name": "uos-hardware-discovery",
+      "lot": "c-new",
+      "description": "Découverte matériel — ACPI, DT, PCI and USB"
+    },
+    {
+      "name": "uos-smp-bringup",
+      "lot": "c-new",
+      "description": "SMP bring-up — x86, ARM and RISC-V"
+    },
+    {
+      "name": "uos-iommu",
+      "lot": "c-new",
+      "description": "IOMMU — SMMU, VT-d, AMD-Vi and DMA isolation"
+    },
+    {
+      "name": "uos-emulator",
+      "lot": "c-new",
+      "description": "Émulation — QEMU ARM64, x86 and RISC-V"
+    },
+    {
+      "name": "uos-reference-hardware",
+      "lot": "c-new",
+      "description": "Hardware de référence — RPi 5, Framework 13 and RISC-V"
+    },
+    {
+      "name": "uos-cross-compile",
+      "lot": "c-new",
+      "description": "Cross-compilation — Toolchains Nix épinglées"
+    },
+    {
+      "name": "uos-init",
+      "lot": "c-new",
+      "description": "Init userspace — Boot sans shell ou TTY interactif"
+    },
+    {
+      "name": "uos-entropy",
+      "lot": "c-new",
+      "description": "Entropie boot — RDRAND, RNDR, TPM and CSPRNG"
+    },
+    {
+      "name": "uos-crashdump",
+      "lot": "c-new",
+      "description": "Crash dump — ELF, PMEM, BLAKE3 and ldb"
+    },
+    {
+      "name": "uos-debug",
+      "lot": "c-new",
+      "description": "Interface debug — GDB série and kdb"
+    },
+    {
+      "name": "uos-trace-format",
+      "lot": "c-new",
+      "description": "Format UTB v1 — Traces binaires per-CPU"
+    },
+    {
+      "name": "uos-log-format",
+      "lot": "c-new",
+      "description": "Logs JSON Lines — Horloges, trace IDs and rotation"
+    },
+    {
+      "name": "uos-numa",
+      "lot": "c-new",
+      "description": "Support NUMA — SRAT, SLIT and affinité"
+    },
+    {
+      "name": "uos-biglittle",
+      "lot": "c-new",
+      "description": "Big.LITTLE — Capacity and migration"
+    },
+    {
+      "name": "uos-power-mgmt",
+      "lot": "c-new",
+      "description": "Power management — C/P states, suspend and idle"
+    },
+    {
+      "name": "uos-thermal",
+      "lot": "c-new",
+      "description": "Gestion thermique — Throttling and alerting"
+    },
+    {
+      "name": "uos-hotplug",
+      "lot": "c-new",
+      "description": "Hotplug CPU/mémoire — Offline, add and remove"
+    },
+    {
+      "name": "uos-signals",
+      "lot": "c-new",
+      "description": "Modèle signaux — Messages IPC au lieu de pointeurs"
+    },
+    {
+      "name": "uos-time",
+      "lot": "c-new",
+      "description": "API temps — Monotonic, wall and HLC"
+    },
+    {
+      "name": "uos-fuzz-corpus",
+      "lot": "c-new",
+      "description": "Corpus fuzzing — OSS-Fuzz, cargo-fuzz and AFL++"
+    },
+    {
+      "name": "uos-chaos-catalog",
+      "lot": "c-new",
+      "description": "Catalogue chaos — 12 scénarios exécutables"
+    },
+    {
+      "name": "uos-benchmark-method",
+      "lot": "c-new",
+      "description": "Méthode benchmark — Warmup, measure, cooldown and regression"
+    },
+    {
+      "name": "uos-coverage-report",
+      "lot": "c-new",
+      "description": "Rapport couverture — Unit, contrat and intégration"
+    },
+    {
+      "name": "uos-versioning",
+      "lot": "c-new",
+      "description": "Négociation de versions — Feature bits and downgrade"
+    },
+    {
+      "name": "uos-rollback-protection",
+      "lot": "c-new",
+      "description": "Protection anti-rollback — Compteur monotonic et TPM"
+    },
+    {
+      "name": "uos-attestation-proto",
+      "lot": "c-new",
+      "description": "Protocole attestation — Quote, nonce and signature"
+    },
+    {
+      "name": "uos-key-ceremony",
+      "lot": "c-new",
+      "description": "Key ceremony — Air-gap, custodians and Shamir"
+    },
+    {
+      "name": "uos-ca-hierarchy",
+      "lot": "c-new",
+      "description": "Hiérarchie CA — Root, intermediate and leaf"
+    },
+    {
+      "name": "uos-compat-matrix",
+      "lot": "c-new",
+      "description": "Matrice compatibilité — CPU and features"
+    },
+    {
+      "name": "uos-deprecation",
+      "lot": "c-new",
+      "description": "Politique dépréciation — 2 releases annonce, 3 retrait"
+    },
+    {
+      "name": "uos-lts",
+      "lot": "c-new",
+      "description": "Politique LTS — 3 ans plus 1 an sécurité"
+    },
+    {
+      "name": "uos-upgrade-path",
+      "lot": "c-new",
+      "description": "Chemin upgrade — Préflight, migration and rollback"
+    },
+    {
+      "name": "uos-roadmap",
+      "lot": "c-new",
+      "description": "Roadmap publique — Jalons trimestriels"
+    },
+    {
+      "name": "uos-release-cadence",
+      "lot": "c-new",
+      "description": "Cadence de release — Semver and LTS"
+    },
+    {
+      "name": "uos-branching",
+      "lot": "c-new",
+      "description": "Stratégie branches — Trunk-based and release branches"
+    },
+    {
+      "name": "uos-license-governance",
+      "lot": "c-new",
+      "description": "Licence and gouvernance — Apache 2.0, DCO and CoC"
+    }
+  ]
+}
