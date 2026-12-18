@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">AXIA Santé</title>
+  <desc id="desc">Symbole original de la plateforme AXIA Santé dans l’identité AXIA.</desc>
+  <circle cx="64" cy="64" r="53" fill="#101318" stroke="#D8B65C" stroke-width="2.5"/>
+  <circle cx="64" cy="64" r="45" fill="none" stroke="#D8B65C" stroke-opacity=".22" stroke-width="1"/>
+  <g fill="none" stroke="#E66D78" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M64 31v66M31 64h66"/><path d="M18 64h18l9-17 14 34 11-22 8 5h22"/></g>
+  <path d="M57 9h14" stroke="#D8B65C" stroke-width="3" stroke-linecap="round"/>
+</svg>
