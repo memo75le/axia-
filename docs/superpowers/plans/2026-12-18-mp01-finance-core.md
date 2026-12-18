@@ -75,3 +75,8 @@
 
 ## Completion boundary
 This plan delivers a tested domain core, not a complete production banking platform. Persistence, approved chart of accounts, original API contracts, identity integration, compliance, reconciliation and operational controls remain separate work.
+
+### Extensions réalisées pendant l'implémentation
+- Le manifeste des 31 routes du backend FastAPI original a été ajouté à `src/backend/finance/legacy-route-manifest.js`, avec les six références Mobile Money. Toutes restent `legacy-prototype` et désactivées.
+- Le portefeuille `src/backend/finance/wallet.js` relie un propriétaire et une devise à un compte du grand livre et calcule le solde depuis les écritures.
+- Tests supplémentaires : `tests/finance-legacy-routes.test.mjs` et `tests/finance-wallet.test.mjs`.
