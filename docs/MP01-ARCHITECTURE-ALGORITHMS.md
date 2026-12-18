@@ -8,7 +8,8 @@ src/backend/finance/
 ├── accounts.js               # identité et règles de compte
 ├── ledger.js                 # écritures, journal, validation et soldes
 ├── wallet.js                 # projection portefeuille depuis le grand livre
-└── legacy-route-manifest.js  # inventaire API historique, non activé
+├── legacy-route-manifest.js  # inventaire API historique, non activé
+└── reconciliation.js         # balance de vérification multi-devises
 
 tests/
 ├── finance-money.test.mjs
@@ -69,6 +70,15 @@ Pour un compte de solde normal débiteur : débits − crédits.
 Pour un compte de solde normal créditeur : crédits − débits.
 Le portefeuille lit ce résultat ; il ne calcule pas un solde fourni par le client.
 
+### F. Balance de vérification multi-devises (`reconciliation.js`)
+1. Valider le catalogue et le journal avec le validateur croisé existant.
+2. Initialiser une ligne par compte, y compris les comptes sans mouvement.
+3. Parcourir les écritures validées et agréger débits/crédits en unités mineures.
+4. Maintenir des totaux distincts par devise : aucune conversion ni addition inter-devises.
+5. Calculer le solde de chaque compte selon son côté normal.
+6. Trier les lignes et totaux par identifiant/devise pour produire un résultat déterministe.
+7. Retourner un rapport immuable ; rejeter les comptes inconnus, devises incompatibles et dépassements d'entiers sûrs.
+
 ## 4. Flux de traitement
 
 ```text
@@ -89,7 +99,7 @@ Contrôle idempotence + intégrité
     ▼
 Journal comptable (V1 mémoire)
     │
-    ├──► Audit / rapprochement (à implémenter)
+    ├──► Balance de vérification multi-devises (reconciliation.js)
     └──► Projection du solde portefeuille
 ```
 
@@ -104,6 +114,7 @@ La persistance transactionnelle, l'autorisation métier et l'audit durable sont 
 - entrées falsifiées ou journal altéré ;
 - compte absent ou devise incompatible ;
 - solde débiteur et créditeur ;
+- balance de vérification, comptes sans mouvement et séparation des devises ;
 - immutabilité des entrées et sorties.
 
 ## 6. Héritage technique à préserver
