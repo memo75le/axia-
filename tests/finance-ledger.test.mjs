@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createAccount} from "../src/backend/finance/accounts.js";
-import {createLedgerEntry, appendLedgerEntry, calculateAccountBalance} from "../src/backend/finance/ledger.js";
+import {createLedgerEntry, appendLedgerEntry, calculateAccountBalance, validateJournalAgainstAccounts} from "../src/backend/finance/ledger.js";
 
 const account = createAccount({id: "1000", currency: "XAF", normalSide: "debit"});
 const entryInput = {
@@ -116,4 +116,32 @@ test("balance calculation rejects corrupted journal postings", () => {
 test("balance calculation validates the account definition", () => {
   const forgedAccount = Object.freeze({id: "invalid id", currency: "xaf", normalSide: "debit"});
   assert.throws(() => calculateAccountBalance([], forgedAccount, "invalid id"));
+});
+
+
+test("validates journal postings against the authoritative account catalogue", () => {
+  const journal = [createLedgerEntry(entryInput)];
+  const accounts = [
+    createAccount({id: "1000", currency: "XAF", normalSide: "debit"}),
+    createAccount({id: "3000", currency: "XAF", normalSide: "credit"})
+  ];
+  const report = validateJournalAgainstAccounts(journal, accounts);
+  assert.equal(report.valid, true);
+  assert.equal(report.entriesChecked, 1);
+  assert.equal(report.accountsChecked, 2);
+  assert.equal(Object.isFrozen(report), true);
+});
+
+test("reports unknown accounts and currency mismatches in the journal", () => {
+  const journal = [createLedgerEntry(entryInput)];
+  const report = validateJournalAgainstAccounts(journal, [
+    createAccount({id: "1000", currency: "EUR", normalSide: "debit"})
+  ]);
+  assert.equal(report.valid, false);
+  assert.equal(report.errors.length, 2);
+});
+
+test("rejects duplicate account definitions in the account catalogue", () => {
+  const accountInput = {id: "1000", currency: "XAF", normalSide: "debit"};
+  assert.throws(() => validateJournalAgainstAccounts([], [accountInput, accountInput]));
 });
