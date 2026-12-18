@@ -1,0 +1,73 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createAccount} from "../src/backend/finance/accounts.js";
+import {createLedgerEntry, appendLedgerEntry, calculateAccountBalance} from "../src/backend/finance/ledger.js";
+
+const account = createAccount({id: "1000", currency: "XAF", normalSide: "debit"});
+const entryInput = {
+  id: "journal-001",
+  idempotencyKey: "request-001",
+  description: "Capital initial",
+  createdAt: "2026-12-18T10:00:00.000Z",
+  postings: [
+    {accountId: "1000", direction: "debit", amountMinor: 50000, currency: "XAF"},
+    {accountId: "3000", direction: "credit", amountMinor: 50000, currency: "XAF"}
+  ]
+};
+
+test("creates a balanced journal entry", () => {
+  const entry = createLedgerEntry(entryInput);
+  assert.equal(entry.postings.length, 2);
+  assert.equal(Object.isFrozen(entry), true);
+  assert.equal(Object.isFrozen(entry.postings), true);
+});
+
+test("rejects single-line, unbalanced, zero, malformed and mixed-currency entries", () => {
+  const invalid = [
+    {...entryInput, postings: [entryInput.postings[0]]},
+    {...entryInput, postings: [entryInput.postings[0], {...entryInput.postings[1], amountMinor: 49999}]},
+    {...entryInput, postings: [entryInput.postings[0], {...entryInput.postings[1], amountMinor: 0}]},
+    {...entryInput, postings: [entryInput.postings[0], {...entryInput.postings[1], currency: "EUR"}]},
+    {...entryInput, postings: [entryInput.postings[0], {...entryInput.postings[1], direction: "sideways"}]}
+  ];
+  for (const input of invalid) assert.throws(() => createLedgerEntry(input));
+});
+
+test("rejects malformed identifiers, descriptions and timestamps", () => {
+  for (const patch of [{id: ""}, {idempotencyKey: ""}, {description: ""}, {createdAt: "yesterday"}]) {
+    assert.throws(() => createLedgerEntry({...entryInput, ...patch}));
+  }
+});
+
+test("appends immutably and rejects duplicate entry IDs and idempotency keys", () => {
+  const entry = createLedgerEntry(entryInput);
+  const journal = appendLedgerEntry([], entry);
+  assert.equal(journal.length, 1);
+  assert.equal(Object.isFrozen(journal), true);
+  assert.throws(() => appendLedgerEntry(journal, entry));
+  assert.throws(() => appendLedgerEntry(journal, createLedgerEntry({...entryInput, id: "journal-002"})));
+  assert.equal(journal.length, 1);
+});
+
+test("calculates debit-normal account balance", () => {
+  const journal = [createLedgerEntry(entryInput)];
+  assert.equal(calculateAccountBalance(journal, account, "1000"), 50000);
+});
+
+test("calculates credit-normal account balance", () => {
+  const creditAccount = createAccount({id: "3000", currency: "XAF", normalSide: "credit"});
+  const journal = [createLedgerEntry(entryInput)];
+  assert.equal(calculateAccountBalance(journal, creditAccount, "3000"), 50000);
+});
+
+test("rejects account currency mismatch during balance calculation", () => {
+  const eurAccount = createAccount({id: "1000", currency: "EUR", normalSide: "debit"});
+  assert.throws(() => calculateAccountBalance([createLedgerEntry(entryInput)], eurAccount, "1000"));
+});
+
+test("does not retain mutable caller posting objects", () => {
+  const input = structuredClone(entryInput);
+  const entry = createLedgerEntry(input);
+  input.postings[0].amountMinor = 1;
+  assert.equal(entry.postings[0].amountMinor, 50000);
+});
