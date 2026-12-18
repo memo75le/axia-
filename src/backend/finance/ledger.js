@@ -115,3 +115,53 @@ export function calculateAccountBalance(journal, account, accountId) {
   }
   return safeAccount.normalSide === "debit" ? debits - credits : credits - debits;
 }
+
+
+/**
+ * Validates the journal against the authoritative account catalogue.
+ * Returns a report without mutating either input.
+ */
+export function validateJournalAgainstAccounts(journal, accounts) {
+  if (!Array.isArray(journal) || !Array.isArray(accounts)) {
+    throw new TypeError("Journal and account catalogue must be arrays.");
+  }
+
+  const accountMap = new Map();
+  for (const input of accounts) {
+    const account = createAccount(input);
+    if (accountMap.has(account.id)) {
+      throw new Error(`Duplicate account definition: ${account.id}.`);
+    }
+    accountMap.set(account.id, account);
+  }
+
+  const safeJournal = journal.map((input) => createLedgerEntry(input));
+  const entryIds = new Set();
+  const idempotencyKeys = new Set();
+  const errors = [];
+
+  for (const entry of safeJournal) {
+    if (entryIds.has(entry.id)) errors.push(`Duplicate entry ID: ${entry.id}.`);
+    if (idempotencyKeys.has(entry.idempotencyKey)) {
+      errors.push(`Duplicate idempotency key: ${entry.idempotencyKey}.`);
+    }
+    entryIds.add(entry.id);
+    idempotencyKeys.add(entry.idempotencyKey);
+
+    for (const posting of entry.postings) {
+      const account = accountMap.get(posting.accountId);
+      if (!account) {
+        errors.push(`Unknown account ${posting.accountId} in entry ${entry.id}.`);
+      } else if (account.currency !== posting.currency) {
+        errors.push(`Currency mismatch for account ${posting.accountId} in entry ${entry.id}.`);
+      }
+    }
+  }
+
+  return Object.freeze({
+    valid: errors.length === 0,
+    entriesChecked: safeJournal.length,
+    accountsChecked: accountMap.size,
+    errors: Object.freeze(errors)
+  });
+}
