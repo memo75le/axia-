@@ -63,7 +63,18 @@ export function postWalletTransfer({
     throw new Error("Wallet transfer accounts must be credit-normal liability accounts.");
   }
 
-  const prior = journal.find((entry) => entry.idempotencyKey === idempotencyKey);
+  const entry = createLedgerEntry({
+    id,
+    idempotencyKey,
+    description,
+    createdAt,
+    postings: [
+      {accountId: fromAccountId, direction: "debit", amountMinor, currency},
+      {accountId: toAccountId, direction: "credit", amountMinor, currency}
+    ]
+  });
+
+  const prior = journal.find((existing) => existing.idempotencyKey === entry.idempotencyKey);
   if (prior) {
     if (!sameTransfer(prior, fromAccountId, toAccountId, amountMinor, currency)) {
       throw new Error("Idempotency key was already used for a different transfer.");
@@ -76,16 +87,6 @@ export function postWalletTransfer({
     throw new RangeError("Insufficient wallet funds.");
   }
 
-  const entry = createLedgerEntry({
-    id,
-    idempotencyKey,
-    description,
-    createdAt,
-    postings: [
-      {accountId: fromAccountId, direction: "debit", amountMinor, currency},
-      {accountId: toAccountId, direction: "credit", amountMinor, currency}
-    ]
-  });
   const nextJournal = appendLedgerEntry(journal, entry);
   const nextValidation = validateJournalAgainstAccounts(nextJournal, accounts);
   if (!nextValidation.valid) {
