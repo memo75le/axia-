@@ -1,1 +1,1 @@
-{"name":"axia-global-preparation","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test","check":"node scripts/check-project.mjs","check:backend":"node scripts/check-backend-registry.mjs"},"engines":{"node":">=20"}}
+{"name":"axia-global-preparation","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test","check":"node scripts/check-project.mjs","check:backend":"node scripts/check-backend-registry.mjs","check:platforms":"node scripts/check-platform-specifications.mjs"},"engines":{"node":">=20"}}
