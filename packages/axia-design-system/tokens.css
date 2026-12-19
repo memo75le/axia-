@@ -1,0 +1,147 @@
+/* AXIA Global Design System — foundation tokens
+   Shared by websites, platforms, apps and consoles. No runtime data or secrets. */
+:root {
+  color-scheme: dark;
+  --axia-ink: #070c16;
+  --axia-night: #0b1424;
+  --axia-surface: #111e31;
+  --axia-surface-raised: #172840;
+  --axia-surface-soft: #1d304a;
+  --axia-line: rgba(166, 190, 220, .16);
+  --axia-line-strong: rgba(215, 182, 107, .38);
+  --axia-text: #f2f5fa;
+  --axia-muted: #a4b2c6;
+  --axia-gold: #d7b66b;
+  --axia-gold-light: #f1d99b;
+  --axia-blue: #6ea8ff;
+  --axia-cyan: #69d5e8;
+  --axia-success: #63d0a3;
+  --axia-warning: #f0c46c;
+  --axia-danger: #ff8989;
+  --axia-radius-sm: 10px;
+  --axia-radius-md: 18px;
+  --axia-radius-lg: 28px;
+  --axia-radius-xl: 36px;
+  --axia-shadow-panel: 0 22px 70px rgba(0,0,0,.28);
+  --axia-shadow-glow: 0 0 42px rgba(110,168,255,.14);
+  --axia-space-1: 4px;
+  --axia-space-2: 8px;
+  --axia-space-3: 12px;
+  --axia-space-4: 16px;
+  --axia-space-6: 24px;
+  --axia-space-8: 32px;
+  --axia-space-12: 48px;
+  --axia-motion-fast: 180ms;
+  --axia-motion-base: 360ms;
+  --axia-motion-slow: 700ms;
+  --axia-ease: cubic-bezier(.2,.75,.25,1);
+}
+.axia-page {
+  color: var(--axia-text);
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(39,79,128,.25), transparent 34rem),
+    radial-gradient(ellipse at 8% 92%, rgba(215,182,107,.08), transparent 30rem),
+    var(--axia-ink);
+  min-height: 100%;
+}
+.axia-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--axia-line);
+  border-radius: var(--axia-radius-lg);
+  background: linear-gradient(145deg, rgba(25,43,67,.94), rgba(12,22,37,.96));
+  box-shadow: var(--axia-shadow-panel);
+}
+.axia-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 42%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--axia-gold), transparent);
+  opacity: .8;
+  pointer-events: none;
+}
+.axia-zone {
+  position: relative;
+  padding: clamp(18px, 3vw, 34px);
+  border-radius: var(--axia-radius-xl);
+  background: linear-gradient(135deg, rgba(110,168,255,.07), transparent 58%);
+}
+.axia-corner {
+  position: relative;
+  border-radius: var(--axia-radius-lg);
+}
+.axia-corner::after {
+  content: "";
+  position: absolute;
+  top: 0; right: 0;
+  width: 34px; height: 34px;
+  border-top: 1px solid var(--axia-gold);
+  border-right: 1px solid var(--axia-gold);
+  border-top-right-radius: inherit;
+  opacity: .8;
+  pointer-events: none;
+}
+.axia-orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 900px;
+  isolation: isolate;
+}
+.axia-orbit__core {
+  width: var(--axia-object-size, 150px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 25%, #f8e7b5 0 3%, #d7b66b 8%, #7d6335 31%, #1d3859 62%, #09111e 76%);
+  box-shadow: inset -18px -18px 35px rgba(0,0,0,.48), 0 0 42px rgba(215,182,107,.22);
+  transform-style: preserve-3d;
+  animation: axia-float 7s ease-in-out infinite;
+}
+.axia-orbit__ring {
+  position: absolute;
+  width: calc(var(--axia-object-size, 150px) * 1.55);
+  aspect-ratio: 1;
+  border: 1px solid rgba(110,168,255,.48);
+  border-radius: 50%;
+  transform: rotateX(68deg) rotateZ(-22deg);
+  box-shadow: 0 0 22px rgba(110,168,255,.12);
+  animation: axia-orbit 16s linear infinite;
+}
+.axia-orbit__ring--gold {
+  width: calc(var(--axia-object-size, 150px) * 1.82);
+  border-color: rgba(215,182,107,.48);
+  transform: rotateX(72deg) rotateZ(35deg);
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+.axia-3d-card {
+  transform-style: preserve-3d;
+  transition: transform var(--axia-motion-base) var(--axia-ease), border-color var(--axia-motion-base) ease;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .axia-3d-card:hover { transform: perspective(900px) rotateX(2deg) rotateY(-3deg) translateY(-5px); border-color: var(--axia-line-strong); }
+}
+.axia-reveal { animation: axia-reveal var(--axia-motion-slow) var(--axia-ease) both; }
+@keyframes axia-float { 0%,100% { transform: translateY(0) rotateY(-8deg); } 50% { transform: translateY(-12px) rotateY(8deg); } }
+@keyframes axia-orbit { to { rotate: 360deg; } }
+@keyframes axia-reveal { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+/* Websites use light surfaces while retaining AXIA's navy/gold signature. */
+.axia-site-light {
+  color: #142033;
+  background: #f5f7fb;
+  --axia-site-panel: #fff;
+  --axia-site-line: #dce4ef;
+  --axia-site-muted: #58677c;
+}
+.axia-site-light .axia-panel {
+  color: #142033;
+  background: linear-gradient(145deg, #fff, #f2f5fa);
+  border-color: var(--axia-site-line);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
