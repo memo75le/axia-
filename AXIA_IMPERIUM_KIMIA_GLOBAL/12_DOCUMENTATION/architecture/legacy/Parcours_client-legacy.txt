@@ -1,0 +1,551 @@
+
+AXIA_CUSTOMER_JOURNEY/
+│
+├── 📁 00_ACQUISITION_CLIENT/
+│   ├── 📁 canaux_acquisition/
+│   │   ├── 📁 publicite_13_canaux/
+│   │   ├── 📁 bouche_a_oreille/
+│   │   ├── 📁 partenaires_b2b/
+│   │   ├── 📁 agences_physiques/
+│   │   └── 📁 influenceurs/
+│   ├── 📁 landing_pages/
+│   │   ├── 📄 lp_wallet.md
+│   │   ├── 📄 lp_trading.md
+│   │   ├── 📄 lp_invest.md
+│   │   ├── 📄 lp_assurance.md
+│   │   └── 📄 lp_market.md
+│   ├── 📁 lead_capture/
+│   │   ├── 📄 formulaire_inscription.go
+│   │   ├── 📄 phone_verification.go
+│   │   ├── 📄 sms_otp.go
+│   │   └── 📄 lead_scoring.go
+│   └── 📁 tracking_acquisition/
+│       ├── 📄 utm_tracker.go
+│       ├── 📄 pixel_meta.go
+│       ├── 📄 pixel_google.go
+│       └── 📄 attribution.go
+│
+├── 📁 01_ONBOARDING_CLIENT/
+│   ├── 📁 etape_1_telechargement/
+│   │   ├── 📄 app_store_ios.go
+│   │   ├── 📄 google_play.go
+│   │   ├── 📄 ussd_nokia.go
+│   │   ├── 📄 pwa_web.go
+│   │   └── 📄 apk_direct.go
+│   ├── 📁 etape_2_creation_compte/
+│   │   ├── 📄 choix_plateforme.go         ← 11 plateformes
+│   │   ├── 📄 saisie_phone.go
+│   │   ├── 📄 verification_sms.go
+│   │   ├── 📄 choix_pseudo.go             ← @JeanBrazza
+│   │   └── 📄 acceptation_cgu.go
+│   ├── 📁 etape_3_kyc/
+│   │   ├── 📄 kyc_tier_1.go               ← CNI + selfie
+│   │   ├── 📄 kyc_agent_nokia.go          ← Agent physique
+│   │   ├── 📄 kyc_webcam_pc.go            ← Webcam
+│   │   ├── 📄 kyc_photo_tecno.go          ← Photo smartphone
+│   │   └── 📄 kyc_validation.go
+│   ├── 📁 etape_4_wallet_creation/
+│   │   ├── 📄 creation_wallet.go          ← 2 min
+│   │   ├── 📄 generation_iban.go          ← CG14...
+│   │   ├── 📄 creation_usdt.go
+│   │   ├── 📄 multi_devises.go
+│   │   └── 📄 coffre_fort.go
+│   └── 📁 etape_5_bienvenue/
+│       ├── 📄 tutoriel_app.go
+│       ├── 📄 video_welcome.go
+│       ├── 📄 premier_depot.go            ← +500 XAF
+│       └── 📄 notification_welcome.go
+│
+├── 📁 02_PREMIERE_UTILISATION/
+│   ├── 📁 decouverte_app/
+│   │   ├── 📄 dashboard_intro.go
+│   │   ├── 📄 tutoriel_wallet.go
+│   │   ├── 📄 tutoriel_carte.go
+│   │   ├── 📄 tutoriel_invest.go
+│   │   └── 📄 tutoriel_securite.go
+│   ├── 📁 premier_depot/
+│   │   ├── 📄 depot_mtn_momo.go           ← MTN Congo
+│   │   ├── 📄 depot_orange_money.go
+│   │   ├── 📄 depot_wave.go
+│   │   ├── 📄 depot_carte_visa.go
+│   │   ├── 📄 depot_usdt.go
+│   │   ├── 📄 depot_agent_cash.go         ← Agence
+│   │   └── 📄 bonus_bienvenue.go          ← +500 XAF
+│   ├── 📁 premiere_carte/
+│   │   ├── 📄 carte_virtuelle_instant.go  ← <5s
+│   │   ├── 📄 carte_506108.go
+│   │   ├── 📄 activation_carte.go
+│   │   └── 📄 premier_paiement.go
+│   └── 📁 premier_invest/
+│       ├── 📄 livret_4pct.go
+│       ├── 📄 bon_caisse_5pct.go
+│       ├── 📄 mix_4_8pct.go
+│       └── 📄 premier_rendement.go
+│
+├── 📁 03_UTILISATION_QUOTIDIENNE/
+│   ├── 📁 wallet_quotidien/
+│   │   ├── 📄 consultation_solde.go
+│   │   ├── 📄 transfert_p2p.go            ← @pseudo
+│   │   ├── 📄 paiement_marchand.go
+│   │   ├── 📄 qr_code_paiement.go
+│   │   └── 📄 historique.go
+│   ├── 📁 carte_quotidien/
+│   │   ├── 📄 paiement_tap.go             ← NFC
+│   │   ├── 📄 paiement_en_ligne.go
+│   │   ├── 📄 retrait_gab.go
+│   │   ├── 📄 plafonds_temps_reel.go
+│   │   └── 📄 blocage_carte.go
+│   ├── 📁 invest_quotidien/
+│   │   ├── 📄 consultation_rendement.go
+│   │   ├── 📄 interets_journaliers.go     ← 27 XAF/j
+│   │   ├── 📄 souscription.go
+│   │   ├── 📄 rachat.go
+│   │   └── 📄 auto_saving.go              ← Arrondi
+│   ├── 📁 trading_quotidien/
+│   │   ├── 📄 consultation_marches.go
+│   │   ├── 📄 achat_bvmac.go              ← BANGE
+│   │   ├── 📄 achat_crypto.go             ← BTC/USDT
+│   │   ├── 📄 achat_nyse.go               ← AAPL
+│   │   ├── 📄 signaux_brigitte.go
+│   │   └── 📄 portefeuille.go
+│   └── 📁 gestion_credit/
+│       ├── 📄 demande_credit.go           ← 200k
+│       ├── 📄 scoring_100ms.go
+│       ├── 📄 decaissement.go
+│       ├── 📄 echeancier.go
+│       └── 📄 remboursement.go
+│
+├── 📁 04_FORMATION_EDUCATION/
+│   ├── 📁 academy_intro/
+│   │   ├── 📄 intro_axia.go               ← 2 min
+│   │   ├── 📄 utiliser_wallet.go          ← 2 min
+│   │   ├── 📄 utiliser_carte.go           ← 2 min
+│   │   ├── 📄 utiliser_invest.go          ← 2 min
+│   │   └── 📄 utiliser_securite.go        ← 2 min
+│   ├── 📁 cours_youtube/
+│   │   ├── 📄 trading_avance.go           ← 60 min
+│   │   ├── 📄 crypto_avance.go            ← 45 min
+│   │   ├── 📄 bourse_avance.go            ← 90 min
+│   │   ├── 📄 finance_internationale.go   ← 60 min
+│   │   └── 📄 brigitte_pro.go             ← 120 min
+│   ├── 📁 codes_validation/
+│   │   ├── 📄 code_segment_1.go           ← 25%
+│   │   ├── 📄 code_segment_2.go           ← 50%
+│   │   ├── 📄 code_segment_3.go           ← 75%
+│   │   ├── 📄 code_segment_4.go           ← 100%
+│   │   └── 📄 validation_reward.go        ← +500 XAF
+│   ├── 📁 certificats/
+│   │   ├── 📄 certificat_bronze.go
+│   │   ├── 📄 certificat_argent.go
+│   │   ├── 📄 certificat_or.go
+│   │   ├── 📄 certificat_platine.go
+│   │   └── 📄 certificat_diamant.go
+│   └── 📁 rewards_education/
+│       ├── 📄 reward_par_cours.go         ← +500 XAF
+│       ├── 📄 reward_serie.go
+│       ├── 📄 reward_parrainage.go
+│       └── 📄 badge_virtuel.go
+│
+├── 📁 05_SERVICES_AVANCES/
+│   ├── 📁 assurance/
+│   │   ├── 📄 sante_500.go                ← 500 XAF/mois
+│   │   ├── 📄 deces_500.go
+│   │   ├── 📄 moto_1000.go
+│   │   ├── 📄 boutique_1500.go
+│   │   ├── 📄 sinistre_photo.go           ← <1s
+│   │   └── 📄 indemnisation.go            ← <100ms
+│   ├── 📁 sante/
+│   │   ├── 📄 telemedecine.go             ← 1000 XAF
+│   │   ├── 📄 triage_brigitte.go          ← <50ms
+│   │   ├── 📄 consultation_video.go
+│   │   ├── 📄 ordonnance_pharma.go
+│   │   └── 📄 livraison_medicaments.go
+│   ├── 📁 agro/
+│   │   ├── 📄 catalogue_cultures.go
+│   │   ├── 📄 manioc_150pct.go            ← 6 mois
+│   │   ├── 📄 poulet_66pct.go             ← 45 jours
+│   │   ├── 📄 meteo_brazza.go
+│   │   ├── 📄 prix_marche_total.go
+│   │   └── 📄 vente_recolte.go
+│   ├── 📁 energie/
+│   │   ├── 📄 kit_solaire_150w.go         ← 150k
+│   │   ├── 📄 kit_solaire_500w.go         ← 250k
+│   │   ├── 📄 payg_1k_jour.go
+│   │   ├── 📄 monitoring_iot.go
+│   │   └── 📄 carbon_credit.go
+│   ├── 📁 immobilier/
+│   │   ├── 📄 annonce_loyer.go
+│   │   ├── 📄 visite_virtuelle.go
+│   │   ├── 📄 bail_beac.go
+│   │   ├── 📄 loyer_auto_wallet.go
+│   │   └── 📄 foncier_nft.go
+│   ├── 📁 transport/
+│   │   ├── 📄 taxi_vtc.go
+│   │   ├── 📄 livraison_500.go
+│   │   ├── 📄 suivi_colis.go
+│   │   └── 📄 drone_livraison.go
+│   └── 📁 market_temporaire/
+│       ├── 📄 poster_produit.go           ← 7/15/30j
+│       ├── 📄 acheter_produit.go
+│       ├── 📄 negocier.go
+│       ├── 📄 payer_momo.go
+│       └── 📄 livraison.go
+│
+├── 📁 06_COMMUNAUTE_CHAT/
+│   ├── 📁 chat_prive/
+│   │   ├── 📄 chat_1_a_1.go
+│   │   ├── 📄 chat_brigitte.go            ← <50ms
+│   │   ├── 📄 vocal.go
+│   │   ├── 📄 video.go
+│   │   └── 📄 documents.go
+│   ├── 📁 groupes_clients/
+│   │   ├── 📄 creer_groupe.go             ← 1024 membres
+│   │   ├── 📄 tontine.go                  ← 200k x 10
+│   │   ├── 📄 famille.go
+│   │   ├── 📄 entreprise.go
+│   │   └── 📄 trading.go
+│   ├── 📁 groupes_officiels/
+│   │   ├── 📄 speculateurs.go
+│   │   ├── 📄 brokers.go
+│   │   ├── 📄 signaux_vip.go
+│   │   ├── 📄 bvmac_congo.go
+│   │   └── 📄 trading_international.go
+│   ├── 📁 canaux/
+│   │   ├── 📄 canal_annonces.go
+│   │   ├── 📄 canal_signaux.go
+│   │   └── 📄 canal_news.go
+│   └── 📁 communaute_10k/
+│       ├── 📄 axia_tech.go
+│       ├── 📄 support_tecno.go
+│       └── 📄 support_nokia.go
+│
+├── 📁 07_PARRAINAGE_FIDELITE/
+│   ├── 📁 parrainage/
+│   │   ├── 📄 code_parrainage.go          ← @JeanBrazza
+│   │   ├── 📄 lien_parrainage.go
+│   │   ├── 📄 bonus_1000_xaf.go
+│   │   └── 📄 tracking_filleuls.go
+│   ├── 📁 fidelite/
+│   │   ├── 📄 programme_points.go
+│   │   ├── 📄 cashback_1pct.go
+│   │   ├── 📄 cashback_2pct.go            ← Certificat Or
+│   │   ├── 📄 statut_bronze.go
+│   │   ├── 📄 statut_argent.go
+│   │   ├── 📄 statut_or.go
+│   │   ├── 📄 statut_platine.go
+│   │   └── 📄 statut_diamant.go
+│   ├── 📁 promotions/
+│   │   ├── 📄 promo_bienvenue.go          ← -10%
+│   │   ├── 📄 promo_trading.go            ← -30%
+│   │   ├── 📄 promo_invest.go             ← -20%
+│   │   ├── 📄 promo_credit.go             ← -1% taux
+│   │   ├── 📄 promo_parrainage.go         ← -5%
+│   │   └── 📄 cumul_reductions.go         ← -30% max
+│   └── 📁 rewards_quotidiens/
+│       ├── 📄 login_quotidien.go          ← +50 XAF
+│       ├── 📄 video_quotidienne.go        ← +100 XAF
+│       ├── 📄 partage_quotidien.go        ← +100 XAF
+│       ├── 📄 trade_quotidien.go          ← +200 XAF
+│       └── 📄 streak_7_jours.go           ← +1000 XAF
+│
+├── 📁 08_SERVICES_CLIENT/
+│   ├── 📁 support/
+│   │   ├── 📄 chatbot_brigitte.go         ← 24/7 <50ms
+│   │   ├── 📄 ticket_support.go
+│   │   ├── 📄 chat_live.go
+│   │   ├── 📄 call_voice.go
+│   │   └── 📄 whatsapp_support.go
+│   ├── 📁 reclamations/
+│   │   ├── 📄 creer_reclamation.go
+│   │   ├── 📄 suivi_reclamation.go
+│   │   ├── 📄 mediation.go
+│   │   └── 📄 remboursement.go
+│   ├── 📁 aide_faq/
+│   │   ├── 📄 faq_wallet.go
+│   │   ├── 📄 faq_carte.go
+│   │   ├── 📄 faq_trading.go
+│   │   ├── 📄 faq_credit.go
+│   │   └── 📄 faq_securite.go
+│   └── 📁 urgence/
+│       ├── 📄 carte_volee.go              ← blocage <10ms
+│       ├── 📄 fraude_signalee.go
+│       ├── 📄 compte_compromis.go
+│       ├── 📄 dead_man_switch.go
+│       └── 📄 recuperation_compte.go      ← Shamir 5/3
+│
+├── 📁 09_UPGRADES_PREMIUM/
+│   ├── 📁 premium_2000_xaf/
+│   │   ├── 📄 abonnement.go
+│   │   ├── 📄 cours_avances.go
+│   │   ├── 📄 signaux_premium.go
+│   │   └── 📄 sans_pub.go
+│   ├── 📁 vip_10000_xaf/
+│   │   ├── 📄 coach_brigitte_24_7.go
+│   │   ├── 📄 sessions_live.go
+│   │   ├── 📄 robot_trading.go
+│   │   └── 📄 support_prioritaire.go
+│   ├── 📁 entreprise_50000_xaf/
+│   │   ├── 📄 compte_b2b.go
+│   │   ├── 📄 api_business.go
+│   │   ├── 📄 formation_equipe.go
+│   │   └── 📄 support_dedie.go
+│   └── 📁 upgrade_auto/
+│       ├── 📄 suggestion_upgrade.go
+│       ├── 📄 essai_gratuit_7j.go
+│       └── 📄 conversion.go
+│
+├── 📁 10_MONETISATION_CLIENT/
+│   ├── 📁 revenus_client/
+│   │   ├── 📄 rewards_quotidiens.go
+│   │   ├── 📄 cashback.go
+│   │   ├── 📄 interets_epargne.go         ← 4%
+│   │   ├── 📄 dividendes_actions.go       ← BANGE
+│   │   ├── 📄 trading_profits.go
+│   │   ├── 📄 parrainage.go
+│   │   └── 📄 carbon_credit.go            ← Solaire
+│   ├── 📁 depenses_client/
+│   │   ├── 📄 frais_transaction.go        ← 0-1.5%
+│   │   ├── 📄 abonnements.go              ← 0-10k XAF
+│   │   ├── 📄 commissions_trading.go      ← 0.1%
+│   │   ├── 📄 interets_credit.go          ← 8%/mois
+│   │   └── 📄 assurance.go                ← 500 XAF
+│   └── 📁 wallet_rewards/
+│       ├── 📄 solde_rewards.go
+│       ├── 📄 historique_rewards.go
+│       ├── 📄 retrait_rewards.go
+│       └── 📄 reinvestissement.go
+│
+├── 📁 11_DASHBOARD_CLIENT/
+│   ├── 📁 vue_ensemble/
+│   │   ├── 📄 solde_wallet.go
+│   │   ├── 📄 solde_invest.go
+│   │   ├── 📄 portefeuille_trading.go
+│   │   ├── 📄 credits_en_cours.go
+│   │   └── 📄 rewards_total.go
+│   ├── 📁 analytics_personnel/
+│   │   ├── 📄 graphique_depenses.go
+│   │   ├── 📄 graphique_revenus.go
+│   │   ├── 📄 score_credit.go             ← 0-850
+│   │   ├── 📄 niveau_fidelite.go
+│   │   └── 📄 progression_certificats.go
+│   ├── 📁 preferences/
+│   │   ├── 📄 langue_lingala.go
+│   │   ├── 📄 notifications.go
+│   │   ├── 📄 securite_2fa.go
+│   │   ├── 📄 biometric.go
+│   │   └── 📄 theme_dark_light.go
+│   └── 📁 confidentialite/
+│       ├── 📄 rgpd_consentement.go
+│       ├── 📄 mes_donnees.go
+│       ├── 📄 export_donnees.go
+│       └── 📄 suppression_compte.go
+│
+└── 📁 12_OFFBOARDING/
+    ├── 📁 inactif_30j/
+    │   ├── 📄 email_relance.go
+    │   ├── 📄 sms_relance.go
+    │   ├── 📄 push_relance.go
+    │   └── 📄 offre_retour.go             ← +2000 XAF
+    ├── 📁 inactif_90j/
+    │   ├── 📄 whatsapp_relance.go
+    │   ├── 📄 call_voice.go
+    │   └── 📄 offre_speciale.go           ← +10000 XAF
+    ├── 📁 fermeture_compte/
+    │   ├── 📄 demande_fermeture.go
+    │   ├── 📄 verification_identite.go
+    │   ├── 📄 solde_reste_du.go
+    │   ├── 📄 export_historique.go
+    │   └── 📄 suppression_donnees.go
+    └── 📁 feedback/
+        ├── 📄 enquete_sortie.go
+        ├── 📄 analyse_raisons.go
+        └── 📄 amelioration.go
+
+===== PROTOTYPES NEXTGEN GLOBAL =====
+
+----- Nextgen Global — page d'accueil (index.html) -----
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="UTF-8"><title>Nextgen Global | Officiel</title>
+<style>
+    body { background: #000; color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; text-align: center; }
+    .hero { padding: 80px 20px; background: radial-gradient(circle, #0a1a2f 0%, #000 100%); }
+    .neon-text { color: #00d4ff; text-shadow: 0 0 10px #00d4ff; font-size: 3rem; }
+    .btn { background: #00d4ff; color: #000; padding: 15px 40px; border-radius: 50px; text-decoration: none; font-weight: bold; display: inline-block; margin-top: 20px; }
+</style></head>
+<body>
+    <div class="hero">
+        <h1 class="neon-text">NEXTGEN GLOBAL</h1>
+        <p>L'avenir financier de l'Afrique, dirigé par Lessika DeLogick.</p>
+        <a href="app_client/index.html" class="btn">OUVRIR L'ÉCOSYSTÈME</a>
+        <p style="margin-top:100px; color:#333;">© 2026 TOUS DROITS RÉSERVÉS.</p>
+    </div>
+</body></html>
+
+----- Nextgen Client — portefeuille (index.html) -----
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; margin: 0; }
+        .header { padding: 15px; border-bottom: 1px solid #222; text-align: center; color: #00d4ff; font-weight: bold; font-size: 1.2rem; }
+        .wallet { margin: 20px; padding: 25px; background: #111; border-radius: 20px; border: 1px solid #333; text-align: center; }
+        .amount { font-size: 2.5rem; color: #00ff00; font-weight: bold; }
+        .momo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 20px; }
+        .btn-momo { padding: 15px; border-radius: 10px; border: none; font-weight: bold; }
+        .mtn { background: #ffcc00; color: #000; }
+        .orange { background: #ff6600; color: #fff; }
+    </style>
+</head>
+<body>
+    <div class="header">NEXTGEN GLOBAL</div>
+    <div class="wallet">
+        <small style="color:#888;">SOLDE PORTEFEUILLE</small>
+        <div class="amount">0 FCFA</div>
+    </div>
+    <h3 style="text-align:center;">DÉPÔT / RETRAIT AFRIQUE</h3>
+    <div class="momo-grid">
+        <button class="btn-momo mtn">MTN MoMo</button>
+        <button class="btn-momo orange">ORANGE Money</button>
+    </div>
+    <div style="text-align:center; padding: 20px;">
+        <p>Frais de transaction : 6%</p>
+        <small style="color: #444;">Sécurisé par Sandra Sentinel V4</small>
+    </div>
+</body>
+</html>
+
+----- Nextgen QG — commandement (index.html) -----
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nextgen QG</title>
+    <style>
+        body { background: #050505; color: #00ff00; font-family: monospace; margin: 0; }
+        .top-bar { background: #000; padding: 15px; border-bottom: 2px solid red; text-align: center; font-weight: bold; }
+        .monitor { padding: 20px; }
+        .card { background: #000; border: 1px solid #00ff00; padding: 15px; margin-bottom: 10px; border-radius: 5px; }
+        .alert { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="top-bar">COMMANDEMENT : Lessika DeLogick</div>
+    <div class="monitor">
+        <div class="card">
+            <small>SURVEILLANCE GLOBALE</small>
+            <div>CLIENTS : 1 250 400</div>
+            <div>FLUX : 34 865 000 FCFA</div>
+        </div>
+        <div class="card">
+            <small>SÉCURITÉ CORE</small>
+            <div class="alert">SANDRA SENTINEL : ACTIVE 🟢</div>
+            <div>ATTAQUES BLOQUÉES : 0</div>
+        </div>
+        <button style="width:100%; padding:15px; background:red; color:white; border:none; font-weight:bold;">RECYCLER SYSTÈME</button>
+    </div>
+</body>
+</html>
+
+
+===== ICONES ET VISUELS SVG (liste) =====
+
+ai.svg
+analytics.svg
+app_icon.svg
+banner.svg
+banner_feature.svg
+banner_hero.svg
+banner_main.svg
+banner_store.svg
+bnb.svg
+btc.svg
+card.svg
+defi.svg
+eth.svg
+globe.svg
+ic_launcher.svg
+ic_launcher_foreground.svg
+ic_launcher_round.svg
+ic_notification.svg
+ic_notification_small.svg
+invest.svg
+kyc.svg
+loan.svg
+lock.svg
+moov.svg
+mtn.svg
+nft.svg
+notif.svg
+orange.svg
+portfolio.svg
+profile.svg
+qr.svg
+receive.svg
+screenshot_01_dashboard.svg
+screenshot_02_markets.svg
+screenshot_03_mobilemoney.svg
+screenshot_04_invest.svg
+screenshot_05_trading.svg
+screenshot_06_kimia.svg
+screenshot_07_defi.svg
+screenshot_08_cards.svg
+send.svg
+settings.svg
+sol.svg
+splash.svg
+splash_screen.svg
+swap.svg
+trade.svg
+uba.svg
+wallet.svg
+wave.svg
+wizall.svg
+
+
+===== EXEMPLE SVG : app_icon.svg =====
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AXIA IMPERIUM KIMIA
+  Author  : LESSIKA DELUI-LOGICK
+  License : Digital Private Property
+  © 2025 AXIA Global Labs — Tous droits réservés
+-->
+<svg width="192" height="192" viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#1a1200"/>
+      <stop offset="100%" stop-color="#020100"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD200" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#FFD200" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD200"/>
+      <stop offset="50%" stop-color="#E8B020"/>
+      <stop offset="100%" stop-color="#C8960C"/>
+    </linearGradient>
+  </defs>
+  <!-- Background with rounded corners -->
+  <rect width="192" height="192" rx="42" fill="url(#bg)"/>
+  <!-- Glow -->
+  <circle cx="96" cy="96" r="72" fill="url(#glow)"/>
+  <!-- Outer decorative ring -->
+  <circle cx="96" cy="96" r="84" stroke="#FFD200"
+    stroke-width="2" fill="none" stroke-opacity="0.2"
+    stroke-dasharray="10 5"/>
+  <!-- Eagle/Triangle symbol -->
+  <path d="M 96,26 L 161,153 L 30,153 Z"
+    fill="url(#gold)" opacity="0.95"/>
+  <!-- Inner body -->
+  <path d="M 96,53 L 80,138 L 96,153 L 111,138 Z"
+    fill="#010100" opacity="0.45"/>
+  <!-- Crossbar -->
+  <rect x="65" y="96" width="61" height="11"
+    rx="5" fill="#FFD200" opacity="0.9"/>
+  <!-- Crown dot -->
+  <circle cx="96" cy="19" r="5" fill="#FFD200"/>
+</svg>

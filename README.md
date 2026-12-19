@@ -47,3 +47,12 @@ Le portefeuille comprend douze entités commerciales officielles ; le registre t
 - Les pages métier privilégient le texte, les informations, les modules et les services.
 - Les objets 3D sont regroupés dans une zone d'attraction facultative, après le contenu principal.
 - Des arrière-plans vivants discrets (halos et particules) donnent une ambiance aux pages, avec adaptation mobile et respect de la réduction des animations.
+
+## Arborescence officielle
+L’arborescence complète est disponible dans [`AXIA_IMPERIUM_KIMIA_GLOBAL/`](AXIA_IMPERIUM_KIMIA_GLOBAL/). Elle couvre les systèmes `00_QG_DIGITAL` à `55_INNOVATION_LAB`.
+
+Pour la reconstruire après un clonage ou une suppression locale :
+
+```bash
+python3 scripts/create_arborescence.py
+```

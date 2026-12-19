@@ -1,0 +1,16 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AXIA IMPERIUM KIMIA
+  Author  : LESSIKA DELUI-LOGICK
+  License : Digital Private Property
+  © 2025 AXIA Global Labs — Tous droits réservés
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/background_main"/>
+    <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/ic_launcher_foreground"/>
+    </item>
+</layer-list>

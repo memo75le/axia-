@@ -1,0 +1,28 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AXIA IMPERIUM KIMIA — String Resources
+  Author  : LESSIKA DELUI-LOGICK
+  License : Digital Private Property
+  © 2025 AXIA Global Labs
+-->
+<resources>
+    <string name="app_name">AXIA Imperium</string>
+    <string name="app_display_name">AXIA Imperium Kimia</string>
+    <string name="app_tagline">Super-App Financière Panafricaine</string>
+    <string name="author">LESSIKA DELUI-LOGICK</string>
+    <string name="copyright">© 2025 AXIA Global Labs — Digital Private Property</string>
+    <string name="login_title">Connexion AXIA</string>
+    <string name="register_title">Créer un compte</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_markets">Marchés</string>
+    <string name="nav_trade">Trading</string>
+    <string name="nav_earn">Épargne</string>
+    <string name="nav_profile">Compte</string>
+    <string name="send">Envoyer</string>
+    <string name="receive">Recevoir</string>
+    <string name="invest">Investir</string>
+    <string name="mobile_money">Mobile Money</string>
+    <string name="tier_golden">GOLDEN</string>
+    <string name="tier_omega">OMEGA</string>
+</resources>
