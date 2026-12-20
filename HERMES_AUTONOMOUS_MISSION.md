@@ -20,6 +20,12 @@ Build AXIA as a working, testable software ecosystem—not a folder tree, mockup
 9. Prefer open standards and open-weight models with verified licenses. Verify model card, runtime compatibility, memory requirements, and license before adoption. Keep model choice configurable; do not hard-code an unverified tag.
 10. No fake integrations: payment, banking, identity, medical, trading, and other regulated or sensitive flows must use sandbox/test providers until real legal, compliance, provider, and credential prerequisites are satisfied.
 
+## Canonical project references
+- Read the Notion source register: https://app.notion.com/p/43a02a5d634b81d0a6d7efd49d81fad0
+- Read docs/architecture/AXIA_CANONICAL_ARCHITECTURE.md before changing platform names, the MP01–MP20 map, the four poles, the eight transversal services, or the Finance invariant.
+- Treat the historical systems 00–55 and the canonical platforms MP01–MP20 as separate identifiers; build a traceable mapping rather than merging their numbering.
+- Preserve the historical source archive, FastAPI legacy route inventory, and Finance core references. Audit before refactoring.
+
 ## Work order
 ### Phase 0 — Discovery and inventory (first)
 - Map repository structure and identify existing AXIA 00–55 systems, 20 megahubs, platform modules, APIs, agents, and source references.
@@ -77,7 +83,8 @@ Create and maintain:
 - docs/company/AXIA_COMPANY_OVERVIEW.md
 - docs/company/VISION_MISSION_AND_VALUES.md
 - docs/company/ORGANIZATION_AND_20_MEGAPOLES.md
-- docs/architecture/AXIA_SYSTEM_MAP_00_55.md
+- docs/architecture/AXIA_CANONICAL_ARCHITECTURE.md
+- docs/architecture/AXIA_SYSTEM_MAP_00_55.md (detailed system-to-platform mapping to be completed)
 - docs/architecture/PLATFORM_CATALOG.md
 - docs/architecture/DOMAIN_AND_DATA_MODEL.md
 - docs/architecture/SECURITY_AND_GOVERNANCE.md
