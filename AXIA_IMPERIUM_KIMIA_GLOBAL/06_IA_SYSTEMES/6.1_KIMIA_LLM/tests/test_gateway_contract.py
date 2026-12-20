@@ -1,6 +1,12 @@
+import sys
+from pathlib import Path
+
 import pytest
 
-from api.app import KIMIA_MODEL, prepare_chat_payload
+API_DIR = Path(__file__).resolve().parents[1] / "api"
+sys.path.insert(0, str(API_DIR))
+
+from app import KIMIA_MODEL, prepare_chat_payload  # noqa: E402
 
 
 def test_accepts_configured_model():
