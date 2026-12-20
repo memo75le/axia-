@@ -23,6 +23,10 @@ Ce document est le point d'entrée pour un agent chargé de construire l'écosys
 
 Notion porte les rôles, décisions, spécifications et contexte. GitHub porte les Skills, manifests, tests, code et historique versionné. En cas de divergence, ne pas choisir silencieusement : rapporter les deux sources et demander arbitrage.
 
+## Dossier institutionnel de l'entreprise
+
+Lire également [AXIA — Dossier institutionnel et fiche détaillée de présentation de l'entreprise](../company/AXIA-PRESENTATION-ENTREPRISE.md). Ce dossier expose le périmètre métier, les 12 entités du registre logiciel, les 20 plateformes, les trois espaces, les services partagés, les rôles d'agents, l'architecture, les statuts, les limites juridiques et la feuille de route. Les champs à confirmer doivent rester signalés comme tels.
+
 ## Sélection des Skills
 
 - `.github/skills/u-arch-uos/` : charger pour les travaux U-ARCH/UOS et les 20 plateformes atomiques indépendantes. Ne pas appliquer leurs contraintes à toutes les plateformes AXIA sans vérifier le périmètre.
