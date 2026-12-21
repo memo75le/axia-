@@ -65,7 +65,11 @@ Aucune dépendance d'exécution n'est nécessaire pour le premier prototype. Ouv
 ```bash
 npm test
 npm run check
+npm run check:backend
+npm run check:platforms
 ```
+
+Les deux dernières commandes valident le registre canonique des 20 plateformes et leurs spécifications métier ; elles ne valident pas un déploiement ni des APIs de production.
 
 ### Backend et services locaux
 Prérequis selon les composants : Docker, Docker Compose, Python 3.12 et Node.js 20+.
