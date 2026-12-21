@@ -1,52 +1,56 @@
 # Hermès pour AXIA
 
 ## Objectif
-Ce dossier documente une installation locale de **Hermes Agent (Nous Research)** avec **Ollama** comme moteur de modèle local. Il ne s'agit pas d'un déploiement cloud et il ne donne pas automatiquement accès à GitHub, Notion ou aux comptes externes.
 
-## Architecture
-
-```text
-Utilisateur
-   |
-Hermes Agent
-   |
-API OpenAI-compatible
-   |
-Ollama (localhost:11434)
-   |
-Modèle local configuré
-```
+Relier **Hermes Agent (Nous Research)** au gateway **AXIA KIMIA LLM**, qui expose une API compatible OpenAI et transmet les requêtes au fournisseur Ollama configuré. Ce dépôt ne contient pas les poids du modèle et ne prouve pas qu'un modèle est installé ou qu'Hermès est connecté.
 
 ## Prérequis
-- Linux x86_64 ou environnement Linux compatible.
-- Python 3 et curl.
-- Connexion Internet pour les installations et le téléchargement initial du modèle.
-- Mémoire vive et espace disque suffisants. Un modèle 14B quantifié peut demander plusieurs dizaines de Go d'espace disque selon le format et un volume de RAM important ; la fenêtre de contexte augmente les besoins.
-- Ne pas exécuter le modèle sur un appareil mobile Android ordinaire.
 
-## Installation
+- Une machine Linux dédiée et suffisamment dimensionnée pour le modèle choisi.
+- Hermes Agent installé depuis sa documentation officielle.
+- La pile KIMIA LLM démarrée et déclarée prête sur `http://127.0.0.1:8000/health/ready`.
+- Une clé `KIMIA_API_KEY` définie dans l'environnement, identique à celle du gateway.
+- Le modèle attendu visible dans `GET /v1/models`.
+
+Le profil historique `qwen3.8:27b` demande environ 18–19 Go pour les poids quantifiés selon la fiche du projet, plus la mémoire nécessaire à l'inférence et au contexte. Ne le téléchargez pas sur une machine de 2 Go de RAM. Vérifiez la fiche du modèle et sa licence exacte avant toute redistribution ou usage commercial.
+
+## Vérification et configuration
+
 Depuis la racine du dépôt :
 
 ```bash
+export KIMIA_API_KEY='votre-clé-locale'
+export KIMIA_MODEL='qwen3.8:27b'
 bash scripts/hermes/install-hermes-local.sh
 ```
 
-Le script vérifie les dépendances, installe Ollama et Hermes Agent depuis leurs sources officielles, télécharge le modèle indiqué et prépare un fichier de configuration. Vérifier les scripts amont et les versions avant exécution.
+Le script :
+1. vérifie que Hermes est déjà installé ;
+2. vérifie que le gateway KIMIA répond et que le modèle est prêt ;
+3. vérifie l'authentification et la présence du modèle dans `/v1/models` ;
+4. ouvre `hermes model` pour configurer le fournisseur « Custom endpoint ».
 
-## Configuration et sécurité
-- Le modèle et la fenêtre de contexte sont configurables par variables d'environnement.
-- Le script ne stocke aucun jeton GitHub ou Notion.
-- Ne jamais activer un mode YOLO sur un compte ou dépôt contenant des données sensibles sans bac à sable, permissions minimales et sauvegarde.
-- Les accès GitHub/Notion doivent être configurés séparément et limités aux opérations nécessaires.
-- Ne jamais committer de clés API, mots de passe, fichiers .env réels, cookies ou jetons.
+Valeurs à saisir dans Hermes :
+- Base URL : `http://127.0.0.1:8000/v1`
+- Model : valeur de `KIMIA_MODEL`
+- API key : valeur de `KIMIA_API_KEY`
 
-## Limites vérifiées
-L'installation locale seule ne crée pas de machine virtuelle, ne déploie aucun service, ne connecte pas les outils AXIA et ne construit pas automatiquement l'entreprise. Chaque intégration et chaque mission doit être configurée, testée et auditée.
+Si Hermes et le gateway tournent sur deux machines, `127.0.0.1` ne convient pas : utiliser un réseau privé, TLS et un pare-feu. Ne pas exposer Ollama directement sur Internet.
 
-## Validation
-Après installation :
-1. Vérifier `ollama list`.
-2. Vérifier `hermes --help`.
-3. Effectuer un test conversationnel non destructif.
-4. Tester les outils dans un dépôt de démonstration avant tout accès au dépôt principal.
-5. Consigner les versions, résultats et limites dans le rapport de mission.
+## Sécurité et limites
+
+- Le script ne télécharge pas de poids, n'installe pas de serveur, n'écrase pas `~/.hermes/config.yaml` et n'active jamais `--yolo`.
+- Ne jamais placer de secrets dans Git, les exemples de configuration ou le frontend.
+- Ne pas activer des outils d'écriture/destructifs sans bac à sable, permissions minimales et sauvegarde.
+- Une vérification HTTP du gateway n'est pas une preuve d'appel d'outil réussi depuis Hermes.
+
+## Critères pour déclarer l'intégration TESTED
+
+1. `/health/ready` répond `ready`.
+2. `/v1/models` retourne le modèle attendu avec une clé valide et refuse une clé invalide.
+3. Hermes réalise une conversation via le gateway.
+4. Hermes réalise un appel d'outil autorisé et retourne le résultat.
+5. Les journaux et tests ne révèlent aucun secret ni prompt privé.
+6. Le contexte, la mémoire, les temps de réponse et les redémarrages sont vérifiés sur la machine cible.
+
+État actuel : **IMPLEMENTED / non runtime-verified** tant que ces tests sur la machine cible ne sont pas documentés.
