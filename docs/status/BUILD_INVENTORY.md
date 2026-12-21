@@ -25,7 +25,7 @@ Un fichier, un prototype, un test simulé ou une fiche Notion ne suffit pas à d
 | PR #43 — `axia/codespaces-connectors-v1` | Ouverte ; 68 commits en avance et 169 en retard sur `main` au contrôle ; 935 fichiers modifiés, 14 891 ajouts et 2 suppressions ; GitHub indiquait non fusionnable. | Gros lot divergent ; ne pas fusionner sans comparaison, résolution des conflits et CI complète. |
 | `codespace-super-duper-space-trout-6vw4q5jgv56pf4q5w` | Branche Codespaces historique : 8 commits en avance et 52 en retard sur `main` au contrôle ; différences comprenant registre backend, spécifications et tests. | Préserver comme source de travail ; comparer fichier par fichier avant intégration. |
 | PR #44 — `axia/yolo-kimia-gateway-hardening` | Brouillon, 5 commits, 4 fichiers modifiés ; non fusionnée ; GitHub indique mergeable. CI KIMIA LLM Gateway et AXIA quality checks réussis sur le commit `b01038b56f91edf6170b4f8289e1ee88fffae099`. | Lot ciblé pour sécuriser le parcours de configuration Hermès ; pas de connexion runtime au modèle prouvée. |
-| PR #45 — `axia/yolo-company-docs-v1` | Brouillon, 21 commits, 9 fichiers modifiés ; non fusionnée ; GitHub indique mergeable. AXIA quality checks réussis sur le commit d’architecture `c4e3738ec6b1a326141815f5d2145b4740382f2b` (run `50806443524`) ; les commits suivants importent les archives et documentent les entités. | Branche documentaire isolée ; garder en revue avant fusion. |
+| PR #45 — `axia/yolo-company-docs-v1` | Brouillon, 22 commits, 9 fichiers modifiés au snapshot ; non fusionnée ; GitHub indique mergeable. AXIA quality checks réussis sur le head `08c315637e9b0a71a87c804a142c55363002e1b4` (run `50807807304`). | Branche documentaire isolée ; garder en revue avant fusion. Le nombre de commits peut évoluer avec les mises à jour documentaires. |
 
 Liens :
 - [Dépôt GitHub](https://github.com/memo75le/axia-)
@@ -128,7 +128,7 @@ La documentation officielle Hermes décrit la configuration d’un endpoint pers
 ### 3.8 Résultats CI des PR documentaires et Hermès
 
 - PR #44, commit `b01038b56f91edf6170b4f8289e1ee88fffae099` : KIMIA LLM Gateway CI et AXIA quality checks réussis ; les tests de contrat, la syntaxe shell et les deux jobs qualité ont terminé en succès.
-- PR #45, commit d’architecture `c4e3738ec6b1a326141815f5d2145b4740382f2b` : AXIA quality checks réussis, run `50806443524`, jobs `validate` et `checks`, incluant structure, compilation Python, test API gateway, `npm run check` et `npm test`.
+- PR #45, head `08c315637e9b0a71a87c804a142c55363002e1b4` : AXIA quality checks réussis, run `50807807304`, jobs `validate` et `checks`, incluant structure, compilation Python, test API gateway, `npm run check` et `npm test`.
 - Les commits suivants de PR #45 importent les archives sources, mettent à jour les manifestes et n’ajoutent pas de code d’exécution. Le dernier head observé au contrôle est `17a04e0e1eb03c2f501b60743261bc4f91b57619`.
 - Les PR #44 et #45 sont toujours des brouillons non fusionnés. Leur état `mergeable` est positif au dernier contrôle ; aucune fusion n’a été effectuée.
 
@@ -183,6 +183,8 @@ Un lot est considéré livré uniquement lorsque :
 Une entreprise est déclarée opérationnelle uniquement lorsque les parcours clients réels, l’exploitation, la sécurité, les obligations légales et les partenaires nécessaires sont validés. La clôture de ce sprint ne vaut pas mise en production.
 
 ## 7. Prochain checkpoint
+
+Snapshot de cette fiche : état GitHub vérifié sur PR #44 head `b01038b56f91edf6170b4f8289e1ee88fffae099` et PR #45 head `08c315637e9b0a71a87c804a142c55363002e1b4`. Les mises à jour ultérieures de cette fiche peuvent créer un nouveau commit documentaire ; la page PR reste la référence pour le head le plus récent.
 
 - Maintenir les résultats CI réussis des PR #44 et #45 et faire relire les deux PR avant toute fusion.
 - Compléter le test réel Hermès/KIMIA sur une machine appropriée, sans télécharger de modèle lourd sur une machine sous-dimensionnée.
