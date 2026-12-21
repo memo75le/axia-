@@ -846,3 +846,72 @@ def run_agent(
         "output": output,
         "github_actions": "not_executed",
     }
+
+@app.get(settings.api_prefix + "/admin/console/overview", tags=["Console-Dev"])
+def console_dev_overview(
+    principal: Principal = Depends(require(Permission.SYSTEM_OPERATE)),
+):
+    """Return a read-only, organization-scoped operational snapshot for Console-Dev.
+
+    No deployment, configuration mutation, payment, or infrastructure action is
+    performed by this endpoint. It reports only persisted registry and audit data.
+    """
+    try:
+        platform_items = db.list_platforms()
+        component_items = db.list_runtime_components()
+        audit_items = db.list_audit_events(principal.organization_id, 10)
+    except Exception as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Console-Dev overview data unavailable",
+        ) from exc
+
+    platform_counts: dict[str, int] = {}
+    for item in platform_items:
+        status = str(item.get("status", "unknown"))
+        platform_counts[status] = platform_counts.get(status, 0) + 1
+
+    component_counts: dict[str, int] = {}
+    for item in component_items:
+        component_type = str(item.get("component_type", "unknown"))
+        component_counts[component_type] = component_counts.get(component_type, 0) + 1
+
+    architecture = architecture_summary()
+    recent_activity = [
+        {
+            "event_type": item.get("event_type"),
+            "resource_type": item.get("resource_type"),
+            "resource_id": item.get("resource_id"),
+            "occurred_at": item.get("occurred_at"),
+        }
+        for item in audit_items
+    ]
+    return {
+        "scope": "organization",
+        "organization_id": principal.organization_id,
+        "kernel": "started" if kernel.started else "stopped",
+        "platforms": {
+            "count": len(platform_items),
+            "status_counts": platform_counts,
+            "items": platform_items,
+        },
+        "components": {
+            "count": len(component_items),
+            "type_counts": component_counts,
+            "items": component_items,
+        },
+        "agents": {"count": len(AGENTS), "execution": "requires_configured_provider"},
+        "architecture": {
+            "component_count": architecture["count"],
+            "status_counts": architecture["status_counts"],
+            "production_deployment": architecture["production_deployment"],
+            "current_boundary": architecture["current_boundary"],
+        },
+        "recent_activity": recent_activity,
+        "capabilities": {
+            "read_only": True,
+            "deployment": False,
+            "infrastructure_mutation": False,
+            "financial_operations": False,
+        },
+    }
