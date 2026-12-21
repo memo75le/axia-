@@ -106,6 +106,10 @@ L'arborescence officielle complète est conservée dans `architecture/` et dans 
 - `src/security/crypto.js` décrit le chiffrement serveur AES-256-GCM, avec clé injectée par secret manager.
 - Voir `docs/AXIA-TOOLS-SECURITY.md` pour les limites et exigences avant production.
 
+## Pilotage de la finalisation de l'entreprise
+
+- [Gates de finalisation AXIA : gouvernance, offre, produit, sécurité et exploitation](docs/status/AXIA-COMPANY-COMPLETION-GATES.md).
+
 ## Sécurité et règles de livraison
 
 - Ne pas inventer de chemins API : importer et vérifier les sources originales avant de générer les contrats.
