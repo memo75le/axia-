@@ -1,1 +1,16 @@
-{"name":"axia-global-preparation","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test","check":"node scripts/check-project.mjs","verify:atomic":"node scripts/verify-atomic-platforms.mjs","verify:skills":"python3 .github/skills/u-arch-uos/scripts/verify_catalog.py"},"engines":{"node":">=20"}}
+{
+  "name": "axia-global-preparation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check-project.mjs",
+    "verify:atomic": "node scripts/verify-atomic-platforms.mjs",
+    "verify:skills": "python3 .github/skills/u-arch-uos/scripts/verify_catalog.py",
+    "verify:skill-inventory": "node scripts/verify-skill-inventory.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
