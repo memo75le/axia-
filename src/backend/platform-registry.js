@@ -2,16 +2,16 @@ import {domains, platformSuites, sharedServices} from "../ecosystem.js";
 
 const developmentCodes = new Set(["MP01", "MP14", "MP16"]);
 
-export const platformRegistry = Object.freeze(domains.map(([id, code, name, suite, description]) => {
-  const suiteDefinition = platformSuites.find((item) => item.name === suite);
+export const platformRegistry = Object.freeze(domains.map((domain) => {
+  const suite = platformSuites.find((item) => item.name === domain.suite);
   return Object.freeze({
-    id,
-    code,
-    name,
-    suite,
-    suiteId: suiteDefinition?.id ?? null,
-    status: developmentCodes.has(code) ? "development" : "planned",
-    description
+    id: domain.id,
+    code: domain.code,
+    name: domain.name,
+    suite: domain.suite,
+    suiteId: suite?.id ?? null,
+    status: developmentCodes.has(domain.code) ? "development" : "planned",
+    description: domain.description
   });
 }));
 
