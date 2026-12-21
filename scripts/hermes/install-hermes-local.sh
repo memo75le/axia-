@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-# AXIA - installation locale Hermes Agent + Ollama.
-# Exécuter uniquement sur une machine Linux dédiée et suffisamment dimensionnée.
-# Ce script n'active PAS le mode --yolo et ne configure aucun accès GitHub/Notion.
+# AXIA - vérification et configuration guidée de Hermes vers le gateway KIMIA.
+# Ce script ne télécharge aucun modèle, n'installe aucun serveur et n'active pas --yolo.
+# Le gateway doit déjà être démarré et le modèle configuré sur la machine cible.
 
-MODEL_NAME="${MODEL_NAME:-hf.co/bartowski/NousResearch_Hermes-4-14B-GGUF:Q4_K_M}"
-CONTEXT_LENGTH="${CONTEXT_LENGTH:-16384}"
-OLLAMA_HOST="${OLLAMA_HOST:-http://127.0.0.1:11434}"
+KIMIA_BASE_URL="${KIMIA_BASE_URL:-http://127.0.0.1:8000/v1}"
+KIMIA_MODEL="${KIMIA_MODEL:-qwen3.8:27b}"
+KIMIA_API_KEY="${KIMIA_API_KEY:-}"
+HEALTH_URL="${KIMIA_HEALTH_URL:-http://127.0.0.1:8000/health/ready}"
 
 log() { printf '[AXIA-HERMES] %s\n' "$*"; }
 fail() { printf '[AXIA-HERMES][ERREUR] %s\n' "$*" >&2; exit 1; }
@@ -15,67 +16,31 @@ fail() { printf '[AXIA-HERMES][ERREUR] %s\n' "$*" >&2; exit 1; }
 [[ "$(uname -s)" == "Linux" ]] || fail "Ce script cible Linux uniquement."
 command -v curl >/dev/null 2>&1 || fail "curl est requis."
 command -v python3 >/dev/null 2>&1 || fail "Python 3 est requis."
+command -v hermes >/dev/null 2>&1 || fail "Hermes Agent n'est pas installé. Consultez la documentation officielle avant installation."
+[[ -n "$KIMIA_API_KEY" ]] || fail "Définissez KIMIA_API_KEY dans l'environnement ; ne l'inscrivez pas dans ce script."
 
-log "Modèle prévu : $MODEL_NAME"
-log "Contexte demandé : $CONTEXT_LENGTH tokens (à ajuster selon la RAM disponible)."
+log "Vérification du gateway KIMIA (aucune clé n'est affichée)."
+READY_RESPONSE="$(curl -fsS --max-time 10 "$HEALTH_URL")" || fail "Le gateway KIMIA n'est pas prêt. Démarrez la pile KIMIA LLM et vérifiez /health/ready."
+MODELS_RESPONSE="$(curl -fsS --max-time 15 -H "Authorization: Bearer $KIMIA_API_KEY" "${KIMIA_BASE_URL%/}/models")" || fail "L'authentification du gateway a échoué ou /v1/models est indisponible."
 
-if ! command -v ollama >/dev/null 2>&1; then
-  log "Installation d'Ollama depuis la source officielle."
-  curl -fsSL https://ollama.com/install.sh | sh
-fi
-
-command -v ollama >/dev/null 2>&1 || fail "Ollama n'est pas disponible après installation."
-
-if ! curl -fsS "$OLLAMA_HOST/api/tags" >/dev/null 2>&1; then
-  log "Démarrage du service Ollama."
-  (nohup ollama serve >/tmp/axia-ollama.log 2>&1 &)
-  for _ in $(seq 1 30); do
-    if curl -fsS "$OLLAMA_HOST/api/tags" >/dev/null 2>&1; then break; fi
-    sleep 2
-  done
-fi
-curl -fsS "$OLLAMA_HOST/api/tags" >/dev/null 2>&1 || fail "Le service Ollama ne répond pas. Voir /tmp/axia-ollama.log."
-
-log "Téléchargement du modèle (peut être volumineux)."
-ollama pull "$MODEL_NAME"
-
-if ! command -v hermes >/dev/null 2>&1; then
-  log "Installation de Hermes Agent depuis la source officielle."
-  curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
-fi
-
-command -v hermes >/dev/null 2>&1 || {
-  [[ -f "$HOME/.bashrc" ]] && source "$HOME/.bashrc"
-  command -v hermes >/dev/null 2>&1 || fail "Hermes n'est pas dans PATH. Ouvrir un nouveau terminal puis relancer."
-}
-
-mkdir -p "$HOME/.hermes"
-CONFIG="$HOME/.hermes/config.yaml"
-if [[ -e "$CONFIG" ]]; then
-  cp "$CONFIG" "$CONFIG.backup.$(date +%Y%m%d%H%M%S)"
-  log "Configuration existante sauvegardée."
-fi
-
-# Écriture YAML sans dépendance PyYAML.
-MODEL_NAME="$MODEL_NAME" CONTEXT_LENGTH="$CONTEXT_LENGTH" python3 - "$CONFIG" <<'PY'
-import os, sys
-from pathlib import Path
-path = Path(sys.argv[1])
-model = os.environ["MODEL_NAME"].replace('"', '\\"')
-context = int(os.environ["CONTEXT_LENGTH"])
-if context < 2048 or context > 131072:
-    raise SystemExit("CONTEXT_LENGTH doit être compris entre 2048 et 131072.")
-content = f'''# Configuration AXIA locale - vérifier la compatibilité avec la version installée de Hermes.
-model:
-  provider: custom
-  name: "{model}"
-  base_url: "http://127.0.0.1:11434/v1"
-  api_key: "ollama"
-  context_length: {context}
-'''
-path.write_text(content, encoding="utf-8")
+READY_RESPONSE="$READY_RESPONSE" MODELS_RESPONSE="$MODELS_RESPONSE" KIMIA_MODEL="$KIMIA_MODEL" python3 - <<'PY'
+import json
+import os
+ready = json.loads(os.environ["READY_RESPONSE"])
+models = json.loads(os.environ["MODELS_RESPONSE"])
+expected = os.environ["KIMIA_MODEL"]
+if ready.get("status") != "ready":
+    raise SystemExit("Gateway joignable mais modèle non prêt.")
+ids = {item.get("id") for item in models.get("data", []) if isinstance(item, dict)}
+if expected not in ids:
+    raise SystemExit(f"Le modèle attendu {expected!r} n'est pas exposé par /v1/models.")
+print(f"[AXIA-HERMES] Gateway prêt ; modèle autorisé : {expected}")
 PY
 
-log "Installation terminée. Aucun mode YOLO n'a été activé."
-log "Vérifier la configuration avec la documentation de la version Hermes installée."
-log "Test manuel : hermes --help"
+log "Ouvrez le sélecteur Hermes et choisissez « Custom endpoint »."
+log "Base URL : $KIMIA_BASE_URL"
+log "Model : $KIMIA_MODEL"
+log "API key : utilisez la valeur de la variable d'environnement KIMIA_API_KEY."
+log "Aucune configuration existante ne sera écrasée par ce script."
+log "Après configuration, effectuez un appel de conversation puis un test d'appel d'outil."
+hermes model
