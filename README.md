@@ -31,6 +31,11 @@ Ce dépôt rassemble les applications, le socle backend, le registre des platefo
 
 Les écrans de démonstration et les prototypes ne doivent pas être présentés comme des services de production.
 
+## Classement complet du dépôt
+
+- [Audit de classement AXIA et plan de réconciliation](docs/inventory/AXIA-REPOSITORY-CLASSIFICATION.md).
+- [Carte exhaustive des fichiers suivis (chemin, domaine, type, statut de revue, taille et SHA)](docs/inventory/REPOSITORY-FILE-MAP.csv).
+
 ## Architecture et registres
 
 Le portefeuille comprend **20 plateformes publiques AXIA**, regroupées par **4 pôles internes** ; les **12 entités commerciales** restent un registre séparé. Les systèmes historiques 00–55 sont une troisième nomenclature distincte.
