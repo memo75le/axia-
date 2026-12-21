@@ -67,7 +67,29 @@ Le registre de référence distingue vingt plateformes identifiées MP01 à MP20
 
 Ces codes sont les identifiants du portefeuille de plateformes. Ils ne remplacent pas les systèmes historiques numérotés 00 à 55 : une table de correspondance explicite doit relier les deux nomenclatures.
 
-Le portefeuille est organisé conceptuellement autour de quatre pôles et de services transversaux partagés. La définition détaillée des frontières, responsabilités et dépendances doit rester alignée sur le registre technique et les décisions validées.
+Le portefeuille est organisé autour de quatre pôles fonctionnels et de huit services transversaux partagés.
+
+### 5.1 Les quatre pôles fonctionnels
+
+- **Pôle A — Finance et services économiques :** MP01 Finance, MP02 Assurance, MP16 Commerce, MP19 Loisirs.
+- **Pôle B — Humain, savoir et société :** MP03 Santé, MP04 Science, MP05 Éducation, MP18 Social, MP20 Exploration.
+- **Pôle C — Territoires, technologies et industrie :** MP06 Territoire, MP07 Tech, MP08 Intelligence, MP10 Industrie, MP11 Énergie, MP13 Planète, MP14 Mobilité.
+- **Pôle D — Réseaux, souveraineté et communication :** MP09 Connect, MP12 Défense, MP15 Média, MP17 État.
+
+### 5.2 Les huit services transversaux
+
+1. **AXIA ID :** identité, authentification, sessions et autorisations.
+2. **AXIA Gateway :** point d’entrée API, routage, contrôle d’accès et quotas.
+3. **AXIA Data :** accès aux données, gouvernance, politiques et traçabilité.
+4. **AXIA AI Studio :** intégration des modèles, agents, prompts et évaluations.
+5. **AXIA Search :** indexation et recherche.
+6. **AXIA Notify :** notifications et événements sortants.
+7. **AXIA Documents :** stockage, génération, versionnement et accès documentaire.
+8. **AXIA Audit & Security :** journaux d’audit, sécurité, alertes et preuves.
+
+**Invariant financier :** MP01 AXIA Finance est l’autorité unique pour le grand livre, les paiements, transferts, remboursements et règlements. Les autres plateformes consomment les services financiers communs et ne créent pas de portefeuille, passerelle de paiement ou grand livre concurrent.
+
+La définition détaillée des frontières, responsabilités et dépendances doit rester alignée sur le registre technique et les décisions validées.
 
 ## 6. Trois espaces numériques distincts
 
@@ -75,7 +97,7 @@ Le portefeuille est organisé conceptuellement autour de quatre pôles et de ser
 - **AXIA Console :** portail client pour les services, clés API, consommation, coûts, limites, facturation, documentation et support.
 - **AXIA Console-Dev :** espace interne de développement et d’administration pour les projets, plateformes, tests, journaux, déploiements et sécurité.
 
-Ces espaces ne doivent pas être confondus. Une interface de démonstration ne prouve pas que le service métier correspondant est connecté.
+AXIA Lab est un composant de recherche, d’expérimentation et de prototypage rattaché à Console-Dev ; il ne constitue pas un quatrième espace principal. Ces espaces ne doivent pas être confondus. Une interface de démonstration ne prouve pas que le service métier correspondant est connecté.
 
 ## 7. Architecture technologique cible
 
@@ -147,6 +169,7 @@ Les agents et assistants peuvent préparer, coder, tester et documenter dans le 
 - Le `main` comprend une passerelle KIMIA LLM compatible OpenAI et un profil Docker Compose/Ollama ; l’exécution d’un modèle et le raccordement réel d’Hermès ne sont pas vérifiés.
 - Une branche de travail distincte contient un socle FastAPI/PostgreSQL, des contrôles RBAC, des registres et des interfaces en cours ; elle diverge de `main` et n’est pas fusionnée.
 - Une PR dédiée améliore le script de configuration Hermès, les contrôles d’authentification et le CI ; elle est en brouillon et n’est pas fusionnée.
+- Selon le registre technique Notion, aucune plateforme MP01–MP20 n’est actuellement déclarée opérationnelle ou en bêta ; MP01, MP14 et MP16 sont en développement, les autres sont planifiées.
 - Les consoles, les plateformes métiers et les agents ne sont pas tous reliés à des services réels.
 - Aucun déploiement public ni exploitation commerciale complète n’est établi par les éléments vérifiés dans ce document.
 
