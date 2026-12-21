@@ -20,6 +20,11 @@ Cette zone reçoit les sources originales d'architecture, les archives, les inve
   - SHA-256 : `463adcdf7f6d9f23777d26ae5a76dd3d927ba603889c5d506c2c7f7eb6e080ca`.
   - Git blob SHA-1 : `42ba57d3773f018212d1942e9010ad17b12945b3`.
   - Une seconde copie nommée `AXIA_DOSSIER_TECHNIQUE_DEV(1).txt` existe dans la bibliothèque avec la même empreinte ; une seule copie canonique est conservée dans Git.
+- `AXIA Console — Projet Complet (1).txt` — prototype de console historique importé sans modification dans `A_IMPORTS/` ; il reste une archive de conception, pas le catalogue canonique actuel.
+  - Taille : 48 785 octets ; 884 lignes.
+  - SHA-256 : `fa99c26034c15ac293d569a87afeaaa9ede71a233259385fc2f06516d9d6df4f`.
+  - Git blob SHA-1 : `e510151c8e718346589cfe904c601c38a579cef4`.
+  - Le prototype évoque 4 pôles, 22 plateformes et 74 applications ; la référence canonique actuelle reste MP01–MP20 et trois espaces principaux. Il ne remplace pas `apps/axia-console/index.html`.
 - `AXIA_MEGA_CODE_NOTION.txt` — source déjà présente dans `AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/legacy/source/` sur `main`, vérifiée identique à l'original.
   - Taille : 282 776 octets ; 6 830 lignes.
   - SHA-256 : `bba9d49e9e3a84c4211afe889b2a8cb09c713ef78743185e18f76556dad6c35d`.
