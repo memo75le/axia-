@@ -1,6 +1,6 @@
 # AXIA — Manifeste des sources importées
 
-**Version :** 0.2 — 21 décembre 2026
+**Version :** 0.3 — 21 décembre 2026
 
 ## Source 001 — Arborescence historique
 
@@ -30,7 +30,22 @@
 
 Une seconde copie de même taille, `AXIA_DOSSIER_TECHNIQUE_DEV(1).txt`, a la même empreinte SHA-256 et le même Git blob SHA-1. Une seule copie canonique est conservée dans `A_IMPORTS/`. Le document `docs/source-of-truth/AXIA_DOSSIER_TECHNIQUE_DEV.md` sur `main` contient le même texte extrait, mais l'original brut a une fin de fichier distincte ; le `.txt` est conservé séparément pour préserver l'archive exacte.
 
-## Source 003 — Méga fichier code et plateformes
+## Source 003 — Prototype historique AXIA Console
+
+| Champ | Valeur |
+|---|---|
+| Nom original | `AXIA Console — Projet Complet (1).txt` |
+| Emplacement source | Bibliothèque de fichiers de l'utilisateur |
+| Date de création source | 18 décembre 2026 |
+| Taille | 48 785 octets ; 884 lignes |
+| Chemin GitHub | `A_IMPORTS/AXIA Console — Projet Complet (1).txt` |
+| SHA-256 source | `fa99c26034c15ac293d569a87afeaaa9ede71a233259385fc2f06516d9d6df4f` |
+| Git blob SHA-1 | `e510151c8e718346589cfe904c601c38a579cef4` |
+| État | Importée ; empreinte Git blob identique à la source matérialisée. |
+
+Ce fichier est conservé comme prototype historique. Il contient des références à 22 plateformes et 74 applications ; il ne doit pas remplacer la nomenclature canonique actuelle de 20 plateformes MP01–MP20. Il est distinct du fichier actif `apps/axia-console/index.html` sur `main`.
+
+## Source 004 — Méga fichier code et plateformes
 
 | Champ | Valeur |
 |---|---|
