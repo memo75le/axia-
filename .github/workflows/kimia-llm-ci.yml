@@ -4,12 +4,16 @@ on:
   pull_request:
     paths:
       - "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.1_KIMIA_LLM/**"
+      - "scripts/hermes/**"
+      - "docs/hermes/**"
       - ".github/workflows/kimia-llm-ci.yml"
   push:
     branches:
       - "axia/kimia-llm-hermes-provider-v1"
     paths:
       - "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.1_KIMIA_LLM/**"
+      - "scripts/hermes/**"
+      - "docs/hermes/**"
       - ".github/workflows/kimia-llm-ci.yml"
 
 permissions:
@@ -30,3 +34,5 @@ jobs:
       - name: Run gateway contract tests
         run: |
           python -m pytest -q AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.1_KIMIA_LLM/tests
+      - name: Check Hermes installer shell syntax
+        run: bash -n scripts/hermes/install-hermes-local.sh
