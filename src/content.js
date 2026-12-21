@@ -1,0 +1,9 @@
+export const products=[
+{id:"hub",name:"AXIA Hub",type:"Plateforme",label:"Point d'entrée",description:"Un accès organisé aux produits et espaces AXIA.",route:"/hub",state:"Prototype navigable",icon:"⌘"},
+{id:"pilot",name:"AXIA Pilot",type:"Plateforme",label:"Pilotage",description:"Un espace de travail pour organiser activités, équipes et priorités.",route:"/pilot",state:"Démonstration",icon:"◫"},
+{id:"kimia-pay",name:"KimiaPay",type:"Application",label:"Services financiers",description:"Préparation des parcours de paiement et services clients.",route:"/kimia-pay",state:"Sans opérations réelles",icon:"◇"},
+{id:"afrik-shop",name:"AFRI-K Shop",type:"Plateforme",label:"Commerce",description:"Vitrine de préparation pour les offres et catalogues du commerce.",route:"/afrik-shop",state:"Catalogue de démonstration",icon:"▤"},
+{id:"assistant",name:"AXIA Assistant",type:"Application",label:"Assistance",description:"Espace réservé aux assistants IA autorisés.",route:"/assistant",state:"Connecteur à fournir",icon:"✳"}
+];
+export const pillars=[["01","Services numériques","Des parcours simples, cohérents et accessibles sur téléphone comme sur ordinateur."],["02","Écosystème connecté","Des plateformes conçues pour partager des règles communes sans mélanger leurs responsabilités."],["03","Confiance et sécurité","Des accès contrôlés, des données protégées et des opérations traçables."]];
+export const principles=["Identité visuelle cohérente et adaptable à chaque produit.","Architecture documentée, versionnée et vérifiable.","Interfaces accessibles avec des états explicites.","Aucune opération sensible sans service backend autorisé."];

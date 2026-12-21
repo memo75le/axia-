@@ -1,0 +1,1 @@
+const form=document.querySelector("#chat-form");form.addEventListener("submit",event=>event.preventDefault());

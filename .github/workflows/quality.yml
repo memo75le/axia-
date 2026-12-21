@@ -1,9 +1,9 @@
-name: AXIA repository quality
-
+name: AXIA quality checks
 on:
   push:
     branches:
       - main
+      - "axia/**"
       - "architecture/**"
   pull_request:
   workflow_dispatch:
@@ -32,3 +32,12 @@ jobs:
       - name: Test API gateway
         working-directory: B_BACKEND/services/api-gateway
         run: npm test
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run check
+      - run: npm test
