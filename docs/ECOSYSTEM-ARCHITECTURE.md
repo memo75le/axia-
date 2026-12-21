@@ -1,4 +1,4 @@
-# Architecture des quatre plateformes KIMIA
+# Architecture des quatre pôles internes
 
 - Version : 2.0
 - Statut : architecture cible documentée ; réalisation technique progressive
@@ -8,13 +8,13 @@
 
 ## 1. Principe directeur
 
-Le catalogue source décrit une holding numérique organisée en 20 mégapôles, 138 sous-plateformes annoncées et des couches transverses N0 à N12. Le présent dépôt organise l'accès utilisateur autour de **quatre plateformes KIMIA**. Cette simplification ne supprime aucun mégapôle : les vingt domaines d'origine restent identifiés, gouvernés et séparables.
+Le catalogue source décrit une holding numérique organisée en 20 mégapôles, 138 sous-plateformes annoncées et des couches transverses N0 à N12. Le présent dépôt distingue **20 plateformes publiques AXIA** et **quatre pôles internes** de gouvernance. Le registre canonique des plateformes est `src/platforms.js` ; voir `PUBLIC-PLATFORM-REGISTER.md`. Cette simplification ne supprime aucun mégapôle : les vingt domaines d'origine restent identifiés, gouvernés et séparables.
 
-Les quatre plateformes sont des portes d'entrée et des ensembles de parcours. Elles ne sont pas quatre monolithes de données. Chaque mégapôle conserve son propriétaire, ses règles, ses données, ses habilitations, ses contrats et sa feuille de route.
+Les quatre pôles sont des regroupements internes de gouvernance et de parcours. Ils ne remplacent pas les vingt plateformes publiques. Elles ne sont pas quatre monolithes de données. Chaque mégapôle conserve son propriétaire, ses règles, ses données, ses habilitations, ses contrats et sa feuille de route.
 
 ## 2. Les quatre plateformes
 
-| Plateforme | Périmètre | Mégapôles |
+| Pôle interne | Périmètre | Plateformes publiques |
 |---|---|---|
 | Pôle A | Économie, finance, assurance, commerce et loisirs | MP01, MP02, MP16, MP19 |
 | Pôle B | Santé, science, éducation, social et exploration | MP03, MP04, MP05, MP18, MP20 |
@@ -128,7 +128,7 @@ Les autres plateformes ne possèdent pas de ledger, de portefeuille ou de passer
 | Élément | État |
 |---|---|
 | Catalogue des 20 mégapôles | Présent dans le registre |
-| 4 plateformes KIMIA | Modélisées dans le frontend et la documentation |
+| 4 pôles internes | Modélisées dans le frontend et la documentation |
 | 138 sous-plateformes annoncées | Total déclaré par le document source ; inventaire détaillé à importer et vérifier |
 | Finance et modules commerciaux | Modélisés ; fournisseurs non connectés |
 | Interfaces web | Prototype de navigation |
