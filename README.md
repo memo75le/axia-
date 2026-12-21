@@ -13,7 +13,7 @@ Socle de préparation technique multi-produits du groupe AXIA.
 - AXIA Services : catalogue fonctionnel et domaines d'intégration.
 
 ## Démarrage
-Aucune dépendance d'exécution n'est nécessaire. Ouvrir `index.html` dans un navigateur. Les contrôles se lancent avec `npm test` et `npm run check` (Node.js 20+).
+Aucune dépendance 6 d'exécution n'est nécessaire. Ouvrir `index.html` dans un navigateur. Les contrôles se lancent avec `npm test` et `npm run check` (Node.js 20+).
 
 ## Règles de travail
 - Ne pas inventer les chemins API : importer et vérifier les sources originales avant de générer les contrats.
@@ -46,4 +46,6 @@ Le portefeuille comprend douze entités commerciales officielles ; le registre t
 ### Organisation des pages et ambiance visuelle
 - Les pages métier privilégient le texte, les informations, les modules et les services.
 - Les objets 3D sont regroupés dans une zone d'attraction facultative, après le contenu principal.
-- Des arrière-plans vivants discrets (halos et particules) donnent une ambiance aux pages, avec adaptation mobile et respect de la réduction des animations.
+- Des arrière-plans vivants discrets (halos et particules) donnent une ambiance aux pages, avec adaptation mobile et respect de la réduction des animattions
+yolo 
+
