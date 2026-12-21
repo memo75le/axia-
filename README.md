@@ -1,51 +1,95 @@
-# AXIA — fondation technique
+# AXIA IMPERIUM KIMIA GLOBAL
 
 **Entité :** AXIA Imperium Kimia Global · **Marque :** AXIA  
-**État :** fondation initiale en développement — non-production.
+**État :** fondation technique en développement — non-production.
 
-Ce dépôt héberge le socle commun : registre des plateformes, base PostgreSQL, migrations, scripts de sauvegarde et documentation.
+Ce dépôt rassemble les applications, le socle backend, le registre des plateformes, l'architecture, les migrations de base de données et les documents de référence. La présence de code ou de documentation ne prouve pas qu'un service est déployé ou exploitable en production.
 
 ## Espaces distincts
-- **AXIA Catalogue** : vitrine publique.
-- **AXIA Console** : espace client.
+
+- **AXIA Catalogue** : vitrine publique et découverte des plateformes.
+- **AXIA Console** : espace client (services, clés, usage, coûts et facturation).
 - **AXIA Console-Dev** : espace interne de développement et d'administration.
 
-## Structure
-- `platforms/` : fiches des 20 plateformes canoniques.
-- [`architecture/`](architecture/README.md) : systèmes 00 à 55 avec leur statut et les liens vers les composants déjà présents.
-- [`docs/ENGINEERING-STANDARDS.md`](docs/ENGINEERING-STANDARDS.md) : pratiques communes aux 20 plateformes.
-- [`docs/POLYGLOT-LANGUAGES.md`](docs/POLYGLOT-LANGUAGES.md) : matrice des langages, usages et statuts.
-- [`docs/NAVIGATION-SETTINGS.md`](docs/NAVIGATION-SETTINGS.md) : navigation, menus, raccourcis et niveaux de paramètres.
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) : architecture technique cible et état réel vérifiable.
-- `backend/` : socle serveur.
-- `database/` : migrations, données de référence et procédures.
-- `scripts/` : sauvegarde et restauration.
-- `infra/` : infrastructure locale.
-- `docs/` : architecture et état réel.
+## Premier lot et applications
 
-## Références AXIA
+- AXIA Groupe : site institutionnel.
+- AXIA Hub : portail de navigation.
+- AXIA Pilot : espace de pilotage de démonstration.
+- KimiaPay : parcours informatif, sans opération financière réelle.
+- AFRI-K Shop : vitrine catalogue, sans paiement.
+- AXIA Services : catalogue et domaines d'intégration.
+- `apps/axia-catalogue/` : catalogue public progressif.
+- `apps/axia-console/` : espace client (socle à connecter).
+- `apps/axia-console-dev/` : espace développeur/admin (socle à connecter).
+- `apps/axia-entities/` : portail des douze entités métier.
+- `apps/axia-nolva/` : atelier SVG avec import d'images et export SVG/PNG.
+
+Les écrans de démonstration et les prototypes ne doivent pas être présentés comme des services de production.
+
+## Architecture et registres
+
+Le portefeuille comprend **20 plateformes publiques AXIA**, regroupées par **4 pôles internes** ; les **12 entités commerciales** restent un registre séparé.
+
+- `platforms/` : fiches canoniques MP01–MP20.
+- `src/ecosystem.js` : registre technique des vingt plateformes.
+- `src/business-entities.js` : registre des douze entités et identifiants `entity_id`.
+- `src/payment-architecture.js` : architecture de paiement centralisée ; aucun prestataire réel n'est activé.
+- `architecture/` : systèmes historiques 00 à 55, avec statuts et liens vers les composants présents.
+- `backend/` : API FastAPI et noyau OS KIMIA.
+- `database/` : schéma, migrations et données de référence.
+- `services/`, `packages/`, `infra/`, `security/`, `observability/` : fondations et contrats techniques.
+
+Références :
+- [Architecture technique](docs/ARCHITECTURE.md)
+- [État réel du socle](docs/STATUS-REAL.md)
 - [Plateformes MP01–MP20 et trois espaces](docs/AXIA-PLATEFORMES-MP01-MP20.md)
 - [Arborescence détaillée des systèmes 00 à 55](docs/AXIA-ARBORESCENCE-DETAILLEE.md)
 - [Parcours client](docs/AXIA-PARCOURS-CLIENT.md)
-- [Code existant dans le projet](docs/AXIA-CODE-EXISTANT.md)
+- [Code existant](docs/AXIA-CODE-EXISTANT.md)
 - [Documents juridiques et business](docs/AXIA-JURIDIQUE-BUSINESS.md)
-- [Références sectorielles des plateformes](docs/PLATFORM-REFERENCE-RESEARCH.md)
+- [Standards d'ingénierie](docs/ENGINEERING-STANDARDS.md)
+- [Matrice des langages](docs/POLYGLOT-LANGUAGES.md)
+- [Navigation et paramètres](docs/NAVIGATION-SETTINGS.md)
 
 ## Démarrage local
-1. Copier `.env.example` vers `.env` et remplacer le mot de passe local.
-2. Lancer `docker compose up -d db`.
-3. Appliquer `database/migrations/0001_core.sql`.
-4. Charger `database/seeds/0001_platforms.sql`.
 
-## Régénérer l'arborescence canonique
-```bash
-python3 scripts/build_architecture.py
-```
+Prérequis : Docker, Docker Compose, Python 3.12 et Node.js 20+ selon les composants utilisés.
 
-## Régénérer les fiches plateformes
-```bash
-python3 scripts/build_platform_docs.py
-```
+1. Copier `.env.example` vers `.env`.
+2. Remplacer les valeurs locales de démonstration ; ne jamais utiliser de secrets de production dans cet environnement.
+3. Lancer `docker compose up --build`.
+4. Consulter l'API sur `http://localhost:8000` et sa documentation OpenAPI sur `/docs`.
 
-## Sécurité
-GitHub versionne le code et les migrations, pas les données vivantes. Les sauvegardes chiffrées doivent être stockées hors du dépôt. Ne jamais committer de secrets, dumps ou données personnelles. Authentification, autorisations, RLS, supervision et conformité restent à implémenter et auditer avant production. Aucun paiement ou transfert réel n'est activé.
+Pour les contrôles JavaScript disponibles à la racine : `npm test` puis `npm run check`. Pour le backend, suivre les commandes et dépendances de `backend/README.md`.
+
+## Régénération de l'architecture
+
+Selon le générateur ciblé :
+- `python3 scripts/build_architecture.py`
+- `python3 scripts/create_arborescence.py`
+
+Pour les fiches plateformes : `python3 scripts/build_platform_docs.py`.
+
+Vérifier le résultat dans un arbre de travail propre avant de committer une génération.
+
+## Identité visuelle
+
+- [Identité visuelle 3D des 20 mégapôles](docs/3D-VISUAL-IDENTITY.md).
+- `src/visual-identity.js` définit un univers visuel par domaine.
+- Les aperçus CSS interactifs ne constituent pas les scènes WebGL/3D finales.
+- Les objets 3D restent des zones d'attraction facultatives, après le contenu métier.
+- Les animations doivent respecter les préférences de réduction du mouvement et l'usage mobile.
+
+## Sécurité et règles de livraison
+
+- Ne pas inventer de chemins API : importer et vérifier les sources originales avant de générer les contrats.
+- Ne jamais présenter une transaction simulée comme réelle.
+- Ne jamais placer de secrets dans le frontend, Git ou la documentation.
+- Les sauvegardes chiffrées et données vivantes restent hors du dépôt.
+- Les paiements, transferts et mouvements financiers réels restent désactivés tant que les prestataires, contrôles, tests, conformité et validations ne sont pas achevés.
+- Authentification, autorisations, isolation multi-organisation, supervision et conformité doivent être auditées avant exposition publique.
+- Un fichier versionné n'est pas une preuve d'exécution. Déclarer un composant opérationnel uniquement après tests observés et intégration vérifiée.
+- Aucun changement n'est fusionné dans `main` sans revue et validation humaine.
+
+Le projet peut héberger des interfaces statiques, mais un déploiement réel nécessite les accès, la configuration, les validations et l'approbation du propriétaire.
