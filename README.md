@@ -25,7 +25,7 @@ Aucune dépendance d'exécution n'est nécessaire. Ouvrir `index.html` dans un n
 Le projet est compatible avec un hébergement statique. Un déploiement réel nécessite les accès et validations du propriétaire. Voir `docs/`.
 
 ## Architecture et entités AXIA
-Le portefeuille comprend douze entités commerciales officielles ; le registre technique conserve séparément les vingt mégapôles et leurs dépendances internes.
+Le portefeuille comprend **20 plateformes publiques AXIA**, regroupées par **4 pôles internes** ; les **12 entités commerciales** restent un registre séparé. Voir `docs/PUBLIC-PLATFORM-REGISTER.md` et `src/platforms.js`.
 - `src/business-entities.js` — registre des douze entités et identifiants `entity_id`.
 - `apps/axia-entities/index.html` — portail des espaces métier.
 - `apps/axia-console/index.html` — console AXIA avec sélecteur des douze entités.
