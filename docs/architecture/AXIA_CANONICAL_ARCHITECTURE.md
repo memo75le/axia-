@@ -1,14 +1,17 @@
 # AXIA — Architecture canonique de référence
-Version 0.1 — 20 décembre 2026
+Version 0.2 — 21 décembre 2026
 
-Ce document consolide les références canoniques visibles dans le registre technique Notion. Il sert de base de lecture à Hermès et aux contributeurs. Il ne transforme pas les plateformes ou systèmes planifiés en services opérationnels.
+Ce document consolide les décisions du registre technique Notion. Il sert de référence à Hermès et aux contributeurs. Il ne transforme pas les plateformes ou systèmes planifiés en services opérationnels. Les systèmes historiques 00–55 et les plateformes MP01–MP20 conservent des identifiants distincts.
 
-## 1. Les quatre espaces principaux
+## 1. Les trois espaces principaux
 
 - **AXIA Catalogue** : vitrine et catalogue public de l'écosystème.
 - **AXIA Console** : espace client, gestion des services, API et usage.
 - **AXIA Console-Dev** : espace interne de développement et d'administration.
-- **AXIA Lab** : recherche, expérimentation et prototypage ; ce n'est pas un quatrième espace principal.
+
+### AXIA Lab — composant transversal
+
+AXIA Lab est le composant interne de recherche, d'expérimentation et de prototypage. Il se rattache à Console-Dev et aux services techniques ; ce n'est pas un quatrième espace principal.
 
 ## 2. Les 20 plateformes canoniques
 
@@ -133,6 +136,6 @@ Les systèmes 00–55 constituent une architecture de référence distincte de l
 
 ## 7. Sources de référence et statut
 
-Source de consolidation : page Notion « AXIA — Registre technique global et traçabilité », consultée le 20 décembre 2026. Les détails des systèmes 00–55, des 20 plateformes, des quatre pôles, des huit services transverses et de l'invariant financier doivent être rapprochés des documents et branches sources avant toute modification structurelle.
+Source de consolidation : page Notion « AXIA — Registre technique global et traçabilité », consultée le 21 décembre 2026. Les détails des systèmes 00–55, des 20 plateformes, des quatre pôles, des huit services transverses et de l'invariant financier doivent être rapprochés des documents et branches sources avant toute modification structurelle.
 
 Statut : document de référence consolidé ; matrice de correspondance détaillée et validation des propriétaires de domaine encore à produire.
