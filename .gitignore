@@ -9,6 +9,15 @@
 secrets/
 credentials/
 
+# Database dumps and local data
+backups/
+*.dump
+*.sql.gz
+*.backup
+*.sqlite
+*.db
+data/
+
 # Dependencies and build outputs
 node_modules/
 dist/
@@ -19,6 +28,8 @@ coverage/
 .pytest_cache/
 __pycache__/
 *.py[cod]
+.venv/
+venv/
 
 # Local/editor files
 .DS_Store

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Catalogue public des plateformes AXIA et de leurs statuts réels.">
+    <title>AXIA Catalogue</title>
+    <link rel="stylesheet" href="./catalogue.css">
+    <script type="module" src="./catalogue.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/catalogue/">AXIA</a>
+      <p>Catalogue public des plateformes</p>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">AXIA IMPERIUM KIMIA GLOBAL</p>
+        <h1 id="page-title">Les plateformes AXIA</h1>
+        <p>Consultez les domaines et les statuts publiés par le registre AXIA.</p>
+      </section>
+      <section aria-labelledby="platforms-title">
+        <div class="section-heading">
+          <h2 id="platforms-title">Plateformes</h2>
+          <p id="platform-count">Chargement…</p>
+        </div>
+        <p id="catalogue-message" class="message" role="status" aria-live="polite">Chargement du catalogue…</p>
+        <div id="platform-grid" class="platform-grid" aria-live="polite"></div>
+      </section>
+    </main>
+    <footer>
+      <p>Les statuts affichés reflètent le registre publié ; une fiche ne signifie pas qu’un service est opérationnel.</p>
+    </footer>
+  </body>
+</html>

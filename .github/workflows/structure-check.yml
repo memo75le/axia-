@@ -1,0 +1,22 @@
+name: AXIA structure check
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "foundation/**"
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check required foundation files
+        run: |
+          test -f README.md
+          test -f docs/ARCHITECTURE.md
+          test -f docs/PLATFORM-REGISTRY.md
+          test -f database/migrations/0001_core.sql
+          test -f database/seeds/0001_platforms.sql
+          test -f scripts/db-backup.sh
+          test -f scripts/db-restore.sh
+          test "$(find platforms -mindepth 2 -maxdepth 2 -name README.md | wc -l)" -eq 20

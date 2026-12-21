@@ -1,58 +1,120 @@
 # AXIA IMPERIUM KIMIA GLOBAL
 
-Socle de préparation technique multi-produits du groupe AXIA.
+**Entité de projet :** AXIA Imperium Kimia Global · **Marque :** AXIA  
+**État :** fondation technique en développement — non-production.
 
-> Version de travail : présentation web et navigation multi-produits. Ce dépôt ne prouve pas la mise en production des services financiers, de paiement, d'identité ou d'IA.
+Ce dépôt rassemble les applications, le socle backend, le registre des plateformes, l'architecture, les migrations de base de données et les documents de référence. La présence de code ou de documentation ne prouve pas qu'un service est déployé ou exploitable en production.
 
-## Premier lot
+> Le dépôt ne prouve pas la mise en production des services financiers, de paiement, d'identité ou d'IA. Les licences, autorisations, validations du propriétaire et intégrations réelles restent à obtenir.
+
+## Espaces distincts
+
+- **AXIA Catalogue** : vitrine publique et découverte des plateformes.
+- **AXIA Console** : espace client (services, clés, usage, coûts et facturation).
+- **AXIA Console-Dev** : espace interne de développement et d'administration.
+- **AXIA Lab** : composant transversal de recherche, essais et validation, non un quatrième espace principal.
+
+## Premier lot et applications
+
 - AXIA Groupe : site institutionnel.
 - AXIA Hub : portail de navigation.
 - AXIA Pilot : espace de pilotage de démonstration.
 - KimiaPay : parcours informatif, sans opération financière réelle.
 - AFRI-K Shop : vitrine catalogue, sans paiement.
-- AXIA Services : catalogue fonctionnel et domaines d'intégration.
+- AXIA Services : catalogue et domaines d'intégration.
+- `apps/axia-catalogue/` : catalogue public progressif.
+- `apps/axia-console/` : espace client (socle à connecter).
+- `apps/axia-console-dev/` : espace développeur/admin (socle à connecter).
+- `apps/axia-entities/` : portail des douze entités métier.
+- `apps/axia-nolva/` : atelier SVG avec import d'images et export SVG/PNG.
+- `apps/mobile/` : base documentaire et structure mobile.
 
-## Démarrage
-Aucune dépendance d'exécution n'est nécessaire. Ouvrir `index.html` dans un navigateur. Les contrôles se lancent avec `npm test` et `npm run check` (Node.js 20+).
+Les écrans de démonstration et les prototypes ne doivent pas être présentés comme des services de production.
 
-## Règles de travail
-- Ne pas inventer les chemins API : importer et vérifier les sources originales avant de générer les contrats.
-- Ne jamais présenter une transaction simulée comme réelle.
-- Ne jamais placer de secrets dans le frontend.
-- L'arborescence officielle AXIA reste la référence ; ce socle est isolé jusqu'au rapprochement avec la V5.
-- Aucun changement n'est fusionné dans `main` sans revue et validation humaine.
+## Architecture et registres
 
-Le projet est compatible avec un hébergement statique. Un déploiement réel nécessite les accès et validations du propriétaire. Voir `docs/`.
+Le portefeuille comprend **20 plateformes publiques AXIA**, regroupées par **4 pôles internes** ; les **12 entités commerciales** restent un registre séparé. Les systèmes historiques 00–55 sont une troisième nomenclature distincte.
 
-## Architecture et entités AXIA
-Le portefeuille comprend **20 plateformes publiques AXIA**, regroupées par **4 pôles internes** ; les **12 entités commerciales** restent un registre séparé. Voir `docs/PUBLIC-PLATFORM-REGISTER.md` et `src/platforms.js`.
-- `src/business-entities.js` — registre des douze entités et identifiants `entity_id`.
-- `apps/axia-entities/index.html` — portail des espaces métier.
-- `apps/axia-console/index.html` — console AXIA avec sélecteur des douze entités.
-- `src/ecosystem.js` — catalogue technique des vingt mégapôles, non utilisé comme nomenclature commerciale.
-- `src/payment-architecture.js` — architecture de paiement centralisée ; aucun prestataire réel n'est activé.
+- `platforms/` : fiches canoniques MP01–MP20.
+- `src/ecosystem.js` : registre technique des vingt plateformes.
+- `src/business-entities.js` : registre des douze entités et identifiants `entity_id`.
+- `src/payment-architecture.js` : architecture de paiement centralisée ; aucun prestataire réel n'est activé.
+- `architecture/` : systèmes historiques 00 à 55, avec statuts et liens vers les composants présents.
+- `backend/` : API FastAPI et noyau OS KIMIA.
+- `database/` : schéma, migrations et données de référence.
+- `services/`, `packages/`, `infra/`, `security/`, `observability/` : fondations et contrats techniques.
+- `docs/` : architecture, état réel, parcours, sécurité et normes d'ingénierie.
 
-### Outils créatifs et sécurité
-- `apps/axia-nolva/index.html` — atelier SVG avec import d'images et export SVG/PNG.
-- Bibliothèque AXIA — ressources conservées dans IndexedDB sur l'appareil courant, sans synchronisation distante.
-- `src/security/crypto.js` — chiffrement serveur AES-256-GCM, clé injectée par secret manager.
-- Voir `docs/AXIA-TOOLS-SECURITY.md` pour les limites et les exigences avant production.
+Références :
+- [Architecture technique](docs/ARCHITECTURE.md)
+- [État réel du socle](docs/STATUS-REAL.md)
+- [Plateformes MP01–MP20 et trois espaces](docs/AXIA-PLATEFORMES-MP01-MP20.md)
+- [Arborescence détaillée des systèmes 00 à 55](docs/AXIA-ARBORESCENCE-DETAILLEE.md)
+- [Parcours client](docs/AXIA-PARCOURS-CLIENT.md)
+- [Code existant](docs/AXIA-CODE-EXISTANT.md)
+- [Documents juridiques et business](docs/AXIA-JURIDIQUE-BUSINESS.md)
+- [Standards d'ingénierie](docs/ENGINEERING-STANDARDS.md)
+- [Matrice des langages](docs/POLYGLOT-LANGUAGES.md)
+- [Navigation et paramètres](docs/NAVIGATION-SETTINGS.md)
 
-### Identité visuelle 3D
-- [Identité visuelle 3D des 20 mégapôles](docs/3D-VISUAL-IDENTITY.md) — style mixte et interactions animées.
-- Le registre `src/visual-identity.js` définit un univers visuel spécifique pour chacun des 20 domaines. Les aperçus CSS proposent l'activation/désactivation de l'animation et le changement d'objet présenté, avec contrôles accessibles.
-- Les pages de domaine affichent un aperçu CSS interactif ; les scènes WebGL/3D finales, les modèles et leurs intégrations métier restent à réaliser.
+## Démarrage local
 
-### Organisation des pages et ambiance visuelle
-- Les pages métier privilégient le texte, les informations, les modules et les services.
-- Les objets 3D sont regroupés dans une zone d'attraction facultative, après le contenu principal.
-- Des arrière-plans vivants discrets (halos et particules) donnent une ambiance aux pages, avec adaptation mobile et respect de la réduction des animations.
-
-## Arborescence officielle
-L’arborescence complète est disponible dans [`AXIA_IMPERIUM_KIMIA_GLOBAL/`](AXIA_IMPERIUM_KIMIA_GLOBAL/). Elle couvre les systèmes `00_QG_DIGITAL` à `55_INNOVATION_LAB`.
-
-Pour la reconstruire après un clonage ou une suppression locale :
+### Catalogue statique
+Aucune dépendance d'exécution n'est nécessaire pour le premier prototype. Ouvrir `index.html` dans un navigateur. Les contrôles racine se lancent avec Node.js 20+ :
 
 ```bash
-python3 scripts/create_arborescence.py
+npm test
+npm run check
+npm run check:backend
+npm run check:platforms
 ```
+
+Les deux dernières commandes valident le registre canonique des 20 plateformes et leurs spécifications métier ; elles ne valident pas un déploiement ni des APIs de production.
+
+### Backend et services locaux
+Prérequis selon les composants : Docker, Docker Compose, Python 3.12 et Node.js 20+.
+
+1. Copier `.env.example` vers `.env`.
+2. Remplacer les valeurs locales de démonstration ; ne jamais utiliser de secrets de production dans cet environnement.
+3. Lancer `docker compose up --build`.
+4. Consulter l'API sur `http://localhost:8000` et sa documentation OpenAPI sur `/docs`.
+
+Pour le backend, suivre les commandes et dépendances de `backend/README.md`. Ne pas lancer les services financiers réels sur la base de cette configuration locale.
+
+## Génération de l'architecture
+
+Selon le générateur ciblé :
+
+```bash
+python3 scripts/build_architecture.py
+python3 scripts/create_arborescence.py
+python3 scripts/build_platform_docs.py
+```
+
+Vérifier le résultat dans un arbre de travail propre avant de committer une génération.
+
+L'arborescence officielle complète est conservée dans `architecture/` et dans `AXIA_IMPERIUM_KIMIA_GLOBAL/`, des systèmes `00_QG_DIGITAL` à `55_INNOVATION_LAB`. Les identifiants 00–55 ne remplacent pas le registre MP01–MP20.
+
+## Identité visuelle, bibliothèque et sécurité
+
+- [Identité visuelle 3D des 20 mégapôles](docs/3D-VISUAL-IDENTITY.md).
+- `src/visual-identity.js` définit un univers visuel par domaine.
+- Les aperçus CSS interactifs ne constituent pas les scènes WebGL/3D finales.
+- Les objets 3D restent des zones d'attraction facultatives, après le contenu métier.
+- Les animations doivent respecter les préférences de réduction du mouvement et l'usage mobile.
+- La bibliothèque AXIA de certains prototypes conserve les ressources dans IndexedDB sur l'appareil courant, sans synchronisation distante.
+- `src/security/crypto.js` décrit le chiffrement serveur AES-256-GCM, avec clé injectée par secret manager.
+- Voir `docs/AXIA-TOOLS-SECURITY.md` pour les limites et exigences avant production.
+
+## Sécurité et règles de livraison
+
+- Ne pas inventer de chemins API : importer et vérifier les sources originales avant de générer les contrats.
+- Ne jamais présenter une transaction simulée comme réelle.
+- Ne jamais placer de secrets dans le frontend, Git ou la documentation.
+- Les sauvegardes chiffrées et données vivantes restent hors du dépôt.
+- Les paiements, transferts et mouvements financiers réels restent désactivés tant que les prestataires, contrôles, tests, conformité et validations ne sont pas achevés.
+- Authentification, autorisations, isolation multi-organisation, supervision et conformité doivent être auditées avant exposition publique.
+- Un fichier versionné n'est pas une preuve d'exécution. Déclarer un composant opérationnel uniquement après tests observés et intégration vérifiée.
+- Aucun changement n'est fusionné dans `main` sans revue et validation humaine.
+
+Le projet peut héberger des interfaces statiques, mais un déploiement réel nécessite les accès, la configuration, les validations et l'approbation du propriétaire.

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+python3 "$root/python_check.py"
+go run "$root/go_check.go"
+rustc "$root/rust_check.rs" -o "$root/rust_check"
+"$root/rust_check"
+rm -f "$root/rust_check"
+gcc "$root/c_check.c" -o "$root/c_check"
+"$root/c_check"
+rm -f "$root/c_check"
+g++ "$root/cpp_check.cpp" -o "$root/cpp_check"
+"$root/cpp_check"
+rm -f "$root/cpp_check"
+node "$root/node_check.js"
+java "$root/java_check.java"
+ruby "$root/ruby_check.rb"
+php "$root/php_check.php"
+bash "$root/bash_check.sh"

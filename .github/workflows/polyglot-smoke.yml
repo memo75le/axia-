@@ -1,0 +1,37 @@
+name: AXIA polyglot smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'foundation/**']
+    paths:
+      - 'toolchains/**'
+      - '.github/workflows/polyglot-smoke.yml'
+      - 'backend/app/core/polyglot_catalog.py'
+  pull_request:
+    paths:
+      - 'toolchains/**'
+      - '.github/workflows/polyglot-smoke.yml'
+      - 'backend/app/core/polyglot_catalog.py'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Run available toolchain smoke checks
+        run: bash toolchains/smoke/check_polyglot.sh
