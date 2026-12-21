@@ -24,13 +24,14 @@ Un fichier, un prototype, un test simulé ou une fiche Notion ne suffit pas à d
 | `main` — `899bef47d5f4f371a8f58c23c45e11e9f945aed7` | Contient le gateway KIMIA LLM, l’archive technique, les registres et les documents de mission. | Base de référence ; aucun déploiement public confirmé. |
 | PR #43 — `axia/codespaces-connectors-v1` | Ouverte ; 68 commits en avance et 169 en retard sur `main` au contrôle ; 935 fichiers modifiés, 14 891 ajouts et 2 suppressions ; GitHub indiquait non fusionnable. | Gros lot divergent ; ne pas fusionner sans comparaison, résolution des conflits et CI complète. |
 | `codespace-super-duper-space-trout-6vw4q5jgv56pf4q5w` | Branche Codespaces historique : 8 commits en avance et 52 en retard sur `main` au contrôle ; différences comprenant registre backend, spécifications et tests. | Préserver comme source de travail ; comparer fichier par fichier avant intégration. |
-| PR #44 — `axia/yolo-kimia-gateway-hardening` | Brouillon, 4 commits, 4 fichiers modifiés ; non fusionnée. | Lot ciblé pour sécuriser le parcours de configuration Hermès. CI GitHub non encore observée au dernier contrôle. |
-| `axia/yolo-company-docs-v1` | Branche documentaire créée depuis `main` ; présentation entreprise mise à jour. | Garder isolée jusqu’à revue des documents. |
+| PR #44 — `axia/yolo-kimia-gateway-hardening` | Brouillon, 4 commits, 4 fichiers modifiés ; non fusionnée ; GitHub indique mergeable. CI KIMIA LLM Gateway et AXIA quality checks réussis sur le commit `5965307fe1445b1761336d18b2d7c374460b69bc`. | Lot ciblé pour sécuriser le parcours de configuration Hermès ; pas de connexion runtime au modèle prouvée. |
+| PR #45 — `axia/yolo-company-docs-v1` | Brouillon, 2 commits, 2 fichiers modifiés ; non fusionnée ; GitHub indique mergeable. AXIA quality checks réussis sur le commit `e8e3fadb9e6914b810c93e8543d60e7f7d38b516`. | Branche documentaire isolée ; garder en revue avant fusion. |
 
 Liens :
 - [Dépôt GitHub](https://github.com/memo75le/axia-)
 - [PR #43 — lot Codespaces/connecteurs](https://github.com/memo75le/axia-/pull/43)
 - [PR #44 — configuration Hermès/KIMIA](https://github.com/memo75le/axia-/pull/44)
+- [PR #45 — présentation entreprise et inventaire](https://github.com/memo75le/axia-/pull/45)
 - [Commit de réconciliation README](https://github.com/memo75le/axia-/commit/d6400bf6f12f79a1b879152ab776d64739aa72f4)
 
 **Constat :** le travail n’est pas encore réuni dans une seule branche cohérente. Les branches divergentes contiennent des éléments utiles mais leur contenu ne doit pas être considéré comme déjà intégré à `main`.
@@ -72,11 +73,13 @@ Sur `main` :
 
 **Défaut corrigé dans PR #44 :** l’ancien script `scripts/hermes/install-hermes-local.sh` téléchargeait automatiquement un autre modèle, se connectait directement à Ollama au lieu du gateway KIMIA, et remplaçait la configuration Hermes existante. Le nouveau script vérifie le gateway, la clé et le modèle, puis ouvre le sélecteur Hermes sans installer de serveur, télécharger de poids ni écraser la configuration.
 
-**Tests locaux observés pour PR #44 :**
-- `bash -n scripts/hermes/install-hermes-local.sh` : succès.
-- Parcours nominal avec des exécutables factices `curl` et `hermes` : succès.
-- Ces tests ne prouvent pas une connexion réelle au modèle ni un appel d’outil réussi.
-- Trois tests d’authentification HTTP ont été ajoutés au test de contrat ; leur exécution CI n’était pas encore observée au dernier contrôle.
+**Tests observés pour PR #44 :**
+- `bash -n scripts/hermes/install-hermes-local.sh` : succès local.
+- Parcours nominal avec des exécutables factices `curl` et `hermes` : succès local.
+- Trois tests d’authentification HTTP ajoutés au contrat du gateway.
+- GitHub Actions `KIMIA LLM Gateway CI` : succès, run `50805785558`, job `contract-tests` ; installation des dépendances, tests de contrat et syntaxe shell terminés avec succès.
+- GitHub Actions `AXIA quality checks` : succès, run `50805785504`, jobs `validate` et `checks` ; structure, compilation des outils d’import, API gateway, `npm run check` et `npm test` terminés avec succès.
+- Ces résultats CI ne prouvent pas une connexion réelle au modèle ni un appel d’outil Hermès réussi.
 
 La documentation officielle Hermes décrit la configuration d’un endpoint personnalisé via `hermes model` ; un fournisseur doit être configuré avant utilisation. Référence : [Hermes — AI Providers](https://github.com/NousResearch/hermes-agent/blob/main/website/docs/integrations/providers.md).
 
@@ -109,6 +112,12 @@ La documentation officielle Hermes décrit la configuration d’un endpoint pers
 - **IMPLEMENTED PARTIEL :** Docker Compose local, migrations PostgreSQL, workflows GitHub Actions, RBAC et contrôles JWT sur la branche backend.
 - **NOT IMPLEMENTED / NOT VERIFIED :** fournisseur OIDC réel, rotation des clés et sessions, RLS multi-organisation, bus distribué, mémoire persistante/vectorielle, observabilité complète, tests de charge, restauration de sauvegarde vérifiée, déploiement public.
 - **BLOCKED :** accès, secrets, domaine, infrastructure, audit et validation de mise en production.
+
+### 3.8 Résultats CI des PR documentaires et Hermès
+
+- PR #44, commit `5965307fe1445b1761336d18b2d7c374460b69bc` : KIMIA LLM Gateway CI et AXIA quality checks réussis ; les deux jobs de qualité et le job contract-tests ont terminé en succès.
+- PR #45, commit `e8e3fadb9e6914b810c93e8543d60e7f7d38b516` : AXIA quality checks réussis, jobs `validate` et `checks`, incluant structure, compilation Python, test API gateway, `npm run check` et `npm test`.
+- Les PR #44 et #45 sont toujours des brouillons non fusionnés. Leur état `mergeable` est positif au dernier contrôle ; aucune fusion n’a été effectuée.
 
 ## 4. Priorités de construction
 
@@ -162,7 +171,7 @@ Une entreprise est déclarée opérationnelle uniquement lorsque les parcours cl
 
 ## 7. Prochain checkpoint
 
-- Vérifier les résultats CI de PR #44.
+- Maintenir les résultats CI réussis des PR #44 et #45 et faire relire les deux PR avant toute fusion.
 - Compléter le test réel Hermès/KIMIA sur une machine appropriée, sans télécharger de modèle lourd sur une machine sous-dimensionnée.
 - Cartographier la divergence entre PR #43, Codespaces historique et `main`.
 - Compléter les documents canoniques d’architecture et le mapping 00–55 ↔ MP01–MP20 à partir des sources originales.
