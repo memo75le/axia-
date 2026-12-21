@@ -7,18 +7,25 @@ Cette zone reçoit les sources originales d'architecture, les archives, les inve
 - Conserver version, date, provenance, taille et empreinte SHA-256 de chaque archive.
 - Ne pas transformer une simulation en spécification validée.
 - Les éléments manquants sont marqués **[À FOURNIR]**.
-- Ne générer aucune route à partir d'une simulation tant que son statut, sa source et ses règles métier ne sont pas validés.
+- Ne générer aucune route à partir d'une simulation tant que sa source, son statut et ses règles métier ne sont pas validés.
 
 ## Imports reçus
 
-- `Arborescence AXIA_IMPERIUM_KIMIA_GLOBAL(1).txt` — source originale importée sans modification dans ce dépôt.
-  - Taille : 63 954 octets.
-  - Lignes : 1 318.
-  - Date d'origine dans la bibliothèque : 13 décembre 2026.
+- `Arborescence AXIA_IMPERIUM_KIMIA_GLOBAL(1).txt` — source originale importée sans modification dans `A_IMPORTS/`.
+  - Taille : 63 954 octets ; 1 318 lignes.
   - SHA-256 : `2fbcdfcae6ceb5154e83d6d498567e0b20c6d6c6a31fb2728c4a4c4e80bc0874`.
-  - Git blob SHA-1 : `c1cc4823ad339facc3525f054065d8ffe7851d5e` (identique à l'objet créé sur cette branche).
-  - Chemin : `A_IMPORTS/Arborescence AXIA_IMPERIUM_KIMIA_GLOBAL(1).txt`.
-- Voir [SOURCE_MANIFEST.md](./SOURCE_MANIFEST.md) pour la provenance et l'empreinte de contrôle.
+  - Git blob SHA-1 : `c1cc4823ad339facc3525f054065d8ffe7851d5e`.
+- `AXIA_DOSSIER_TECHNIQUE_DEV.txt` — source originale importée sans modification dans `A_IMPORTS/`.
+  - Taille : 55 716 octets ; 955 lignes.
+  - SHA-256 : `463adcdf7f6d9f23777d26ae5a76dd3d927ba603889c5d506c2c7f7eb6e080ca`.
+  - Git blob SHA-1 : `42ba57d3773f018212d1942e9010ad17b12945b3`.
+  - Une seconde copie nommée `AXIA_DOSSIER_TECHNIQUE_DEV(1).txt` existe dans la bibliothèque avec la même empreinte ; une seule copie canonique est conservée dans Git.
+- `AXIA_MEGA_CODE_NOTION.txt` — source déjà présente dans `AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/legacy/source/` sur `main`, vérifiée identique à l'original.
+  - Taille : 282 776 octets ; 6 830 lignes.
+  - SHA-256 : `bba9d49e9e3a84c4211afe889b2a8cb09c713ef78743185e18f76556dad6c35d`.
+  - Git blob SHA-1 : `cdc509c6eafd72765b0d177a792191d93d932a91`.
+
+Voir [SOURCE_MANIFEST.md](./SOURCE_MANIFEST.md) pour les détails de provenance et de contrôle d'intégrité.
 
 ## Imports encore attendus
 
@@ -28,4 +35,4 @@ Cette zone reçoit les sources originales d'architecture, les archives, les inve
 - **[À FOURNIR]** `AXIA_SITES_NORME_5.zip`.
 - **[À VALIDER]** Inventaire canonique des services et domaines, en rapprochant le registre Notion, les documents historiques et les branches GitHub.
 
-La présence de l'arborescence ne prouve pas que tous les fichiers, scripts, API ou modules listés sont implémentés. Les fichiers générés avec TODO ou placeholders restent des squelettes à remplir et à tester.
+La présence d'une arborescence ne prouve pas que tous les fichiers listés existent, que les modules sont codés, que les API fonctionnent ou que les services sont déployés. Les fichiers générés avec TODO ou placeholders restent des squelettes à remplir et à tester.
