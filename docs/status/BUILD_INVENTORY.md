@@ -25,7 +25,7 @@ Un fichier, un prototype, un test simulé ou une fiche Notion ne suffit pas à d
 | PR #43 — `axia/codespaces-connectors-v1` | Ouverte ; 68 commits en avance et 169 en retard sur `main` au contrôle ; 935 fichiers modifiés, 14 891 ajouts et 2 suppressions ; GitHub indiquait non fusionnable. | Gros lot divergent ; ne pas fusionner sans comparaison, résolution des conflits et CI complète. |
 | `codespace-super-duper-space-trout-6vw4q5jgv56pf4q5w` | Branche Codespaces historique : 8 commits en avance et 52 en retard sur `main` au contrôle ; différences comprenant registre backend, spécifications et tests. | Préserver comme source de travail ; comparer fichier par fichier avant intégration. |
 | PR #44 — `axia/yolo-kimia-gateway-hardening` | Brouillon, 5 commits, 4 fichiers modifiés ; non fusionnée ; GitHub indique mergeable. CI KIMIA LLM Gateway et AXIA quality checks réussis sur le commit `b01038b56f91edf6170b4f8289e1ee88fffae099`. | Lot ciblé pour sécuriser le parcours de configuration Hermès ; pas de connexion runtime au modèle prouvée. |
-| PR #45 — `axia/yolo-company-docs-v1` | Brouillon, 14 commits, 8 fichiers modifiés ; non fusionnée ; GitHub indique mergeable. AXIA quality checks réussis sur le commit d’architecture `c4e3738ec6b1a326141815f5d2145b4740382f2b` (run `50806443524`) ; les commits suivants importent les archives sources et mettent à jour les manifestes. | Branche documentaire isolée ; garder en revue avant fusion. |
+| PR #45 — `axia/yolo-company-docs-v1` | Brouillon, 18 commits, 9 fichiers modifiés ; non fusionnée ; GitHub indique mergeable. AXIA quality checks réussis sur le commit d’architecture `c4e3738ec6b1a326141815f5d2145b4740382f2b` (run `50806443524`) ; les commits suivants importent les archives sources et mettent à jour les manifestes. | Branche documentaire isolée ; garder en revue avant fusion. |
 
 Liens :
 - [Dépôt GitHub](https://github.com/memo75le/axia-)
@@ -36,6 +36,7 @@ Liens :
 - [Carte des systèmes 00–55](https://github.com/memo75le/axia-/blob/axia/yolo-company-docs-v1/docs/architecture/AXIA_SYSTEM_MAP_00_55.md)
 - [Archive originale de l’arborescence](https://github.com/memo75le/axia-/blob/axia/yolo-company-docs-v1/A_IMPORTS/Arborescence%20AXIA_IMPERIUM_KIMIA_GLOBAL(1).txt)
 - [Dossier technique original](https://github.com/memo75le/axia-/blob/axia/yolo-company-docs-v1/A_IMPORTS/AXIA_DOSSIER_TECHNIQUE_DEV.txt)
+- [Prototype console original](https://github.com/memo75le/axia-/blob/axia/yolo-company-docs-v1/A_IMPORTS/AXIA%20Console%20%E2%80%94%20Projet%20Complet%20(1).txt)
 - [Manifeste des sources](https://github.com/memo75le/axia-/blob/axia/yolo-company-docs-v1/A_IMPORTS/SOURCE_MANIFEST.md)
 - [Commit de réconciliation README](https://github.com/memo75le/axia-/commit/d6400bf6f12f79a1b879152ab776d64739aa72f4)
 
@@ -51,6 +52,7 @@ Liens :
 - **BLOCKED :** cartographie complète et vérifiée entre les systèmes 00–55, les plateformes MP01–MP20, les entités commerciales et les API historiques.
 - **IMPORTED / INTEGRITY VERIFIED :** `Arborescence AXIA_IMPERIUM_KIMIA_GLOBAL(1).txt` est copié sans modification dans `A_IMPORTS/` : 63 954 octets, 1 318 lignes, SHA-256 `2fbcdfcae6ceb5154e83d6d498567e0b20c6d6c6a31fb2728c4a4c4e80bc0874`, Git blob SHA `c1cc4823ad339facc3525f054065d8ffe7851d5e`.
 - **IMPORTED / INTEGRITY VERIFIED :** `AXIA_DOSSIER_TECHNIQUE_DEV.txt` est copié sans modification dans `A_IMPORTS/` : 55 716 octets, 955 lignes, SHA-256 `463adcdf7f6d9f23777d26ae5a76dd3d927ba603889c5d506c2c7f7eb6e080ca`, Git blob SHA `42ba57d3773f018212d1942e9010ad17b12945b3`. La copie `(1).txt` en bibliothèque est un doublon byte-identique ; une seule copie canonique est conservée.
+- **IMPORTED / INTEGRITY VERIFIED :** `AXIA Console — Projet Complet (1).txt` est conservé comme prototype historique dans `A_IMPORTS/` : 48 785 octets, 884 lignes, SHA-256 `fa99c26034c15ac293d569a87afeaaa9ede71a233259385fc2f06516d9d6df4f`, Git blob SHA `e510151c8e718346589cfe904c601c38a579cef4`. Il évoque 22 plateformes et 74 applications ; il ne remplace pas la référence actuelle de 20 plateformes.
 - **ALREADY ON MAIN / INTEGRITY VERIFIED :** `AXIA_MEGA_CODE_NOTION.txt` existe dans `AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/legacy/source/` sur `main` : 282 776 octets, 6 830 lignes, SHA-256 `bba9d49e9e3a84c4211afe889b2a8cb09c713ef78743185e18f76556dad6c35d`, Git blob SHA `cdc509c6eafd72765b0d177a792191d93d932a91`.
 - **À FOURNIR / VALIDER :** les exports des quelque 300 simulations, l’inventaire brut des quelque 7 000 chemins API, les archives `setup_part_01` à `setup_part_12` V5 et `AXIA_SITES_NORME_5.zip` restent à importer et à vérifier.
 
@@ -125,7 +127,7 @@ La documentation officielle Hermes décrit la configuration d’un endpoint pers
 
 - PR #44, commit `b01038b56f91edf6170b4f8289e1ee88fffae099` : KIMIA LLM Gateway CI et AXIA quality checks réussis ; les tests de contrat, la syntaxe shell et les deux jobs qualité ont terminé en succès.
 - PR #45, commit d’architecture `c4e3738ec6b1a326141815f5d2145b4740382f2b` : AXIA quality checks réussis, run `50806443524`, jobs `validate` et `checks`, incluant structure, compilation Python, test API gateway, `npm run check` et `npm test`.
-- Les commits suivants de PR #45 importent les archives sources, mettent à jour les manifestes et n’ajoutent pas de code d’exécution. Le dernier head est `5f0c4eb6dea3e68c6981fc5e56a1c92b0d211e54`.
+- Les commits suivants de PR #45 importent les archives sources, mettent à jour les manifestes et n’ajoutent pas de code d’exécution. Le dernier head est `d7c0e0c9dfc095535ed53777f1c2913b6bac8ded`.
 - Les PR #44 et #45 sont toujours des brouillons non fusionnés. Leur état `mergeable` est positif au dernier contrôle ; aucune fusion n’a été effectuée.
 
 ## 4. Priorités de construction
