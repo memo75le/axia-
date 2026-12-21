@@ -1,0 +1,8 @@
+# Merge this model section into ~/.hermes/config.yaml.
+# Start the AXIA KIMIA LLM stack before launching Hermes.
+model:
+  default: qwen3.8:27b
+  provider: custom
+  base_url: http://127.0.0.1:8000/v1
+  key_env: KIMIA_API_KEY
+  context_length: 65536
