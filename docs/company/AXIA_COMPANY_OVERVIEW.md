@@ -67,16 +67,45 @@ Le registre de référence distingue vingt plateformes identifiées MP01 à MP20
 
 Ces codes sont les identifiants du portefeuille de plateformes. Ils ne remplacent pas les systèmes historiques numérotés 00 à 55 : une table de correspondance explicite doit relier les deux nomenclatures.
 
+### 5.1 Portefeuille des douze entités commerciales
+
+Le registre public et commercial actuel nomme douze espaces d'entités. Ce portefeuille d'entités est distinct du registre interne MP01–MP20 :
+
+| Identifiant de l'espace | Entité | Périmètre de référence |
+|---|---|---|
+| banques | AXIA Banques | Comptes, paiements, cartes, trésorerie et services financiers. |
+| imna | IMNA Services | Immobilier, gestion de biens, locations, ventes et services associés. |
+| solar | A-I Kimia Solar | Solutions solaires, installations, production et maintenance. |
+| ia | AXIA IA | Assistants métiers, agents, modèles, recherche et gouvernance IA. |
+| asj | Africa Services Juridiques | Dossiers juridiques, contrats et conformité. |
+| invest | AXIA Investissements | Portefeuille de projets, due diligence, participations et reporting. |
+| dev | Africa Développement AXIA | Éducation, formation, accompagnement et développement de projets. |
+| adt | AXIA Dev Technologie (ADT) | Technologie, recherche, solutions numériques et domaines spécialisés à valider. |
+| shop | AFRI-K Shop | Catalogue, vendeurs, commandes, stocks et commerce. |
+| agri | AXIA Agri-Tech | Exploitations, cultures, intrants, prix et débouchés agricoles. |
+| btp | AXIA Énergie et BTP | Projets BTP, chantiers, équipements, énergie et maintenance. |
+| media | AXIA Média et Finance | Périmètre média/finance à préciser dans le registre métier. |
+
+Ces noms constituent un portefeuille de marques et d'espaces commerciaux de référence. Ils ne prouvent pas que douze sociétés distinctes sont immatriculées. La structure juridique, les liens de détention, les dirigeants, les sièges et les autorisations doivent être confirmés par le propriétaire à partir de pièces officielles.
+
+Chaque espace doit conserver un identifiant stable `entity_id`. Le modèle de données cible doit rattacher les comptes, projets, contrats, documents et journaux à l'entité concernée, avec isolation des accès et des données.
+
+Le portail `apps/axia-entities/index.html` est une interface statique de préparation. L'authentification, les bases métier, les paiements, les API, les agents IA et le partage de fichiers nécessitent leurs services backend et validations ; aucun statut de production n'est supposé.
+
+### 5.2 Relation entre entités et plateformes
+
+Les douze entités commerciales ne remplacent pas les vingt plateformes MP01–MP20. Une entité peut consommer plusieurs plateformes, et une plateforme peut servir plusieurs entités. La relation doit être définie par une matrice `entity_id → MPxx → service transverse → API → responsable de données`.
+
 Le portefeuille est organisé autour de quatre pôles fonctionnels et de huit services transversaux partagés.
 
-### 5.1 Les quatre pôles fonctionnels
+### 5.3 Les quatre pôles fonctionnels
 
 - **Pôle A — Finance et services économiques :** MP01 Finance, MP02 Assurance, MP16 Commerce, MP19 Loisirs.
 - **Pôle B — Humain, savoir et société :** MP03 Santé, MP04 Science, MP05 Éducation, MP18 Social, MP20 Exploration.
 - **Pôle C — Territoires, technologies et industrie :** MP06 Territoire, MP07 Tech, MP08 Intelligence, MP10 Industrie, MP11 Énergie, MP13 Planète, MP14 Mobilité.
 - **Pôle D — Réseaux, souveraineté et communication :** MP09 Connect, MP12 Défense, MP15 Média, MP17 État.
 
-### 5.2 Les huit services transversaux
+### 5.4 Les huit services transversaux
 
 1. **AXIA ID :** identité, authentification, sessions et autorisations.
 2. **AXIA Gateway :** point d’entrée API, routage, contrôle d’accès et quotas.
