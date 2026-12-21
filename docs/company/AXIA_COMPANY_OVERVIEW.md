@@ -1,226 +1,230 @@
-# AXIA IMPERIUM KIMIA GLOBAL
-## Présentation générale de l'entreprise et dossier fondateur
+# AXIA Imperium Kimia Global — Présentation de l’entreprise
 
-**Version :** 0.1 — document de cadrage initial  
-**Date :** 20 décembre 2026  
-**Statut :** base documentaire en construction, à consolider avec les sources historiques du dépôt et du registre Notion.
+**Version :** 0.2 — 21 décembre 2026  
+**Nom de projet :** AXIA Imperium Kimia Global  
+**Marque :** AXIA  
+**Statut :** projet entrepreneurial et fondation logicielle en développement — aucune exploitation commerciale complète en production n’est démontrée.
 
----
+> Ce document présente le projet et son ambition. Il ne constitue ni un extrait d’immatriculation, ni une preuve d’agrément, de licence, de certification, de partenariat bancaire ou d’autorisation réglementaire.
 
-## 1. Présentation
+## 1. Présentation générale
 
-AXIA IMPERIUM KIMIA GLOBAL est un projet d'entreprise numérique visant à concevoir et exploiter un écosystème intégré de plateformes, applications, services API, agents intelligents et outils professionnels.
+AXIA Imperium Kimia Global vise à concevoir un écosystème numérique modulaire réunissant des plateformes métiers, des applications, des API, des outils de développement et des intelligences artificielles spécialisées. L’objectif est de partager un noyau technique, des règles de sécurité et des services communs plutôt que de construire vingt systèmes indépendants.
 
-L'ambition est de rendre des capacités numériques et d'intelligence artificielle accessibles à différents publics : particuliers, professionnels, organisations, développeurs et entreprises.
+AXIA est la marque publique de cet écosystème. KIMIA désigne le noyau logiciel et la couche d’intelligence et d’orchestration. SANDRA est le rôle de supervision et de gouvernance des agents.
 
-Le projet doit être construit comme un ensemble cohérent de produits interconnectés, avec un noyau commun de sécurité, identité, données, paiements, orchestration, documentation et supervision.
+Le projet est actuellement en phase de consolidation de son architecture, de son code source et de ses premières briques exécutables.
 
-**Important :** cette présentation décrit une vision et un programme de construction. Elle ne signifie pas que les services cités sont déjà développés, certifiés, déployés ou ouverts au public.
+## 2. Vision
 
-## 2. Vision, mission et principes
+Rendre les services numériques et les capacités d’intelligence artificielle plus accessibles, interopérables et utiles aux particuliers, aux entreprises et aux organisations, avec une architecture qui peut évoluer par étapes et par domaines.
 
-### Vision
-Construire un écosystème numérique évolutif qui réunit des outils, plateformes et intelligences spécialisées sous une architecture commune.
+## 3. Mission
 
-### Mission
-- Concevoir des services numériques utiles et interopérables.
-- Développer une infrastructure d'IA spécialisée et accessible.
-- Fournir aux clients des interfaces simples et des API documentées.
-- Mutualiser les fondations techniques pour éviter les plateformes isolées.
-- Déployer progressivement des services fiables, sécurisés et mesurables.
+- Concevoir des produits numériques adaptés à des besoins métiers réels.
+- Fournir des interfaces web, mobiles et des API cohérentes.
+- Mutualiser identité, sécurité, journalisation, facturation, notifications et autres services transversaux.
+- Développer un environnement d’IA et d’agents spécialisés avec des permissions contrôlées.
+- Livrer progressivement des parcours de bout en bout, testés et documentés.
+- Développer des partenariats techniques et commerciaux lorsque les prérequis sont réunis.
 
-### Principes de conception
-1. Utilité réelle avant multiplication des modules.
-2. Interopérabilité par API documentées.
-3. Sécurité et protection des données dès la conception.
-4. Traçabilité des décisions, changements et opérations.
-5. Tests vérifiables avant toute déclaration de disponibilité.
-6. Architecture modulaire, réutilisable et évolutive.
-7. Transparence sur les limites, les coûts et l'état réel des produits.
+## 4. Principes
 
-## 3. Ambitions à long terme
+1. **Preuve avant promesse :** une fonctionnalité n’est annoncée comme opérationnelle qu’après vérification.
+2. **Sécurité dès la conception :** moindre privilège, séparation des environnements, audit et protection des données.
+3. **Interopérabilité :** contrats API explicites et formats ouverts.
+4. **Progressivité :** priorité aux parcours utiles et testables plutôt qu’à la multiplication de modules vides.
+5. **Traçabilité :** décisions, versions, sources, tests et limites documentés.
+6. **Transparence :** distinguer vision, spécification, code présent, tests réussis, déploiement et exploitation réelle.
+7. **Responsabilité humaine :** les décisions réglementées, financières et à fort impact restent soumises aux validations et autorisations compétentes.
 
-Les objectifs historiques exprimés dans le projet comprennent :
-- une expérience « IA pour tous » ;
-- un vaste catalogue d'IA spécialisées, avec une ambition évoquée de 120 000 à 400 000 IA ;
-- une ambition d'échelle pouvant atteindre un milliard d'utilisateurs ;
-- des agents chargés d'orienter les demandes vers les compétences et modèles adaptés ;
-- des bibliothèques de connaissances, algorithmes et simulations mises à jour régulièrement ;
-- une architecture de 56 systèmes, identifiés de 00 à 55 ;
-- une organisation cible structurée autour de 20 mégapôles.
+## 5. Portefeuille de plateformes
 
-Ces nombres sont des **objectifs de vision**, et non des capacités actuellement disponibles ou des prévisions garanties. Ils nécessitent des études de faisabilité, des budgets, des équipes, des infrastructures et des validations successives.
+Le registre de référence distingue vingt plateformes identifiées MP01 à MP20 :
 
-## 4. Organisation conceptuelle
-
-Le projet s'organise autour de quatre couches :
-
-### A. Gouvernance et direction
-- Vision, stratégie, priorités et arbitrages.
-- Gestion des risques, conformité et responsabilités.
-- Suivi des budgets, partenaires et résultats.
-
-### B. Noyau commun AXIA
-- Identité, organisations, rôles et autorisations.
-- Gestion des clés API et accès.
-- Paiements, facturation et limites d'utilisation.
-- Journalisation, audit, notifications et support.
-- Gestion documentaire et recherche.
-- Supervision, observabilité, sauvegardes et sécurité.
-
-### C. Plateformes métiers KIMIA
-Ensemble de produits spécialisés regroupés par domaine, partageant les services communs plutôt que recréant chacun leur propre infrastructure.
-
-### D. Couche intelligence et automatisation
-- KIMIA LLM : passerelle vers les modèles.
-- Registre des modèles et fournisseurs.
-- Orchestration des agents et outils.
-- Bibliothèques de connaissances, algorithmes et simulations.
-- Contrôle des coûts, permissions et validations humaines.
-
-## 5. Architecture cible
-
-La référence de conception du projet mentionne 56 systèmes numérotés de 00 à 55. Cette numérotation doit être conservée et rapprochée de l'arborescence de référence avant de fixer les noms, responsabilités et dépendances de chaque système.
-
-Les 20 mégapôles constituent une organisation fonctionnelle de haut niveau. Leur liste officielle, leurs frontières et leurs responsables restent à consolider à partir des documents sources existants.
-
-Aucune nouvelle numérotation ou nomenclature ne doit remplacer silencieusement les références historiques. Les doublons doivent être fusionnés avec une traçabilité des décisions.
-
-## 6. Catalogue initial des domaines
-
-Les domaines ci-dessous sont des axes de produit déjà évoqués dans le projet. Leur présence dans ce catalogue ne constitue pas une déclaration de disponibilité.
-
-| Domaine | Orientation fonctionnelle |
+| Code | Domaine |
 |---|---|
-| AXIA Finance | Services financiers, paiements, facturation et intégrations financières, sous réserve des autorisations et partenaires nécessaires |
-| Kimia Bank | Concept de services bancaires numériques ; dépend de partenaires agréés et d'exigences réglementaires |
-| KimiaPay | Concept de paiement et de collecte ; intégration réelle à valider avec un prestataire autorisé |
-| Kimia Pro Trading / Investissement | Outils d'information et de gestion ; aucune exécution réelle sans conformité et fournisseur agréé |
-| Atelier Kimia | Espace de création et d'utilisation d'outils IA |
-| AXIA IA / KIMIA LLM | Accès unifié aux modèles et services IA |
-| AXIA Dev / Capafy | Outils de développement et services techniques |
-| AFRI-K Shop | Commerce en ligne et gestion de boutique |
-| AXIA Agri | Services numériques pour l'agriculture |
-| AXIA BTP | Services numériques pour le bâtiment et les travaux publics |
-| AXIA Media | Information, contenus, annonces, marketplace et notifications |
-| AXIA Solar | Services et informations autour de l'énergie solaire |
-| AXIA IMNA / ASJ / Invest | Domaines à préciser à partir des fiches et sources techniques du projet |
+| MP01 | Finance |
+| MP02 | Assurance |
+| MP03 | Santé |
+| MP04 | Science |
+| MP05 | Éducation |
+| MP06 | Territoire |
+| MP07 | Tech |
+| MP08 | Intelligence |
+| MP09 | Connect |
+| MP10 | Industrie |
+| MP11 | Énergie |
+| MP12 | Défense |
+| MP13 | Planète |
+| MP14 | Mobilité |
+| MP15 | Média |
+| MP16 | Commerce |
+| MP17 | État |
+| MP18 | Social |
+| MP19 | Loisirs |
+| MP20 | Exploration |
 
-Le catalogue doit être rationalisé : les produits proches doivent partager leurs services communs et être regroupés lorsque cela réduit les coûts et la complexité sans effacer leurs besoins métiers distincts.
+Ces codes sont les identifiants du portefeuille de plateformes. Ils ne remplacent pas les systèmes historiques numérotés 00 à 55 : une table de correspondance explicite doit relier les deux nomenclatures.
 
-## 7. Expérience client et Console AXIA
+### 5.1 Portefeuille des douze entités commerciales
 
-La Console AXIA est le portail client destiné à gérer l'utilisation des services et des API. Elle est distincte de la Console-dev, qui relève de l'administration et du développement.
+Le registre public et commercial actuel nomme douze espaces d'entités. Ce portefeuille d'entités est distinct du registre interne MP01–MP20 :
 
-Modules envisagés pour la Console client :
-- Tableau de bord ;
-- Atelier Kimia ;
-- Espaces Kimia ;
-- Catalogue de services ;
-- Clés d'accès ;
-- Utilisation et consommation ;
-- Coûts et limites ;
-- Membres et organisations ;
-- Facturation ;
-- Journaux ;
-- Documentation ;
-- Support.
+| Identifiant de l'espace | Entité | Périmètre de référence |
+|---|---|---|
+| banques | AXIA Banques | Comptes, paiements, cartes, trésorerie et services financiers. |
+| imna | IMNA Services | Immobilier, gestion de biens, locations, ventes et services associés. |
+| solar | A-I Kimia Solar | Solutions solaires, installations, production et maintenance. |
+| ia | AXIA IA | Assistants métiers, agents, modèles, recherche et gouvernance IA. |
+| asj | Africa Services Juridiques | Dossiers juridiques, contrats et conformité. |
+| invest | AXIA Investissements | Portefeuille de projets, due diligence, participations et reporting. |
+| dev | Africa Développement AXIA | Éducation, formation, accompagnement et développement de projets. |
+| adt | AXIA Dev Technologie (ADT) | Technologie, recherche, solutions numériques et domaines spécialisés à valider. |
+| shop | AFRI-K Shop | Catalogue, vendeurs, commandes, stocks et commerce. |
+| agri | AXIA Agri-Tech | Exploitations, cultures, intrants, prix et débouchés agricoles. |
+| btp | AXIA Énergie et BTP | Projets BTP, chantiers, équipements, énergie et maintenance. |
+| media | AXIA Média et Finance | Périmètre média/finance à préciser dans le registre métier. |
 
-Chaque module doit être connecté à des données et opérations réelles avant d'être présenté comme fonctionnel. Les éléments indisponibles doivent afficher clairement leur statut.
+Ces noms constituent un portefeuille de marques et d'espaces commerciaux de référence. Ils ne prouvent pas que douze sociétés distinctes sont immatriculées. La structure juridique, les liens de détention, les dirigeants, les sièges et les autorisations doivent être confirmés par le propriétaire à partir de pièces officielles.
 
-## 8. Modèle économique — hypothèses à valider
+Chaque espace doit conserver un identifiant stable `entity_id`. Le modèle de données cible doit rattacher les comptes, projets, contrats, documents et journaux à l'entité concernée, avec isolation des accès et des données.
 
-Les pistes de revenus à étudier comprennent :
+Le portail `apps/axia-entities/index.html` est une interface statique de préparation. L'authentification, les bases métier, les paiements, les API, les agents IA et le partage de fichiers nécessitent leurs services backend et validations ; aucun statut de production n'est supposé.
+
+### 5.2 Relation entre entités et plateformes
+
+Les douze entités commerciales ne remplacent pas les vingt plateformes MP01–MP20. Une entité peut consommer plusieurs plateformes, et une plateforme peut servir plusieurs entités. La relation doit être définie par une matrice `entity_id → MPxx → service transverse → API → responsable de données`.
+
+Le portefeuille est organisé autour de quatre pôles fonctionnels et de huit services transversaux partagés.
+
+### 5.3 Les quatre pôles fonctionnels
+
+- **Pôle A — Finance et services économiques :** MP01 Finance, MP02 Assurance, MP16 Commerce, MP19 Loisirs.
+- **Pôle B — Humain, savoir et société :** MP03 Santé, MP04 Science, MP05 Éducation, MP18 Social, MP20 Exploration.
+- **Pôle C — Territoires, technologies et industrie :** MP06 Territoire, MP07 Tech, MP08 Intelligence, MP10 Industrie, MP11 Énergie, MP13 Planète, MP14 Mobilité.
+- **Pôle D — Réseaux, souveraineté et communication :** MP09 Connect, MP12 Défense, MP15 Média, MP17 État.
+
+### 5.4 Les huit services transversaux
+
+1. **AXIA ID :** identité, authentification, sessions et autorisations.
+2. **AXIA Gateway :** point d’entrée API, routage, contrôle d’accès et quotas.
+3. **AXIA Data :** accès aux données, gouvernance, politiques et traçabilité.
+4. **AXIA AI Studio :** intégration des modèles, agents, prompts et évaluations.
+5. **AXIA Search :** indexation et recherche.
+6. **AXIA Notify :** notifications et événements sortants.
+7. **AXIA Documents :** stockage, génération, versionnement et accès documentaire.
+8. **AXIA Audit & Security :** journaux d’audit, sécurité, alertes et preuves.
+
+**Invariant financier :** MP01 AXIA Finance est l’autorité unique pour le grand livre, les paiements, transferts, remboursements et règlements. Les autres plateformes consomment les services financiers communs et ne créent pas de portefeuille, passerelle de paiement ou grand livre concurrent.
+
+La définition détaillée des frontières, responsabilités et dépendances doit rester alignée sur le registre technique et les décisions validées.
+
+## 6. Trois espaces numériques distincts
+
+- **AXIA Catalogue :** vitrine publique, présentation de l’écosystème, des plateformes et de leurs statuts.
+- **AXIA Console :** portail client pour les services, clés API, consommation, coûts, limites, facturation, documentation et support.
+- **AXIA Console-Dev :** espace interne de développement et d’administration pour les projets, plateformes, tests, journaux, déploiements et sécurité.
+
+AXIA Lab est un composant de recherche, d’expérimentation et de prototypage rattaché à Console-Dev ; il ne constitue pas un quatrième espace principal. Ces espaces ne doivent pas être confondus. Une interface de démonstration ne prouve pas que le service métier correspondant est connecté.
+
+## 7. Architecture technologique cible
+
+Le socle cible comprend :
+- un noyau modulaire KIMIA ;
+- des services backend et des API versionnées ;
+- une base de données relationnelle et des mécanismes de persistance ;
+- une gestion des identités, organisations, rôles et permissions ;
+- un registre des agents et des outils autorisés ;
+- KIMIA LLM comme passerelle vers les fournisseurs de modèles ;
+- SANDRA comme supervision et contrôle des tâches ;
+- des interfaces web, mobiles et des SDK ;
+- des mécanismes d’audit, de sauvegarde, de supervision et de continuité.
+
+L’architecture documentée n’est pas automatiquement déployée. Les systèmes 00–55 et les plateformes MP01–MP20 doivent conserver leurs identifiants et être reliés par une cartographie versionnée.
+
+## 8. Intelligence artificielle et agents
+
+Le registre fonctionnel prévoit 54 agents spécialisés, chacun avec un identifiant stable, une mission, des entrées et sorties, des outils autorisés, des limites, des critères de réussite et des tests.
+
+Le registre dans Notion constitue la référence fonctionnelle ; les manifests, prompts versionnés, politiques, tests et implémentations résident dans GitHub. La présence d’une fiche ou d’un prompt ne signifie pas que l’agent est exécutable.
+
+Hermès est étudié comme agent d’exécution assistée. Son intégration à KIMIA doit être vérifiée par un échange réel, un appel d’outil contrôlé, des journaux et des tests. Les outils d’écriture, opérations destructives et actions à impact externe doivent rester soumis aux permissions, aux sauvegardes et aux validations humaines.
+
+## 9. Clients et proposition de valeur
+
+Les segments à étudier sont :
+- particuliers recherchant des services numériques accessibles ;
+- petites et moyennes entreprises ayant besoin d’outils de gestion, de commerce et d’automatisation ;
+- développeurs et intégrateurs utilisant des API ;
+- organisations et partenaires ayant des besoins d’intégration numérique.
+
+Les besoins, marchés prioritaires, prix, volumes et prévisions financières restent à valider par une étude de marché et des données réelles.
+
+## 10. Modèle économique — hypothèses
+
+Les sources de revenus possibles à étudier comprennent :
 - abonnements par niveau de service ;
-- consommation à l'usage des API et modèles ;
-- offres professionnelles et entreprises ;
-- commissions sur certaines transactions, uniquement via des partenaires autorisés ;
-- services d'intégration, accompagnement et support.
+- consommation des API et des modèles à l’usage ;
+- offres professionnelles et intégrations ;
+- support et accompagnement technique ;
+- commissions via des partenaires autorisés lorsque le cadre juridique le permet.
 
-Aucun tarif ne doit être considéré comme définitif sans étude de coûts, validation du marché, règles fiscales et conformité locale.
+Aucun tarif, chiffre d’affaires, volume client ou rendement n’est présenté comme acquis. Les coûts d’infrastructure, d’inférence, de support, de conformité et d’acquisition doivent être mesurés avant de fixer les prix.
 
-## 9. Sécurité, conformité et confiance
+## 11. Sécurité, conformité et activités réglementées
 
-Les exigences minimales de conception comprennent :
-- authentification robuste et gestion des sessions ;
-- contrôle d'accès par rôle et permission ;
-- stockage sécurisé des secrets ;
-- chiffrement des communications et des données sensibles ;
-- journalisation des événements importants ;
-- sauvegardes et procédure de restauration ;
-- protection contre les abus, injections et accès non autorisés ;
-- minimisation et durée de conservation des données ;
-- séparation stricte des environnements de test et de production.
+Les domaines finance, paiement, banque, assurance, santé, investissement, trading, identité et défense peuvent relever d’exigences réglementaires ou contractuelles spécifiques.
 
-Les domaines bancaire, paiement, trading, investissement, santé et identité exigent une analyse réglementaire spécifique. Les premiers développements doivent utiliser des environnements de test et ne doivent pas simuler une autorisation ou un agrément inexistant.
+Avant toute activité réelle, il faudra notamment :
+- confirmer l’entité juridique, le siège, les statuts et l’immatriculation ;
+- identifier les autorités compétentes selon le pays et le service ;
+- obtenir les licences, agréments ou autorisations requis ;
+- conclure les accords avec les prestataires agréés ;
+- réaliser les analyses de conformité, de protection des données et de sécurité ;
+- effectuer les tests, audits et validations nécessaires.
 
-## 10. État technique connu au 20 décembre 2026
+Les paiements, transferts et mouvements financiers réels restent désactivés tant que les intégrations, contrôles, tests et autorisations ne sont pas validés.
 
-### KIMIA LLM
-- Une première passerelle API compatible avec le format OpenAI a été ajoutée dans une branche de développement.
-- Le dépôt comporte une proposition d'exécution locale avec Ollama, Docker Compose et une configuration d'exemple pour Hermès.
-- Les tests de contrat de la passerelle ont réussi dans GitHub Actions.
-- La PR #41 est en brouillon : https://github.com/memo75le/axia-/pull/41
-- Aucun modèle n'est confirmé comme téléchargé ou exécuté.
-- La connexion effective d'Hermès n'est pas encore prouvée par un échange réel et un aller-retour d'appel d'outil.
-- Qwen 27B est une piste de modèle à vérifier sur le matériel cible ; il ne peut pas être exécuté raisonnablement sur la machine d'essai actuelle.
+## 12. Gouvernance et responsabilités
 
-### Machine d'essai Railway
-- Sandbox de développement créé : axia-kimia-llm.
-- Ressources autorisées par le compte d'essai : 2 vCPU et 2 Go de RAM.
-- Sommeil automatique après 5 minutes d'inactivité.
-- Suppression après 24 heures d'inactivité.
-- Cette machine est destinée à des essais légers et à la coordination, pas à l'inférence d'un grand modèle.
-- Aucun service de production n'a été déployé dans ce sandbox.
+La direction du projet fixe la vision, les priorités, le budget et les décisions de lancement. La construction logicielle est conduite par lots techniques vérifiables, avec branches de travail, commits, tests et pull requests.
 
-### Règle budgétaire
-Le travail doit privilégier les outils gratuits et les crédits d'essai autorisés. Aucun abonnement, dépassement payant, serveur GPU ou engagement financier supplémentaire ne doit être activé sans nouvel accord explicite.
+Les agents et assistants peuvent préparer, coder, tester et documenter dans le périmètre autorisé. Ils ne remplacent pas les responsables légaux, les autorités de contrôle, les partenaires agréés ni les décisions du propriétaire.
 
-## 11. Méthode de construction et critères de validation
+## 13. État technique au 21 décembre 2026
 
-Chaque produit doit passer par les étapes suivantes :
-1. Besoin métier et utilisateurs cibles.
-2. Spécification fonctionnelle et règles métier.
-3. Architecture, données et API.
-4. Implémentation.
-5. Tests unitaires, intégration et sécurité.
-6. Déploiement dans un environnement contrôlé.
-7. Vérification réelle et documentation d'exploitation.
-8. Mise en production après validation et autorisations requises.
+- Le dépôt GitHub contient plusieurs générations de code, de documentation, d’architecture et de prototypes.
+- Le `main` comprend une passerelle KIMIA LLM compatible OpenAI et un profil Docker Compose/Ollama ; l’exécution d’un modèle et le raccordement réel d’Hermès ne sont pas vérifiés.
+- Une branche de travail distincte contient un socle FastAPI/PostgreSQL, des contrôles RBAC, des registres et des interfaces en cours ; elle diverge de `main` et n’est pas fusionnée.
+- Une PR dédiée améliore le script de configuration Hermès, les contrôles d’authentification et le CI ; elle est en brouillon et n’est pas fusionnée.
+- Selon le registre technique Notion, aucune plateforme MP01–MP20 n’est actuellement déclarée opérationnelle ou en bêta ; MP01, MP14 et MP16 sont en développement, les autres sont planifiées.
+- Les consoles, les plateformes métiers et les agents ne sont pas tous reliés à des services réels.
+- Aucun déploiement public ni exploitation commerciale complète n’est établi par les éléments vérifiés dans ce document.
 
-Statuts normalisés :
-- **NOT STARTED** : non commencé.
-- **IN PROGRESS** : en cours.
-- **IMPLEMENTED** : code présent.
-- **TESTED** : tests pertinents réussis.
-- **DEPLOYED** : déployé dans un environnement identifié.
-- **OPERATIONAL** : parcours réel vérifié de bout en bout.
-- **BLOCKED** : dépendance ou décision empêchant l'avancement.
+Le statut détaillé et les preuves par commit sont suivis dans [BUILD_INVENTORY.md](../status/BUILD_INVENTORY.md).
 
-Un dossier, une maquette ou un test simulé ne suffit pas à déclarer un produit opérationnel.
+## 14. Informations à compléter par le propriétaire
 
-## 12. Documents de référence à raccorder
+Les champs ci-dessous doivent être renseignés à partir de pièces et décisions vérifiées, jamais inventés :
+- dénomination sociale officielle ;
+- forme juridique ;
+- pays et adresse du siège ;
+- numéro d’immatriculation et identifiants fiscaux ;
+- dirigeants et représentants légaux ;
+- capital et actionnariat ;
+- licences, agréments et autorisations par activité ;
+- coordonnées officielles ;
+- partenaires contractuels ;
+- conditions générales, politique de confidentialité et politique de sécurité ;
+- marchés et offres prioritaires.
 
-Les documents suivants doivent être examinés et intégrés avant de figer l'architecture :
-- arborescence historique AXIA_IMPERIUM_KIMIA_GLOBAL ;
-- registre technique global et traçabilité dans Notion ;
-- spécifications, scripts, codes, algorithmes et simulations déjà produits ;
-- PR et branches GitHub existantes ;
-- fiches métiers et nomenclature des systèmes 00–55 ;
-- décisions concernant les 20 mégapôles et le noyau commun.
+## 15. Références de gouvernance
 
-Les sources contradictoires doivent être signalées, datées et arbitrées, pas effacées.
+- Registre technique global et traçabilité dans Notion.
+- Registre des 54 agents dans Notion.
+- Arborescence de référence des systèmes 00 à 55 dans Notion.
+- Dépôt de code : [memo75le/axia-](https://github.com/memo75le/axia-).
+- Mission de construction : [HERMES_AUTONOMOUS_MISSION.md](../../HERMES_AUTONOMOUS_MISSION.md).
 
-## 13. Prochaines étapes prioritaires
-
-1. Inventorier les fichiers et références techniques existants.
-2. Récupérer l'arborescence historique et faire correspondre les systèmes 00–55.
-3. Définir les 20 mégapôles à partir des décisions existantes.
-4. Établir le catalogue officiel des plateformes et leurs dépendances.
-5. Stabiliser l'identité, les accès, l'API gateway et l'orchestration des agents.
-6. Livrer un premier parcours de bout en bout réellement testé.
-7. Détailler les cahiers des charges et plans de livraison par plateforme.
-
----
-
-**Historique :** v0.1 créée le 20 décembre 2026 à partir des décisions et informations de projet disponibles dans la conversation et du travail technique connu à cette date. Les références sources complètes restent à raccorder.
+**Règle de publication :** toute version externe de cette présentation doit être relue par le propriétaire et ne doit contenir aucune affirmation juridique, financière, commerciale ou technique non étayée.

@@ -1,0 +1,884 @@
+================================================================================
+AXIA CONSOLE — PROJET COMPLET (REACT + TS + TAILWIND + RECHARTS + MAQUETTE HTML)
+By lessika delui-logick @axia
+Administrateur : m. Lessika
+================================================================================
+
+--------------------------------------------------------------------------------
+0. DESCRIPTION & ANALYSE VISUELLE DE LA MAQUETTE
+--------------------------------------------------------------------------------
+* Thème global & Palette :
+  - Fond principal bleu nuit très profond (#060B18).
+  - Fond des cartes (#0D1528) avec bordure subtile rgba(255,255,255,0.06),
+    border-radius 16px, ombres douces bleutées.
+  - Accents : Or (#F5C542), Bleu (#2E7CF6), Vert (#22C55E), Violet (#8B5CF6).
+  - Police : Inter (fallback Poppins).
+
+* Layout racine :
+  - Sidebar fixe à gauche (240px) : Logo AXIA doré, 12 liens de navigation,
+    carte AXIA Premium (Édition Entreprise) et bloc Assistance 24/7.
+  - Zone principale scrollable à droite : Header (recherche Ctrl+K, cloche 12,
+    profil administrateur, sélecteur de langue) -> Hero -> KPI Row ->
+    Middle Row -> Bottom Row -> Footer (40px).
+
+* Rangée KPI (4 colonnes, gap 16px, hauteur ~110px) :
+  - 1. Bleu (globe) : 98 / Sites Web / ↑ +2% + sparkline bleue montante.
+  - 2. Violet (grid) : 74 / Applications / ↑ +5% + sparkline violette.
+  - 3. Vert (layers) : 22 / Plateformes / ↑ +8% + sparkline verte.
+  - 4. Or (users) : 12.5M / Utilisateurs / ↑ +12% + sparkline or.
+
+* Rangée du milieu (55% / 22% / 23%, gap 16px, hauteur ~320px) :
+  - Bloc A — Activité Globale (55%) : AreaChart avec 3 courbes lissées
+    (Utilisateurs, Transactions, Requêtes API), axes 0–8M et Lun–Dim,
+    sélecteur de période.
+  - Bloc B — État du Système (22%) : Donut vert 99.98% Disponible, liste de
+    4 services validés (API Gateway, Base de données, Réseau mondial, Sécurité)
+    et bandeau "Tous les services opérationnels".
+  - Bloc C — Dernières Activités (23%) : Liste de 5 événements récents avec
+    icône dans un carré arrondi coloré (28px).
+
+* Rangée inférieure (40% / 35% / 25%, gap 16px) :
+  - Bloc A — Accès Rapide (40%) : 5 tuiles cliquables (Plateformes,
+    Applications, Console Développeur, Tableaux de Bord, Support Client).
+  - Bloc B — Nos 4 Pôles (35%) : Économie & Finance (5 PTF), Social & Services
+    (6 PTF), Éducation & Culture (6 PTF), Technologie & Innovation (5 PTF).
+  - Bloc C — AXIA World (25%) : Visuel ville/globe à droite, dégradé sombre à
+    gauche, bouton pill or "Découvrir →".
+
+* Footer (40px) :
+  - Gauche : "AXIA © 2025. Tous droits réservés." + liens (Confidentialité,
+    Conditions d'utilisation, Support) séparés par "|".
+  - Droite : "Ensemble, construisons le futur." en or italique + logo triangle or.
+
+
+--------------------------------------------------------------------------------
+1. COMMANDES D'INITIALISATION (VITE + REACT + TS + TAILWIND + RECHARTS)
+--------------------------------------------------------------------------------
+npm create vite@latest axia-console -- --template react-ts
+cd axia-console
+npm install recharts lucide-react
+npm install -D tailwindcss postcss autoprefixer
+npx tailwindcss init -p
+
+
+--------------------------------------------------------------------------------
+2. index.html
+--------------------------------------------------------------------------------
+<!doctype html>
+<html lang="fr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AXIA Console — Un univers, une seule connexion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-bg-primary text-white antialiased selection:bg-accent-blue/30 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+
+--------------------------------------------------------------------------------
+3. tailwind.config.js
+--------------------------------------------------------------------------------
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        bg: {
+          primary: '#060B18',
+          card: '#0D1528',
+        },
+        border: {
+          subtle: 'rgba(255, 255, 255, 0.06)',
+        },
+        accent: {
+          gold: '#F5C542',
+          blue: '#2E7CF6',
+          green: '#22C55E',
+          purple: '#8B5CF6',
+        },
+      },
+      fontFamily: {
+        sans: ['Inter', 'Poppins', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        card: '16px',
+        pill: '9999px',
+      },
+      boxShadow: {
+        'axia-card': '0 10px 30px -10px rgba(6, 11, 24, 0.8), 0 0 20px rgba(46, 124, 246, 0.08)',
+        'glow-gold': '0 0 18px rgba(245, 197, 66, 0.35)',
+        'glow-blue': '0 0 18px rgba(46, 124, 246, 0.35)',
+        'glow-green': '0 0 18px rgba(34, 197, 94, 0.35)',
+        'glow-purple': '0 0 18px rgba(139, 92, 246, 0.35)',
+      },
+      spacing: {
+        sidebar: '240px',
+      },
+    },
+  },
+  plugins: [],
+};
+
+
+--------------------------------------------------------------------------------
+4. src/index.css
+--------------------------------------------------------------------------------
+/* By lessika delui-logick @axia */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #060B18;
+  --bg-card: #0D1528;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --accent-gold: #F5C542;
+  --accent-blue: #2E7CF6;
+  --accent-green: #22C55E;
+  --accent-purple: #8B5CF6;
+  --radius-card: 16px;
+  --radius-pill: 9999px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--bg-primary);
+    font-family: 'Inter', 'Poppins', system-ui, sans-serif;
+  }
+}
+
+.axia-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.axia-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.axia-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+.axia-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(46, 124, 246, 0.4);
+}
+
+
+--------------------------------------------------------------------------------
+5. src/data.ts
+--------------------------------------------------------------------------------
+// By lessika delui-logick @axia
+
+export type AccentColor = 'gold' | 'blue' | 'green' | 'purple';
+
+export interface KPI {
+  id: string;
+  label: string;
+  value: string;
+  trend: string;
+  trendDirection: 'up' | 'down' | 'neutral';
+  iconName: string;
+  accent: AccentColor;
+  sparklineData: { index: number; value: number }[];
+}
+
+export interface Activity {
+  id: string;
+  title: string;
+  subtitle: string;
+  timestamp: string;
+  iconName: string;
+  accent: AccentColor;
+  amount?: string;
+}
+
+export interface QuickAccess {
+  id: string;
+  label: string;
+  iconName: string;
+  accent: AccentColor;
+  href: string;
+}
+
+export interface Pole {
+  id: string;
+  name: string;
+  platformsCount: number;
+  iconName: string;
+  accent: AccentColor;
+  href: string;
+}
+
+export const kpiData: KPI[] = [];
+export const activityData: Activity[] = [];
+export const quickAccessData: QuickAccess[] = [];
+export const poleData: Pole[] = [];
+
+
+--------------------------------------------------------------------------------
+6. src/components/KpiCard.tsx
+--------------------------------------------------------------------------------
+// By lessika delui-logick @axia
+import React from 'react';
+import { Globe, LayoutGrid, Layers, Users, type LucideIcon } from 'lucide-react';
+import type { AccentColor } from '../data';
+
+export interface KpiCardProps {
+  value: string;
+  label: string;
+  trend: string;
+  icon: 'globe' | 'grid' | 'layers' | 'users';
+  accent: AccentColor;
+  sparklinePoints: number[];
+}
+
+const ICON_MAP: Record<KpiCardProps['icon'], LucideIcon> = {
+  globe: Globe,
+  grid: LayoutGrid,
+  layers: Layers,
+  users: Users,
+};
+
+const ACCENT_STYLES: Record<
+  AccentColor,
+  {
+    stroke: string;
+    iconColor: string;
+    circleBg: string;
+    circleGlow: string;
+    cardHoverGlow: string;
+  }
+> = {
+  blue: {
+    stroke: '#2E7CF6',
+    iconColor: 'text-[#60A5FA]',
+    circleBg: 'rgba(46, 124, 246, 0.16)',
+    circleGlow: '0 0 22px rgba(46, 124, 246, 0.45), inset 0 0 12px rgba(46, 124, 246, 0.25)',
+    cardHoverGlow: 'hover:shadow-[0_10px_30px_-10px_rgba(6,11,24,0.9),0_0_24px_rgba(46,124,246,0.2)]',
+  },
+  purple: {
+    stroke: '#8B5CF6',
+    iconColor: 'text-[#A78BFA]',
+    circleBg: 'rgba(139, 92, 246, 0.16)',
+    circleGlow: '0 0 22px rgba(139, 92, 246, 0.45), inset 0 0 12px rgba(139, 92, 246, 0.25)',
+    cardHoverGlow: 'hover:shadow-[0_10px_30px_-10px_rgba(6,11,24,0.9),0_0_24px_rgba(139,92,246,0.2)]',
+  },
+  green: {
+    stroke: '#22C55E',
+    iconColor: 'text-[#4ADE80]',
+    circleBg: 'rgba(34, 197, 94, 0.16)',
+    circleGlow: '0 0 22px rgba(34, 197, 94, 0.45), inset 0 0 12px rgba(34, 197, 94, 0.25)',
+    cardHoverGlow: 'hover:shadow-[0_10px_30px_-10px_rgba(6,11,24,0.9),0_0_24px_rgba(34,197,94,0.2)]',
+  },
+  gold: {
+    stroke: '#F5C542',
+    iconColor: 'text-[#F5C542]',
+    circleBg: 'rgba(245, 197, 66, 0.16)',
+    circleGlow: '0 0 22px rgba(245, 197, 66, 0.45), inset 0 0 12px rgba(245, 197, 66, 0.25)',
+    cardHoverGlow: 'hover:shadow-[0_10px_30px_-10px_rgba(6,11,24,0.9),0_0_24px_rgba(245,197,66,0.2)]',
+  },
+};
+
+function buildSmoothPath(points: number[], width: number, height: number): {
+  linePath: string;
+  areaPath: string;
+  coords: { x: number; y: number }[];
+} {
+  const max = Math.max(...points);
+  const min = Math.min(...points);
+  const range = max - min || 1;
+  const padX = 4;
+  const padY = 6;
+  const usableW = width - padX * 2;
+  const usableH = height - padY * 2;
+
+  const coords = points.map((val, i) => ({
+    x: padX + (i / (points.length - 1)) * usableW,
+    y: padY + usableH - ((val - min) / range) * usableH,
+  }));
+
+  const linePath = coords.reduce((acc, pt, i, arr) => {
+    if (i === 0) return `M ${pt.x},${pt.y}`;
+    const prev = arr[i - 1];
+    const cx = (prev.x + pt.x) / 2;
+    return `${acc} Q ${prev.x},${prev.y} ${cx},${(prev.y + pt.y) / 2} T ${pt.x},${pt.y}`;
+  }, '');
+
+  const last = coords[coords.length - 1];
+  const first = coords[0];
+  const areaPath = `${linePath} L ${last.x},${height} L ${first.x},${height} Z`;
+
+  return { linePath, areaPath, coords };
+}
+
+export const KpiCard: React.FC<KpiCardProps> = ({
+  value,
+  label,
+  trend,
+  icon,
+  accent,
+  sparklinePoints,
+}) => {
+  const Icon = ICON_MAP[icon];
+  const style = ACCENT_STYLES[accent];
+  const gradientId = `spark-grad-${accent}-${icon}`;
+  const glowId = `spark-glow-${accent}-${icon}`;
+
+  const svgW = 104;
+  const svgH = 48;
+  const { linePath, areaPath, coords } = buildSmoothPath(sparklinePoints, svgW, svgH);
+
+  return (
+    <article
+      className={`group relative flex h-[110px] items-center justify-between gap-3 overflow-hidden rounded-[16px] border border-[rgba(255,255,255,0.06)] bg-[#0D1528] p-[20px] transition-all duration-300 ${style.cardHoverGlow}`}
+    >
+      <div
+        className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-full border border-white/10 transition-transform duration-300 group-hover:scale-105"
+        style={{
+          backgroundColor: style.circleBg,
+          boxShadow: style.circleGlow,
+        }}
+      >
+        <Icon className={`h-6 w-6 ${style.iconColor}`} strokeWidth={2} />
+      </div>
+
+      <div className="flex min-w-0 flex-1 flex-col justify-center">
+        <span className="text-[32px] font-bold leading-none tracking-tight text-white">
+          {value}
+        </span>
+        <span className="mt-1.5 truncate text-[13px] font-medium text-slate-300">
+          {label}
+        </span>
+        <span className="mt-1 text-[12px] font-semibold text-[#22C55E]">
+          ↑ {trend}
+        </span>
+      </div>
+
+      <div className="flex h-[48px] w-[104px] shrink-0 items-end justify-end">
+        <svg width={svgW} height={svgH} viewBox={`0 0 ${svgW} ${svgH}`} fill="none" className="overflow-visible">
+          <defs>
+            <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={style.stroke} stopOpacity="0.35" />
+              <stop offset="100%" stopColor={style.stroke} stopOpacity="0" />
+            </linearGradient>
+            <filter id={glowId} x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path d={areaPath} fill={`url(#${gradientId})`} />
+          <path d={linePath} stroke={style.stroke} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" filter={`url(#${glowId})`} />
+          {coords.map((pt, idx) => (
+            <circle key={idx} cx={pt.x} cy={pt.y} r={idx === coords.length - 1 ? 3 : 2} fill="#FFFFFF" stroke={style.stroke} strokeWidth="1.5" />
+          ))}
+        </svg>
+      </div>
+    </article>
+  );
+};
+
+
+--------------------------------------------------------------------------------
+7. src/components/KpiRow.tsx
+--------------------------------------------------------------------------------
+// By lessika delui-logick @axia
+import React from 'react';
+import { KpiCard, type KpiCardProps } from './KpiCard';
+
+const KPI_ITEMS: KpiCardProps[] = [
+  { icon: 'globe', accent: 'blue', value: '98', label: 'Sites Web', trend: '+2%', sparklinePoints: [18, 26, 22, 34, 30, 42, 48] },
+  { icon: 'grid', accent: 'purple', value: '74', label: 'Applications', trend: '+5%', sparklinePoints: [14, 22, 20, 32, 28, 39, 44] },
+  { icon: 'layers', accent: 'green', value: '22', label: 'Plateformes', trend: '+8%', sparklinePoints: [12, 20, 18, 30, 29, 40, 46] },
+  { icon: 'users', accent: 'gold', value: '12.5M', label: 'Utilisateurs', trend: '+12%', sparklinePoints: [16, 24, 21, 35, 34, 44, 52] },
+];
+
+export const KpiRow: React.FC = () => (
+  <section aria-label="Indicateurs clés de performance" className="grid grid-cols-1 gap-[16px] sm:grid-cols-2 xl:grid-cols-4">
+    {KPI_ITEMS.map((item) => <KpiCard key={item.label} {...item} />)}
+  </section>
+);
+
+
+--------------------------------------------------------------------------------
+8. src/components/GlobalActivity.tsx
+--------------------------------------------------------------------------------
+// By lessika delui-logick @axia
+import React, { useState } from 'react';
+import { BarChart2, ChevronDown } from 'lucide-react';
+import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
+
+type PeriodKey = '7d' | '30d' | '90d';
+
+const SERIES_BY_PERIOD: Record<PeriodKey, { day: string; users: number; transactions: number; apiRequests: number }[]> = {
+  '7d': [
+    { day: 'Lun', users: 3.1, transactions: 1.8, apiRequests: 1.1 },
+    { day: 'Mar', users: 4.9, transactions: 3.2, apiRequests: 1.8 },
+    { day: 'Mer', users: 4.4, transactions: 2.9, apiRequests: 1.4 },
+    { day: 'Jeu', users: 6.1, transactions: 4.1, apiRequests: 2.3 },
+    { day: 'Ven', users: 6.4, transactions: 4.3, apiRequests: 2.1 },
+    { day: 'Sam', users: 5.7, transactions: 3.9, apiRequests: 2.0 },
+    { day: 'Dim', users: 7.7, transactions: 5.5, apiRequests: 2.5 },
+  ],
+  '30d': [
+    { day: 'Lun', users: 2.8, transactions: 1.9, apiRequests: 1.2 },
+    { day: 'Mar', users: 4.5, transactions: 3.0, apiRequests: 1.9 },
+    { day: 'Mer', users: 4.8, transactions: 3.3, apiRequests: 1.7 },
+    { day: 'Jeu', users: 5.9, transactions: 4.0, apiRequests: 2.2 },
+    { day: 'Ven', users: 6.7, transactions: 4.6, apiRequests: 2.4 },
+    { day: 'Sam', users: 6.1, transactions: 4.2, apiRequests: 2.1 },
+    { day: 'Dim', users: 7.9, transactions: 5.8, apiRequests: 2.8 },
+  ],
+  '90d': [
+    { day: 'Lun', users: 2.5, transactions: 1.6, apiRequests: 1.0 },
+    { day: 'Mar', users: 4.1, transactions: 2.7, apiRequests: 1.6 },
+    { day: 'Mer', users: 4.3, transactions: 2.8, apiRequests: 1.5 },
+    { day: 'Jeu', users: 5.4, transactions: 3.7, apiRequests: 2.0 },
+    { day: 'Ven', users: 6.2, transactions: 4.1, apiRequests: 2.2 },
+    { day: 'Sam', users: 5.9, transactions: 3.8, apiRequests: 1.9 },
+    { day: 'Dim', users: 7.4, transactions: 5.1, apiRequests: 2.6 },
+  ],
+};
+
+export const GlobalActivity: React.FC = () => {
+  const [period, setPeriod] = useState<PeriodKey>('7d');
+  const data = SERIES_BY_PERIOD[period];
+
+  return (
+    <section className="flex h-[320px] flex-col justify-between rounded-[16px] border border-[rgba(255,255,255,0.06)] bg-[#0D1528] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#2E7CF6]/15 text-[#2E7CF6]">
+            <BarChart2 className="h-4 w-4" />
+          </span>
+          <h2 className="text-[16px] font-bold text-white">Activité Globale</h2>
+        </div>
+        <div className="flex items-center gap-4 text-[12px] text-slate-300">
+          <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-[#2E7CF6]" />Utilisateurs</span>
+          <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-[#22C55E]" />Transactions</span>
+          <span className="flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-[#8B5CF6]" />Requêtes API</span>
+        </div>
+        <div className="relative">
+          <select value={period} onChange={(e) => setPeriod(e.target.value as PeriodKey)} className="appearance-none rounded-[10px] border border-white/10 bg-[#060B18]/90 py-1.5 pl-3 pr-8 text-[12px] text-slate-200 outline-none">
+            <option value="7d">7 derniers jours</option>
+            <option value="30d">30 derniers jours</option>
+            <option value="90d">90 derniers jours</option>
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+        </div>
+      </div>
+      <div className="mt-2 h-[238px] w-full">
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart data={data} margin={{ top: 10, right: 12, left: -16, bottom: 0 }}>
+            <CartesianGrid vertical={false} stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
+            <XAxis dataKey="day" axisLine={false} tickLine={false} tick={{ fill: '#94A3B8', fontSize: 11 }} />
+            <YAxis domain={[0, 8]} ticks={[0, 2, 4, 6, 8]} axisLine={false} tickLine={false} tick={{ fill: '#94A3B8', fontSize: 11 }} tickFormatter={(v: number) => (v === 0 ? '0' : `${v}M`)} />
+            <Tooltip contentStyle={{ backgroundColor: '#060B18', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', fontSize: '12px', color: '#F8FAFC' }} />
+            <Area type="monotone" dataKey="users" stroke="#2E7CF6" strokeWidth={2.4} fill="rgba(46,124,246,0.2)" dot={{ r: 3.5, fill: '#fff', stroke: '#2E7CF6', strokeWidth: 2 }} />
+            <Area type="monotone" dataKey="transactions" stroke="#22C55E" strokeWidth={2.2} fill="rgba(34,197,94,0.15)" dot={{ r: 3, fill: '#fff', stroke: '#22C55E', strokeWidth: 2 }} />
+            <Area type="monotone" dataKey="apiRequests" stroke="#8B5CF6" strokeWidth={2.2} fill="rgba(139,92,246,0.15)" dot={{ r: 3, fill: '#fff', stroke: '#8B5CF6', strokeWidth: 2 }} />
+          </AreaChart>
+        </ResponsiveContainer>
+      </div>
+    </section>
+  );
+};
+
+
+--------------------------------------------------------------------------------
+9. src/components/SystemStatus.tsx
+--------------------------------------------------------------------------------
+// By lessika delui-logick @axia
+import React from 'react';
+import { Check } from 'lucide-react';
+import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
+
+const DONUT_DATA = [
+  { name: 'Disponible', value: 99.98 },
+  { name: 'Indisponible', value: 0.02 },
+];
+const SERVICES = ['API Gateway', 'Base de données', 'Réseau mondial', 'Sécurité'];
+
+export const SystemStatus: React.FC = () => (
+  <section className="flex h-[320px] flex-col justify-between rounded-[16px] border border-[rgba(255,255,255,0.06)] bg-[#0D1528] p-5">
+    <div className="flex items-center gap-2.5">
+      <span className="h-2.5 w-2.5 rounded-full bg-[#22C55E] shadow-[0_0_12px_#22C55E]" />
+      <h2 className="text-[16px] font-bold text-white">État du Système</h2>
+    </div>
+    <div className="my-auto flex items-center justify-between gap-3">
+      <div className="relative h-[132px] w-[132px] shrink-0">
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
+            <Pie data={DONUT_DATA} dataKey="value" cx="50%" cy="50%" startAngle={90} endAngle={-270} innerRadius={48} outerRadius={60} stroke="none" isAnimationActive={false}>
+              <Cell fill="#22C55E" />
+              <Cell fill="rgba(255,255,255,0.08)" />
+            </Pie>
+          </PieChart>
+        </ResponsiveContainer>
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+          <span className="text-[19px] font-bold text-white">99.98%</span>
+          <span className="text-[10px] text-slate-400">Disponible</span>
+        </div>
+      </div>
+      <ul className="flex flex-1 flex-col gap-2.5">
+        {SERVICES.map((s) => (
+          <li key={s} className="flex items-center gap-2 text-[12px] text-slate-200">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#22C55E]/20 text-[#22C55E]"><Check className="h-2.5 w-2.5" strokeWidth={3} /></span>
+            <span>{s}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div className="flex items-center justify-center gap-2 rounded-full border border-[#22C55E]/30 bg-[#22C55E]/12 px-3.5 py-2 text-[12px] font-medium text-[#4ADE80]">
+      <span>✓ Tous les services opérationnels</span>
+    </div>
+  </section>
+);
+
+
+--------------------------------------------------------------------------------
+10. src/components/RecentActivity.tsx
+--------------------------------------------------------------------------------
+// By lessika delui-logick @axia
+import React from 'react';
+import { Check, Box, Layers, Wallet, User, ArrowRight } from 'lucide-react';
+
+const ITEMS = [
+  { title: 'Connexion réussie', sub: 'Il y a 1 min · Admin Console', Icon: Check, cls: 'bg-[#22C55E]/15 text-[#4ADE80]' },
+  { title: 'Nouvelle plateforme activée', sub: 'AXIA Finance (MP01) · Il y a 3 min', Icon: Box, cls: 'bg-[#2E7CF6]/15 text-[#60A5FA]' },
+  { title: 'Mise à jour déployée', sub: 'v2.8.0 · 22 services · Il y a 5 min', Icon: Layers, cls: 'bg-[#8B5CF6]/15 text-[#A78BFA]' },
+  { title: 'Nouveau paiement', sub: '+ 50 000 FCFA · Il y a 7 min', Icon: Wallet, cls: 'bg-[#F5C542]/15 text-[#F5C542]' },
+  { title: 'Nouveau utilisateur', sub: 'Compte Particulier · Il y a 10 min', Icon: User, cls: 'bg-[#2E7CF6]/15 text-[#60A5FA]' },
+];
+
+export const RecentActivity: React.FC = () => (
+  <section className="flex h-[320px] flex-col justify-between rounded-[16px] border border-[rgba(255,255,255,0.06)] bg-[#0D1528] p-5">
+    <div className="flex items-center justify-between">
+      <h2 className="text-[16px] font-bold text-white">Dernières Activités</h2>
+      <a href="#activites" className="inline-flex items-center gap-1 text-[12px] font-medium text-[#2E7CF6]">Voir tout <ArrowRight className="h-3.5 w-3.5" /></a>
+    </div>
+    <ul className="mt-2 flex flex-1 flex-col justify-between py-1">
+      {ITEMS.map(({ title, sub, Icon, cls }) => (
+        <li key={title} className="flex items-center gap-3">
+          <span className={`flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-[8px] ${cls}`}><Icon className="h-3.5 w-3.5" /></span>
+          <div className="min-w-0 flex-1 leading-tight">
+            <p className="truncate text-[13px] font-medium text-white">{title}</p>
+            <p className="truncate text-[11px] text-slate-400">{sub}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+);
+
+
+--------------------------------------------------------------------------------
+11. src/components/QuickAccess.tsx, PolesRow.tsx, AxiaWorldCard.tsx & Footer.tsx
+--------------------------------------------------------------------------------
+// QuickAccess.tsx — 5 tuiles : Gérer les Plateformes, Accès aux Applications, Console Développeur, Tableaux de Bord, Support Client
+// PolesRow.tsx — 4 pôles : Économie & Finance (5 PTF), Social & Services (6 PTF), Éducation & Culture (6 PTF), Technologie & Innovation (5 PTF)
+// AxiaWorldCard.tsx — Fond /assets/axia-world-city.png + dégradé gauche + bouton pill or "Découvrir →"
+// Footer.tsx — Hauteur 40px, fond #060B18, AXIA © 2025, liens légaux, "Ensemble, construisons le futur." en or italic + triangle or
+
+
+--------------------------------------------------------------------------------
+12. MAQUETTE HTML AUTONOME AVEC NAVIGATION (axia-console-maquette.html)
+--------------------------------------------------------------------------------
+<!doctype html>
+<!-- By lessika delui-logick @axia -->
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXIA Console — Maquette Finale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bg: { primary: '#060B18', card: '#0D1528' },
+            border: { subtle: 'rgba(255,255,255,0.06)' },
+            accent: { gold: '#F5C542', blue: '#2E7CF6', green: '#22C55E', purple: '#8B5CF6' }
+          },
+          fontFamily: { sans: ['Inter', 'Poppins', 'system-ui', 'sans-serif'] },
+          borderRadius: { card: '16px', pill: '9999px' }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-primary: #060B18;
+      --bg-card: #0D1528;
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --accent-gold: #F5C542;
+      --accent-blue: #2E7CF6;
+      --accent-green: #22C55E;
+      --accent-purple: #8B5CF6;
+    }
+    html, body {
+      height: 100%;
+      background: var(--bg-primary);
+      color: #F8FAFC;
+      font-family: 'Inter', 'Poppins', system-ui, sans-serif;
+    }
+    .axia-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px -10px rgba(6, 11, 24, 0.85), 0 0 22px rgba(46, 124, 246, 0.08);
+    }
+    .axia-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .axia-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 9999px; }
+    .nav-active {
+      background: linear-gradient(90deg, rgba(245,197,66,0.20) 0%, rgba(245,197,66,0.03) 100%);
+      border-left: 3px solid #F5C542;
+      color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="overflow-hidden bg-[#060B18] text-white antialiased">
+  <div class="flex h-screen w-full overflow-hidden">
+    <aside class="fixed inset-y-0 left-0 z-30 flex w-[240px] flex-col border-r border-white/[0.06] bg-[#070D1D] px-3 py-4">
+      <div class="mb-4 flex flex-col items-center text-center">
+        <svg width="46" height="40" viewBox="0 0 24 22" fill="none" class="drop-shadow-[0_0_12px_rgba(245,197,66,0.45)]">
+          <defs>
+            <linearGradient id="logoGold" x1="0" y1="0" x2="24" y2="22" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FACC15" />
+              <stop offset="60%" stop-color="#F5C542" />
+              <stop offset="100%" stop-color="#B45309" />
+            </linearGradient>
+          </defs>
+          <path d="M12 1.5L22.5 20.5H16.2L12 12.6L7.8 20.5H1.5L12 1.5Z" fill="url(#logoGold)" />
+        </svg>
+        <div class="mt-1 text-xl font-extrabold tracking-[0.18em] text-[#F5C542]">AXIA</div>
+        <div class="text-[10px] text-[#F5C542]/80">Un univers, une seule connexion</div>
+      </div>
+      <nav id="sidebar-nav" class="axia-scroll flex-1 space-y-0.5 overflow-y-auto pr-0.5 text-[12.5px]"></nav>
+      <div class="mt-3 space-y-2.5">
+        <div class="rounded-[14px] border border-[#F5C542]/30 bg-gradient-to-b from-[#F5C542]/15 to-[#0D1528] p-3 text-center">
+          <div class="text-[12px] font-bold text-[#F5C542]">AXIA Premium</div>
+          <div class="text-[10.5px] text-slate-300">Édition Entreprise</div>
+          <button type="button" onclick="toast('Mise à niveau AXIA Premium')" class="mt-2 w-full rounded-full bg-gradient-to-r from-[#EAB308] to-[#FACC15] py-1.5 text-[11px] font-semibold text-[#060B18]">Mettre à niveau</button>
+        </div>
+        <div class="rounded-[14px] border border-white/[0.06] bg-[#0D1528] p-3 text-[11px]">
+          <div class="font-semibold text-white">Assistance 24/7</div>
+          <div class="text-slate-300">+242 06 000 000</div>
+          <div class="text-[10px] text-slate-400">support@axia.com</div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="axia-scroll ml-[240px] flex h-screen flex-1 flex-col overflow-y-auto">
+      <header class="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-4 border-b border-white/[0.06] bg-[#060B18]/90 px-6 backdrop-blur-md">
+        <div class="flex w-full max-w-[460px] items-center gap-2.5 rounded-full border border-white/10 bg-[#0D1528] px-4 py-2 text-[12.5px]">
+          <span class="text-slate-400">🔍</span>
+          <input id="global-search" type="text" placeholder="Rechercher une plateforme, un service..." class="w-full bg-transparent text-white placeholder-slate-400 outline-none" />
+          <kbd class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">Ctrl + K</kbd>
+        </div>
+        <div class="flex shrink-0 items-center gap-4">
+          <button type="button" onclick="toast('12 notifications non lues')" class="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#0D1528] text-slate-200">
+            🔔<span class="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white">12</span>
+          </button>
+          <div class="flex items-center gap-2.5 border-l border-white/10 pl-4">
+            <div class="flex h-9 w-9 items-center justify-center rounded-full bg-[#2E7CF6]/20 text-xs font-bold text-[#60A5FA] ring-1 ring-[#2E7CF6]/40">ML</div>
+            <div class="leading-tight">
+              <div class="text-[12.5px] font-semibold text-white">m. Lessika</div>
+              <div class="text-[10.5px] text-slate-400">Administrateur</div>
+            </div>
+          </div>
+          <select aria-label="Langue" class="rounded-lg border border-white/10 bg-[#0D1528] px-2.5 py-1.5 text-[12px] text-slate-200 outline-none">
+            <option value="fr">🇫🇷 FR</option>
+            <option value="en">🇬🇧 EN</option>
+          </select>
+        </div>
+      </header>
+
+      <main id="app-view" class="flex flex-1 flex-col gap-4 p-6"></main>
+
+      <footer class="flex h-[40px] w-full shrink-0 items-center justify-between gap-4 border-t border-white/[0.06] bg-[#060B18] px-6 text-[12px] text-slate-400">
+        <div class="flex items-center gap-4 whitespace-nowrap">
+          <span><strong class="font-semibold text-[#F5C542]">AXIA</strong> © 2025. Tous droits réservés.</span>
+          <span class="text-white/15">|</span>
+          <a href="#confidentialite" onclick="event.preventDefault(); toast('Confidentialité')" class="hover:text-white">Confidentialité</a>
+          <span class="text-white/15">|</span>
+          <a href="#conditions" onclick="event.preventDefault(); toast('Conditions d’utilisation')" class="hover:text-white">Conditions d&apos;utilisation</a>
+          <span class="text-white/15">|</span>
+          <a href="#support" onclick="event.preventDefault(); toast('Support AXIA')" class="hover:text-white">Support</a>
+        </div>
+        <div class="flex shrink-0 items-center gap-2.5">
+          <span class="hidden italic text-[#F5C542] sm:inline">Ensemble, construisons le futur.</span>
+          <svg width="20" height="18" viewBox="0 0 24 22" fill="none"><path d="M12 1.5L22.5 20.5H16.2L12 12.6L7.8 20.5H1.5L12 1.5Z" fill="#F5C542" /></svg>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="toast" class="pointer-events-none fixed bottom-14 right-6 z-50 translate-y-3 rounded-full border border-[#F5C542]/40 bg-[#0D1528] px-4 py-2 text-[12px] font-medium text-white opacity-0 transition-all duration-200"></div>
+
+  <script>
+    let currentRoute = 'dashboard';
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: 'Tableau de bord', icon: '🏠' },
+      { id: 'ecosystem', label: 'Écosystème', icon: '⊞' },
+      { id: 'platforms', label: 'Plateformes (22)', icon: '❖' },
+      { id: 'apps', label: 'Applications (74)', icon: '▦' },
+      { id: 'websites', label: 'Sites Web (98)', icon: '🌐' },
+      { id: 'api', label: 'API & Développeurs', icon: '🎧' },
+      { id: 'users', label: 'Utilisateurs & Accès', icon: '👥' },
+      { id: 'finance', label: 'Finances', icon: '💲' },
+      { id: 'security', label: 'Sécurité & Conformité', icon: '🛡️' },
+      { id: 'ai', label: 'IA & Agents', icon: '🤖' },
+      { id: 'reports', label: 'Rapports & Analytique', icon: '📊' },
+      { id: 'settings', label: 'Paramètres', icon: '⚙️' }
+    ];
+    const KPIS = [
+      { value: '98', label: 'Sites Web', trend: '+2%', icon: '🌐', color: '#2E7CF6', route: 'websites', pts: [18, 26, 22, 34, 30, 42, 48] },
+      { value: '74', label: 'Applications', trend: '+5%', icon: '▦', color: '#8B5CF6', route: 'apps', pts: [14, 22, 20, 32, 28, 39, 44] },
+      { value: '22', label: 'Plateformes', trend: '+8%', icon: '❖', color: '#22C55E', route: 'platforms', pts: [12, 20, 18, 30, 29, 40, 46] },
+      { value: '12.5M', label: 'Utilisateurs', trend: '+12%', icon: '👥', color: '#F5C542', route: 'users', pts: [16, 24, 21, 35, 34, 44, 52] }
+    ];
+    const POLES = [
+      { id: 'pole-eco', name: 'Économie & Finance', ptf: '5 PTF', icon: '🏛️', color: '#2E7CF6', desc: 'Banque digitale, paiements, courtage et gestion financière.' },
+      { id: 'pole-social', name: 'Social & Services', ptf: '6 PTF', icon: '👥', color: '#22C55E', desc: 'Services citoyens, santé, mobilité et entraide.' },
+      { id: 'pole-edu', name: 'Éducation & Culture', ptf: '6 PTF', icon: '🎓', color: '#8B5CF6', desc: 'E-learning, médiathèques, contenus et talents.' },
+      { id: 'pole-tech', name: 'Technologie & Innovation', ptf: '5 PTF', icon: '💻', color: '#F5C542', desc: 'Cloud, IA, API Gateway et outils développeurs.' }
+    ];
+
+    function navigate(route) {
+      currentRoute = route;
+      renderSidebar();
+      const view = document.getElementById('app-view');
+      if (route === 'dashboard') {
+        view.innerHTML = renderDashboardView();
+        renderAreaChart('7d');
+        document.getElementById('period-select')?.addEventListener('change', e => renderAreaChart(e.target.value));
+      } else if (route === 'ecosystem') {
+        view.innerHTML = renderPageHeader('Écosystème AXIA', 'Vue unifiée de vos 4 pôles, 22 plateformes et 74 applications.') +
+          `<div class="grid grid-cols-1 gap-4 md:grid-cols-2">${POLES.map(p => `<button onclick="navigate('${p.id}')" class="axia-card flex flex-col gap-2 p-5 text-left"><div class="flex items-center justify-between"><span class="text-2xl">${p.icon}</span><span class="rounded-full px-3 py-1 text-[11px] font-bold" style="background:${p.color}25; color:${p.color}">${p.ptf}</span></div><h3 class="text-[16px] font-bold text-white">${p.name}</h3><p class="text-[12.5px] text-slate-300">${p.desc}</p></button>`).join('')}</div>`;
+      } else {
+        const item = NAV_ITEMS.find(n => n.id === route) || POLES.find(p => p.id === route) || { label: route, name: route, icon: '📄' };
+        const title = item.label || item.name;
+        view.innerHTML = renderPageHeader(`${item.icon} ${title}`, `Gestion centralisée et indicateurs pour ${title}.`) +
+          `<div class="axia-card p-6"><button onclick="navigate('dashboard')" class="rounded-full bg-[#2E7CF6]/20 px-4 py-1.5 text-[12px] font-medium text-[#60A5FA]">← Retour au tableau de bord</button></div>`;
+      }
+      toast('Navigation : ' + route);
+    }
+
+    function renderPageHeader(title, subtitle) {
+      return `<div class="axia-card flex flex-wrap items-center justify-between gap-3 p-6"><div><h1 class="text-[24px] font-bold text-white">${title}</h1><p class="mt-1 text-[13px] text-slate-300">${subtitle}</p></div><button onclick="navigate('dashboard')" class="rounded-full border border-[#F5C542]/40 bg-[#F5C542]/10 px-4 py-1.5 text-[12px] font-semibold text-[#F5C542]">Accueil Console</button></div>`;
+    }
+
+    function renderSidebar() {
+      const el = document.getElementById('sidebar-nav');
+      el.innerHTML = NAV_ITEMS.map(item => `<button type="button" onclick="navigate('${item.id}')" class="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left transition ${currentRoute === item.id ? 'nav-active font-semibold' : 'text-slate-300 hover:bg-white/[0.04] hover:text-white'}"><span class="w-4 text-center text-xs">${item.icon}</span><span class="truncate">${item.label}</span></button>`).join('');
+    }
+
+    function sparkSvg(pts, color) {
+      const w = 98, h = 46, max = Math.max(...pts), min = Math.min(...pts), span = max - min || 1;
+      const coords = pts.map((v, i) => ({ x: 4 + (i / (pts.length - 1)) * (w - 8), y: h - 6 - ((v - min) / span) * (h - 12) }));
+      const line = coords.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const area = `${line} L ${coords[coords.length - 1].x},${h} L ${coords[0].x},${h} Z`;
+      const id = 'sp_' + color.replace('#', '');
+      return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="overflow-visible"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity="0.35"/><stop offset="100%" stop-color="${color}" stop-opacity="0"/></linearGradient></defs><path d="${area}" fill="url(#${id})"/><path d="${line}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"/>${coords.map((p, idx) => `<circle cx="${p.x}" cy="${p.y}" r="${idx === coords.length - 1 ? 3 : 2}" fill="#fff" stroke="${color}" stroke-width="1.5"/>`).join('')}</svg>`;
+    }
+
+    function renderDashboardView() {
+      return `
+        <section class="axia-card relative flex min-h-[196px] overflow-hidden p-7">
+          <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_62%_45%,rgba(46,124,246,0.28),transparent_52%),radial-gradient(circle_at_88%_35%,rgba(245,197,66,0.18),transparent_45%),linear-gradient(90deg,#060B18_0%,#0B152B_52%,rgba(6,11,24,0.65)_100%)]"></div>
+          <div class="relative z-10 flex max-w-[560px] flex-col justify-center">
+            <div class="flex items-center gap-2.5"><h1 class="text-[34px] font-extrabold tracking-tight text-white"><span class="text-[#F5C542]">AXIA</span> Console</h1><span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-[#2E7CF6] text-xs font-bold text-white">✓</span></div>
+            <p class="mt-1 text-[18px] font-semibold text-white/95">Piloter. Connecter. Innover.</p>
+            <p class="mt-1.5 text-[13px] text-slate-300">Votre espace central pour gérer tout l'écosystème AXIA.</p>
+            <div class="mt-4"><button type="button" onclick="navigate('ecosystem')" class="rounded-full bg-gradient-to-r from-[#EAB308] to-[#FACC15] px-5 py-2 text-[12.5px] font-semibold text-[#060B18]">Explorer l'écosystème →</button></div>
+          </div>
+        </section>
+        <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          ${KPIS.map(k => `<button type="button" onclick="navigate('${k.route}')" class="axia-card flex h-[110px] items-center justify-between gap-3 p-[20px] text-left"><div class="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-full text-xl" style="background:${k.color}24; box-shadow:0 0 20px ${k.color}55; border:1px solid ${k.color}55">${k.icon}</div><div class="min-w-0 flex-1"><div class="text-[32px] font-bold leading-none text-white">${k.value}</div><div class="mt-1.5 truncate text-[13px] text-slate-300">${k.label}</div><div class="mt-1 text-[12px] font-semibold text-[#22C55E]">↑ ${k.trend}</div></div><div class="shrink-0">${sparkSvg(k.pts, k.color)}</div></button>`).join('')}
+        </section>
+        <section class="grid grid-cols-1 gap-4 lg:grid-cols-[55fr_22fr_23fr]">
+          <div class="axia-card flex h-[320px] flex-col justify-between p-5"><div class="flex items-center justify-between"><h2 class="text-[16px] font-bold text-white">📊 Activité Globale</h2><select id="period-select" class="rounded-[10px] border border-white/10 bg-[#060B18] px-3 py-1.5 text-[12px] text-slate-200 outline-none"><option value="7d">7 derniers jours</option><option value="30d">30 derniers jours</option></select></div><div id="activity-chart-wrap" class="relative mt-2 h-[245px] w-full"></div></div>
+          <div class="axia-card flex h-[320px] flex-col justify-between p-5"><h2 class="text-[16px] font-bold text-white">🟢 État du Système</h2><div class="my-auto text-center"><div class="mx-auto flex h-[126px] w-[126px] items-center justify-center rounded-full" style="background: conic-gradient(#22C55E 0% 99.98%, rgba(255,255,255,0.08) 99.98% 100%);"><div class="flex h-[98px] w-[98px] flex-col items-center justify-center rounded-full bg-[#0D1528]"><span class="text-[18px] font-bold text-white">99.98%</span><span class="text-[10px] text-slate-400">Disponible</span></div></div></div><div class="rounded-full border border-[#22C55E]/30 bg-[#22C55E]/15 px-3 py-2 text-center text-[12px] font-medium text-[#4ADE80]">✓ Tous les services opérationnels</div></div>
+          <div class="axia-card flex h-[320px] flex-col justify-between p-5"><div class="flex items-center justify-between"><h2 class="text-[16px] font-bold text-white">Dernières Activités</h2><button onclick="navigate('reports')" class="text-[12px] font-medium text-[#2E7CF6]">Voir tout →</button></div><ul class="space-y-3 text-[12.5px]"><li><strong class="text-white">Connexion réussie</strong><div class="text-[11px] text-slate-400">Il y a 1 min · Admin Console</div></li><li><strong class="text-white">Nouvelle plateforme activée</strong><div class="text-[11px] text-slate-400">AXIA Finance (MP01) · Il y a 3 min</div></li><li><strong class="text-white">Mise à jour déployée</strong><div class="text-[11px] text-slate-400">v2.8.0 · 22 services · Il y a 5 min</div></li><li><strong class="text-white">Nouveau paiement</strong><div class="text-[11px] text-slate-400">+ 50 000 FCFA · Il y a 7 min</div></li></ul></div>
+        </section>
+        <section class="grid grid-cols-1 gap-4 xl:grid-cols-[40fr_35fr_25fr]">
+          <div class="axia-card p-4"><div class="mb-3 flex items-center justify-between"><h2 class="text-[15px] font-bold text-white">⚡ Accès Rapide</h2><button onclick="navigate('ecosystem')" class="text-[12px] text-[#2E7CF6]">Tout voir →</button></div><div class="grid grid-cols-2 gap-2 sm:grid-cols-5"><button onclick="navigate('platforms')" class="rounded-[12px] border border-white/10 bg-[#0D1528] p-2.5 text-[11px] text-slate-200">🚀<br/>Plateformes</button><button onclick="navigate('apps')" class="rounded-[12px] border border-white/10 bg-[#0D1528] p-2.5 text-[11px] text-slate-200">📦<br/>Applications</button><button onclick="navigate('api')" class="rounded-[12px] border border-white/10 bg-[#0D1528] p-2.5 text-[11px] text-slate-200">&lt;/&gt;<br/>Développeur</button><button onclick="navigate('reports')" class="rounded-[12px] border border-white/10 bg-[#0D1528] p-2.5 text-[11px] text-slate-200">📊<br/>Analytique</button><button onclick="navigate('settings')" class="rounded-[12px] border border-white/10 bg-[#0D1528] p-2.5 text-[11px] text-slate-200">🛟<br/>Support</button></div></div>
+          <div class="axia-card p-4"><div class="mb-3 flex items-center justify-between"><h2 class="text-[15px] font-bold text-white">✦ Nos 4 Pôles</h2><button onclick="navigate('ecosystem')" class="text-[12px] text-[#2E7CF6]">Tout voir →</button></div><div class="grid grid-cols-2 gap-2 sm:grid-cols-4">${POLES.map(p => `<button onclick="navigate('${p.id}')" class="rounded-[12px] border p-2 text-center" style="border-color:${p.color}55; background:${p.color}18"><div class="text-base">${p.icon}</div><div class="text-[10.5px] font-semibold text-white">${p.name}</div><div class="text-[10px] font-bold" style="color:${p.color}">${p.ptf}</div></button>`).join('')}</div></div>
+          <div class="axia-card flex flex-col justify-between p-5"><div><h2 class="text-[17px] font-bold text-white">🌐 AXIA World</h2><p class="mt-1 text-[12px] text-slate-300">Une plateforme, un monde de possibilités.</p></div><button onclick="navigate('ecosystem')" class="mt-3 w-fit rounded-full bg-gradient-to-r from-[#EAB308] to-[#FACC15] px-4 py-1.5 text-[12px] font-semibold text-[#060B18]">Découvrir →</button></div>
+        </section>`;
+    }
+
+    function renderAreaChart(period = '7d') {
+      const data = period === '30d'
+        ? { users: [2.8, 4.5, 4.8, 5.9, 6.7, 6.1, 7.9], tx: [1.9, 3.0, 3.3, 4.0, 4.6, 4.2, 5.8], api: [1.2, 1.9, 1.7, 2.2, 2.4, 2.1, 2.8] }
+        : { users: [3.1, 4.9, 4.4, 6.1, 6.4, 5.7, 7.7], tx: [1.8, 3.2, 2.9, 4.1, 4.3, 3.9, 5.5], api: [1.1, 1.8, 1.4, 2.3, 2.1, 2.0, 2.5] };
+      const labels = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
+      const w = 620, h = 230, padL = 36, padR = 14, padT = 14, padB = 26, plotW = w - padL - padR, plotH = h - padT - padB;
+      const toPts = arr => arr.map((v, i) => ({ x: padL + (i / (arr.length - 1)) * plotW, y: padT + plotH - (v / 8) * plotH }));
+      const series = [
+        { key: 'u', color: '#2E7CF6', pts: toPts(data.users) },
+        { key: 't', color: '#22C55E', pts: toPts(data.tx) },
+        { key: 'a', color: '#8B5CF6', pts: toPts(data.api) }
+      ];
+      const grid = [0, 2, 4, 6, 8].map(v => {
+        const y = padT + plotH - (v / 8) * plotH;
+        return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/><text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#94A3B8" font-size="10">${v === 0 ? '0' : v + 'M'}</text>`;
+      }).join('');
+      const xLbl = labels.map((l, i) => `<text x="${padL + (i / (labels.length - 1)) * plotW}" y="${h - 4}" text-anchor="middle" fill="#94A3B8" font-size="10">${l}</text>`).join('');
+      const paths = series.map(s => {
+        const d = s.pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        return `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.3" stroke-linecap="round"/>` +
+               s.pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="3" fill="#fff" stroke="${s.color}" stroke-width="2"/>`).join('');
+      }).join('');
+      const wrap = document.getElementById('activity-chart-wrap');
+      if (wrap) wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" class="h-full w-full">${grid}${paths}${xLbl}</svg>`;
+    }
+
+    let toastTimer;
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'translate-y-3');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', 'translate-y-3');
+      }, 1800);
+    }
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('global-search')?.focus();
+      }
+    });
+
+    navigate('dashboard');
+  </script>
+</body>
+</html>

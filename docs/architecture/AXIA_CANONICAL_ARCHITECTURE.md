@@ -1,14 +1,17 @@
 # AXIA — Architecture canonique de référence
-Version 0.1 — 20 décembre 2026
+Version 0.2 — 21 décembre 2026
 
-Ce document consolide les références canoniques visibles dans le registre technique Notion. Il sert de base de lecture à Hermès et aux contributeurs. Il ne transforme pas les plateformes ou systèmes planifiés en services opérationnels.
+Ce document consolide les décisions du registre technique Notion. Il sert de référence à Hermès et aux contributeurs. Il ne transforme pas les plateformes ou systèmes planifiés en services opérationnels. Les systèmes historiques 00–55 et les plateformes MP01–MP20 conservent des identifiants distincts.
 
-## 1. Les quatre espaces principaux
+## 1. Les trois espaces principaux
 
 - **AXIA Catalogue** : vitrine et catalogue public de l'écosystème.
 - **AXIA Console** : espace client, gestion des services, API et usage.
 - **AXIA Console-Dev** : espace interne de développement et d'administration.
-- **AXIA Lab** : recherche, expérimentation et prototypage ; ce n'est pas un quatrième espace principal.
+
+### AXIA Lab — composant transversal
+
+AXIA Lab est le composant interne de recherche, d'expérimentation et de prototypage. Il se rattache à Console-Dev et aux services techniques ; ce n'est pas un quatrième espace principal.
 
 ## 2. Les 20 plateformes canoniques
 
@@ -37,14 +40,22 @@ Ce document consolide les références canoniques visibles dans le registre tech
 
 Le statut « développement » ne prouve pas qu'un parcours métier complet est disponible. Le registre de référence ne déclare actuellement aucune plateforme opérationnelle ou en bêta.
 
-## 3. Les quatre pôles fonctionnels
+## 3. Les douze entités commerciales
+
+Le registre `docs/KIMIA-PLATFORM-WORKSPACES.md` et le portail `apps/axia-entities/index.html` identifient douze espaces d'entités : AXIA Banques, IMNA Services, A-I Kimia Solar, AXIA IA, Africa Services Juridiques, AXIA Investissements, Africa Développement AXIA, AXIA Dev Technologie (ADT), AFRI-K Shop, AXIA Agri-Tech, AXIA Énergie et BTP, AXIA Média et Finance.
+
+Ces douze entités commerciales ne sont pas douze plateformes MP et ne prouvent pas douze sociétés juridiquement constituées. Le portail d'entités est une interface statique de préparation ; les services métier, l'authentification et les bases de données doivent être vérifiés séparément.
+
+Chaque entité conserve un `entity_id` stable. La matrice de rattachement `entity_id → MPxx → service transverse → API → propriétaire de données` reste à compléter et à valider.
+
+## 4. Les quatre pôles fonctionnels
 
 - **Pôle A — Finance et services économiques** : MP01 Finance, MP02 Assurance, MP16 Commerce, MP19 Loisirs.
 - **Pôle B — Humain, savoir et société** : MP03 Santé, MP04 Science, MP05 Éducation, MP18 Social, MP20 Exploration.
 - **Pôle C — Territoires, technologies et industrie** : MP06 Territoire, MP07 Tech, MP08 Intelligence, MP10 Industrie, MP11 Énergie, MP13 Planète, MP14 Mobilité.
 - **Pôle D — Réseaux, souveraineté et communication** : MP09 Connect, MP12 Défense, MP15 Média, MP17 État.
 
-## 4. Les huit services transverses
+## 5. Les huit services transverses
 
 1. **AXIA ID** — identité, authentification, sessions et autorisations.
 2. **AXIA Gateway** — point d'entrée API, routage, contrôle d'accès et quotas.
@@ -55,13 +66,13 @@ Le statut « développement » ne prouve pas qu'un parcours métier complet est 
 7. **AXIA Documents** — stockage, génération, versionnement et accès documentaire.
 8. **AXIA Audit & Security** — journaux d'audit, sécurité, alertes et preuves.
 
-## 5. Invariant financier obligatoire
+## 6. Invariant financier obligatoire
 
 MP01 AXIA Finance est l'autorité unique pour le grand livre, les paiements, transferts, remboursements et règlements. Les autres plateformes ne doivent pas créer de portefeuille, de passerelle de paiement ou de grand livre concurrent. Elles consomment les services financiers communs au travers d'API et de contrats contrôlés.
 
 Les intégrations bancaires et de paiement restent conditionnées aux fournisseurs autorisés, contrats, contrôles KYC/AML, exigences légales et validations de conformité applicables.
 
-## 6. Correspondance avec les systèmes historiques 00–55
+## 7. Correspondance avec les systèmes historiques 00–55
 
 Les systèmes 00–55 constituent une architecture de référence distincte de la nomenclature MP01–MP20. Ils doivent être préservés, audités et reliés aux plateformes et services transverses au moyen d'une matrice de correspondance.
 
@@ -131,8 +142,8 @@ Les systèmes 00–55 constituent une architecture de référence distincte de l
 - Les décomptes historiques (dossiers, fichiers, unités atomiques, API) doivent être vérifiés par inventaire automatisé.
 - Tout conflit de nommage ou de périmètre doit être inscrit dans un journal de décisions.
 
-## 7. Sources de référence et statut
+## 8. Sources de référence et statut
 
-Source de consolidation : page Notion « AXIA — Registre technique global et traçabilité », consultée le 20 décembre 2026. Les détails des systèmes 00–55, des 20 plateformes, des quatre pôles, des huit services transverses et de l'invariant financier doivent être rapprochés des documents et branches sources avant toute modification structurelle.
+Source de consolidation : page Notion « AXIA — Registre technique global et traçabilité », consultée le 21 décembre 2026. Les détails des systèmes 00–55, des 20 plateformes, des quatre pôles, des huit services transverses et de l'invariant financier doivent être rapprochés des documents et branches sources avant toute modification structurelle.
 
 Statut : document de référence consolidé ; matrice de correspondance détaillée et validation des propriétaires de domaine encore à produire.
