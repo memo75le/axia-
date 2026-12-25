@@ -1,0 +1,32 @@
+name: AXIA model registry checks
+
+on:
+  pull_request:
+    paths:
+      - "models/**"
+      - "scripts/models/**"
+      - "tests/models/**"
+      - ".github/workflows/ai-models.yml"
+  push:
+    branches: [main]
+    paths:
+      - "models/**"
+      - "scripts/models/**"
+      - "tests/models/**"
+      - ".github/workflows/ai-models.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate shell syntax
+        run: bash -n scripts/models/pull-open-models.sh
+      - name: Validate model registry
+        run: python -m unittest discover -s tests/models -p "test_*.py" -v
