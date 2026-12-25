@@ -1,0 +1,28 @@
+# AXIA PLATFORM COMPLETION SPEC
+platform_id: "SEE_MPXX_DIRECTORY"
+canonical_name: "SEE_PLATFORM_COMPLETION_REGISTER"
+status: SCAFFOLD_ONLY
+implementation_status: NOT_STARTED
+product_owner: null
+business_scope: []
+user_roles: []
+user_journeys: []
+web_application: "platforms/MPXX/web"
+api_contracts: "platforms/MPXX/api"
+domain_model: "platforms/MPXX/domain"
+tests: "platforms/MPXX/tests"
+required_transversal_services: [AXIA-ID, AXIA-GATEWAY, AXIA-DATA, AXIA-AUDIT-SECURITY]
+data_classification: null
+jurisdictions: []
+external_providers: []
+provider_contracts_verified: false
+real_world_operations_enabled: false
+acceptance_gates:
+  - business_requirements_approved
+  - api_and_data_contracts_reviewed
+  - identity_and_authorization_verified
+  - persistence_and_migrations_tested
+  - unit_integration_contract_security_and_e2e_tests_pass
+  - monitoring_backup_restore_and_rollback_verified
+  - legal_regulatory_and_owner_approvals_recorded
+  - end_to_end_user_acceptance_signed
