@@ -5,6 +5,22 @@ const statusLabels = {
   planned: ["Bientôt opérationnelle", "status-planned"],
 };
 
+async function loadPlatforms() {
+  try {
+    const response = await fetch("/api/v1/catalogue/platforms", { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error("Catalogue API indisponible");
+    const payload = await response.json();
+    if (!Array.isArray(payload.items)) throw new Error("Réponse API invalide");
+    return payload.items;
+  } catch {
+    const response = await fetch("./platforms.json", { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error("Catalogue statique indisponible");
+    const payload = await response.json();
+    if (!Array.isArray(payload.items)) throw new Error("Registre statique invalide");
+    return payload.items;
+  }
+}
+
 function platformCard(platform) {
   const article = document.createElement("article");
   article.className = "platform-card";
@@ -18,7 +34,7 @@ function platformCard(platform) {
 
   const description = document.createElement("p");
   description.className = "platform-description";
-  description.textContent = platform.description || "Description à compléter.";
+  description.textContent = platform.description || "Présentation en préparation.";
 
   const status = document.createElement("p");
   status.className = "platform-status";
@@ -36,26 +52,13 @@ async function loadCatalogue() {
   const grid = document.querySelector("#platform-grid");
 
   try {
-    const response = await fetch("/api/v1/catalogue/platforms", {
-      headers: { Accept: "application/json" },
-    });
-    if (!response.ok) {
-      throw new Error(`Le catalogue répond avec le statut ${response.status}.`);
-    }
-
-    const payload = await response.json();
-    if (!Array.isArray(payload.items)) {
-      throw new Error("La réponse du catalogue est invalide.");
-    }
-
-    const platforms = payload.items;
+    const platforms = await loadPlatforms();
     grid.replaceChildren(...platforms.map(platformCard));
     count.textContent = `${platforms.length} plateforme${platforms.length === 1 ? "" : "s"}`;
-    message.textContent = platforms.length ? "" : "Aucune plateforme n’est publiée.";
-  } catch (error) {
+    message.textContent = "";
+  } catch {
     count.textContent = "";
     message.textContent = "Le catalogue est momentanément indisponible. Réessayez plus tard.";
-    console.error("Impossible de charger le catalogue AXIA.", error);
   }
 }
 
