@@ -1,0 +1,7 @@
+item,source_claim,observed,handling,status
+system_count,65,56 historical 00-55,9 unnamed slots only,OPEN
+algorithm_count,309,316 subtotal from visible categories,resolve discrepancy 7 before IDs,OPEN
+api_paths,100000,55420 internal plus 44580 external,registry only; no invented routes,OPEN
+connectivity_layers,12,only SSO explicit in retrieved excerpt,12 slots; 11 await source,OPEN
+archive_files,35 announced,34 markers in archive description,verify missing item,OPEN
+UARCH,20 technical platforms,20 named capabilities,distinct from MP01-MP20,TRACKED
