@@ -1,0 +1,59 @@
+status: PENDING_SOURCE_CONFIRMATION
+source_claim: "65 systems in AXIA TECH mesh architecture"
+known_historical_systems: "00-55 (56 systems)"
+unmapped_slots:
+  - id: UNMAPPED-01
+    numeric_code: null
+    name: null
+    purpose: null
+    dependencies: []
+    acceptance_tests: []
+  - id: UNMAPPED-02
+    numeric_code: null
+    name: null
+    purpose: null
+    dependencies: []
+    acceptance_tests: []
+  - id: UNMAPPED-03
+    numeric_code: null
+    name: null
+    purpose: null
+    dependencies: []
+    acceptance_tests: []
+  - id: UNMAPPED-04
+    numeric_code: null
+    name: null
+    purpose: null
+    dependencies: []
+    acceptance_tests: []
+  - id: UNMAPPED-05
+    numeric_code: null
+    name: null
+    purpose: null
+    dependencies: []
+    acceptance_tests: []
+  - id: UNMAPPED-06
+    numeric_code: null
+    name: null
+    purpose: null
+    dependencies: []
+    acceptance_tests: []
+  - id: UNMAPPED-07
+    numeric_code: null
+    name: null
+    purpose: null
+    dependencies: []
+    acceptance_tests: []
+  - id: UNMAPPED-08
+    numeric_code: null
+    name: null
+    purpose: null
+    dependencies: []
+    acceptance_tests: []
+  - id: UNMAPPED-09
+    numeric_code: null
+    name: null
+    purpose: null
+    dependencies: []
+    acceptance_tests: []
+rule: "Do not assign codes 56-64 or infer names until the original 65-system list is recovered."
