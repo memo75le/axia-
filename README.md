@@ -61,6 +61,7 @@ Références :
 - [Standards d'ingénierie](docs/ENGINEERING-STANDARDS.md)
 - [Matrice des langages](docs/POLYGLOT-LANGUAGES.md)
 - [Navigation et paramètres](docs/NAVIGATION-SETTINGS.md)
+- [Index de classement du travail GitHub](docs/INDEX-TRAVAIL-GITHUB.md)
 
 ## Démarrage local
 
