@@ -1,0 +1,13 @@
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class Unit0076Result:
+    key: str
+    value: str
+
+def apply(key: str, value: str) -> Unit0076Result:
+    if not key:
+        raise ValueError("E_UNIT_0076_INVALID")
+    if not value:
+        raise ValueError("E_UNIT_0076_INVALID")
+    return Unit0076Result(key=key, value=value)

@@ -1,0 +1,8 @@
+platform: platform-13-regles-metier
+phase: 1
+responsibility: regles-metier
+independent: true
+public_api: false
+exposed_ports: []
+network_subsystems: 14
+target_atomic_units: 1200

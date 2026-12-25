@@ -1,0 +1,7 @@
+unit: unit-0248
+subsystem: transport
+invariants:
+  - id: INV-00248-LOCAL
+    description: state remains local to this platform
+  - id: INV-00248-IDEMPOTENT
+    description: replay is safe for the same idempotency key

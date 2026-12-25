@@ -1,0 +1,7 @@
+unit: unit-0790
+subsystem: firewall
+invariants:
+  - id: INV-00790-LOCAL
+    description: state remains local to this platform
+  - id: INV-00790-IDEMPOTENT
+    description: replay is safe for the same idempotency key

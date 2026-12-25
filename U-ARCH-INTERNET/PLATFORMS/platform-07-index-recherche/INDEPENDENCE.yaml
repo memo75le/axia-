@@ -1,0 +1,14 @@
+platform: platform-07-index-recherche
+phase: 1
+independence:
+  dependencies_external: []
+  inter_platform_contracts: []
+  dns_shared: none
+  ca_shared: none
+  load_balancer_shared: none
+  shared_state: none
+  shared_resources: none
+hooks_phase_2:
+  ui: reserved
+  public_api: reserved
+  frontend: reserved

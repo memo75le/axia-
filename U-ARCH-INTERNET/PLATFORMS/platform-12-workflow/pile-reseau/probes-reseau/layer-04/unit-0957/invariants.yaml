@@ -1,0 +1,7 @@
+unit: unit-0957
+subsystem: probes-reseau
+invariants:
+  - id: INV-00957-LOCAL
+    description: state remains local to this platform
+  - id: INV-00957-IDEMPOTENT
+    description: replay is safe for the same idempotency key

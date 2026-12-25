@@ -1,0 +1,7 @@
+project: U-ARCH-INTERNET
+platform_count: 20
+phase: 1
+public_api: false
+frontend: false
+inter_platform_contracts: []
+inter_platform_dependencies: []

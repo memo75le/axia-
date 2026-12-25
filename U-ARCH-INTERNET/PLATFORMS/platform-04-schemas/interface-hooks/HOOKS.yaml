@@ -1,0 +1,6 @@
+phase: 2
+platform: platform-04-schemas
+hooks:
+  ui: {status: reserved, implemented: false}
+  api_publique: {status: reserved, implemented: false}
+  frontend: {status: reserved, implemented: false}

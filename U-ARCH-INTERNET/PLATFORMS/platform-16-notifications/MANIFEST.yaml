@@ -1,0 +1,8 @@
+platform: platform-16-notifications
+phase: 1
+responsibility: notifications
+independent: true
+public_api: false
+exposed_ports: []
+network_subsystems: 14
+target_atomic_units: 1200

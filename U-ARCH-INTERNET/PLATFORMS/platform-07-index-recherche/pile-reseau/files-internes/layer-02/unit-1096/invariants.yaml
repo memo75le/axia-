@@ -1,0 +1,7 @@
+unit: unit-1096
+subsystem: files-internes
+invariants:
+  - id: INV-01096-LOCAL
+    description: state remains local to this platform
+  - id: INV-01096-IDEMPOTENT
+    description: replay is safe for the same idempotency key

@@ -1,0 +1,7 @@
+unit: unit-0471
+subsystem: dns-interne
+invariants:
+  - id: INV-00471-LOCAL
+    description: state remains local to this platform
+  - id: INV-00471-IDEMPOTENT
+    description: replay is safe for the same idempotency key

@@ -1,0 +1,7 @@
+unit: unit-0104
+subsystem: adressage
+invariants:
+  - id: INV-00104-LOCAL
+    description: state remains local to this platform
+  - id: INV-00104-IDEMPOTENT
+    description: replay is safe for the same idempotency key
