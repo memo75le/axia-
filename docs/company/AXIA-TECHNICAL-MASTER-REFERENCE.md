@@ -164,3 +164,8 @@ Statuts : `SPECIFICATION` → `SCAFFOLD_ONLY` → `IMPLEMENTED` → `TESTED` →
 Sources : Notion « AXIA — Registre technique global et traçabilité », « AXIA — Arborescence détaillée (systèmes 00 à 55) », « AXIA — Plateformes MP01–MP20 et trois espaces », « AXIA — Registre des 54 agents », le fichier N0–N5 fourni par le propriétaire et les fichiers du dépôt.
 
 Ce dossier est un plan de terminaison ; il ne certifie pas les fournisseurs, la légalité des opérations, l'installation des modèles, le runtime des agents ou la mise en production.
+
+
+## Addendum — couverture des sous-répertoires historiques
+
+L'inventaire du dépôt a également identifié 417 sous-répertoires de l'arborescence historique 00–55 sans README. Une coquille README est ajoutée à chacun. Ces fichiers précisent les critères de complétion ; ils ne constituent pas une implémentation. Les chemins sous `legacy/` ou `prototypes/` restent des références à préserver et ne doivent pas être activés sans revue.

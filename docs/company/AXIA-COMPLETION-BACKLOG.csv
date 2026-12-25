@@ -119,3 +119,4 @@
 "CORP-IP","Entreprise transversale","Propriété intellectuelle","TO_FILL","documents + responsable + contrôles + preuves","À compléter avec les responsables et preuves."
 "CORP-PARTNERS","Entreprise transversale","Partenaires et intégrations","TO_FILL","documents + responsable + contrôles + preuves","À compléter avec les responsables et preuves."
 "CORP-LOCAL","Entreprise transversale","Localisation et accessibilité","TO_FILL","documents + responsable + contrôles + preuves","À compléter avec les responsables et preuves."
+"SUBSYSTEMS-417","56 systèmes / sous-systèmes","README placeholder for every nested source directory","SCAFFOLD_ONLY","417 nested directories have a README with completion gates","No implementation was added by these READMEs."

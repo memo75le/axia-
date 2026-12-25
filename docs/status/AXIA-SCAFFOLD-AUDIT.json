@@ -14,14 +14,16 @@
       "catalogue": "partial interface",
       "console": "README only at audit",
       "console_dev": "README only at audit"
-    }
+    },
+    "nested_system_directories_missing_readme_before": 417
   },
   "actions": [
     "Convert only zero-byte non-.gitkeep files into comment-only placeholders; no business logic added.",
     "Add README and SYSTEM_SPEC.yaml to all 56 system roots.",
     "Add a completion manifest to each MP01–MP20 platform.",
     "Add specification shells for 12 entity workspaces, 3 primary spaces and 8 transversal services.",
-    "Add technical master dossier, component register, completion backlog and automated checks."
+    "Add technical master dossier, component register, completion backlog and automated checks.",
+    "Add a README placeholder to each of the 417 nested historical system directories."
   ],
   "limits": [
     "No deployment, runtime activation, model download, paid resource, provider integration, legal registration or financial action was performed.",

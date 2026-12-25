@@ -9,3 +9,5 @@ test("20 platforms have completion specs",async()=>{for(const p of registry.plat
 test("12 entities, 3 spaces and 8 services have shells",async()=>{for(const e of registry.entities)await stat(new URL(e.spec_file,root));for(const s of registry.spaces)await stat(new URL(s.path+"/SPACE_SPEC.md",root));for(const s of registry.transversal_services)await stat(new URL(s.contract_file,root));});
 test("all previously zero-byte legacy files now have placeholders",async()=>{for(const p of registry.empty_file_handling.empty_file_paths){const x=await stat(new URL("../"+p,import.meta.url));assert.ok(x.size>0,p);}});
 test("registry explicitly avoids runtime claims",()=>{assert.equal(registry.status,"SCAFFOLD_ONLY");assert.ok(registry.invariants.some(x=>x.includes("not implemented, tested, deployed or operational")));});
+
+test("all nested historical AXIA directories have a README placeholder",async()=>{assert.equal(registry.subsystem_directories.length,417);for(const p of registry.subsystem_directories)await stat(new URL(p+"/README.md",root));});
