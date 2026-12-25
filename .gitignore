@@ -36,3 +36,12 @@ venv/
 Thumbs.db
 .idea/
 .vscode/
+
+# Downloaded model weights and local inference caches (never commit to Git)
+models/cache/
+models/weights/
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth

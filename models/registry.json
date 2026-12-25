@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "purpose": "AXIA KIMIA local model candidates; metadata only, weights are downloaded by Ollama at runtime.",
+  "default_model": "qwen3:0.6b",
+  "models": [
+    {"id":"qwen3:0.6b","family":"Qwen3","parameters":"0.6B","ollama":"qwen3:0.6b","license":"Apache-2.0","role":"general multilingual assistant and lightweight reasoning","huggingface":"https://huggingface.co/Qwen/Qwen3-0.6B","ollama_page":"https://ollama.com/library/qwen3:0.6b","tool_use":"verify in AXIA runtime before assigning tool execution"},
+    {"id":"qwen2.5:0.5b","family":"Qwen2.5","parameters":"0.5B","ollama":"qwen2.5:0.5b","license":"Apache-2.0","role":"fast lightweight classification and extraction","huggingface":"https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct","ollama_page":"https://ollama.com/library/qwen2.5:0.5b","tool_use":"verify in AXIA runtime before assigning tool execution"},
+    {"id":"smollm2:360m","family":"SmolLM2","parameters":"360M","ollama":"smollm2:360m","license":"Apache-2.0","role":"small-device fallback and short transformations","huggingface":"https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct","ollama_page":"https://ollama.com/library/smollm2:360m","tool_use":"not approved for privileged tool execution"},
+    {"id":"smollm2:1.7b","family":"SmolLM2","parameters":"1.7B","ollama":"smollm2:1.7b","license":"Apache-2.0","role":"compact instruction following and summarization","huggingface":"https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct","ollama_page":"https://ollama.com/library/smollm2:1.7b","tool_use":"verify in AXIA runtime before assigning tool execution"},
+    {"id":"tinyllama:1.1b-chat","family":"TinyLlama","parameters":"1.1B","ollama":"tinyllama:1.1b-chat","license":"Apache-2.0","role":"lightweight conversational fallback","huggingface":"https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0","ollama_page":"https://ollama.com/library/tinyllama:1.1b-chat","tool_use":"not approved for privileged tool execution"},
+    {"id":"granite3.3:2b","family":"Granite 3.3","parameters":"2B","ollama":"granite3.3:2b","license":"Apache-2.0","role":"structured extraction, business text and coding assistance","huggingface":"https://huggingface.co/ibm-granite/granite-3.3-2b-instruct","ollama_page":"https://ollama.com/library/granite3.3:2b","tool_use":"verify in AXIA runtime before assigning tool execution"}
+  ],
+  "policy": {
+    "weights_in_git": false,
+    "download_runtime": "Ollama",
+    "default_pull_is_opt_in": true,
+    "minimum_free_disk_gb_recommended": 8,
+    "production_approval_required": true,
+    "model_outputs_are_untrusted": true
+  }
+}
