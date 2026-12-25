@@ -1,4 +1,4 @@
-from backend.app.core.runtime_primitives import (
+from app.core.runtime_primitives import (
     DuplicateTask, HeartbeatWatchdog, InMemoryMessageBus, MessageEnvelope,
     ProcessManager, ProcessState, QueueFull, RuntimePrimitiveError, TaskScheduler,
 )
