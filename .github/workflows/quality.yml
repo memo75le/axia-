@@ -29,6 +29,12 @@ jobs:
         run: python scripts/validation/validate_repo.py
       - name: Compile Python import tools
         run: python -m py_compile A_IMPORTS/tools/import_api_inventory.py
+      - name: Test legacy API secret requirements
+        working-directory: AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.7_API_SYSTEME/prototypes/legacy-v1
+        run: python -m unittest -v test_auth_secrets
+      - name: Test generated KIMIA OS auth routes
+        working-directory: AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.1_KERNEL/prototypes/legacy-v1
+        run: python -m unittest -v test_auth_routes
       - name: Test API gateway
         working-directory: B_BACKEND/services/api-gateway
         run: npm test
