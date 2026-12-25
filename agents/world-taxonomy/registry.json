@@ -501,43 +501,63 @@
   "isco_08_major_groups": [
     {
       "name": "00 Forces armées",
-      "status": "EMPTY_SCAFFOLD"
+      "status": "EMPTY_SCAFFOLD",
+      "code": "00",
+      "agent_file": ".github/agents/axia-isco08-group-00-armed-forces.agent.md"
     },
     {
       "name": "01 Cadres et dirigeants",
-      "status": "EMPTY_SCAFFOLD"
+      "status": "EMPTY_SCAFFOLD",
+      "code": "01",
+      "agent_file": ".github/agents/axia-isco08-group-01-managers.agent.md"
     },
     {
       "name": "02 Professions intellectuelles et scientifiques",
-      "status": "EMPTY_SCAFFOLD"
+      "status": "EMPTY_SCAFFOLD",
+      "code": "02",
+      "agent_file": ".github/agents/axia-isco08-group-02-professionals.agent.md"
     },
     {
       "name": "03 Techniciens et professions intermédiaires",
-      "status": "EMPTY_SCAFFOLD"
+      "status": "EMPTY_SCAFFOLD",
+      "code": "03",
+      "agent_file": ".github/agents/axia-isco08-group-03-technicians-associate-professionals.agent.md"
     },
     {
       "name": "04 Employés administratifs",
-      "status": "EMPTY_SCAFFOLD"
+      "status": "EMPTY_SCAFFOLD",
+      "code": "04",
+      "agent_file": ".github/agents/axia-isco08-group-04-clerical-support-workers.agent.md"
     },
     {
       "name": "05 Services et vente",
-      "status": "EMPTY_SCAFFOLD"
+      "status": "EMPTY_SCAFFOLD",
+      "code": "05",
+      "agent_file": ".github/agents/axia-isco08-group-05-service-sales-workers.agent.md"
     },
     {
       "name": "06 Agriculture, sylviculture et pêche qualifiées",
-      "status": "EMPTY_SCAFFOLD"
+      "status": "EMPTY_SCAFFOLD",
+      "code": "06",
+      "agent_file": ".github/agents/axia-isco08-group-06-skilled-agriculture-forestry-fishery.agent.md"
     },
     {
       "name": "07 Artisanat et métiers qualifiés",
-      "status": "EMPTY_SCAFFOLD"
+      "status": "EMPTY_SCAFFOLD",
+      "code": "07",
+      "agent_file": ".github/agents/axia-isco08-group-07-craft-related-trades-workers.agent.md"
     },
     {
       "name": "08 Opérateurs d’installations et de machines",
-      "status": "EMPTY_SCAFFOLD"
+      "status": "EMPTY_SCAFFOLD",
+      "code": "08",
+      "agent_file": ".github/agents/axia-isco08-group-08-plant-machine-operators-assemblers.agent.md"
     },
     {
       "name": "09 Professions élémentaires",
-      "status": "EMPTY_SCAFFOLD"
+      "status": "EMPTY_SCAFFOLD",
+      "code": "09",
+      "agent_file": ".github/agents/axia-isco08-group-09-elementary-occupations.agent.md"
     }
   ],
   "required_fields": [
