@@ -1,0 +1,7 @@
+{
+  "_axia_scaffold": {
+    "status": "SCAFFOLD_ONLY",
+    "implemented": false,
+    "todo": "Define approved schema, owner, validation, security and tests before use."
+  }
+}
