@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate one traceable filling sheet for each empty/scaffold target.
+"""Generate one traceable filling sheet per empty/scaffold target.
 
 Run from repository root: python3 scripts/completion/generate-filling-sheets.py
-This script only writes docs/completion outputs; it never edits source files.
+Only docs/completion outputs are written. Source files are never modified.
 """
 from __future__ import annotations
 
@@ -32,6 +32,10 @@ TEXT_SUFFIXES = {
     ".json", ".yaml", ".yml", ".toml", ".ini", ".html", ".css",
     ".sql", ".sh", ".xml", ".csv",
 }
+REGISTRY_FIELDS = [
+    "target_id", "target_path", "target_kind", "family", "status",
+    "source_reference", "filling_sheet_path", "scan_method", "notes",
+]
 
 
 def stable_id(path: str) -> str:
@@ -60,44 +64,71 @@ def classify(path: str) -> str:
     return "repository"
 
 
+def row_for(path: str, kind: str, note: str) -> dict[str, str]:
+    sid = stable_id(path)
+    return {
+        "target_id": sid,
+        "target_path": path,
+        "target_kind": kind,
+        "family": classify(path),
+        "status": "EMPTY" if kind in {"empty_file", "empty_directory"} else "SPECIFIED",
+        "source_reference": "À relier à la page/bloc Notion exact",
+        "filling_sheet_path": f"docs/completion/fiches/{sid}.md",
+        "scan_method": "automated-repository-scan",
+        "notes": note,
+    }
+
+
 def scan_targets() -> list[dict[str, str]]:
     found: dict[str, dict[str, str]] = {}
     for path in ROOT.rglob("*"):
-        if not path.is_file():
-            continue
         rel = path.relative_to(ROOT).as_posix()
         parts = Path(rel).parts
-        if any(part in SKIP_DIRS for part in parts):
+        if any(part in SKIP_DIRS for part in parts) or rel.startswith("docs/completion/"):
             continue
-        if rel.startswith("docs/completion/"):
-            continue
-        try:
-            size = path.stat().st_size
-        except OSError:
-            continue
-        kind = ""
-        note = ""
-        if size == 0:
-            kind, note = "empty_file", "Fichier de taille nulle; préserver puis spécifier son contenu attendu."
-        elif path.suffix.lower() in TEXT_SUFFIXES and size <= 2_000_000:
+        if path.is_file():
+            if path.name == ".gitkeep":
+                continue
             try:
-                content = path.read_text(encoding="utf-8", errors="replace")
+                size = path.stat().st_size
             except OSError:
                 continue
-            if PLACEHOLDER.search(content):
-                kind, note = "placeholder_file", "Marqueur de coquille détecté; confirmer le besoin et remplacer par une implémentation testée."
-        if kind:
-            found[rel] = {
-                "target_id": stable_id(rel),
-                "target_path": rel,
-                "target_kind": kind,
-                "family": classify(rel),
-                "status": "EMPTY" if kind == "empty_file" else "SPECIFIED",
-                "source_reference": "À relier à la page/bloc Notion exact",
-                "filling_sheet_path": f"docs/completion/fiches/{stable_id(rel)}.md",
-                "scan_method": "automated-repository-scan",
-                "notes": note,
-            }
+            kind = ""
+            note = ""
+            if size == 0:
+                kind, note = "empty_file", "Fichier de taille nulle; préserver puis spécifier son contenu attendu."
+            elif path.suffix.lower() in TEXT_SUFFIXES and size <= 2_000_000:
+                try:
+                    content = path.read_text(encoding="utf-8", errors="replace")
+                except OSError:
+                    continue
+                if PLACEHOLDER.search(content):
+                    kind, note = "placeholder_file", "Marqueur de coquille détecté; confirmer le besoin et remplacer par une implémentation testée."
+            if kind:
+                found[rel] = row_for(rel, kind, note)
+        elif path.is_dir():
+            try:
+                children = list(path.iterdir())
+            except OSError:
+                continue
+            if children and all(
+                child.name == ".gitkeep" or (child.is_file() and child.stat().st_size == 0)
+                for child in children
+            ):
+                found[rel] = row_for(
+                    rel, "empty_directory",
+                    "Répertoire vide ou ne contenant que des marqueurs; préserver la structure et spécifier les livrables.",
+                )
+
+    # Preserve the hand-curated source-reconciliation rows on every run.
+    if EMPTY_CSV.exists():
+        try:
+            with EMPTY_CSV.open(newline="", encoding="utf-8") as stream:
+                for row in csv.DictReader(stream):
+                    if row.get("target_path"):
+                        found.setdefault(row["target_path"], row)
+        except (OSError, csv.Error):
+            raise RuntimeError(f"Cannot read existing curated registry: {EMPTY_CSV}")
     return sorted(found.values(), key=lambda row: row["target_path"])
 
 
@@ -111,7 +142,6 @@ def render_sheet(row: dict[str, str]) -> str:
 - Cible : `{row['target_path']}`
 - Type détecté : {row['target_kind']}
 - Famille : {row['family']}
-- Commit de génération : à renseigner après commit
 - Statut : {row['status']}
 
 ## Source et décision
@@ -187,11 +217,7 @@ def main() -> int:
         sheet = ROOT / row["filling_sheet_path"]
         if not sheet.exists():
             sheet.write_text(render_sheet(row), encoding="utf-8")
-    fields = [
-        "target_id", "target_path", "target_kind", "family", "status",
-        "source_reference", "filling_sheet_path", "scan_method", "notes",
-    ]
-    write_csv(EMPTY_CSV, rows, fields)
+    write_csv(EMPTY_CSV, rows, REGISTRY_FIELDS)
     sheet_rows = [
         {
             "target_id": row["target_id"],
