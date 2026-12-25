@@ -361,4 +361,4 @@
 
 ## Définition de terminé
 
-Une tâche est terminée uniquement si son livrable existe, son périmètre est clair, ses tests ont été exécutés lorsqu'ils sont applicables, ses limites sont documentées et sa preuve est rattachée au commit ou au dossier de validation.
+Une tâche est terminée uniquement si son livrable existe, son périmètre est clair, ses tests ont été exécutés lorsqu'ils sont applicables, ses limites sont documentées et sa preuve comprend : le commit SHA, la branche dédiée, la Pull Request documentée et les résultats de validation. La PR doit être ouverte vers la branche de préparation et ne doit pas être fusionnée sans revue humaine. Un simple commit ou dossier de validation ne remplace pas cette traçabilité.
