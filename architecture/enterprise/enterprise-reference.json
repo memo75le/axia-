@@ -1,0 +1,884 @@
+{
+  "schema_version": 1,
+  "title": "AXIA Imperium Kimia Global — Référentiel d'entreprise consolidé",
+  "source_document": {
+    "name": "AXIA_MEGA_DOSSIER_NOTION.txt",
+    "date": "2026-12-26",
+    "role": "source fonctionnelle et historique; not proof of implementation"
+  },
+  "architecture_layers": {
+    "group_entities": 12,
+    "product_platforms": 20,
+    "transversal_services": 8,
+    "enterprise_systems": 56,
+    "business_domains": 27,
+    "customer_journey_stages": 13,
+    "ai_model_catalog": 27,
+    "ai_agent_target": 3413
+  },
+  "portals_and_labs": [
+    "AXIA Catalogue",
+    "AXIA Console",
+    "AXIA Console-Dev",
+    "AXIA Lab"
+  ],
+  "platforms": [
+    {
+      "code": "MP01",
+      "name": "AXIA Finance",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP02",
+      "name": "AXIA Assurance",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP03",
+      "name": "AXIA Santé",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP04",
+      "name": "AXIA Science",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP05",
+      "name": "AXIA Éducation",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP06",
+      "name": "AXIA Territoire",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP07",
+      "name": "AXIA Tech",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP08",
+      "name": "AXIA Intelligence",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP09",
+      "name": "AXIA Connect",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP10",
+      "name": "AXIA Industrie",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP11",
+      "name": "AXIA Énergie",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP12",
+      "name": "AXIA Défense",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP13",
+      "name": "AXIA Planète",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP14",
+      "name": "AXIA Mobilité",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP15",
+      "name": "AXIA Média",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP16",
+      "name": "AXIA Commerce",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP17",
+      "name": "AXIA État",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP18",
+      "name": "AXIA Social",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP19",
+      "name": "AXIA Loisirs",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    },
+    {
+      "code": "MP20",
+      "name": "AXIA Exploration",
+      "record_type": "product_platform",
+      "implementation_status": "see_docs_PLATFORM_REGISTRY"
+    }
+  ],
+  "transversal_services": [
+    {
+      "name": "AXIA ID",
+      "type": "transversal_service",
+      "linked_systems": [
+        "01",
+        "07",
+        "15",
+        "29",
+        "30"
+      ],
+      "link_status": "candidate_mapping_from_existing_system_map"
+    },
+    {
+      "name": "AXIA Gateway",
+      "type": "transversal_service",
+      "linked_systems": [
+        "15",
+        "16",
+        "29",
+        "30",
+        "34"
+      ],
+      "link_status": "candidate_mapping_from_existing_system_map"
+    },
+    {
+      "name": "AXIA Data",
+      "type": "transversal_service",
+      "linked_systems": [
+        "09",
+        "19",
+        "20",
+        "22",
+        "27",
+        "31",
+        "32",
+        "42"
+      ],
+      "link_status": "candidate_mapping_from_existing_system_map"
+    },
+    {
+      "name": "AXIA AI Studio",
+      "type": "transversal_service",
+      "linked_systems": [
+        "01",
+        "06",
+        "44",
+        "55"
+      ],
+      "link_status": "candidate_mapping_from_existing_system_map"
+    },
+    {
+      "name": "AXIA Search",
+      "type": "transversal_service",
+      "linked_systems": [
+        "12",
+        "22",
+        "30"
+      ],
+      "link_status": "candidate_mapping_from_existing_system_map"
+    },
+    {
+      "name": "AXIA Notify",
+      "type": "transversal_service",
+      "linked_systems": [
+        "16",
+        "17",
+        "18",
+        "31"
+      ],
+      "link_status": "candidate_mapping_from_existing_system_map"
+    },
+    {
+      "name": "AXIA Documents",
+      "type": "transversal_service",
+      "linked_systems": [
+        "12",
+        "19",
+        "21",
+        "35"
+      ],
+      "link_status": "candidate_mapping_from_existing_system_map"
+    },
+    {
+      "name": "AXIA Audit & Security",
+      "type": "transversal_service",
+      "linked_systems": [
+        "07",
+        "11",
+        "20",
+        "42",
+        "43",
+        "51",
+        "53"
+      ],
+      "link_status": "candidate_mapping_from_existing_system_map"
+    }
+  ],
+  "commercial_entities": [
+    {
+      "entity_id": "ENT-01",
+      "name": "AXIA Banques",
+      "platform_links": [],
+      "mapping_status": "not_specified_in_source"
+    },
+    {
+      "entity_id": "ENT-02",
+      "name": "IMNA Services",
+      "platform_links": [],
+      "mapping_status": "not_specified_in_source"
+    },
+    {
+      "entity_id": "ENT-03",
+      "name": "A-I Kimia Solar",
+      "platform_links": [],
+      "mapping_status": "not_specified_in_source"
+    },
+    {
+      "entity_id": "ENT-04",
+      "name": "AXIA IA",
+      "platform_links": [],
+      "mapping_status": "not_specified_in_source"
+    },
+    {
+      "entity_id": "ENT-05",
+      "name": "Africa Services Juridiques",
+      "platform_links": [],
+      "mapping_status": "not_specified_in_source"
+    },
+    {
+      "entity_id": "ENT-06",
+      "name": "AXIA Investissements",
+      "platform_links": [],
+      "mapping_status": "not_specified_in_source"
+    },
+    {
+      "entity_id": "ENT-07",
+      "name": "Africa Développement AXIA",
+      "platform_links": [],
+      "mapping_status": "not_specified_in_source"
+    },
+    {
+      "entity_id": "ENT-08",
+      "name": "AXIA Dev Technologie",
+      "platform_links": [],
+      "mapping_status": "not_specified_in_source"
+    },
+    {
+      "entity_id": "ENT-09",
+      "name": "AFRI-K Shop",
+      "platform_links": [],
+      "mapping_status": "not_specified_in_source"
+    },
+    {
+      "entity_id": "ENT-10",
+      "name": "AXIA Agri-Tech",
+      "platform_links": [],
+      "mapping_status": "not_specified_in_source"
+    },
+    {
+      "entity_id": "ENT-11",
+      "name": "AXIA Énergie et BTP",
+      "platform_links": [],
+      "mapping_status": "not_specified_in_source"
+    },
+    {
+      "entity_id": "ENT-12",
+      "name": "AXIA Média et Finance",
+      "platform_links": [],
+      "mapping_status": "not_specified_in_source"
+    }
+  ],
+  "systems": [
+    {
+      "system_id": "00",
+      "name": "QG_DIGITAL",
+      "repository_path": "architecture/00_QG_DIGITAL",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "01",
+      "name": "SYSTEME_EXPLOITATION_OS_KIMIA",
+      "repository_path": "architecture/01_SYSTEME_EXPLOITATION_OS_KIMIA",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "02",
+      "name": "ADMINISTRATION",
+      "repository_path": "architecture/02_ADMINISTRATION",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "03",
+      "name": "BUSINESS_ET_REVENUS",
+      "repository_path": "architecture/03_BUSINESS_ET_REVENUS",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "04",
+      "name": "APPLICATIONS",
+      "repository_path": "architecture/04_APPLICATIONS",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "05",
+      "name": "SITES_INTERNET",
+      "repository_path": "architecture/05_SITES_INTERNET",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "06",
+      "name": "SYSTEMES_IA",
+      "repository_path": "architecture/06_SYSTEMES_IA",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "07",
+      "name": "SECURITE_GLOBALE",
+      "repository_path": "architecture/07_SECURITE_GLOBALE",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "08",
+      "name": "INFRASTRUCTURE",
+      "repository_path": "architecture/08_INFRASTRUCTURE",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "09",
+      "name": "DATA_ANALYTICS",
+      "repository_path": "architecture/09_DATA_ANALYTICS",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "10",
+      "name": "PARTENAIRES_B2B",
+      "repository_path": "architecture/10_PARTENAIRES_B2B",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "11",
+      "name": "LEGAL_CONFORMITE",
+      "repository_path": "architecture/11_LEGAL_CONFORMITE",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "12",
+      "name": "DOCUMENTATION",
+      "repository_path": "architecture/12_DOCUMENTATION",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "13",
+      "name": "TESTS_QA",
+      "repository_path": "architecture/13_TESTS_QA",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "14",
+      "name": "SCRIPTS",
+      "repository_path": "architecture/14_SCRIPTS",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "15",
+      "name": "CONFIG",
+      "repository_path": "architecture/15_CONFIG",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "16",
+      "name": "WORKFLOWS",
+      "repository_path": "architecture/16_WORKFLOWS",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "17",
+      "name": "NOTIFICATIONS",
+      "repository_path": "architecture/17_NOTIFICATIONS",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "18",
+      "name": "QUEUES",
+      "repository_path": "architecture/18_QUEUES",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "19",
+      "name": "STORAGE",
+      "repository_path": "architecture/19_STORAGE",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "20",
+      "name": "LOGS",
+      "repository_path": "architecture/20_LOGS",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "21",
+      "name": "TEMPLATES",
+      "repository_path": "architecture/21_TEMPLATES",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "22",
+      "name": "SEARCH",
+      "repository_path": "architecture/22_SEARCH",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "23",
+      "name": "BILLING",
+      "repository_path": "architecture/23_BILLING",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "24",
+      "name": "SUPPORT",
+      "repository_path": "architecture/24_SUPPORT",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "25",
+      "name": "EDUCATION",
+      "repository_path": "architecture/25_EDUCATION",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "26",
+      "name": "PROJETS",
+      "repository_path": "architecture/26_PROJETS",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "27",
+      "name": "ANALYTICS_ADV",
+      "repository_path": "architecture/27_ANALYTICS_ADV",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "28",
+      "name": "PARTENAIRES_EXT",
+      "repository_path": "architecture/28_PARTENAIRES_EXT",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "29",
+      "name": "API_GATEWAY",
+      "repository_path": "architecture/29_API_GATEWAY",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "30",
+      "name": "MICROSERVICES",
+      "repository_path": "architecture/30_MICROSERVICES",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "31",
+      "name": "EVENTS",
+      "repository_path": "architecture/31_EVENTS",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "32",
+      "name": "CACHE",
+      "repository_path": "architecture/32_CACHE",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "33",
+      "name": "REPORTING",
+      "repository_path": "architecture/33_REPORTING",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "34",
+      "name": "INTEGRATIONS",
+      "repository_path": "architecture/34_INTEGRATIONS",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "35",
+      "name": "SDK",
+      "repository_path": "architecture/35_SDK",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "36",
+      "name": "CLI",
+      "repository_path": "architecture/36_CLI",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "37",
+      "name": "PLUGINS",
+      "repository_path": "architecture/37_PLUGINS",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "38",
+      "name": "MARKETPLACE",
+      "repository_path": "architecture/38_MARKETPLACE",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "39",
+      "name": "LOCALISATION",
+      "repository_path": "architecture/39_LOCALISATION",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "40",
+      "name": "ACCESSIBILITE",
+      "repository_path": "architecture/40_ACCESSIBILITE",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "41",
+      "name": "DEVOPS_AVANCE",
+      "repository_path": "architecture/41_DEVOPS_AVANCE",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "42",
+      "name": "OBSERVABILITE",
+      "repository_path": "architecture/42_OBSERVABILITE",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "43",
+      "name": "COMPLIANCE_AVANCEE",
+      "repository_path": "architecture/43_COMPLIANCE_AVANCEE",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "44",
+      "name": "RECHERCHE_RD",
+      "repository_path": "architecture/44_RECHERCHE_RD",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "45",
+      "name": "INCUBATEUR",
+      "repository_path": "architecture/45_INCUBATEUR",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "46",
+      "name": "ACADEMY",
+      "repository_path": "architecture/46_ACADEMY",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "47",
+      "name": "FONDATION",
+      "repository_path": "architecture/47_FONDATION",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "48",
+      "name": "PRESS_MEDIA",
+      "repository_path": "architecture/48_PRESS_MEDIA",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "49",
+      "name": "INVESTISSEURS",
+      "repository_path": "architecture/49_INVESTISSEURS",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "50",
+      "name": "BOURSE_IPO",
+      "repository_path": "architecture/50_BOURSE_IPO",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "51",
+      "name": "GOUVERNANCE",
+      "repository_path": "architecture/51_GOUVERNANCE",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "52",
+      "name": "RSE_IMPACT",
+      "repository_path": "architecture/52_RSE_IMPACT",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "53",
+      "name": "RISQUES",
+      "repository_path": "architecture/53_RISQUES",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "54",
+      "name": "FINANCE_AVANCEE",
+      "repository_path": "architecture/54_FINANCE_AVANCEE",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    },
+    {
+      "system_id": "55",
+      "name": "INNOVATION_LAB",
+      "repository_path": "architecture/55_INNOVATION_LAB",
+      "repository_folder_verified": true,
+      "implementation_status": "see_architecture_README"
+    }
+  ],
+  "customer_journey": [
+    {
+      "stage_id": "00",
+      "name": "ACQUISITION_CLIENT",
+      "capabilities": [
+        "canaux_acquisition",
+        "landing_pages",
+        "lead_capture",
+        "tracking_acquisition"
+      ],
+      "implementation_status": "reference_only"
+    },
+    {
+      "stage_id": "01",
+      "name": "ONBOARDING_CLIENT",
+      "capabilities": [
+        "telechargement",
+        "creation_compte",
+        "kyc",
+        "wallet_creation",
+        "bienvenue"
+      ],
+      "implementation_status": "reference_only"
+    },
+    {
+      "stage_id": "02",
+      "name": "PREMIERE_UTILISATION",
+      "capabilities": [
+        "decouverte_app",
+        "premier_depot",
+        "premiere_carte",
+        "premier_invest"
+      ],
+      "implementation_status": "reference_only"
+    },
+    {
+      "stage_id": "03",
+      "name": "UTILISATION_QUOTIDIENNE",
+      "capabilities": [
+        "wallet_quotidien",
+        "carte_quotidien",
+        "invest_quotidien",
+        "trading_quotidien",
+        "gestion_credit"
+      ],
+      "implementation_status": "reference_only"
+    },
+    {
+      "stage_id": "04",
+      "name": "FORMATION_EDUCATION",
+      "capabilities": [
+        "academy_intro",
+        "cours_youtube",
+        "codes_validation",
+        "certificats",
+        "rewards_education"
+      ],
+      "implementation_status": "reference_only"
+    },
+    {
+      "stage_id": "05",
+      "name": "SERVICES_AVANCES",
+      "capabilities": [
+        "assurance",
+        "sante",
+        "agro",
+        "energie",
+        "immobilier",
+        "transport",
+        "market_temporaire"
+      ],
+      "implementation_status": "reference_only"
+    },
+    {
+      "stage_id": "06",
+      "name": "COMMUNAUTE_CHAT",
+      "capabilities": [
+        "chat_prive",
+        "groupes_clients",
+        "groupes_officiels",
+        "canaux",
+        "communaute_10k"
+      ],
+      "implementation_status": "reference_only"
+    },
+    {
+      "stage_id": "07",
+      "name": "PARRAINAGE_FIDELITE",
+      "capabilities": [
+        "parrainage",
+        "fidelite",
+        "promotions",
+        "rewards_quotidiens"
+      ],
+      "implementation_status": "reference_only"
+    },
+    {
+      "stage_id": "08",
+      "name": "SERVICES_CLIENT",
+      "capabilities": [
+        "support",
+        "reclamations",
+        "aide_faq",
+        "urgence"
+      ],
+      "implementation_status": "reference_only"
+    },
+    {
+      "stage_id": "09",
+      "name": "UPGRADES_PREMIUM",
+      "capabilities": [
+        "premium_2000_xaf",
+        "vip_10000_xaf",
+        "entreprise_50000_xaf",
+        "upgrade_auto"
+      ],
+      "implementation_status": "reference_only"
+    },
+    {
+      "stage_id": "10",
+      "name": "MONETISATION_CLIENT",
+      "capabilities": [
+        "revenus_client",
+        "depenses_client",
+        "wallet_rewards"
+      ],
+      "implementation_status": "reference_only"
+    },
+    {
+      "stage_id": "11",
+      "name": "DASHBOARD_CLIENT",
+      "capabilities": [
+        "vue_ensemble",
+        "analytics_personnel",
+        "preferences",
+        "confidentialite"
+      ],
+      "implementation_status": "reference_only"
+    },
+    {
+      "stage_id": "12",
+      "name": "OFFBOARDING",
+      "capabilities": [
+        "inactif_30j",
+        "inactif_90j",
+        "fermeture_compte",
+        "feedback"
+      ],
+      "implementation_status": "reference_only"
+    }
+  ],
+  "domain_registry_path": "orchestration/agents/domains/registry-27.json",
+  "model_registry_path": "orchestration/models/catalog-27.json",
+  "governance": {
+    "finance_authority": "MP01",
+    "ledger_owner": "MP01",
+    "payment_and_settlement_owner": "MP01",
+    "other_platforms_may_request_financial_operations": true,
+    "other_platforms_may_write_ledger": false,
+    "agents_may_propose_financial_actions": true,
+    "agents_may_write_ledger": false,
+    "production_activation_requires_verified_integrations_tests_legal_approval_and_human_authorization": true
+  },
+  "crosswalk_policy": {
+    "platform_system_mapping": "only verified mappings; do not infer from names",
+    "domain_platform_mapping": "pending; not provided by source",
+    "entity_platform_mapping": "pending; not provided by source",
+    "service_system_mapping": "candidate links are recorded with explicit candidate status",
+    "model_domain_mapping": "no one-to-one assignment; models are execution engines, domains are business ownership"
+  },
+  "status_policy": "A folder, README, specification, prototype or passing unit test does not by itself mean a platform is deployed or operational."
+}
