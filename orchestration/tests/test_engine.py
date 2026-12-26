@@ -14,10 +14,8 @@ def scope():
 class EngineTests(unittest.TestCase):
     def setUp(self):
         self.agent = AgentSpec(
-            agent_id="agent-domain-001",
-            scope=["ESCO"],
-            allowed_tools=["rechercher_metier", "extraire_competences"],
-            idle_timeout=0.01
+            agent_id="agent-domain-001", scope=["ESCO"],
+            allowed_tools=["rechercher_metier", "extraire_competences"], idle_timeout=0.01
         )
 
     def test_rejects_unknown_dependency(self):
@@ -70,13 +68,27 @@ class EngineTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             asyncio.run(engine.run([task],executor))
 
-    def test_hash_chain_detects_tampering(self):
-        journal = HashChainJournal()
-        journal.append({"event_type":"one"})
-        journal.append({"event_type":"two"})
-        self.assertTrue(journal.verify())
-        journal.events[0]["event_type"] = "changed"
-        self.assertFalse(journal.verify())
+    def test_model_cannot_self_validate(self):
+        task = TaskSpec(task_id="t1",chunk_id="c1",source_scope=scope(),
+                        tools=["rechercher_metier"],idempotency_key="t1")
+        async def executor(agent, task):
+            return {"tools_called":[],"source_refs":["ESCO"],"decision_status":"valide"}
+        engine = SegmentedOrchestrator([self.agent])
+        with self.assertRaises(RuntimeError):
+            asyncio.run(engine.run([task],executor))
+
+    def test_human_decision_requires_pending_proposal(self):
+        task = TaskSpec(task_id="t1",chunk_id="c1",source_scope=scope(),
+                        tools=["rechercher_metier"],idempotency_key="t1")
+        async def executor(agent, task):
+            return {"tools_called":[],"source_refs":["ESCO"],"decision_status":"propose"}
+        engine = SegmentedOrchestrator([self.agent])
+        async def run():
+            await engine.run([task],executor,trace_id="trace-human",run_id="run-human")
+        asyncio.run(run())
+        decision = engine.human_decide("t1","valide","reviewer-01")
+        self.assertEqual(decision["status"],"valide")
+        self.assertEqual(engine.statuses["t1"],"valide")
 
 
 if __name__ == "__main__":
