@@ -45,6 +45,9 @@ def stable_agent_id(path: list[TaxonomyNode]) -> str:
 def build_agent_profile(path: list[TaxonomyNode]) -> dict[str, Any]:
     if tuple(node.level for node in path) != LEVELS:
         raise ValueError("path must contain Domaine > Métier > Poste > Emploi > Compétence")
+    for parent, child in zip(path, path[1:]):
+        if child.parent_id != parent.node_id:
+            raise ValueError("taxonomy parent_id chain does not match the supplied path")
     if any(not n.source or not n.code_externe or not n.source_version or not n.source_uri for n in path):
         raise ValueError("every node must retain source, external code, version and source URI")
     if any(n.status != "valide" or not n.validated_by for n in path):
