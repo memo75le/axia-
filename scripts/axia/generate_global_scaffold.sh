@@ -19,7 +19,7 @@ HDR='"""╔═══════════════════════
 ╚══════════════════════════════════════════════════════════════╝"""'
 
 # Fonction créer fichier .py
-py() { mkdir -p "$(dirname "$1")"; if [ ! -e "$1" ]; then printf '%s\n\n# TODO: %s\n' "$HDR" "$(basename "$1")" > "$1"; fi; }
+py() { mkdir -p "$(dirname "$1")"; if [ ! -e "$1" ]; then printf '%s\n\n# TODO: %s\n' "$HDR" "$(basename $1)" > "$1"; fi; }
 empty_file() { mkdir -p "$(dirname "$1")"; if [ ! -e "$1" ]; then : > "$1"; fi; }
 
 # Fonction créer dossier vide
@@ -167,9 +167,9 @@ for sub in pentest forensique SOC IAM vault DLP; do d "07_SECURITE_GLOBALE/7.5_$
 d "08_INFRASTRUCTURE/8.1_DOCKER/dockerfiles"
 empty_file 08_INFRASTRUCTURE/8.1_DOCKER/docker-compose.yml
 empty_file 08_INFRASTRUCTURE/8.1_DOCKER/docker-compose.prod.yml
-for f in deployment service ingress configmap; do touch "08_INFRASTRUCTURE/8.2_KUBERNETES/$f.yaml"; done
-for f in main variables outputs; do touch "08_INFRASTRUCTURE/8.3_TERRAFORM/$f.tf"; done
-for f in build deploy test security; do touch "08_INFRASTRUCTURE/8.4_CI_CD/$f.yml"; done
+for f in deployment service ingress configmap; do empty_file "08_INFRASTRUCTURE/8.2_KUBERNETES/$f.yaml"; done
+for f in main variables outputs; do empty_file "08_INFRASTRUCTURE/8.3_TERRAFORM/$f.tf"; done
+for f in build deploy test security; do empty_file "08_INFRASTRUCTURE/8.4_CI_CD/$f.yml"; done
 empty_file 08_INFRASTRUCTURE/8.5_MONITORING/prometheus.yml
 empty_file 08_INFRASTRUCTURE/8.5_MONITORING/grafana.json
 empty_file 08_INFRASTRUCTURE/8.5_MONITORING/loki.yml
@@ -197,6 +197,7 @@ for sub in RGPD BCEAO CENTIF contrats propriete_intellectuelle; do d "11_LEGAL_C
 # ═══════════════════════════════════════════════════════════════
 # 12 — DOCUMENTATION
 # ═══════════════════════════════════════════════════════════════
+mkdir -p 12_DOCUMENTATION
 for f in architecture api neurones securite monetisation roadmap; do [ -e "12_DOCUMENTATION/$f.md" ] || echo "# $f" > "12_DOCUMENTATION/$f.md"; done
 d "12_DOCUMENTATION/diagrammes"
 
@@ -208,7 +209,7 @@ for sub in unitaires integration E2E securite charge; do d "13_TESTS_QA/13.$sub"
 # ═══════════════════════════════════════════════════════════════
 # 14 — SCRIPTS
 # ═══════════════════════════════════════════════════════════════
-for f in setup install deploy backup restore benchmark clean; do touch "14_SCRIPTS/$f.sh"; chmod +x "14_SCRIPTS/$f.sh"; done
+for f in setup install deploy backup restore benchmark clean; do empty_file "14_SCRIPTS/$f.sh"; chmod +x "14_SCRIPTS/$f.sh"; done
 
 # ═══════════════════════════════════════════════════════════════
 # 15 à 55 — BLOCS MANQUANTS
@@ -276,6 +277,5 @@ for f in levee_fonds fusions_acquisitions valuation modelisation tresorerie_avan
 for f in prototypes poc veille partenariats_recherche startups_internes accelerateur; do d "55_INNOVATION_LAB/$f"; done
 
 # ════════════
-
-# Git ne versionne pas les dossiers vides : conserver chaque emplacement par un .gitkeep.
+# Preserve otherwise-empty directories in Git.
 find . -type d -empty -exec sh -c '[ -e "$1/.gitkeep" ] || : > "$1/.gitkeep"' _ {} \;
