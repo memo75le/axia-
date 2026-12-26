@@ -1,12 +1,14 @@
 """Optional FastAPI surface for manifest validation and status inspection."""
 from __future__ import annotations
 
+import json
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from orchestration.runtime.engine import DAGValidationError, TaskSpec, SegmentedOrchestrator, AgentSpec
 
-app = FastAPI(title="AXIA Streaming Orchestrator", version="0.1.0")
+app = FastAPI(title="AXIA Streaming Orchestrator", version="0.2.0")
 engine = SegmentedOrchestrator(
     agents=[AgentSpec(agent_id="AG-ROUTER-DEMO", scope=["*"], allowed_tools=[])],
     max_concurrency=1,
@@ -44,7 +46,8 @@ async def health():
 async def agents():
     return [{
         "agent_id":a.agent_id,"status":a.status,"scope":a.scope,
-        "allowed_tools":a.allowed_tools,"lease_until":a.lease_until
+        "allowed_tools":a.allowed_tools,"lease_owner":a.lease_owner,
+        "lease_until":a.lease_until,"heartbeat_at":a.heartbeat_at
     } for a in engine.agents.values()]
 
 
@@ -60,6 +63,15 @@ async def validate_manifest(manifest: Manifest):
         "task_count":len(tasks),"max_concurrency":manifest.max_concurrency,
         "valid":True,"execution_enabled":False
     }
+
+
+@app.get("/events")
+async def events(after: int = 0):
+    async def event_stream():
+        async for event in engine.journal.stream(after):
+            payload = json.dumps(event, ensure_ascii=False, separators=(",", ":"))
+            yield f"id: {event['sequence_no']}\nevent: {event['event_type']}\ndata: {payload}\n\n"
+    return StreamingResponse(event_stream(), media_type="text/event-stream")
 
 
 @app.get("/dashboard")
