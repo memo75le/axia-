@@ -2,7 +2,7 @@ name: AXIA global scaffold
 on:
   push:
     branches:
-      - docs/axia-global-vision-scaffold-2026-12-26
+      - main
     paths:
       - scripts/axia/generate_global_scaffold.sh
       - .github/workflows/axia-global-scaffold.yml
@@ -13,10 +13,10 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout proposal branch
+      - name: Checkout main after reviewed merge
         uses: actions/checkout@v4
         with:
-          ref: docs/axia-global-vision-scaffold-2026-12-26
+          ref: main
           fetch-depth: 0
       - name: Generate missing AXIA structure without overwriting existing files
         shell: bash
@@ -24,7 +24,7 @@ jobs:
           bash scripts/axia/generate_global_scaffold.sh
           echo "Generated file count: $(find AXIA_IMPERIUM_KIMIA_GLOBAL -type f | wc -l)"
           echo "Directory count: $(find AXIA_IMPERIUM_KIMIA_GLOBAL -type d | wc -l)"
-      - name: Commit generated structure to the proposal branch
+      - name: Commit generated structure
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
@@ -34,5 +34,5 @@ jobs:
             echo "No new scaffold files to add."
           else
             git commit -m "build(axia): generate missing global directory and placeholder files [skip ci]"
-            git push origin HEAD:docs/axia-global-vision-scaffold-2026-12-26
+            git push origin HEAD:main
           fi
