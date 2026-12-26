@@ -1,0 +1,3331 @@
+{
+  "schema_version": "1.0.0",
+  "source_branch": "main",
+  "source_commit": "969205fb3ff773e49ae0b31c65f4a804e8d39f4a",
+  "audit_method": "Git tree API: blob entries with size 0",
+  "counts": {
+    "zero_byte_blobs": 686,
+    "intentional_gitkeep": 138,
+    "intentional_python_package_markers": 2,
+    "candidate_files": 546,
+    "by_extension": {
+      "py": 438,
+      "tsx": 1,
+      "json": 11,
+      "js": 2,
+      "yml": 10,
+      "yaml": 27,
+      "tf": 3,
+      "1_COLLECTE": 1,
+      "2_ANALYSE": 1,
+      "3_DASHBOARDS": 1,
+      "4_IA_PREDICTIVE": 1,
+      "5_DATA_WAREHOUSE": 1,
+      "1_BANQUES": 1,
+      "2_TELECOMS": 1,
+      "3_GOUVERNEMENTS": 1,
+      "4_ENTREPRISES": 1,
+      "1_RGPD": 1,
+      "2_BCEAO": 1,
+      "3_CENTIF": 1,
+      "4_CONTRATS": 1,
+      "5_PROPRIETE_INTELLECTUELLE": 1,
+      "md": 13,
+      "1_UNITAIRES": 1,
+      "2_INTEGRATION": 1,
+      "3_E2E": 1,
+      "4_SECURITE": 1,
+      "5_CHARGE": 1,
+      "sh": 8,
+      "conf": 1,
+      "html": 3,
+      "txt": 2,
+      "go": 1,
+      "java": 1,
+      "kt": 1,
+      "php": 1,
+      "rs": 1,
+      "swift": 1,
+      "hcl": 1,
+      "[sans extension]": 1
+    }
+  },
+  "entries": [
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/communication_interne/annonces.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/communication_interne/newsletter.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/communication_interne/reunions.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/direction/caio.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/direction/cfo.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/direction/coo.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/direction/cto.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/direction/pdg.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/equipes/equipe_dev.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/equipes/equipe_finance.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/equipes/equipe_ia.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/equipes/equipe_marketing.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/equipes/equipe_securite.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/equipes/equipe_support.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/kpis_temps_reel/cac_ltv.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/kpis_temps_reel/churn_rate.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/kpis_temps_reel/marge_nette.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/kpis_temps_reel/revenus_journaliers.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/kpis_temps_reel/transactions.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/kpis_temps_reel/utilisateurs_actifs.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/reporting/audit_interne.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/reporting/rapport_annuel.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/reporting/rapport_hebdo.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/reporting/rapport_mensuel.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/reporting/rapport_trimestriel.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/strategie/analyse_concurrence.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/strategie/objectifs_trimestriels.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/strategie/roadmap_2026.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/strategie/roadmap_2027.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/00_QG_DIGITAL/strategie/veille_technologique.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.1_KERNEL/memoire_virtuelle.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_app.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_cnk.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_cnk_api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_cnk_enigma.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_cnk_flux.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_cnk_ia.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_cnk_protocol.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_cnk_securite.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_cnk_sync.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_communication.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_decision.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_flux.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_hks.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_hks_I.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_hks_II.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_hks_III.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_hks_core.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_ia.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_mem.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_securite.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.2_NEURONES_AGENTS/neurone_validation.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.3_CERVEAU/cerveau.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.3_CERVEAU/lobes/central.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.3_CERVEAU/lobes/frontal.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.3_CERVEAU/lobes/limbique.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.3_CERVEAU/lobes/occipital.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.3_CERVEAU/lobes/parietal.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.3_CERVEAU/lobes/temporal.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.3_CERVEAU/sandra.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.3_CERVEAU/synapse.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.4_BUS/bus.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.4_BUS/protocole.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.4_BUS/queue.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.4_BUS/routage.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.4_BUS/segment_commande.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.4_BUS/segment_flux.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.4_BUS/segment_memoire.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.4_BUS/segment_securite.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.5_MEMOIRE/cache.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.5_MEMOIRE/court_terme.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.5_MEMOIRE/index.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.5_MEMOIRE/long_terme.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.5_MEMOIRE/vectorielle.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.6_SERVICES/service_config.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.6_SERVICES/service_fichiers.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.6_SERVICES/service_logs.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.6_SERVICES/service_reseau.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.6_SERVICES/service_utilisateurs.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.7_API_SYSTEME/main.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/01_SYSTEME_EXPLOITATION/1.7_API_SYSTEME/routes.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.10_INFORMATIQUE_DOCUMENTATION/analyse_documentation.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.10_INFORMATIQUE_DOCUMENTATION/gestion_documentaire.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.10_INFORMATIQUE_DOCUMENTATION/organisation_documentaire.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.10_INFORMATIQUE_DOCUMENTATION/recherche_documentation.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.10_INFORMATIQUE_DOCUMENTATION/responsable_documentation.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.11_INSPECTION_MAINTENANCE/controle_qualite.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.11_INSPECTION_MAINTENANCE/inspection.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.11_INSPECTION_MAINTENANCE/maintenance.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/administration_rh/administration_rh.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/administration_rh/assistance_admin_rh.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/administration_rh/gestion_admin_rh.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/administration_rh/metiers_emplois.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/administration_rh/reporting_effectifs.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/administration_rh/sirh.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/developpement_rh/animation.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/developpement_rh/etude_developpement.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/developpement_rh/formation.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/developpement_rh/gestion_carriere.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/developpement_rh/mobilite.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/direction_rh/directeur_rh.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/direction_rh/enseignement_general.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/direction_rh/responsabilite_generale.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/direction_rh/responsabilite_multiple.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/droit_social/droit_travail.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/droit_social/droits_social.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/droit_social/relations_sociales.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/droit_social/representant_personnel.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/paie_remuneration/compensations_benefices.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/paie_remuneration/epargne_salariale.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/paie_remuneration/mutuelle.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/paie_remuneration/paie.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/paie_remuneration/remuneration_poste.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/recrutement/delegues_regionaux.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/recrutement/integration_locale.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/recrutement/recrutement.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/recrutement/relation_communaute.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/secretariat/assistance_administrative.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/secretariat/assistance_culturelle.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/secretariat/assistance_sociale.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.1_RESSOURCES_HUMAINES/secretariat/secretaire_direction.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.2_BUSINESS_STRATEGIE/developpement_affaires.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.2_BUSINESS_STRATEGIE/etude_projet_business.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.2_BUSINESS_STRATEGIE/negociation.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.2_BUSINESS_STRATEGIE/projet_commercial.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.2_BUSINESS_STRATEGIE/projet_logistique.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.2_BUSINESS_STRATEGIE/representation_etranger.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.3_COMMERCIAL_INTERNATIONAL/contrats_achats.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.3_COMMERCIAL_INTERNATIONAL/marketing_publicite.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.3_COMMERCIAL_INTERNATIONAL/pilotage_commerce.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.3_COMMERCIAL_INTERNATIONAL/trading_departement.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.3_COMMERCIAL_INTERNATIONAL/trading_interne.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.3_COMMERCIAL_INTERNATIONAL/vente_negociation.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.4_COMMUNICATION/communication_evenementielle.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.4_COMMUNICATION/communication_externe.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.4_COMMUNICATION/communication_interne.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.4_COMMUNICATION/direction_communication.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.4_COMMUNICATION/edition_fabrication.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.4_COMMUNICATION/media_electronique.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.5_DROIT_ENTREPRISE/contrats.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.5_DROIT_ENTREPRISE/droit_affaires.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.5_DROIT_ENTREPRISE/droit_specialise.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.5_DROIT_ENTREPRISE/justice_generale.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.6_GESTION_PRODUIT/centre_profit.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.6_GESTION_PRODUIT/changement_mission.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.6_GESTION_PRODUIT/coordination_business.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.6_GESTION_PRODUIT/gestion_associations.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.6_GESTION_PRODUIT/gestion_participations.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/achats/achat.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/achats/achat_centre_prestataire.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/achats/achat_marketing.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/achats/achat_principal.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/achats/achat_services_generaux.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/achats/achat_technique.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/achats/achat_technologique.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/achats/achat_transport.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/achats/gestion_achat.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/achats/methodes_achat.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/administration_ventes/administration_ventes.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/administration_ventes/analyse_bureautique.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/administration_ventes/assistant_commercial.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/administration_ventes/assistant_gestion.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/direction_commerciale/appui_technique_vente.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/direction_commerciale/assistance_commerciale.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/direction_commerciale/charge_mission.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/direction_commerciale/responsabilite_generale.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/marketing/etude_marketing.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/marketing/marketing_operationnel.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/marketing/marketing_publicite.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/marketing/marketing_relationnel.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.7_COMMERCIAL_ACHATS/marketing/marketing_technique.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.8_OPERATION_EXPLOITATION/exploitation_amont.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.8_OPERATION_EXPLOITATION/exploitation_kimia.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.8_OPERATION_EXPLOITATION/laboratoire_controle_qualite.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.8_OPERATION_EXPLOITATION/logistique.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.8_OPERATION_EXPLOITATION/moyens_generaux.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.8_OPERATION_EXPLOITATION/optimisation_flux.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.8_OPERATION_EXPLOITATION/procedes.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.8_OPERATION_EXPLOITATION/projet.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.8_OPERATION_EXPLOITATION/recherche_developpement.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.8_OPERATION_EXPLOITATION/responsabilite_exploitation.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.8_OPERATION_EXPLOITATION/responsabilite_logistique.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.8_OPERATION_EXPLOITATION/responsabilite_operation.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.8_OPERATION_EXPLOITATION/service_interne.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.8_OPERATION_EXPLOITATION/technologie_specialiste.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.9_FINANCE/analyse_financiere.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.9_FINANCE/audit_controle_interne.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.9_FINANCE/back_office_financier.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.9_FINANCE/communication_financiere.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.9_FINANCE/comptabilite.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.9_FINANCE/controle_gestion.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.9_FINANCE/credit.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.9_FINANCE/fiscalite.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.9_FINANCE/gestion_financiere.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.9_FINANCE/responsabilite_financiere.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.9_FINANCE/systeme_information_financiere.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/02_SYSTEME_ADMINISTRATION/2.9_FINANCE/tresorerie.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.1_MOBILE_MONEY/airtel_money.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.1_MOBILE_MONEY/moov_money.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.1_MOBILE_MONEY/mpesa.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.1_MOBILE_MONEY/mtn_momo.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.1_MOBILE_MONEY/orange_money.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.1_MOBILE_MONEY/wave.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.2_CARTES_BANCAIRES/carte_virtuelle.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.2_CARTES_BANCAIRES/mastercard.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.2_CARTES_BANCAIRES/visa.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.3_CRYPTO/bitcoin.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.3_CRYPTO/brvm.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.3_CRYPTO/ethereum.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.3_CRYPTO/usdt.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.4_BANQUE_DIGITALE/comptes.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.4_BANQUE_DIGITALE/epargne.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.4_BANQUE_DIGITALE/prets.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.4_BANQUE_DIGITALE/virements.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.5_MONETISATION/abonnements.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.5_MONETISATION/commissions.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.5_MONETISATION/frais_transaction.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.5_MONETISATION/interets.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.5_MONETISATION/licences_api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/03_BUSINESS_REVENUS/3.5_MONETISATION/publicites.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/App.tsx",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/package.json",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "json-config-or-locale"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/04_APPLICATIONS/4.1_MOBILE/axia_wallet/tsconfig.json",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "json-config-or-locale"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/05_SITES_INTERNET/5.1_SITE_VITRINE/next.config.js",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/05_SITES_INTERNET/5.1_SITE_VITRINE/package.json",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "json-config-or-locale"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.2_KIMIA_VISION/documents_ocr.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.2_KIMIA_VISION/fraude_detection.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.2_KIMIA_VISION/kyc_vision.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.3_KIMIA_AGENT/agent_credit.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.3_KIMIA_AGENT/agent_support.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.3_KIMIA_AGENT/agent_trading.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.3_KIMIA_AGENT/agent_vente.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.4_SANDRA/sandra_defensive.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.4_SANDRA/sandra_superviseur.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.5_MODULES_AXIA/advisor.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.5_MODULES_AXIA/aml.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.5_MODULES_AXIA/credit.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.5_MODULES_AXIA/fraud.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.5_MODULES_AXIA/kyc.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.5_MODULES_AXIA/market.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.5_MODULES_AXIA/ops.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/06_IA_SYSTEMES/6.5_MODULES_AXIA/sandra_module.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.1_COUCHES/couche_01_post_quantique.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.1_COUCHES/couche_02_zero_trust.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.1_COUCHES/couche_03_sandra_defensive.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.1_COUCHES/couche_04_honeypots.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.1_COUCHES/couche_05_comportementale.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.1_COUCHES/couche_06_side_channel.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.1_COUCHES/couche_07_anti_timing.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.1_COUCHES/couche_08_memory_protection.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.1_COUCHES/couche_09_hsm.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.1_COUCHES/couche_10_canary.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.1_COUCHES/couche_11_ddos.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.1_COUCHES/couche_12_merkle.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.1_COUCHES/couche_13_session_binding.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.1_COUCHES/couche_14_dead_man.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.2_CRYPTAGE/aes256.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.2_CRYPTAGE/dilithium.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.2_CRYPTAGE/ed25519.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.2_CRYPTAGE/kyber.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.2_CRYPTAGE/rsa.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.3_CHAOS_SHIELD/anomaly.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.3_CHAOS_SHIELD/mutator.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.3_CHAOS_SHIELD/shield.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.4_COMPLIANCE/bceao.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.4_COMPLIANCE/centif.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.4_COMPLIANCE/pci_dss.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/07_SECURITE_GLOBALE/7.4_COMPLIANCE/rgpd.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.1_DOCKER/docker-compose.prod.yml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.1_DOCKER/docker-compose.yml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.2_KUBERNETES/configmap.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.2_KUBERNETES/deployment.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.2_KUBERNETES/ingress.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.2_KUBERNETES/service.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.3_TERRAFORM/main.tf",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "infrastructure-as-code-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.3_TERRAFORM/outputs.tf",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "infrastructure-as-code-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.3_TERRAFORM/variables.tf",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "infrastructure-as-code-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.4_CI_CD/build.yml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.4_CI_CD/deploy.yml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.4_CI_CD/security.yml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.4_CI_CD/test.yml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.5_MONITORING/grafana.json",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "json-config-or-locale"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.5_MONITORING/langfuse.yml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.5_MONITORING/loki.yml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.5_MONITORING/prometheus.yml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.6_DATABASES/milvus.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.6_DATABASES/mongodb.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.6_DATABASES/postgresql.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/08_INFRASTRUCTURE/8.6_DATABASES/redis.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/09_DATA_ANALYTICS/9.1_COLLECTE",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/09_DATA_ANALYTICS/9.2_ANALYSE",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/09_DATA_ANALYTICS/9.3_DASHBOARDS",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/09_DATA_ANALYTICS/9.4_IA_PREDICTIVE",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/09_DATA_ANALYTICS/9.5_DATA_WAREHOUSE",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/10_PARTENAIRES_B2B/10.1_BANQUES",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/10_PARTENAIRES_B2B/10.2_TELECOMS",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/10_PARTENAIRES_B2B/10.3_GOUVERNEMENTS",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/10_PARTENAIRES_B2B/10.4_ENTREPRISES",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/11_LEGAL_CONFORMITE/11.1_RGPD",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/11_LEGAL_CONFORMITE/11.2_BCEAO",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/11_LEGAL_CONFORMITE/11.3_CENTIF",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/11_LEGAL_CONFORMITE/11.4_CONTRATS",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/11_LEGAL_CONFORMITE/11.5_PROPRIETE_INTELLECTUELLE",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/api.md",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "documentation"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/architecture.md",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "documentation"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/monetisation.md",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "documentation"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/neurones.md",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "documentation"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/roadmap.md",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "documentation"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/securite.md",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "documentation"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/13_TESTS_QA/13.1_UNITAIRES",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/13_TESTS_QA/13.2_INTEGRATION",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/13_TESTS_QA/13.3_E2E",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/13_TESTS_QA/13.4_SECURITE",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/13_TESTS_QA/13.5_CHARGE",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/14_SCRIPTS/backup.sh",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "shell-script-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/14_SCRIPTS/benchmark.sh",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "shell-script-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/14_SCRIPTS/clean.sh",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "shell-script-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/14_SCRIPTS/deploy.sh",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "shell-script-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/14_SCRIPTS/install.sh",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "shell-script-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/14_SCRIPTS/restore.sh",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "shell-script-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/14_SCRIPTS/setup.sh",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "shell-script-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/api_keys/providers.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/environnements/dev.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/environnements/prod.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/environnements/staging.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/features/flags.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/langues/dioula.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/langues/en.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/langues/fr.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/langues/haoussa.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/langues/wolof.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/limits/rate_limits.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/pays/BF.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/pays/CI.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/pays/CM.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/pays/ML.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/pays/SN.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/secrets/rotation.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/secrets/vault.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/theme/colors.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/15_CONFIG/theme/typography.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/16_WORKFLOWS/credit/flow.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/16_WORKFLOWS/fraud/flow.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/16_WORKFLOWS/kyc/flow.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/16_WORKFLOWS/notification/flow.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/16_WORKFLOWS/onboarding/flow.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/16_WORKFLOWS/payment/flow.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/16_WORKFLOWS/remboursement/flow.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/16_WORKFLOWS/support/flow.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/16_WORKFLOWS/trading/flow.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/16_WORKFLOWS/validation/flow.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/17_NOTIFICATIONS/email/sendgrid.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/17_NOTIFICATIONS/email/smtp.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/17_NOTIFICATIONS/in_app/notifications.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/17_NOTIFICATIONS/push/apns.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/17_NOTIFICATIONS/push/firebase.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/17_NOTIFICATIONS/sms/orange.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/17_NOTIFICATIONS/sms/twilio.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/17_NOTIFICATIONS/webhook/dispatcher.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/17_NOTIFICATIONS/whatsapp/business.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/18_QUEUES/celery/app.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/18_QUEUES/celery/tasks.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/18_QUEUES/dead_letter/handler.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/18_QUEUES/kafka/consumer.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/18_QUEUES/kafka/topics.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/18_QUEUES/rabbitmq/consumer.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/18_QUEUES/rabbitmq/producer.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/18_QUEUES/redis_queue/queue.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/19_STORAGE/azure/provider.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/19_STORAGE/cdn/cloudflare.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/19_STORAGE/gcs/provider.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/19_STORAGE/local/provider.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/19_STORAGE/s3/provider.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/19_STORAGE/temp/cleanup.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/20_LOGS/access/middleware.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/20_LOGS/app/logger.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/20_LOGS/archive/archiver.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/20_LOGS/audit/immuable.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/20_LOGS/audit/trail.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/20_LOGS/errors/tracker.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/20_LOGS/performance/metrics.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/20_LOGS/rotation/logrotate.conf",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/20_LOGS/security/alerts.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/21_TEMPLATES/documents/cgu.md",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "documentation"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/21_TEMPLATES/documents/cgv.md",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "documentation"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/21_TEMPLATES/emails/invoice.html",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "html-template"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/21_TEMPLATES/emails/otp.html",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "html-template"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/21_TEMPLATES/emails/welcome.html",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "html-template"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/21_TEMPLATES/legal/nda.md",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "documentation"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/21_TEMPLATES/pdf/contract.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/21_TEMPLATES/pdf/invoice.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/21_TEMPLATES/pdf/statement.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/21_TEMPLATES/reports/rapport.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/21_TEMPLATES/sms/alert.txt",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "text-template"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/21_TEMPLATES/sms/otp.txt",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "text-template"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/22_SEARCH/algolia/client.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/22_SEARCH/elasticsearch/client.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/22_SEARCH/elasticsearch/index.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/22_SEARCH/indexing/indexer.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/22_SEARCH/meilisearch/client.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/22_SEARCH/queries/query_builder.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/23_BILLING/abonnements/plans.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/23_BILLING/abonnements/renouvellement.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/23_BILLING/invoices/generator.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/23_BILLING/paiement/payment.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/23_BILLING/rapports/report.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/23_BILLING/refunds/refund.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/23_BILLING/relances/reminder.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/23_BILLING/taxes/irpp.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/23_BILLING/taxes/tva.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/24_SUPPORT/chatbot/bot.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/24_SUPPORT/email_support/inbox.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/24_SUPPORT/escalade/escalation.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/24_SUPPORT/faq/faq_data.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/24_SUPPORT/live_chat/websocket.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/24_SUPPORT/phone/call_center.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/24_SUPPORT/tickets/assignation.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/24_SUPPORT/tickets/resolution.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/24_SUPPORT/tickets/ticket.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/25_EDUCATION/certifications/cert.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/25_EDUCATION/cours/lesson.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/25_EDUCATION/etudiants/student.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/25_EDUCATION/examens/exam.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/25_EDUCATION/formateurs/trainer.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/25_EDUCATION/quiz/quiz.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/25_EDUCATION/videos/video.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/26_PROJETS/equipes/team.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/26_PROJETS/gantt/gantt.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/26_PROJETS/kanban/board.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/26_PROJETS/rapports/report.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/26_PROJETS/sprints/sprint.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/26_PROJETS/taches/task.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/27_ANALYTICS_ADV/ab_testing/ab_test.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/27_ANALYTICS_ADV/attribution/attribution.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/27_ANALYTICS_ADV/cohortes/cohort.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/27_ANALYTICS_ADV/funnel/funnel.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/27_ANALYTICS_ADV/predictions/predict.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/27_ANALYTICS_ADV/rapports/report.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/27_ANALYTICS_ADV/retention/retention.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/28_PARTENAIRES_EXT/agriculture/partner.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/28_PARTENAIRES_EXT/assurances/partner.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/28_PARTENAIRES_EXT/ecommerce/partner.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/28_PARTENAIRES_EXT/education/partner.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/28_PARTENAIRES_EXT/energie/partner.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/28_PARTENAIRES_EXT/immobilier/partner.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/28_PARTENAIRES_EXT/sante/partner.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/28_PARTENAIRES_EXT/transport/partner.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/29_API_GATEWAY/auth/jwt.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/29_API_GATEWAY/logs/access.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/29_API_GATEWAY/middleware/auth.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/29_API_GATEWAY/middleware/cors.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/29_API_GATEWAY/middleware/logger.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/29_API_GATEWAY/monitoring/metrics.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/29_API_GATEWAY/rate_limit/limiter.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/29_API_GATEWAY/routes/router.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/31_EVENTS/event_bus/bus.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/31_EVENTS/event_store/store.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/31_EVENTS/handlers/handler.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/31_EVENTS/projections/projection.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/31_EVENTS/sagas/saga.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/31_EVENTS/snapshots/snapshot.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/32_CACHE/cdn/cdn.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/32_CACHE/local/cache.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/32_CACHE/memcached/client.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/32_CACHE/redis/client.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/32_CACHE/strategies/lru.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/33_REPORTING/commercial/report.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/33_REPORTING/direction/report.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/33_REPORTING/finance/report.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/33_REPORTING/legal/report.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/33_REPORTING/rh/report.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/33_REPORTING/securite/report.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/33_REPORTING/technique/report.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/34_INTEGRATIONS/airtel/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/34_INTEGRATIONS/aws/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/34_INTEGRATIONS/azure/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/34_INTEGRATIONS/firebase/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/34_INTEGRATIONS/gcp/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/34_INTEGRATIONS/moov/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/34_INTEGRATIONS/mpesa/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/34_INTEGRATIONS/mtn/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/34_INTEGRATIONS/orange/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/34_INTEGRATIONS/paypal/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/34_INTEGRATIONS/sendgrid/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/34_INTEGRATIONS/stripe/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/34_INTEGRATIONS/twilio/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/34_INTEGRATIONS/wave/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/35_SDK/docs/README.md",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "documentation"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/35_SDK/go/sdk.go",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/35_SDK/java/sdk.java",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/35_SDK/javascript/sdk.js",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/35_SDK/kotlin/sdk.kt",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/35_SDK/php/sdk.php",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/35_SDK/python/sdk.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/35_SDK/rust/sdk.rs",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/35_SDK/swift/sdk.swift",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/36_CLI/commands/deploy.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/36_CLI/commands/init.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/36_CLI/commands/module.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/36_CLI/commands/user.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/37_PLUGINS/docs/README.md",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "documentation"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/37_PLUGINS/sdk/sdk.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/38_MARKETPLACE/api/api.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/38_MARKETPLACE/paiement/payment.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/39_LOCALISATION/arabe/common.json",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "json-config-or-locale"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/39_LOCALISATION/dioula/common.json",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "json-config-or-locale"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/39_LOCALISATION/en/common.json",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "json-config-or-locale"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/39_LOCALISATION/fr/common.json",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "json-config-or-locale"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/39_LOCALISATION/haoussa/common.json",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "json-config-or-locale"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/39_LOCALISATION/swahili/common.json",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "json-config-or-locale"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/39_LOCALISATION/traductions/translator.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/39_LOCALISATION/wolof/common.json",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "json-config-or-locale"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/40_ACCESSIBILITE/audio/tts.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/40_ACCESSIBILITE/braille/converter.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/40_ACCESSIBILITE/langue_signes/signs.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/40_ACCESSIBILITE/tests/test_a11y.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/40_ACCESSIBILITE/wcag/checker.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/41_DEVOPS_AVANCE/ansible/playbook.yml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/41_DEVOPS_AVANCE/chaos_engineering/chaos.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/41_DEVOPS_AVANCE/gitops/argocd.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/41_DEVOPS_AVANCE/pulumi/Pulumi.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/41_DEVOPS_AVANCE/service_mesh/istio.yaml",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "yaml-config-or-workflow"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/41_DEVOPS_AVANCE/vault/vault.hcl",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "infrastructure-as-code-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/42_OBSERVABILITE/logs/loki.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/42_OBSERVABILITE/metrics/prometheus.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/42_OBSERVABILITE/profiling/profiler.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/42_OBSERVABILITE/rum/rum.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/42_OBSERVABILITE/synthetic/synthetic.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/42_OBSERVABILITE/traces/jaeger.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/43_COMPLIANCE_AVANCEE/audits/audit.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/43_COMPLIANCE_AVANCEE/bceao/bceao.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/43_COMPLIANCE_AVANCEE/centif/centif.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/43_COMPLIANCE_AVANCEE/gdpr/gdpr.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/43_COMPLIANCE_AVANCEE/iso27001/iso.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/43_COMPLIANCE_AVANCEE/ohada/ohada.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/43_COMPLIANCE_AVANCEE/pci_dss/pci.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/43_COMPLIANCE_AVANCEE/soc2/soc2.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/44_RECHERCHE_RD/biotech/research.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/44_RECHERCHE_RD/blockchain/research.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/44_RECHERCHE_RD/energie/research.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/44_RECHERCHE_RD/ia_quantique/research.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/44_RECHERCHE_RD/neuromorphique/research.py",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "python-module-review"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/CHANGELOG.md",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "documentation"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/LICENSE",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "ambiguous-or-special"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/README.md",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "documentation"
+    },
+    {
+      "path": "AXIA_IMPERIUM_KIMIA_GLOBAL/setup.sh",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "size": 0,
+      "classification": "shell-script-review"
+    }
+  ]
+}

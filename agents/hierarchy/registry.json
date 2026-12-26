@@ -1,0 +1,956 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-25",
+  "status": "SCAFFOLD_ONLY",
+  "runtime_connected": false,
+  "hierarchy": {
+    "supervisor": {
+      "id": "AG-001",
+      "name": "SANDRA",
+      "status": "EXISTING_SPECIFICATION"
+    },
+    "orchestrators": {
+      "count": 27,
+      "platform_count": 20,
+      "transversal_count": 7
+    },
+    "domains": {
+      "count": 56,
+      "systems": "00-55"
+    },
+    "professions": {
+      "count": 20,
+      "source": "agents/business/registry.json",
+      "status": "EXISTING_PLATFORM_PROFILES"
+    },
+    "positions": {
+      "template": ".github/agents/axia-poste-emploi.agent.md",
+      "instances": "ON_DEMAND"
+    },
+    "rare_competencies": {
+      "template": ".github/agents/axia-competence-rare.agent.md",
+      "instances": "ON_DEMAND"
+    }
+  },
+  "orchestrators": [
+    {
+      "id": "ORCH-MP01",
+      "type": "platform",
+      "name": "AXIA Finance",
+      "profile": ".github/agents/axia-orchestrator-mp01.agent.md",
+      "child_agent": ".github/agents/axia-finance.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP02",
+      "type": "platform",
+      "name": "AXIA Assurance",
+      "profile": ".github/agents/axia-orchestrator-mp02.agent.md",
+      "child_agent": ".github/agents/axia-assurance.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP03",
+      "type": "platform",
+      "name": "AXIA Santé",
+      "profile": ".github/agents/axia-orchestrator-mp03.agent.md",
+      "child_agent": ".github/agents/axia-sante.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP04",
+      "type": "platform",
+      "name": "AXIA Science",
+      "profile": ".github/agents/axia-orchestrator-mp04.agent.md",
+      "child_agent": ".github/agents/axia-science.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP05",
+      "type": "platform",
+      "name": "AXIA Éducation",
+      "profile": ".github/agents/axia-orchestrator-mp05.agent.md",
+      "child_agent": ".github/agents/axia-education.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP06",
+      "type": "platform",
+      "name": "AXIA Territoire",
+      "profile": ".github/agents/axia-orchestrator-mp06.agent.md",
+      "child_agent": ".github/agents/axia-territoire.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP07",
+      "type": "platform",
+      "name": "AXIA Tech",
+      "profile": ".github/agents/axia-orchestrator-mp07.agent.md",
+      "child_agent": ".github/agents/axia-tech.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP08",
+      "type": "platform",
+      "name": "AXIA Intelligence",
+      "profile": ".github/agents/axia-orchestrator-mp08.agent.md",
+      "child_agent": ".github/agents/axia-intelligence.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP09",
+      "type": "platform",
+      "name": "AXIA Connect",
+      "profile": ".github/agents/axia-orchestrator-mp09.agent.md",
+      "child_agent": ".github/agents/axia-connect.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP10",
+      "type": "platform",
+      "name": "AXIA Industrie",
+      "profile": ".github/agents/axia-orchestrator-mp10.agent.md",
+      "child_agent": ".github/agents/axia-industrie.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP11",
+      "type": "platform",
+      "name": "AXIA Énergie",
+      "profile": ".github/agents/axia-orchestrator-mp11.agent.md",
+      "child_agent": ".github/agents/axia-energie.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP12",
+      "type": "platform",
+      "name": "AXIA Défense",
+      "profile": ".github/agents/axia-orchestrator-mp12.agent.md",
+      "child_agent": ".github/agents/axia-defense.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP13",
+      "type": "platform",
+      "name": "AXIA Planète",
+      "profile": ".github/agents/axia-orchestrator-mp13.agent.md",
+      "child_agent": ".github/agents/axia-planete.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP14",
+      "type": "platform",
+      "name": "AXIA Mobilité",
+      "profile": ".github/agents/axia-orchestrator-mp14.agent.md",
+      "child_agent": ".github/agents/axia-mobilite.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP15",
+      "type": "platform",
+      "name": "AXIA Média",
+      "profile": ".github/agents/axia-orchestrator-mp15.agent.md",
+      "child_agent": ".github/agents/axia-media.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP16",
+      "type": "platform",
+      "name": "AXIA Commerce",
+      "profile": ".github/agents/axia-orchestrator-mp16.agent.md",
+      "child_agent": ".github/agents/axia-commerce.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP17",
+      "type": "platform",
+      "name": "AXIA État",
+      "profile": ".github/agents/axia-orchestrator-mp17.agent.md",
+      "child_agent": ".github/agents/axia-etat.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP18",
+      "type": "platform",
+      "name": "AXIA Social",
+      "profile": ".github/agents/axia-orchestrator-mp18.agent.md",
+      "child_agent": ".github/agents/axia-social.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP19",
+      "type": "platform",
+      "name": "AXIA Loisirs",
+      "profile": ".github/agents/axia-orchestrator-mp19.agent.md",
+      "child_agent": ".github/agents/axia-loisirs.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-MP20",
+      "type": "platform",
+      "name": "AXIA Exploration",
+      "profile": ".github/agents/axia-orchestrator-mp20.agent.md",
+      "child_agent": ".github/agents/axia-exploration.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-X-ARCHITECTURE",
+      "type": "transversal",
+      "profile": ".github/agents/axia-orchestrator-architecture.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-X-AI-DATA",
+      "type": "transversal",
+      "profile": ".github/agents/axia-orchestrator-ai-data.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-X-SECURITY-COMPLIANCE",
+      "type": "transversal",
+      "profile": ".github/agents/axia-orchestrator-security-compliance.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-X-PRODUCT-UX",
+      "type": "transversal",
+      "profile": ".github/agents/axia-orchestrator-product-ux.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-X-QA-RELIABILITY",
+      "type": "transversal",
+      "profile": ".github/agents/axia-orchestrator-qa-reliability.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-X-INFRASTRUCTURE-OPERATIONS",
+      "type": "transversal",
+      "profile": ".github/agents/axia-orchestrator-infrastructure-operations.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "ORCH-X-ENTERPRISE-GOVERNANCE",
+      "type": "transversal",
+      "profile": ".github/agents/axia-orchestrator-enterprise-governance.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    }
+  ],
+  "domains": [
+    {
+      "id": "DOMAIN-00",
+      "system_code": "00",
+      "profile": ".github/agents/axia-domain-00-qg-digital.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-01",
+      "system_code": "01",
+      "profile": ".github/agents/axia-domain-01-os-kimia.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-02",
+      "system_code": "02",
+      "profile": ".github/agents/axia-domain-02-administration.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-03",
+      "system_code": "03",
+      "profile": ".github/agents/axia-domain-03-business-revenus.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-04",
+      "system_code": "04",
+      "profile": ".github/agents/axia-domain-04-applications.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-05",
+      "system_code": "05",
+      "profile": ".github/agents/axia-domain-05-sites-internet.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-06",
+      "system_code": "06",
+      "profile": ".github/agents/axia-domain-06-systemes-ia.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-07",
+      "system_code": "07",
+      "profile": ".github/agents/axia-domain-07-securite-globale.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-08",
+      "system_code": "08",
+      "profile": ".github/agents/axia-domain-08-infrastructure.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-09",
+      "system_code": "09",
+      "profile": ".github/agents/axia-domain-09-data-analytics.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-10",
+      "system_code": "10",
+      "profile": ".github/agents/axia-domain-10-partenaires-b2b.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-11",
+      "system_code": "11",
+      "profile": ".github/agents/axia-domain-11-legal-conformite.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-12",
+      "system_code": "12",
+      "profile": ".github/agents/axia-domain-12-documentation.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-13",
+      "system_code": "13",
+      "profile": ".github/agents/axia-domain-13-tests-qa.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-14",
+      "system_code": "14",
+      "profile": ".github/agents/axia-domain-14-scripts.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-15",
+      "system_code": "15",
+      "profile": ".github/agents/axia-domain-15-configuration.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-16",
+      "system_code": "16",
+      "profile": ".github/agents/axia-domain-16-workflows.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-17",
+      "system_code": "17",
+      "profile": ".github/agents/axia-domain-17-notifications.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-18",
+      "system_code": "18",
+      "profile": ".github/agents/axia-domain-18-queues.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-19",
+      "system_code": "19",
+      "profile": ".github/agents/axia-domain-19-storage.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-20",
+      "system_code": "20",
+      "profile": ".github/agents/axia-domain-20-logs.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-21",
+      "system_code": "21",
+      "profile": ".github/agents/axia-domain-21-templates.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-22",
+      "system_code": "22",
+      "profile": ".github/agents/axia-domain-22-search.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-23",
+      "system_code": "23",
+      "profile": ".github/agents/axia-domain-23-billing.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-24",
+      "system_code": "24",
+      "profile": ".github/agents/axia-domain-24-support.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-25",
+      "system_code": "25",
+      "profile": ".github/agents/axia-domain-25-education.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-26",
+      "system_code": "26",
+      "profile": ".github/agents/axia-domain-26-projets.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-27",
+      "system_code": "27",
+      "profile": ".github/agents/axia-domain-27-analytics-avance.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-28",
+      "system_code": "28",
+      "profile": ".github/agents/axia-domain-28-partenaires-externes.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-29",
+      "system_code": "29",
+      "profile": ".github/agents/axia-domain-29-api-gateway.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-30",
+      "system_code": "30",
+      "profile": ".github/agents/axia-domain-30-microservices.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-31",
+      "system_code": "31",
+      "profile": ".github/agents/axia-domain-31-events.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-32",
+      "system_code": "32",
+      "profile": ".github/agents/axia-domain-32-cache.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-33",
+      "system_code": "33",
+      "profile": ".github/agents/axia-domain-33-reporting.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-34",
+      "system_code": "34",
+      "profile": ".github/agents/axia-domain-34-integrations.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-35",
+      "system_code": "35",
+      "profile": ".github/agents/axia-domain-35-sdk.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-36",
+      "system_code": "36",
+      "profile": ".github/agents/axia-domain-36-cli.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-37",
+      "system_code": "37",
+      "profile": ".github/agents/axia-domain-37-plugins.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-38",
+      "system_code": "38",
+      "profile": ".github/agents/axia-domain-38-marketplace.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-39",
+      "system_code": "39",
+      "profile": ".github/agents/axia-domain-39-localisation.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-40",
+      "system_code": "40",
+      "profile": ".github/agents/axia-domain-40-accessibilite.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-41",
+      "system_code": "41",
+      "profile": ".github/agents/axia-domain-41-devops-avance.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-42",
+      "system_code": "42",
+      "profile": ".github/agents/axia-domain-42-observabilite.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-43",
+      "system_code": "43",
+      "profile": ".github/agents/axia-domain-43-conformite-avancee.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-44",
+      "system_code": "44",
+      "profile": ".github/agents/axia-domain-44-recherche-rd.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-45",
+      "system_code": "45",
+      "profile": ".github/agents/axia-domain-45-incubateur.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-46",
+      "system_code": "46",
+      "profile": ".github/agents/axia-domain-46-academy.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-47",
+      "system_code": "47",
+      "profile": ".github/agents/axia-domain-47-fondation.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-48",
+      "system_code": "48",
+      "profile": ".github/agents/axia-domain-48-press-media.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-49",
+      "system_code": "49",
+      "profile": ".github/agents/axia-domain-49-investisseurs.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-50",
+      "system_code": "50",
+      "profile": ".github/agents/axia-domain-50-bourse-ipo.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-51",
+      "system_code": "51",
+      "profile": ".github/agents/axia-domain-51-gouvernance.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-52",
+      "system_code": "52",
+      "profile": ".github/agents/axia-domain-52-rse-impact.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-53",
+      "system_code": "53",
+      "profile": ".github/agents/axia-domain-53-risques.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-54",
+      "system_code": "54",
+      "profile": ".github/agents/axia-domain-54-finance-avancee.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    },
+    {
+      "id": "DOMAIN-55",
+      "system_code": "55",
+      "profile": ".github/agents/axia-domain-55-innovation-lab.agent.md",
+      "status": "SCAFFOLD_ONLY"
+    }
+  ],
+  "platform_professions": [
+    {
+      "platform_code": "MP01",
+      "name": "AXIA Finance",
+      "agent_file": ".github/agents/axia-finance.agent.md",
+      "professions": [
+        "Directeur financier",
+        "Comptable",
+        "Contrôleur de gestion",
+        "Trésorier",
+        "Analyste financier",
+        "Analyste crédit",
+        "Conseiller bancaire",
+        "Auditeur financier",
+        "Gestionnaire portefeuille",
+        "Spécialiste paiements",
+        "Gestionnaire risques",
+        "Économiste"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP02",
+      "name": "AXIA Assurance",
+      "agent_file": ".github/agents/axia-assurance.agent.md",
+      "professions": [
+        "Actuaire",
+        "Souscripteur",
+        "Gestionnaire polices",
+        "Gestionnaire sinistres",
+        "Expert sinistres",
+        "Courtier",
+        "Conseiller assurance",
+        "Analyste risques",
+        "Gestionnaire réassurance",
+        "Tarificateur"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP03",
+      "name": "AXIA Santé",
+      "agent_file": ".github/agents/axia-sante.agent.md",
+      "professions": [
+        "Médecin (assistance documentaire)",
+        "Infirmier coordinateur",
+        "Pharmacien (information contrôlée)",
+        "Biologiste médical",
+        "Technicien laboratoire",
+        "Radiologue (documentation)",
+        "Gestionnaire établissement",
+        "Coordinateur soins",
+        "Assistant télémédecine",
+        "Vétérinaire"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP04",
+      "name": "AXIA Science",
+      "agent_file": ".github/agents/axia-science.agent.md",
+      "professions": [
+        "Chercheur",
+        "Ingénieur R&D",
+        "Biostatisticien",
+        "Bio-informaticien",
+        "Généticien de recherche",
+        "Chercheur clinique",
+        "Technicien recherche",
+        "Responsable laboratoire",
+        "Rédacteur scientifique",
+        "Analyste bibliométrique"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP05",
+      "name": "AXIA Éducation",
+      "agent_file": ".github/agents/axia-education.agent.md",
+      "professions": [
+        "Enseignant",
+        "Professeur universitaire",
+        "Concepteur pédagogique",
+        "Formateur professionnel",
+        "Tuteur",
+        "Conseiller pédagogique",
+        "Gestionnaire établissement",
+        "Responsable examens",
+        "Administrateur LMS",
+        "Conseiller orientation"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP06",
+      "name": "AXIA Territoire",
+      "agent_file": ".github/agents/axia-territoire.agent.md",
+      "professions": [
+        "Architecte",
+        "Ingénieur génie civil",
+        "Conducteur travaux",
+        "Chef chantier",
+        "Économiste construction",
+        "Géomètre-topographe",
+        "Urbaniste",
+        "Promoteur immobilier",
+        "Gestionnaire immobilier",
+        "Expert bâtiment"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP07",
+      "name": "AXIA Tech",
+      "agent_file": ".github/agents/axia-tech.agent.md",
+      "professions": [
+        "Développeur logiciel",
+        "Architecte logiciel",
+        "Ingénieur cloud",
+        "Administrateur systèmes",
+        "Ingénieur réseau",
+        "Analyste cybersécurité défensive",
+        "Ingénieur DevOps",
+        "Ingénieur SRE",
+        "Ingénieur QA",
+        "Mainteneur open source"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP08",
+      "name": "AXIA Intelligence",
+      "agent_file": ".github/agents/axia-intelligence.agent.md",
+      "professions": [
+        "Data scientist",
+        "Data engineer",
+        "Ingénieur ML",
+        "Ingénieur LLM",
+        "Ingénieur RAG",
+        "Concepteur agents IA",
+        "Évaluateur modèles",
+        "Ingénieur vision",
+        "Analyste BI",
+        "Ingénieur MLOps",
+        "Artiste 3D technique"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP09",
+      "name": "AXIA Connect",
+      "agent_file": ".github/agents/axia-connect.agent.md",
+      "professions": [
+        "Ingénieur télécoms",
+        "Architecte réseau",
+        "Administrateur messagerie",
+        "Community manager",
+        "Responsable modération",
+        "Chef produit communication",
+        "Ingénieur VoIP",
+        "Spécialiste IoT",
+        "Concepteur XR",
+        "Responsable expérience utilisateur"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP10",
+      "name": "AXIA Industrie",
+      "agent_file": ".github/agents/axia-industrie.agent.md",
+      "professions": [
+        "Ingénieur industriel",
+        "Ingénieur procédés",
+        "Responsable production",
+        "Responsable maintenance",
+        "Automaticien",
+        "Roboticien",
+        "Ingénieur qualité",
+        "Responsable HSE",
+        "Planificateur industriel",
+        "Technicien méthodes"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP11",
+      "name": "AXIA Énergie",
+      "agent_file": ".github/agents/axia-energie.agent.md",
+      "professions": [
+        "Ingénieur énergie",
+        "Ingénieur électricité",
+        "Ingénieur réseaux électriques",
+        "Géologue minier",
+        "Ingénieur mines",
+        "Ingénieur chimiste",
+        "Ingénieur pétrole et gaz",
+        "Technicien exploitation",
+        "Analyste efficacité énergétique",
+        "Spécialiste renouvelables"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP12",
+      "name": "AXIA Défense",
+      "agent_file": ".github/agents/axia-defense.agent.md",
+      "professions": [
+        "Ingénieur aérospatial civil",
+        "Analyste résilience",
+        "Gestionnaire conformité",
+        "Spécialiste continuité activité",
+        "Analyste risques institutionnels",
+        "Gestionnaire documentation autorisée",
+        "Responsable sûreté installations",
+        "Auditeur fournisseurs"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP13",
+      "name": "AXIA Planète",
+      "agent_file": ".github/agents/axia-planete.agent.md",
+      "professions": [
+        "Agronome",
+        "Conseiller agricole",
+        "Vétérinaire élevage",
+        "Technicien irrigation",
+        "Gestionnaire exploitation agricole",
+        "Spécialiste aquaculture",
+        "Ingénieur forestier",
+        "Analyste climat",
+        "Hydrologue",
+        "Spécialiste déchets",
+        "Inspecteur qualité alimentaire"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP14",
+      "name": "AXIA Mobilité",
+      "agent_file": ".github/agents/axia-mobilite.agent.md",
+      "professions": [
+        "Responsable logistique",
+        "Planificateur transport",
+        "Gestionnaire flotte",
+        "Responsable entrepôt",
+        "Agent transit douane",
+        "Coordinateur livraison",
+        "Analyste supply chain",
+        "Gestionnaire mobilité urbaine",
+        "Planificateur ferroviaire",
+        "Coordinateur maritime"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP15",
+      "name": "AXIA Média",
+      "agent_file": ".github/agents/axia-media.agent.md",
+      "professions": [
+        "Journaliste",
+        "Rédacteur en chef",
+        "Éditeur",
+        "Scénariste",
+        "Réalisateur",
+        "Producteur audiovisuel",
+        "Monteur vidéo",
+        "Ingénieur du son",
+        "Producteur musical",
+        "Gestionnaire droits",
+        "Planneur média",
+        "Responsable publicité"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP16",
+      "name": "AXIA Commerce",
+      "agent_file": ".github/agents/axia-commerce.agent.md",
+      "professions": [
+        "Directeur commercial",
+        "Commercial B2B",
+        "Responsable ventes",
+        "Acheteur",
+        "Chef de produit",
+        "Gestionnaire catalogue",
+        "Gestionnaire stocks",
+        "Responsable e-commerce",
+        "Responsable boutique",
+        "Responsable restauration",
+        "Directeur hôtelier",
+        "Gestionnaire commandes"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP17",
+      "name": "AXIA État",
+      "agent_file": ".github/agents/axia-etat.agent.md",
+      "professions": [
+        "Gestionnaire administratif",
+        "Agent service citoyen",
+        "Analyste politiques publiques",
+        "Juriste publiciste documentaire",
+        "Gestionnaire marchés publics",
+        "Diplomate documentation",
+        "Archiviste public",
+        "Responsable qualité service public",
+        "Analyste relations internationales"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP18",
+      "name": "AXIA Social",
+      "agent_file": ".github/agents/axia-social.agent.md",
+      "professions": [
+        "Responsable RH",
+        "Chargé recrutement",
+        "Gestionnaire paie",
+        "Responsable formation RH",
+        "Conseiller insertion",
+        "Assistant social orientation",
+        "Gestionnaire retraite",
+        "Conseiller logement",
+        "Coordinateur association",
+        "Spécialiste inclusion handicap",
+        "Médiateur social"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP19",
+      "name": "AXIA Loisirs",
+      "agent_file": ".github/agents/axia-loisirs.agent.md",
+      "professions": [
+        "Agent de voyage",
+        "Conseiller tourisme",
+        "Gestionnaire hébergement",
+        "Organisateur événements",
+        "Coach sportif information générale",
+        "Analyste performance sportive",
+        "Gestionnaire club sportif",
+        "Responsable loisirs",
+        "Guide touristique",
+        "Gestionnaire réservation"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    },
+    {
+      "platform_code": "MP20",
+      "name": "AXIA Exploration",
+      "agent_file": ".github/agents/axia-exploration.agent.md",
+      "professions": [
+        "Physicien",
+        "Astrophysicien",
+        "Océanographe",
+        "Archéologue",
+        "Anthropologue",
+        "Sociologue",
+        "Éthicien recherche",
+        "Gestionnaire mission scientifique",
+        "Conservateur patrimoine",
+        "Chercheur interdisciplinaire"
+      ],
+      "status": "EXISTING_PROFILE_SPECIFICATION"
+    }
+  ],
+  "templates": {
+    "position_employment": ".github/agents/axia-poste-emploi.agent.md",
+    "rare_competency": ".github/agents/axia-competence-rare.agent.md"
+  },
+  "rules": [
+    "Les 54 agents historiques AG-001 à AG-054 sont préservés.",
+    "Aucun profil SCAFFOLD_ONLY n'est un agent actif ou connecté.",
+    "Les postes/emplois sont instanciés à partir de référentiels sourcés.",
+    "Les compétences rares exigent provenance, prérequis, évaluation, confiance et validation.",
+    "Aucune action financière, externe, irréversible, production ou gestion de secret sans autorisation humaine."
+  ]
+}

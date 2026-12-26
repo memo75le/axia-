@@ -1,0 +1,415 @@
+{
+  "schema_version": "1.0.0",
+  "platform_count": 20,
+  "agent_count": 20,
+  "source": "src/backend/platform-specifications.js and AXIA historical systems 00–55",
+  "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED",
+  "domains": [
+    {
+      "platform_code": "MP01",
+      "slug": "finance",
+      "name": "AXIA Finance",
+      "professions": [
+        "Directeur financier",
+        "Comptable",
+        "Contrôleur de gestion",
+        "Trésorier",
+        "Analyste financier",
+        "Analyste crédit",
+        "Conseiller bancaire",
+        "Auditeur financier",
+        "Gestionnaire portefeuille",
+        "Spécialiste paiements",
+        "Gestionnaire risques",
+        "Économiste"
+      ],
+      "agent_file": ".github/agents/axia-finance.agent.md",
+      "skill_file": ".github/skills/axia-finance/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP02",
+      "slug": "assurance",
+      "name": "AXIA Assurance",
+      "professions": [
+        "Actuaire",
+        "Souscripteur",
+        "Gestionnaire polices",
+        "Gestionnaire sinistres",
+        "Expert sinistres",
+        "Courtier",
+        "Conseiller assurance",
+        "Analyste risques",
+        "Gestionnaire réassurance",
+        "Tarificateur"
+      ],
+      "agent_file": ".github/agents/axia-assurance.agent.md",
+      "skill_file": ".github/skills/axia-assurance/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP03",
+      "slug": "sante",
+      "name": "AXIA Santé",
+      "professions": [
+        "Médecin (assistance documentaire)",
+        "Infirmier coordinateur",
+        "Pharmacien (information contrôlée)",
+        "Biologiste médical",
+        "Technicien laboratoire",
+        "Radiologue (documentation)",
+        "Gestionnaire établissement",
+        "Coordinateur soins",
+        "Assistant télémédecine",
+        "Vétérinaire"
+      ],
+      "agent_file": ".github/agents/axia-sante.agent.md",
+      "skill_file": ".github/skills/axia-sante/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP04",
+      "slug": "science",
+      "name": "AXIA Science",
+      "professions": [
+        "Chercheur",
+        "Ingénieur R&D",
+        "Biostatisticien",
+        "Bio-informaticien",
+        "Généticien de recherche",
+        "Chercheur clinique",
+        "Technicien recherche",
+        "Responsable laboratoire",
+        "Rédacteur scientifique",
+        "Analyste bibliométrique"
+      ],
+      "agent_file": ".github/agents/axia-science.agent.md",
+      "skill_file": ".github/skills/axia-science/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP05",
+      "slug": "education",
+      "name": "AXIA Éducation",
+      "professions": [
+        "Enseignant",
+        "Professeur universitaire",
+        "Concepteur pédagogique",
+        "Formateur professionnel",
+        "Tuteur",
+        "Conseiller pédagogique",
+        "Gestionnaire établissement",
+        "Responsable examens",
+        "Administrateur LMS",
+        "Conseiller orientation"
+      ],
+      "agent_file": ".github/agents/axia-education.agent.md",
+      "skill_file": ".github/skills/axia-education/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP06",
+      "slug": "territoire",
+      "name": "AXIA Territoire",
+      "professions": [
+        "Architecte",
+        "Ingénieur génie civil",
+        "Conducteur travaux",
+        "Chef chantier",
+        "Économiste construction",
+        "Géomètre-topographe",
+        "Urbaniste",
+        "Promoteur immobilier",
+        "Gestionnaire immobilier",
+        "Expert bâtiment"
+      ],
+      "agent_file": ".github/agents/axia-territoire.agent.md",
+      "skill_file": ".github/skills/axia-territoire/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP07",
+      "slug": "tech",
+      "name": "AXIA Tech",
+      "professions": [
+        "Développeur logiciel",
+        "Architecte logiciel",
+        "Ingénieur cloud",
+        "Administrateur systèmes",
+        "Ingénieur réseau",
+        "Analyste cybersécurité défensive",
+        "Ingénieur DevOps",
+        "Ingénieur SRE",
+        "Ingénieur QA",
+        "Mainteneur open source"
+      ],
+      "agent_file": ".github/agents/axia-tech.agent.md",
+      "skill_file": ".github/skills/axia-tech/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP08",
+      "slug": "intelligence",
+      "name": "AXIA Intelligence",
+      "professions": [
+        "Data scientist",
+        "Data engineer",
+        "Ingénieur ML",
+        "Ingénieur LLM",
+        "Ingénieur RAG",
+        "Concepteur agents IA",
+        "Évaluateur modèles",
+        "Ingénieur vision",
+        "Analyste BI",
+        "Ingénieur MLOps",
+        "Artiste 3D technique"
+      ],
+      "agent_file": ".github/agents/axia-intelligence.agent.md",
+      "skill_file": ".github/skills/axia-intelligence/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP09",
+      "slug": "connect",
+      "name": "AXIA Connect",
+      "professions": [
+        "Ingénieur télécoms",
+        "Architecte réseau",
+        "Administrateur messagerie",
+        "Community manager",
+        "Responsable modération",
+        "Chef produit communication",
+        "Ingénieur VoIP",
+        "Spécialiste IoT",
+        "Concepteur XR",
+        "Responsable expérience utilisateur"
+      ],
+      "agent_file": ".github/agents/axia-connect.agent.md",
+      "skill_file": ".github/skills/axia-connect/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP10",
+      "slug": "industrie",
+      "name": "AXIA Industrie",
+      "professions": [
+        "Ingénieur industriel",
+        "Ingénieur procédés",
+        "Responsable production",
+        "Responsable maintenance",
+        "Automaticien",
+        "Roboticien",
+        "Ingénieur qualité",
+        "Responsable HSE",
+        "Planificateur industriel",
+        "Technicien méthodes"
+      ],
+      "agent_file": ".github/agents/axia-industrie.agent.md",
+      "skill_file": ".github/skills/axia-industrie/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP11",
+      "slug": "energie",
+      "name": "AXIA Énergie",
+      "professions": [
+        "Ingénieur énergie",
+        "Ingénieur électricité",
+        "Ingénieur réseaux électriques",
+        "Géologue minier",
+        "Ingénieur mines",
+        "Ingénieur chimiste",
+        "Ingénieur pétrole et gaz",
+        "Technicien exploitation",
+        "Analyste efficacité énergétique",
+        "Spécialiste renouvelables"
+      ],
+      "agent_file": ".github/agents/axia-energie.agent.md",
+      "skill_file": ".github/skills/axia-energie/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP12",
+      "slug": "defense",
+      "name": "AXIA Défense",
+      "professions": [
+        "Ingénieur aérospatial civil",
+        "Analyste résilience",
+        "Gestionnaire conformité",
+        "Spécialiste continuité activité",
+        "Analyste risques institutionnels",
+        "Gestionnaire documentation autorisée",
+        "Responsable sûreté installations",
+        "Auditeur fournisseurs"
+      ],
+      "agent_file": ".github/agents/axia-defense.agent.md",
+      "skill_file": ".github/skills/axia-defense/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP13",
+      "slug": "planete",
+      "name": "AXIA Planète",
+      "professions": [
+        "Agronome",
+        "Conseiller agricole",
+        "Vétérinaire élevage",
+        "Technicien irrigation",
+        "Gestionnaire exploitation agricole",
+        "Spécialiste aquaculture",
+        "Ingénieur forestier",
+        "Analyste climat",
+        "Hydrologue",
+        "Spécialiste déchets",
+        "Inspecteur qualité alimentaire"
+      ],
+      "agent_file": ".github/agents/axia-planete.agent.md",
+      "skill_file": ".github/skills/axia-planete/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP14",
+      "slug": "mobilite",
+      "name": "AXIA Mobilité",
+      "professions": [
+        "Responsable logistique",
+        "Planificateur transport",
+        "Gestionnaire flotte",
+        "Responsable entrepôt",
+        "Agent transit douane",
+        "Coordinateur livraison",
+        "Analyste supply chain",
+        "Gestionnaire mobilité urbaine",
+        "Planificateur ferroviaire",
+        "Coordinateur maritime"
+      ],
+      "agent_file": ".github/agents/axia-mobilite.agent.md",
+      "skill_file": ".github/skills/axia-mobilite/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP15",
+      "slug": "media",
+      "name": "AXIA Média",
+      "professions": [
+        "Journaliste",
+        "Rédacteur en chef",
+        "Éditeur",
+        "Scénariste",
+        "Réalisateur",
+        "Producteur audiovisuel",
+        "Monteur vidéo",
+        "Ingénieur du son",
+        "Producteur musical",
+        "Gestionnaire droits",
+        "Planneur média",
+        "Responsable publicité"
+      ],
+      "agent_file": ".github/agents/axia-media.agent.md",
+      "skill_file": ".github/skills/axia-media/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP16",
+      "slug": "commerce",
+      "name": "AXIA Commerce",
+      "professions": [
+        "Directeur commercial",
+        "Commercial B2B",
+        "Responsable ventes",
+        "Acheteur",
+        "Chef de produit",
+        "Gestionnaire catalogue",
+        "Gestionnaire stocks",
+        "Responsable e-commerce",
+        "Responsable boutique",
+        "Responsable restauration",
+        "Directeur hôtelier",
+        "Gestionnaire commandes"
+      ],
+      "agent_file": ".github/agents/axia-commerce.agent.md",
+      "skill_file": ".github/skills/axia-commerce/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP17",
+      "slug": "etat",
+      "name": "AXIA État",
+      "professions": [
+        "Gestionnaire administratif",
+        "Agent service citoyen",
+        "Analyste politiques publiques",
+        "Juriste publiciste documentaire",
+        "Gestionnaire marchés publics",
+        "Diplomate documentation",
+        "Archiviste public",
+        "Responsable qualité service public",
+        "Analyste relations internationales"
+      ],
+      "agent_file": ".github/agents/axia-etat.agent.md",
+      "skill_file": ".github/skills/axia-etat/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP18",
+      "slug": "social",
+      "name": "AXIA Social",
+      "professions": [
+        "Responsable RH",
+        "Chargé recrutement",
+        "Gestionnaire paie",
+        "Responsable formation RH",
+        "Conseiller insertion",
+        "Assistant social orientation",
+        "Gestionnaire retraite",
+        "Conseiller logement",
+        "Coordinateur association",
+        "Spécialiste inclusion handicap",
+        "Médiateur social"
+      ],
+      "agent_file": ".github/agents/axia-social.agent.md",
+      "skill_file": ".github/skills/axia-social/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP19",
+      "slug": "loisirs",
+      "name": "AXIA Loisirs",
+      "professions": [
+        "Agent de voyage",
+        "Conseiller tourisme",
+        "Gestionnaire hébergement",
+        "Organisateur événements",
+        "Coach sportif information générale",
+        "Analyste performance sportive",
+        "Gestionnaire club sportif",
+        "Responsable loisirs",
+        "Guide touristique",
+        "Gestionnaire réservation"
+      ],
+      "agent_file": ".github/agents/axia-loisirs.agent.md",
+      "skill_file": ".github/skills/axia-loisirs/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    },
+    {
+      "platform_code": "MP20",
+      "slug": "exploration",
+      "name": "AXIA Exploration",
+      "professions": [
+        "Physicien",
+        "Astrophysicien",
+        "Océanographe",
+        "Archéologue",
+        "Anthropologue",
+        "Sociologue",
+        "Éthicien recherche",
+        "Gestionnaire mission scientifique",
+        "Conservateur patrimoine",
+        "Chercheur interdisciplinaire"
+      ],
+      "agent_file": ".github/agents/axia-exploration.agent.md",
+      "skill_file": ".github/skills/axia-exploration/SKILL.md",
+      "status": "SPECIFICATION_NOT_RUNTIME_CONNECTED"
+    }
+  ]
+}
