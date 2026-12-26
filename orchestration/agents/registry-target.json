@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "target_agent_count": 3413,
+  "target_status": "user_requested_target_not_yet_generated",
+  "levels": [
+    "Domaine",
+    "Métier",
+    "Poste",
+    "Emploi",
+    "Compétence"
+  ],
+  "taxonomy_node_required_fields": [
+    "node_id",
+    "level",
+    "parent_id",
+    "label",
+    "synonyms",
+    "language",
+    "country_scope",
+    "source",
+    "code_externe",
+    "source_version",
+    "source_uri",
+    "confidence",
+    "status",
+    "validated_by"
+  ],
+  "agent_profile_required_fields": [
+    "agent_id",
+    "taxonomy_path",
+    "scope",
+    "system_prompt_template",
+    "model_policy",
+    "allowed_tools",
+    "denied_tools",
+    "source_scope_policy",
+    "token_budget",
+    "time_budget",
+    "max_concurrency",
+    "status",
+    "evaluation_suite",
+    "human_escalation"
+  ],
+  "reference_sources": [
+    {
+      "id": "ROME-4.0",
+      "publisher": "France Travail",
+      "import_status": "not_imported"
+    },
+    {
+      "id": "ESCO",
+      "publisher": "European Commission",
+      "import_status": "not_imported"
+    },
+    {
+      "id": "ONET",
+      "publisher": "National Center for O*NET Development",
+      "import_status": "not_imported"
+    }
+  ],
+  "generation": {
+    "strategy": "deterministic_from_validated_taxonomy_rows",
+    "hand_authored_prompts_per_agent": false,
+    "stable_id": "sha256(source|source_version|code_externe|taxonomy_path|agent_role)",
+    "create_missing_nodes_as": "propose",
+    "require_human_validation": true,
+    "invented_external_codes_forbidden": true
+  },
+  "tools_contract": [
+    "rechercher_domaine",
+    "rechercher_metier",
+    "proposer_poste",
+    "proposer_emploi",
+    "extraire_competences",
+    "valider_chemin",
+    "ajouter_noeud_propose",
+    "journaliser_decision"
+  ],
+  "runtime_states": [
+    "idle",
+    "wake",
+    "busy",
+    "sleep",
+    "failed",
+    "disabled"
+  ],
+  "governance": {
+    "autopilot_enabled": false,
+    "mode": "on_demand_until_all_gates_pass",
+    "required_gates": [
+      "complete_immutable_trace",
+      "bounded_scope",
+      "quotas",
+      "sandbox",
+      "rollback",
+      "human_approval_for_node_creation",
+      "source_code_validation"
+    ]
+  },
+  "reconciliation": {
+    "prior_architecture_total": 3430,
+    "current_user_target": 3413,
+    "difference": 17,
+    "resolution": "Keep 3413 as the current target. Reconcile level-by-level counts against source records before generating profiles; do not invent a distribution."
+  }
+}
