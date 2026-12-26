@@ -120,6 +120,8 @@ class SegmentedOrchestrator:
         self.results: dict[str, dict[str, Any]] = {}
         self.statuses: dict[str, str] = {}
         self._idle_sleep_tasks: dict[str, asyncio.Task] = {}
+        self._task_context: dict[str, tuple[str, str]] = {}
+        self._task_specs: dict[str, TaskSpec] = {}
 
     @staticmethod
     def validate_dag(tasks: list[TaskSpec]) -> None:
@@ -205,10 +207,8 @@ class SegmentedOrchestrator:
             "agent_id": agent.agent_id if agent else None,
             "prompt_version": agent.prompt_version if agent else None,
             "model_version": agent.model_id if agent else None,
-            "event_type": event_type,
-            "tools_requested": task.tools,
-            "source_scope": task.source_scope,
-            **extra
+            "event_type": event_type, "tools_requested": task.tools,
+            "source_scope": task.source_scope, **extra
         })
 
     async def _heartbeat(self, agent: AgentSpec, stop: asyncio.Event,
@@ -237,9 +237,7 @@ class SegmentedOrchestrator:
     async def _execute_one(self, agent: AgentSpec, task: TaskSpec,
                            executor: Executor, trace_id: str, run_id: str) -> tuple[bool, dict[str, Any] | None]:
         stop = asyncio.Event()
-        heartbeat_task = asyncio.create_task(
-            self._heartbeat(agent, stop, trace_id, run_id, task)
-        )
+        heartbeat_task = asyncio.create_task(self._heartbeat(agent, stop, trace_id, run_id, task))
         agent.status = "wake"
         agent.lease_owner = agent.agent_id
         self._event(trace_id, run_id, task, agent, "agent_wake")
@@ -264,20 +262,21 @@ class SegmentedOrchestrator:
                     confidence = result.get("confidence")
                     if confidence is not None and not 0 <= float(confidence) <= 1:
                         raise ValueError("confidence must be between 0 and 1")
+                    decision_status = result.get("decision_status")
+                    if decision_status in {"valide", "rejete"}:
+                        raise PermissionError("only a human validator can validate or reject a proposal")
+                    if decision_status not in {None, "propose", "a_valider"}:
+                        raise ValueError("unsupported decision_status")
                     self.results[task.task_id] = result
-                    decision_status = result.get("status", "propose")
-                    self.statuses[task.task_id] = decision_status
+                    self.statuses[task.task_id] = decision_status or "completed"
                     output = json.dumps(result, sort_keys=True, ensure_ascii=False, default=str)
                     input_data = json.dumps(task.source_scope, sort_keys=True, ensure_ascii=False)
                     common = {
-                        "attempt":attempt,
-                        "source_refs":used_sources,
+                        "attempt":attempt, "source_refs":used_sources,
                         "tools_called":used_tools,
                         "input_hash":hashlib.sha256(input_data.encode()).hexdigest(),
                         "output_hash":hashlib.sha256(output.encode()).hexdigest(),
-                        "confidence":confidence,
-                        "decision_status":decision_status,
-                        "validator":result.get("validated_by")
+                        "confidence":confidence, "decision_status":decision_status
                     }
                     self._event(trace_id, run_id, task, agent, "checkpoint", **common)
                     self._event(trace_id, run_id, task, agent, "segment_completed", **common)
@@ -302,6 +301,21 @@ class SegmentedOrchestrator:
             self._schedule_idle_sleep(agent)
             self._event(trace_id, run_id, task, agent, "agent_idle")
 
+    def human_decide(self, task_id: str, decision: str, validator: str) -> dict[str, Any]:
+        """Record a human decision; LLM outputs cannot invoke this method implicitly."""
+        if decision not in {"valide", "rejete"}:
+            raise ValueError("human decision must be valide or rejete")
+        if not validator or not validator.strip():
+            raise ValueError("validator identity is required")
+        if self.statuses.get(task_id) not in {"propose", "a_valider"}:
+            raise ValueError("task has no pending human proposal")
+        trace_id, run_id = self._task_context[task_id]
+        task = self._task_specs[task_id]
+        self.statuses[task_id] = decision
+        self._event(trace_id, run_id, task, None, "human_decision",
+                    decision_status=decision, validator=validator.strip(), human_approved=True)
+        return {"task_id":task_id,"status":decision,"validator":validator.strip()}
+
     async def run(self, tasks: list[TaskSpec], executor: Executor,
                   trace_id: str | None = None, run_id: str | None = None,
                   rollback_executor: RollbackExecutor | None = None) -> dict[str, Any]:
@@ -309,6 +323,9 @@ class SegmentedOrchestrator:
         trace_id = trace_id or str(uuid.uuid4())
         run_id = run_id or str(uuid.uuid4())
         by_id = {task.task_id: task for task in tasks}
+        self._task_specs.update(by_id)
+        for task_id in by_id:
+            self._task_context[task_id] = (trace_id, run_id)
         pending = dict(by_id)
         completed: set[str] = set()
         completed_order: list[str] = []
@@ -328,9 +345,7 @@ class SegmentedOrchestrator:
                     agent = self._select_agent(task)
                     pending.pop(task.task_id)
                     self._event(trace_id, run_id, task, agent, "agent_assigned")
-                    worker = asyncio.create_task(
-                        self._execute_one(agent, task, executor, trace_id, run_id)
-                    )
+                    worker = asyncio.create_task(self._execute_one(agent, task, executor, trace_id, run_id))
                     running[worker] = task.task_id
                 if not running:
                     blocked = sorted(pending)
@@ -355,10 +370,7 @@ class SegmentedOrchestrator:
                     if not task.rollback_ref:
                         continue
                     try:
-                        await asyncio.wait_for(
-                            rollback_executor(task, self.results[task_id]),
-                            timeout=task.time_budget
-                        )
+                        await asyncio.wait_for(rollback_executor(task, self.results[task_id]),timeout=task.time_budget)
                         self.statuses[task_id] = "rolled_back"
                         self._event(trace_id, run_id, task, None, "rollback_completed",
                                     rollback_ref=task.rollback_ref)
@@ -380,5 +392,6 @@ class SegmentedOrchestrator:
         return {
             "run_id":run_id,"trace_id":trace_id,"status":"completed",
             "completed_tasks":sorted(completed),"results":self.results,
+            "pending_human_validation":[k for k,v in self.statuses.items() if v in {"propose","a_valider"}],
             "journal_hash":self.journal.last_hash,"journal_valid":self.journal.verify()
         }
