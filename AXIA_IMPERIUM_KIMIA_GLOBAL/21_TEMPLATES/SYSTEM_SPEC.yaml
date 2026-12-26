@@ -1,0 +1,26 @@
+# AXIA SYSTEM SPEC — EMPTY TEMPLATE
+system_id: "SEE_DIRECTORY_PREFIX_00_TO_55"
+canonical_name: "SEE_COMPONENT_REGISTER"
+status: SCAFFOLD_ONLY
+implementation_status: NOT_STARTED
+owner: null
+business_owner: null
+source_of_truth: "Notion: AXIA — Arborescence détaillée (systèmes 00 à 55)"
+requirements: []
+subsystems: []
+platform_mappings: []
+transversal_services: []
+api_contracts: []
+event_contracts: []
+data_entities: []
+permissions: []
+security_controls: []
+privacy_classification: null
+jurisdictions: []
+external_integrations: []
+observability: []
+backup_restore: []
+tests: []
+acceptance_evidence: []
+blockers: []
+notes: "Complete from approved requirements; folder presence is not operational evidence."
