@@ -1,7 +1,7 @@
-"""Small, testable in-memory reference engine for AXIA segmented DAG execution.
+"""In-memory reference engine for segmented AXIA DAG execution.
 
-Production persistence and worker transport are intentionally separate adapters.
-No model provider or privileged tool is invoked by this module.
+Production persistence and worker transport are separate adapters. No model provider
+or privileged tool is invoked by this module.
 """
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import json
 import time
 import uuid
 from dataclasses import dataclass, field
-from typing import Any, Awaitable, Callable
+from typing import Any, AsyncIterator, Awaitable, Callable
 
 
 @dataclass
@@ -40,10 +40,13 @@ class AgentSpec:
     scope: list[str]
     allowed_tools: list[str]
     model_id: str | None = None
+    prompt_version: str = "AXIA_TAXONOMY_SPECIALIST_V1"
     status: str = "sleep"
+    lease_owner: str | None = None
     lease_until: float | None = None
     heartbeat_at: float | None = None
     idle_timeout: float = 60.0
+    last_idle_at: float | None = None
 
 
 class HashChainJournal:
@@ -51,6 +54,7 @@ class HashChainJournal:
     def __init__(self) -> None:
         self.events: list[dict[str, Any]] = []
         self.last_hash = "0" * 64
+        self._changed = asyncio.Event()
 
     def append(self, event: dict[str, Any]) -> dict[str, Any]:
         body = dict(event)
@@ -62,7 +66,21 @@ class HashChainJournal:
         record = {**body, "event_hash": digest}
         self.events.append(record)
         self.last_hash = digest
+        self._changed.set()
         return record
+
+    async def stream(self, after_sequence: int = 0) -> AsyncIterator[dict[str, Any]]:
+        """Event-driven stream; waits on an event instead of polling."""
+        index = max(0, after_sequence)
+        while True:
+            while index < len(self.events):
+                record = self.events[index]
+                index += 1
+                yield record
+            self._changed.clear()
+            if index < len(self.events):
+                continue
+            await self._changed.wait()
 
     def verify(self) -> bool:
         previous = "0" * 64
@@ -79,6 +97,7 @@ class HashChainJournal:
 
 
 Executor = Callable[[AgentSpec, TaskSpec], Awaitable[dict[str, Any]]]
+RollbackExecutor = Callable[[TaskSpec, dict[str, Any]], Awaitable[None]]
 
 
 class DAGValidationError(ValueError):
@@ -100,6 +119,7 @@ class SegmentedOrchestrator:
         self.journal = journal or HashChainJournal()
         self.results: dict[str, dict[str, Any]] = {}
         self.statuses: dict[str, str] = {}
+        self._idle_sleep_tasks: dict[str, asyncio.Task] = {}
 
     @staticmethod
     def validate_dag(tasks: list[TaskSpec]) -> None:
@@ -112,13 +132,29 @@ class SegmentedOrchestrator:
                 raise DAGValidationError(f"{task.task_id}: unknown dependencies {sorted(missing)}")
             if task.task_id in task.dependencies:
                 raise DAGValidationError(f"{task.task_id}: self-dependency")
-            if task.token_budget < 1 or task.time_budget <= 0 or task.max_retries < 0:
+            if task.token_budget < 1 or task.time_budget <= 0 or not 0 <= task.max_retries <= 10:
                 raise DAGValidationError(f"{task.task_id}: invalid budget or retry limit")
+            if task.max_retries and not task.idempotency_key:
+                raise DAGValidationError(f"{task.task_id}: retries require an idempotency_key")
             scope = task.source_scope
             if not isinstance(scope, dict) or not scope:
                 raise DAGValidationError(f"{task.task_id}: source_scope must be explicit and non-empty")
-            if "max_records" not in scope or int(scope["max_records"]) < 1:
-                raise DAGValidationError(f"{task.task_id}: source_scope.max_records must be bounded")
+            source_ids = scope.get("source_ids", [])
+            record_ids = scope.get("record_ids", [])
+            segment_uri = scope.get("segment_uri")
+            if not source_ids or (not record_ids and not segment_uri):
+                raise DAGValidationError(f"{task.task_id}: source_ids and record_ids or segment_uri are required")
+            max_records = int(scope.get("max_records", 0))
+            if max_records < 1 or len(record_ids) > max_records:
+                raise DAGValidationError(f"{task.task_id}: source_scope.max_records must bound the segment")
+            if int(scope.get("buffer_records", 0)) < 0 or int(scope.get("prefetch_records", 0)) < 0:
+                raise DAGValidationError(f"{task.task_id}: buffer and prefetch cannot be negative")
+            if int(scope.get("buffer_records", 0)) > max_records or int(scope.get("prefetch_records", 0)) > max_records:
+                raise DAGValidationError(f"{task.task_id}: buffer and prefetch must be bounded by max_records")
+            ttl = int(scope.get("cache_ttl_seconds", 0))
+            if ttl < 0 or ttl > 86400:
+                raise DAGValidationError(f"{task.task_id}: cache TTL must be between 0 and 86400 seconds")
+
         indegree = {task_id: 0 for task_id in by_id}
         children: dict[str, list[str]] = {task_id: [] for task_id in by_id}
         for task in tasks:
@@ -139,7 +175,12 @@ class SegmentedOrchestrator:
 
     def _select_agent(self, task: TaskSpec) -> AgentSpec:
         requested_tools = set(task.tools)
+        now = time.time()
         for agent in self.agents.values():
+            if agent.status == "idle" and agent.last_idle_at is not None:
+                if now - agent.last_idle_at >= agent.idle_timeout:
+                    agent.status = "sleep"
+                    self.journal.append({"event_type":"agent_idle_timeout","agent_id":agent.agent_id})
             if agent.status not in {"sleep", "idle"}:
                 continue
             if not requested_tools.issubset(set(agent.allowed_tools)):
@@ -149,6 +190,9 @@ class SegmentedOrchestrator:
                 for scope in agent.scope
             ):
                 continue
+            timer = self._idle_sleep_tasks.pop(agent.agent_id, None)
+            if timer:
+                timer.cancel()
             return agent
         raise NoEligibleAgent(f"No idle agent can handle task {task.task_id}")
 
@@ -156,10 +200,15 @@ class SegmentedOrchestrator:
                agent: AgentSpec | None, event_type: str, **extra: Any) -> None:
         self.journal.append({
             "trace_id": trace_id, "run_id": run_id, "task_id": task.task_id,
-            "chunk_id": task.chunk_id, "agent_id": agent.agent_id if agent else None,
+            "parent_task": task.parent_task, "chunk_id": task.chunk_id,
+            "dependencies": task.dependencies, "priority": task.priority,
+            "agent_id": agent.agent_id if agent else None,
+            "prompt_version": agent.prompt_version if agent else None,
+            "model_version": agent.model_id if agent else None,
             "event_type": event_type,
-            "source_refs": task.source_scope.get("source_ids", []),
-            "tools_called": task.tools, **extra
+            "tools_requested": task.tools,
+            "source_scope": task.source_scope,
+            **extra
         })
 
     async def _heartbeat(self, agent: AgentSpec, stop: asyncio.Event,
@@ -173,6 +222,18 @@ class SegmentedOrchestrator:
                 agent.lease_until = now + task.time_budget
                 self._event(trace_id, run_id, task, agent, "heartbeat")
 
+    def _schedule_idle_sleep(self, agent: AgentSpec) -> None:
+        idle_since = agent.last_idle_at
+        async def sleep_after_timeout() -> None:
+            await asyncio.sleep(agent.idle_timeout)
+            if agent.status == "idle" and agent.last_idle_at == idle_since:
+                agent.status = "sleep"
+                self.journal.append({"event_type":"agent_sleep","agent_id":agent.agent_id})
+        old = self._idle_sleep_tasks.pop(agent.agent_id, None)
+        if old:
+            old.cancel()
+        self._idle_sleep_tasks[agent.agent_id] = asyncio.create_task(sleep_after_timeout())
+
     async def _execute_one(self, agent: AgentSpec, task: TaskSpec,
                            executor: Executor, trace_id: str, run_id: str) -> tuple[bool, dict[str, Any] | None]:
         stop = asyncio.Event()
@@ -180,6 +241,7 @@ class SegmentedOrchestrator:
             self._heartbeat(agent, stop, trace_id, run_id, task)
         )
         agent.status = "wake"
+        agent.lease_owner = agent.agent_id
         self._event(trace_id, run_id, task, agent, "agent_wake")
         agent.status = "busy"
         agent.heartbeat_at = time.time()
@@ -192,12 +254,33 @@ class SegmentedOrchestrator:
                     result = await asyncio.wait_for(executor(agent, task), timeout=task.time_budget)
                     if not isinstance(result, dict):
                         raise TypeError("executor must return a dict")
+                    used_tools = result.get("tools_called", [])
+                    used_sources = result.get("source_refs", [])
+                    if not set(used_tools).issubset(set(task.tools)):
+                        raise PermissionError("executor reported a tool outside the task allowlist")
+                    allowed_sources = set(task.source_scope.get("source_ids", []))
+                    if not set(used_sources).issubset(allowed_sources):
+                        raise ValueError("executor reported a source outside source_scope")
+                    confidence = result.get("confidence")
+                    if confidence is not None and not 0 <= float(confidence) <= 1:
+                        raise ValueError("confidence must be between 0 and 1")
                     self.results[task.task_id] = result
-                    self.statuses[task.task_id] = "completed"
+                    decision_status = result.get("status", "propose")
+                    self.statuses[task.task_id] = decision_status
                     output = json.dumps(result, sort_keys=True, ensure_ascii=False, default=str)
-                    self._event(trace_id, run_id, task, agent, "checkpoint",
-                                attempt=attempt, output_hash=hashlib.sha256(output.encode()).hexdigest())
-                    self._event(trace_id, run_id, task, agent, "segment_completed", attempt=attempt)
+                    input_data = json.dumps(task.source_scope, sort_keys=True, ensure_ascii=False)
+                    common = {
+                        "attempt":attempt,
+                        "source_refs":used_sources,
+                        "tools_called":used_tools,
+                        "input_hash":hashlib.sha256(input_data.encode()).hexdigest(),
+                        "output_hash":hashlib.sha256(output.encode()).hexdigest(),
+                        "confidence":confidence,
+                        "decision_status":decision_status,
+                        "validator":result.get("validated_by")
+                    }
+                    self._event(trace_id, run_id, task, agent, "checkpoint", **common)
+                    self._event(trace_id, run_id, task, agent, "segment_completed", **common)
                     return True, result
                 except Exception as exc:
                     self._event(trace_id, run_id, task, agent, "attempt_failed",
@@ -212,20 +295,27 @@ class SegmentedOrchestrator:
             heartbeat_task.cancel()
             await asyncio.gather(heartbeat_task, return_exceptions=True)
             agent.lease_until = None
-            agent.status = "sleep"
+            agent.lease_owner = None
+            agent.status = "idle"
             agent.heartbeat_at = time.time()
-            self._event(trace_id, run_id, task, agent, "agent_sleep")
+            agent.last_idle_at = agent.heartbeat_at
+            self._schedule_idle_sleep(agent)
+            self._event(trace_id, run_id, task, agent, "agent_idle")
 
     async def run(self, tasks: list[TaskSpec], executor: Executor,
-                  trace_id: str | None = None, run_id: str | None = None) -> dict[str, Any]:
+                  trace_id: str | None = None, run_id: str | None = None,
+                  rollback_executor: RollbackExecutor | None = None) -> dict[str, Any]:
         self.validate_dag(tasks)
         trace_id = trace_id or str(uuid.uuid4())
         run_id = run_id or str(uuid.uuid4())
-        pending = {task.task_id: task for task in tasks}
+        by_id = {task.task_id: task for task in tasks}
+        pending = dict(by_id)
         completed: set[str] = set()
+        completed_order: list[str] = []
         running: dict[asyncio.Task, str] = {}
         limit = min(self.max_concurrency, max(1, len(self.agents)))
-        self.journal.append({"trace_id":trace_id,"run_id":run_id,"event_type":"run_started"})
+        self.journal.append({"trace_id":trace_id,"run_id":run_id,"event_type":"run_started",
+                             "max_concurrency":limit})
         try:
             while pending or running:
                 ready = sorted(
@@ -252,12 +342,36 @@ class SegmentedOrchestrator:
                     if not success:
                         raise RuntimeError(f"task failed: {task_id}")
                     completed.add(task_id)
+                    completed_order.append(task_id)
             self.journal.append({"trace_id":trace_id,"run_id":run_id,"event_type":"run_completed"})
         except Exception as exc:
             for worker in running:
                 worker.cancel()
             if running:
                 await asyncio.gather(*running, return_exceptions=True)
+            if rollback_executor:
+                for task_id in reversed(completed_order):
+                    task = by_id[task_id]
+                    if not task.rollback_ref:
+                        continue
+                    try:
+                        await asyncio.wait_for(
+                            rollback_executor(task, self.results[task_id]),
+                            timeout=task.time_budget
+                        )
+                        self.statuses[task_id] = "rolled_back"
+                        self._event(trace_id, run_id, task, None, "rollback_completed",
+                                    rollback_ref=task.rollback_ref)
+                    except Exception as rollback_error:
+                        self._event(trace_id, run_id, task, None, "rollback_failed",
+                                    rollback_ref=task.rollback_ref,
+                                    error_type=type(rollback_error).__name__)
+            else:
+                for task_id in reversed(completed_order):
+                    task = by_id[task_id]
+                    if task.rollback_ref:
+                        self._event(trace_id, run_id, task, None, "rollback_unavailable",
+                                    rollback_ref=task.rollback_ref)
             self.journal.append({
                 "trace_id":trace_id,"run_id":run_id,"event_type":"run_failed",
                 "error_type":type(exc).__name__
