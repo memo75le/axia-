@@ -44,7 +44,8 @@
 
 - Racines de systèmes : 56.
 
-- Marqueurs `.gitkeep` sous AXIA : 846.
+- Marqueurs `.gitkeep` recensés avant remplissage : 846 ; marqueurs restants après remplissage : 0.
+- Répertoires qui avaient un marqueur : 846 ; chaque emplacement possède maintenant un README de référence (les README préexistants ont été préservés).
 
 - Référence historique : environ 2 570 dossiers et 15 689 fichiers annoncés dans le TXT ; ces nombres ne sont pas une mesure actuelle vérifiée.
 
