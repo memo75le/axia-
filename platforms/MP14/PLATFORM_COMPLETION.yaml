@@ -1,22 +1,30 @@
 # AXIA PLATFORM COMPLETION SPEC
-platform_id: "SEE_MPXX_DIRECTORY"
-canonical_name: "SEE_PLATFORM_COMPLETION_REGISTER"
-status: SCAFFOLD_ONLY
-implementation_status: NOT_STARTED
-product_owner: null
-business_scope: []
-user_roles: []
-user_journeys: []
-web_application: "platforms/MPXX/web"
-api_contracts: "platforms/MPXX/api"
-domain_model: "platforms/MPXX/domain"
-tests: "platforms/MPXX/tests"
-required_transversal_services: [AXIA-ID, AXIA-GATEWAY, AXIA-DATA, AXIA-AUDIT-SECURITY]
-data_classification: null
-jurisdictions: []
-external_providers: []
-provider_contracts_verified: false
+# Généré par scripts/platforms/complete_platforms.py le 2026-12-29
+platform_id: 'MP14'
+canonical_name: 'AXIA Mobilité'
+status: SANDBOX_PROTOTYPE
+implementation_status: SANDBOX_PROTOTYPE
+product_owner: null  # [À FOURNIR]
+business_scope:
+  - 'Route, rail, air, mer, transport urbain, logistique, autonomie, flottes'
+user_roles: []  # [À FOURNIR] : rôles à valider par le propriétaire
+user_journeys: []  # [À FOURNIR]
+data_classification: 'Localisation, transport, opérationnelles'
+real_state: '**Prototype sandbox limité.** Le suivi des livraisons est relié au backend, sans GPS, dispatch ni stockage durable. Le contrat métier peut aussi être prévisualisé sans sauvegarde. Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.'
+domain_model: 'backend/app/platforms/mp14/domain.py'
+domain_component: 'DeliveryRequest'
+domain_fields: ['sender_id', 'recipient_id', 'actor_id']
+sandbox_service: 'backend/app/platforms/sandbox_services.py'
+sandbox_service_class: 'PlatformSandboxService'
 real_world_operations_enabled: false
+web_application: 'platforms/MP14/web'
+api_contracts: 'platforms/MP14/api'
+domain_folder: 'platforms/MP14/domain'
+tests: 'platforms/MP14/tests'
+required_transversal_services: [AXIA-ID, AXIA-GATEWAY, AXIA-DATA, AXIA-AUDIT-SECURITY]
+jurisdictions: []  # [À FOURNIR]
+external_providers: []  # [À FOURNIR]
+provider_contracts_verified: false
 acceptance_gates:
   - business_requirements_approved
   - api_and_data_contracts_reviewed
