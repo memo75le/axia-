@@ -17,10 +17,10 @@ NOYAU → filiales, avec les boucles de retour vers l'orchestrateur.
 ```mermaid
 flowchart TD
     H[Humain] <--> A[AXIA]
-    A --> QG[Système de travail - NOYAU]
-    QG --> O[Orchestrateur système + Système de travail]
-    QG --> SEC[Secteur]
-    QG --> ST[Système de travail]
+    A --> WT[Système de travail - NOYAU]
+    WT --> O[Orchestrateur système + Système de travail]
+    WT --> SEC[Secteur]
+    WT --> ST[Système de travail]
 
     O --> AF[AXIA Filiale - Entité - NOYAU]
     SEC --> AF
