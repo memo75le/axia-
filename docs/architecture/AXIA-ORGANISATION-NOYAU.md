@@ -1,21 +1,23 @@
-# AXIA — Organisation NOYAU (QG de travail)
+# AXIA — Organisation NOYAU (Système de travail)
 
-**Source :** schéma Mermaid fourni par le propriétaire le 29/12/2026 (`flowchart TD`).
+**Source :** schéma Mermaid fourni par le propriétaire le 29/12/2026 (`flowchart TD`), corrigé par
+lui le 29/12/2026 : le nœud sous `AXIA` est **`Système de travail - NOYAU`**, pas « QG de travail »
+(la première transcription avait écrit « QG de travail - NOYAU » par erreur).
 **Statut :** `SPECIFIED` — organisation de travail décrite ; aucune fonction opérationnelle n'est
 déclarée par ce document.
-**Nom de code :** NOYAU (QG de travail AXIA ; corrige le nom « NOWAU » lu sur la capture).
+**Nom :** NOYAU — Système de travail AXIA.
 
-Ce document transcrit fidèlement le schéma fourni, tel qu'il a été écrit. Il ne remplace pas
+Ce document transcrit le schéma tel que le propriétaire l'a corrigé. Il ne remplace pas
 l'architecture canonique (`AXIA_CANONICAL_ARCHITECTURE.md`) ni la carte des systèmes 00–55
-(`AXIA_SYSTEM_MAP_00_55.md`) : il décrit la chaîne de pilotage Humain → AXIA → NOYAU → filiales,
-avec les boucles de retour vers l'orchestrateur.
+(`AXIA_SYSTEM_MAP_00_55.md`) : il décrit la chaîne de pilotage Humain → AXIA → Système de travail
+NOYAU → filiales, avec les boucles de retour vers l'orchestrateur.
 
-## 1. Diagramme source (tel que fourni)
+## 1. Diagramme corrigé
 
 ```mermaid
 flowchart TD
     H[Humain] <--> A[AXIA]
-    A --> QG[QG de travail - NOYAU]
+    A --> QG[Système de travail - NOYAU]
     QG --> O[Orchestrateur système + Système de travail]
     QG --> SEC[Secteur]
     QG --> ST[Système de travail]
@@ -58,9 +60,9 @@ flowchart TD
 
 **Chaîne descendante :**
 1. `Humain` ↔ `AXIA` (aller-retour) ;
-2. `AXIA` → `QG de travail - NOYAU` ;
-3. le QG porte trois entrées : `Orchestrateur système + Système de travail`, `Secteur`,
-   `Système de travail` ;
+2. `AXIA` → `Système de travail - NOYAU` ;
+3. le Système de travail porte trois entrées : `Orchestrateur système + Système de travail`,
+   `Secteur`, `Système de travail` ;
 4. les trois convergent vers `AXIA Filiale - Entité - NOYAU` ;
 5. celle-ci se décompose en `Filiale 1 - NOYAU`, `Filiale 2`, `Filiale 3`, `Filiale 4...` ;
 6. `Filiale 1 - NOYAU` → `Sous-noyau` → `Système exploitation` → `Système` ;
@@ -81,11 +83,11 @@ flowchart TD
 | Nœud | Lien sortant | Rôle |
 |---|---|---|
 | `Humain` | ↔ `AXIA` | Propriétaire / décideur ; seule autorité de validation |
-| `AXIA` | `QG de travail - NOYAU` | Marque et groupe AXIA Imperium Kimia Global |
-| `QG de travail - NOYAU` | Orchestrateur, Secteur, Système de travail | Quartier général de travail |
+| `AXIA` | `Système de travail - NOYAU` | Marque et groupe AXIA Imperium Kimia Global |
+| `Système de travail - NOYAU` | Orchestrateur, Secteur, Système de travail | Système de travail NOYAU (nom corrigé — pas un « QG ») |
 | `Orchestrateur système + Système de travail` | `AXIA Filiale - Entité - NOYAU` | Orchestration ; reçoit toutes les boucles de retour |
 | `Secteur` | `AXIA Filiale - Entité - NOYAU` | Secteur d'activité |
-| `Système de travail` | `AXIA Filiale - Entité - NOYAU` | Système de travail du QG (nœud distinct de l'orchestrateur) |
+| `Système de travail` | `AXIA Filiale - Entité - NOYAU` | Système de travail (nœud distinct de l'orchestrateur) |
 | `AXIA Filiale - Entité - NOYAU` | Filiales 1–4 | Point d'entrée des filiales |
 | `Filiale 1 - NOYAU` | `Sous-noyau` | Filiale détaillée (les autres sont `Filiale 2`, `3`, `4...`) |
 | `Sous-noyau` | `Système exploitation` | Sous-noyau opérationnel |
@@ -114,12 +116,10 @@ flowchart TD
 
 ## 5. Questions ouvertes (`[À FOURNIR]`)
 
-1. `NOYAU` est-il le nom officiel du QG de travail (ou un nom de code) ? Faut-il l'ajouter au
-   registre des 12 entités commerciales ?
+1. `Système de travail - NOYAU` : son périmètre exact et son responsable (`[À FOURNIR]`).
 2. `Filiale 1` à `Filiale 4...` : filiales juridiquement enregistrées (pays ?) ou unités de
    travail internes ? Pièces officielles requises (gates §2).
-3. `Secteur` et `Système de travail` : mêmes rôles que dans `docs/WORKFORCE-PLAN.md` ou
-   concepts distincts ?
+3. `Secteur` et `Système de travail` : rôles détaillés, distincts de `docs/WORKFORCE-PLAN.md` ?
 4. `Sortie pour particulier` : service rendu à un client individuel (définition, parcours) ?
 5. `AXIA Filiale - Entité - NOYAU` : entité distincte des `Filiale 1..4` ou leur regroupement ?
 6. Les boucles `.-> O` : feedback automatique (télémétrie, événements) ou remontée humaine ?
@@ -127,6 +127,6 @@ flowchart TD
 
 ## 6. Statut
 
-`SPECIFIED` — transcription fidèle du schéma fourni par le propriétaire. Aucune implémentation
-logicielle associée. Toute création de module NOYAU suit `AGENTS.md` : une tâche = une branche
-= une PR, aucune donnée inventée, aucun secret.
+`SPECIFIED` — transcription du schéma corrigé par le propriétaire (« Système de travail - NOYAU »,
+et non « QG de travail »). Aucune implémentation logicielle associée. Toute création de module
+NOYAU suit `AGENTS.md` : une tâche = une branche = une PR, aucune donnée inventée, aucun secret.
