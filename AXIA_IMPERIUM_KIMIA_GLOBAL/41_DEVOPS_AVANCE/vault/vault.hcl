@@ -1,2 +1,2 @@
-# AXIA SCAFFOLD ONLY — emplacement réservé, non implémenté.
-# TODO: définir contrat, données, propriétaire, validations, sécurité et tests avant activation.
+AXIA — vault.hcl (système 41 · DevOps avancé)
+Statut : SCAFFOLD_ONLY (2026-12-29). Contrat et contenu [À FOURNIR].

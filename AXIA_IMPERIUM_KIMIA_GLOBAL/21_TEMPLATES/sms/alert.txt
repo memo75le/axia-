@@ -1,2 +1,3 @@
-# AXIA SCAFFOLD ONLY — emplacement réservé, non implémenté.
-# TODO: définir contrat, données, propriétaire, validations, sécurité et tests avant activation.
+AXIA — modèle SMS d'alerte
+[{{level}}] {{service}} : {{message}} ({{occurred_at}})
+Référence : {{incident_id}} — [À FOURNIR] destinataires et seuils.

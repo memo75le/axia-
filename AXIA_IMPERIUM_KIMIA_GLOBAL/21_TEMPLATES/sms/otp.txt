@@ -1,2 +1,3 @@
-# AXIA SCAFFOLD ONLY — emplacement réservé, non implémenté.
-# TODO: définir contrat, données, propriétaire, validations, sécurité et tests avant activation.
+AXIA — modèle SMS OTP ([À FOURNIR] longueur et validité)
+Code de vérification : {{code}}
+Valable {{ttl_minutes}} minutes. Ne communiquez ce code à personne.

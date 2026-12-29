@@ -1,2 +1,5 @@
-# AXIA SCAFFOLD ONLY — emplacement réservé, non implémenté.
-# TODO: définir contrat, données, propriétaire, validations, sécurité et tests avant activation.
+# AXIA — service.yaml (système 08 · Infrastructure)
+# Statut : SCAFFOLD_ONLY (2026-12-29). Configuration réelle [À FOURNIR].
+axia:
+  file: "service.yaml"
+  status: SCAFFOLD_ONLY
