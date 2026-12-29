@@ -24,7 +24,7 @@ const char* kSample =
     "MP01.CFG.OUTBOUND_TIMEOUT_MS|module|integer|30000|100|120000|CFG|SPECIFIED|Timeout sortant en millisecondes\n"
     "MP01.LIMIT.MAX_DAILY_AMOUNT|organization|decimal|1000|0|100000|LIMIT|SPECIFIED|Plafond journalier par compte\n"
     "MP01.CFG.FEATURE_WALLET|module|boolean|false|||CFG|SPECIFIED|Active le portefeuille sandbox\n"
-    "MP01.CFG.CURRENCY|personal|string|XAF||||CFG|SPECIFIED|Devise de affichage\n";
+    "MP01.CFG.CURRENCY|personal|string|XAF|||CFG|SPECIFIED|Devise de affichage\n";
 
 void test_valid_key() {
     expect(valid_key("MP01.CFG.OUTBOUND_TIMEOUT_MS"), "valid key");
