@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AXIA Enterprise Workspace — Socle opérationnel /v1</title>
+  <meta name="description" content="Poste de travail AXIA connecté en temps réel au socle backend /v1 : identité Argon2id, grand livre double entrée XAF, PawaPay sandbox, AFRI-K Shop, organisations et filiales.">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <header class="topbar" role="banner">
+    <div class="topbar-brand">
+      <span class="logo-mark" aria-hidden="true">A</span>
+      <div>
+        <strong>AXIA ENTERPRISE</strong>
+        <small>SOCLE /v1 · SANDBOX OPÉRATIONNEL</small>
+      </div>
+    </div>
+    <nav class="site-switcher" aria-label="Sélecteur de sites AXIA">
+      <a href="/catalogue/">Catalogue</a>
+      <a href="/enterprise/" aria-current="page">Application</a>
+      <a href="/v1/status" target="_blank" rel="noopener">API /v1</a>
+      <a href="/health/live" target="_blank" rel="noopener">Statut</a>
+    </nav>
+    <div class="topbar-session">
+      <span id="session-badge" class="pill neutral">Déconnecté</span>
+      <button id="btn-logout" class="btn ghost" type="button" hidden>Déconnexion</button>
+    </div>
+  </header>
+
+  <div class="banner-warn" role="note">
+    <strong>Mode bac à sable (développement) :</strong> toutes les écritures comptables XAF, dépôts PawaPay, séquestres AFRI-K Shop et opérations filiales sont exécutées par le vrai backend <code>/v1</code> sans aucun mouvement d’argent réel.
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Modules AXIA">
+      <button type="button" class="nav-item active" data-tab="overview">Tableau de bord &amp; Grand Livre</button>
+      <button type="button" class="nav-item" data-tab="identity">Identité, OTP &amp; KYC</button>
+      <button type="button" class="nav-item" data-tab="banking">KimiaPay — Transferts &amp; PawaPay</button>
+      <button type="button" class="nav-item" data-tab="shop">AFRI-K Shop &amp; Séquestre</button>
+      <button type="button" class="nav-item" data-tab="enterprise">AXIA Entreprise &amp; RH</button>
+      <button type="button" class="nav-item" data-tab="subsidiaries">Filiales — Solaire, IMNA, IA &amp; OS Pilot</button>
+    </aside>
+
+    <main id="main-content" class="content" tabindex="-1">
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- TAB 1: OVERVIEW & TRIAL BALANCE -->
+      <section id="tab-overview" class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">NOYAU COMPTABLE &amp; ÉTAT DU SYSTÈME</p>
+            <h1>Poste de pilotage AXIA</h1>
+          </div>
+          <button id="btn-refresh-status" class="btn primary" type="button">Actualiser la balance</button>
+        </div>
+        <div class="kpi-grid">
+          <article class="kpi">
+            <small>Total Débits (XAF)</small>
+            <strong id="kpi-debits">—</strong>
+          </article>
+          <article class="kpi">
+            <small>Total Crédits (XAF)</small>
+            <strong id="kpi-credits">—</strong>
+          </article>
+          <article class="kpi">
+            <small>Écart comptable</small>
+            <strong id="kpi-diff">—</strong>
+          </article>
+          <article class="kpi">
+            <small>Mon solde portefeuille</small>
+            <strong id="kpi-balance">—</strong>
+          </article>
+        </div>
+        <div class="card">
+          <h2>Réponse directe de <code>GET /v1/status</code></h2>
+          <pre id="status-json" class="code-box">Chargement…</pre>
+        </div>
+      </section>
+
+      <!-- TAB 2: IDENTITY, OTP & KYC -->
+      <section id="tab-identity" class="panel" hidden>
+        <p class="eyebrow">SECTION 3.1 · ARGON2ID + AES-256-GCM</p>
+        <h1>Identité, inscription &amp; KYC</h1>
+        <div class="grid-2">
+          <form id="form-register" class="card form-stack">
+            <h2>1. Inscription</h2>
+            <label>Téléphone <input name="phone" required placeholder="+242061234567"></label>
+            <label>Nom complet <input name="full_name" required placeholder="Ex. Grâce Moukoko"></label>
+            <label>Pseudo (@) <input name="handle" placeholder="@grace"></label>
+            <label>Mot de passe (8+ car.) <input name="password" type="password" required minlength="8"></label>
+            <label>PIN (4–6 chiffres) <input name="pin" pattern="[0-9]{4,6}" placeholder="1234"></label>
+            <label>Rôle
+              <select name="role">
+                <option value="client">Client</option>
+                <option value="controller">Contrôleur KYC</option>
+                <option value="admin">Administrateur</option>
+                <option value="high_authority">Haute autorité (OS Pilot)</option>
+              </select>
+            </label>
+            <button class="btn primary" type="submit">Créer le compte</button>
+          </form>
+
+          <div class="stack">
+            <form id="form-verify" class="card form-stack">
+              <h2>2. Vérifier le code SMS (OTP)</h2>
+              <label>Téléphone <input name="phone" required placeholder="+242061234567"></label>
+              <label>Code à 6 chiffres <input name="code" required minlength="6" maxlength="6"></label>
+              <button class="btn primary" type="submit">Activer le compte</button>
+            </form>
+
+            <form id="form-login" class="card form-stack">
+              <h2>3. Connexion (JWT 15 min)</h2>
+              <label>Téléphone <input name="phone" required placeholder="+242061234567"></label>
+              <label>Mot de passe <input name="password" type="password" required></label>
+              <button class="btn primary" type="submit">Se connecter</button>
+            </form>
+          </div>
+        </div>
+
+        <form id="form-kyc" class="card form-stack">
+          <h2>4. Déposer un dossier KYC (numéro chiffré AES-256-GCM)</h2>
+          <div class="grid-3">
+            <label>Niveau
+              <select name="level">
+                <option value="1">Niveau 1 (250 000 XAF)</option>
+                <option value="2">Niveau 2 (2 000 000 XAF)</option>
+                <option value="3">Niveau 3 (10 000 000 XAF)</option>
+              </select>
+            </label>
+            <label>Type de pièce <input name="document_type" required value="CNI_CONGO"></label>
+            <label>Numéro de pièce <input name="document_number" required placeholder="CG-2026-998811"></label>
+          </div>
+          <button class="btn primary" type="submit">Soumettre le dossier KYC</button>
+        </form>
+      </section>
+
+      <!-- TAB 3: BANKING -->
+      <section id="tab-banking" class="panel" hidden>
+        <p class="eyebrow">SECTIONS 3.2 &amp; 3.3 · DOUBLE ENTRÉE XAF</p>
+        <h1>KimiaPay — Dépôt PawaPay &amp; Transferts</h1>
+        <div class="grid-2">
+          <form id="form-momo-deposit" class="card form-stack">
+            <h2>Dépôt Mobile Money (PawaPay Sandbox)</h2>
+            <label>Opérateur
+              <select name="provider">
+                <option value="MTN_MOMO_COG">MTN MoMo Congo (MTN_MOMO_COG)</option>
+                <option value="AIRTEL_COG">Airtel Money Congo (AIRTEL_COG)</option>
+              </select>
+            </label>
+            <label>Téléphone <input name="phone" required placeholder="+242061234567"></label>
+            <label>Montant entier (XAF) <input name="amount_xaf" type="number" min="100" step="1" required value="50000"></label>
+            <label class="checkbox"><input name="auto_confirm" type="checkbox" checked> Simuler le webhook PawaPay <code>COMPLETED</code> immédiatement</label>
+            <button class="btn primary" type="submit">Initier le dépôt</button>
+          </form>
+
+          <form id="form-transfer" class="card form-stack">
+            <h2>Envoyer de l’argent (frais 1 %, min 100 / max 5 000 XAF)</h2>
+            <label>Destinataire (téléphone ou @pseudo) <input name="recipient" required placeholder="@destinataire"></label>
+            <label>Montant entier (XAF) <input name="amount_xaf" type="number" min="100" step="1" required value="10000"></label>
+            <label>Motif <input name="note" placeholder="Règlement facture"></label>
+            <label>Code PIN <input name="pin" placeholder="1234"></label>
+            <div class="btn-row">
+              <button id="btn-quote" class="btn ghost" type="button">Calculer les frais</button>
+              <button class="btn primary" type="submit">Envoyer avec Idempotency-Key</button>
+            </div>
+            <p id="quote-output" class="muted"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 4: AFRI-K SHOP -->
+      <section id="tab-shop" class="panel" hidden>
+        <p class="eyebrow">SECTION 4 · COMMERCE AVEC SÉQUESTRE</p>
+        <h1>AFRI-K Shop</h1>
+        <div class="grid-2">
+          <form id="form-listing" class="card form-stack">
+            <h2>Publier un produit</h2>
+            <label>Titre <input name="title" required placeholder="Kit solaire domestique 500W"></label>
+            <label>Prix (XAF) <input name="price_xaf" type="number" min="100" required value="15000"></label>
+            <label>Stock <input name="stock" type="number" min="1" required value="3"></label>
+            <label>Ville <input name="city" required value="Brazzaville"></label>
+            <button class="btn primary" type="submit">Publier (sandbox)</button>
+          </form>
+
+          <form id="form-shop-order" class="card form-stack">
+            <h2>Commander (fonds séquestrés)</h2>
+            <label>ID de l’annonce <input name="listing_id" required></label>
+            <label>Quantité <input name="quantity" type="number" min="1" value="1" required></label>
+            <label>Adresse de livraison <input name="delivery_address" required value="Bacongo, Brazzaville"></label>
+            <button class="btn primary" type="submit">Commander sous séquestre</button>
+          </form>
+        </div>
+        <form id="form-shop-deliver" class="card form-stack">
+          <h2>Valider la remise (libère le séquestre au vendeur)</h2>
+          <div class="grid-2">
+            <label>ID commande <input name="order_id" required></label>
+            <label>Code de remise (6 chiffres) <input name="delivery_code" required minlength="6" maxlength="6"></label>
+          </div>
+          <button class="btn primary" type="submit">Confirmer la livraison</button>
+        </form>
+      </section>
+
+      <!-- TAB 5: AXIA ENTREPRISE -->
+      <section id="tab-enterprise" class="panel" hidden>
+        <p class="eyebrow">SECTION 5 · ISOLATION MULTI-ORGANISATIONS</p>
+        <h1>AXIA Entreprise</h1>
+        <div class="grid-2">
+          <form id="form-org" class="card form-stack">
+            <h2>Créer une organisation</h2>
+            <label>Nom de l’entreprise <input name="name" required placeholder="AXIA Congo SAS"></label>
+            <label>Code pays <input name="country" required value="CG" maxlength="4"></label>
+            <button class="btn primary" type="submit">Créer l’organisation</button>
+          </form>
+          <div class="card">
+            <h2>Dernier résultat API</h2>
+            <pre id="enterprise-json" class="code-box">Aucune opération exécutée.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: SUBSIDIARIES -->
+      <section id="tab-subsidiaries" class="panel" hidden>
+        <p class="eyebrow">SECTIONS 6 &amp; 7 · ÉNERGIE SOLAIRE, IA &amp; OS PILOT</p>
+        <h1>Filiales &amp; outils internes</h1>
+        <div class="grid-2">
+          <form id="form-solar" class="card form-stack">
+            <h2>A-I Kimia Solar — Étude de dimensionnement</h2>
+            <label>Ville <input name="city" required value="Pointe-Noire"></label>
+            <label>Appareil principal (Watts) <input name="watts" type="number" min="10" value="350" required></label>
+            <label>Heures d’usage / jour <input name="hours" type="number" min="1" max="24" value="8" required></label>
+            <label>Quantité <input name="quantity" type="number" min="1" value="2" required></label>
+            <button class="btn primary" type="submit">Calculer le dimensionnement</button>
+          </form>
+
+          <form id="form-ai" class="card form-stack">
+            <h2>AXIA IA — Assistant interne contrôlé</h2>
+            <label>Message <textarea name="message" rows="4" required placeholder="Posez une question ou testez une demande de transfert…"></textarea></label>
+            <button class="btn primary" type="submit">Envoyer à AXIA IA</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>AXIA OS Pilot — Applications autorisées pour votre rôle</h2>
+          <button id="btn-os-apps" class="btn ghost" type="button">Charger mes applications</button>
+          <pre id="subsidiaries-json" class="code-box">En attente d’action…</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>AXIA IMPERIUM KIMIA GLOBAL — Socle technique /v1 · Confidentialité, Conditions et Contact requis avant mise en production (conformité CEMAC).</p>
+  </footer>
+</body>
+</html>
