@@ -55,18 +55,28 @@ void test_parse_ok() {
 
 void test_parse_errors() {
     std::vector<ParseError> errors;
-    const char* bad = "MP01.CFG.X|unknown|integer|1|||CFG|SPECIFIED|niveau inconnu\n"
-                      "MP01.CFG.X|module|integer|1|||CFG|SPECIFIED|clé en double\n"
-                      "MP01.CFG.Y|module|integer|1|||CFG|SPECIFIED|clé en double\n"
-                      "MP01.CFG.Z|module|boolean|yes|||CFG|SPECIFIED|booléen invalide\n"
-                      "MP01.CFG.R|module|integer|200|0|100|CFG|SPECIFIED|hors plage\n"
-                      "NOT_A_LINE\n"
-                      "MP01.CFG.M|module|integer|5|10|1|CFG|SPECIFIED|min supérieur à max\n";
+    // 1: unknown level; 2: valid X; 3: duplicate X; 4: boolean "yes"; 5: default above max;
+    // 6: wrong number of fields; 7: min greater than max; 8: valid OK.
+    const char* bad =
+        "MP01.CFG.X|unknown|integer|1|||CFG|SPECIFIED|niveau inconnu\n"
+        "MP01.CFG.X|module|integer|1|||CFG|SPECIFIED|clé X valide\n"
+        "MP01.CFG.X|module|integer|1|||CFG|SPECIFIED|clé X en double\n"
+        "MP01.CFG.Z|module|boolean|yes|||CFG|SPECIFIED|booléen invalide\n"
+        "MP01.CFG.R|module|integer|200|0|100|CFG|SPECIFIED|hors plage\n"
+        "NOT_A_LINE\n"
+        "MP01.CFG.M|module|integer|5|10|1|CFG|SPECIFIED|min supérieur à max\n"
+        "MP01.CFG.OK|module|string|value|||CFG|SPECIFIED|clé valide\n";
     const Registry reg = Registry::from_text(bad, errors);
-    expect(reg.size() == 1, "only the valid duplicate target accepted");
+    expect(reg.size() == 2, "only X and OK accepted, got " + std::to_string(reg.size()));
     expect(errors.size() == 6, "six errors reported, got " + std::to_string(errors.size()));
-    expect(!errors.empty() && errors[0].line == 1, "first error line is 1");
-    expect(!errors.empty() && errors[4].line == 6, "line number reported for min>max");
+    if (errors.size() == 6) {
+        expect(errors[0].line == 1, "first error on line 1");
+        expect(errors[1].line == 3, "duplicate key error on line 3");
+        expect(errors[2].line == 4, "boolean error on line 4");
+        expect(errors[3].line == 6, "field count error on line 6 (range error on line 5 is a default above max)");
+        expect(errors[4].line == 6, "seventh line: min>max");
+        expect(errors[5].line == 7, "seventh line: min>max");
+    }
 }
 
 void test_resolve_precedence() {
@@ -103,7 +113,7 @@ void test_validate_value() {
     expect(!reg.validate_value("MP01.CFG.OUTBOUND_TIMEOUT_MS", "abc").empty(), "non-integer refused");
     expect(reg.validate_value("MP01.CFG.FEATURE_WALLET", "true").empty(), "boolean true accepted");
     expect(!reg.validate_value("MP01.CFG.FEATURE_WALLET", "1").empty(), "boolean 1 refused");
-    expect(reg.validate_value("MP01.CFG.CURRENCY", "EUR").empty(), "string any accepted");
+    expect(reg.validate_value("MP01.LANG.SUPPORTED", "fr").empty(), "string any accepted");
     expect(!reg.validate_value("UNKNOWN.KEY", "x").empty(), "unknown parameter refused");
 }
 
