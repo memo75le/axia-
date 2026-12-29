@@ -73,9 +73,9 @@ void test_parse_errors() {
         expect(errors[0].line == 1, "first error on line 1");
         expect(errors[1].line == 3, "duplicate key error on line 3");
         expect(errors[2].line == 4, "boolean error on line 4");
-        expect(errors[3].line == 6, "field count error on line 6 (range error on line 5 is a default above max)");
-        expect(errors[4].line == 6, "seventh line: min>max");
-        expect(errors[5].line == 7, "seventh line: min>max");
+        expect(errors[3].line == 5, "default-above-max error on line 5");
+        expect(errors[4].line == 6, "field count error on line 6");
+        expect(errors[5].line == 7, "min>max error on line 7");
     }
 }
 
@@ -113,7 +113,7 @@ void test_validate_value() {
     expect(!reg.validate_value("MP01.CFG.OUTBOUND_TIMEOUT_MS", "abc").empty(), "non-integer refused");
     expect(reg.validate_value("MP01.CFG.FEATURE_WALLET", "true").empty(), "boolean true accepted");
     expect(!reg.validate_value("MP01.CFG.FEATURE_WALLET", "1").empty(), "boolean 1 refused");
-    expect(reg.validate_value("MP01.LANG.SUPPORTED", "fr").empty(), "string any accepted");
+    expect(reg.validate_value("MP01.CFG.CURRENCY", "fr").empty(), "string any accepted");
     expect(!reg.validate_value("UNKNOWN.KEY", "x").empty(), "unknown parameter refused");
 }
 
