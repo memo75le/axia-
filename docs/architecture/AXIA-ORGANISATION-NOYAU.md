@@ -85,10 +85,7 @@ flowchart TD
 | `QG de travail - NOYAU` | Orchestrateur, Secteur, Système de travail | Quartier général de travail |
 | `Orchestrateur système + Système de travail` | `AXIA Filiale - Entité - NOYAU` | Orchestration ; reçoit toutes les boucles de retour |
 | `Secteur` | `AXIA Filiale - Entité - NOYAU` | Secteur d'activité |
-
-> Remarque : dans le schéma fourni, la ligne de code `ST[Système de travail]` était suivie de
-> `O --> AF`, `SEC --> AF`, `ST --> AF` — le nœud `ST` est bien distingué de `O`.
-
+| `Système de travail` | `AXIA Filiale - Entité - NOYAU` | Système de travail du QG (nœud distinct de l'orchestrateur) |
 | `AXIA Filiale - Entité - NOYAU` | Filiales 1–4 | Point d'entrée des filiales |
 | `Filiale 1 - NOYAU` | `Sous-noyau` | Filiale détaillée (les autres sont `Filiale 2`, `3`, `4...`) |
 | `Sous-noyau` | `Système exploitation` | Sous-noyau opérationnel |
