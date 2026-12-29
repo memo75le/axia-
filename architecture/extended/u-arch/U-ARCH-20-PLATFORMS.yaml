@@ -1,0 +1,24 @@
+status: SCAFFOLD_ONLY
+note: "U-ARCH technical platforms are distinct from business platforms MP01-MP20."
+platforms:
+  - {id: UARCH-01, name: identity, mapping: "30/auth_service"}
+  - {id: UARCH-02, name: secrets, mapping: "15_CONFIG; 07_SECURITY"}
+  - {id: UARCH-03, name: configuration, mapping: "15_CONFIG"}
+  - {id: UARCH-04, name: schemas, mapping: "15_CONFIG; 29_GATEWAY"}
+  - {id: UARCH-05, name: policies, mapping: "07_SECURITY; 43_COMPLIANCE"}
+  - {id: UARCH-06, name: storage, mapping: "19_STORAGE"}
+  - {id: UARCH-07, name: search-index, mapping: "22_SEARCH"}
+  - {id: UARCH-08, name: audit, mapping: "20_LOGS/audit"}
+  - {id: UARCH-09, name: synchronization, mapping: "31_EVENTS"}
+  - {id: UARCH-10, name: scheduler, mapping: "18_QUEUES"}
+  - {id: UARCH-11, name: compute-runtime, mapping: "06_AI; 30_MICROSERVICES"}
+  - {id: UARCH-12, name: workflow, mapping: "16_WORKFLOWS"}
+  - {id: UARCH-13, name: business-rules, mapping: "02_ADMINISTRATION"}
+  - {id: UARCH-14, name: event-bus, mapping: "31_EVENTS"}
+  - {id: UARCH-15, name: message-files, mapping: "18_QUEUES"}
+  - {id: UARCH-16, name: notifications, mapping: "17_NOTIFICATIONS"}
+  - {id: UARCH-17, name: quotas, mapping: "15_CONFIG/limits"}
+  - {id: UARCH-18, name: internal-billing, mapping: "23_BILLING"}
+  - {id: UARCH-19, name: health, mapping: "42_OBSERVABILITY"}
+  - {id: UARCH-20, name: metrics, mapping: "42_OBSERVABILITY/metrics"}
+completion_fields: [purpose, owner, contracts, APIs, events, data, security, dependencies, tests, acceptance_criteria, evidence]
