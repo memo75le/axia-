@@ -1,0 +1,40 @@
+name: AXIA complete platforms
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - axia/platforms-complete-v1
+    paths:
+      - 'scripts/platforms/**'
+      - 'platforms/**'
+      - 'docs/PLATFORM-SPECIFICATIONS.md'
+
+permissions:
+  contents: write
+
+jobs:
+  complete:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: axia/platforms-complete-v1
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fill the 20 platform completion manifests
+        run: python3 scripts/platforms/complete_platforms.py --root .
+      - name: Commit and push updated manifests
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add platforms/*/PLATFORM_COMPLETION.yaml
+          if git diff --cached --quiet; then
+            echo "Aucun manifeste à mettre à jour."
+          else
+            git commit -m "chore(platforms): complete PLATFORM_COMPLETION.yaml for MP01-MP20 from existing sources"
+            git push origin HEAD:axia/platforms-complete-v1
+          fi
