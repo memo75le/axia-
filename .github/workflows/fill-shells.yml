@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   fill:
@@ -38,13 +37,7 @@ jobs:
             git commit -m "chore(axia): fill SCAFFOLD_ONLY shells with honest reference content"
             git push origin HEAD:axia/fill-shells-v1
           fi
-      - name: Open pull request to main if not already open
+      - name: Remind to open the pull request
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh pr list --head axia/fill-shells-v1 --state open --json number --jq '.[].number' | grep -q .; then
-            gh pr create --base main --head axia/fill-shells-v1 \
-              --title "Remplissage des coquilles vides AXIA_IMPERIUM_KIMIA_GLOBAL" \
-              --body "Remplit les fichiers encore marqués AXIA SCAFFOLD ONLY par des coquilles de référence honnêtes (contrats [À FOURNIR], aucun secret, aucune logique métier inventée). Script : scripts/fill-shells/fill_shells.py. Rapport : docs/status/SHELL-FILL-REPORT.md."
-          fi
+          echo "Le jeton GITHUB_TOKEN ne peut pas créer de pull request (permission GitHub Actions désactivée). Ouvrir ou mettre à jour la PR manuellement : axia/fill-shells-v1 -> main."
