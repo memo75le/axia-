@@ -33,12 +33,20 @@ test("missing credentials are reported without exposing secret values", () => {
   assert.equal("credentials" in result, false);
 });
 
-test("configured credentials only make sandbox readiness possible", () => {
+test("configured credentials prove configuration only, never readiness", () => {
   const result = assessConnector("payments.pawapay", { PAWAPAY_API_KEY: "present" });
   assert.equal(result.configured, true);
-  assert.equal(result.state, "sandbox_ready");
+  assert.equal(result.state, "configured");
+  assert.equal(result.ready, false);
   assert.equal(result.mode, "sandbox");
   assert.equal(result.liveEnabled, false);
+});
+
+test("an internal connector with no required variables stays not ready", () => {
+  const result = assessConnector("identity.kimia_vision", {});
+  assert.equal(result.configured, true);
+  assert.equal(result.state, "configured");
+  assert.equal(result.ready, false);
 });
 
 test("unknown connector identifiers fail explicitly", () => {
