@@ -181,18 +181,18 @@ for sub in ansible pulumi vault service_mesh load_balancer CDN DNS SSL; do d "08
 # 09 — DATA
 # ═══════════════════════════════════════════════════════════════
 for sub in collecte analyse dashboards ia_predictive data_warehouse data_lake etl_pipelines data_governance ml_ops business_intelligence; do
-  d "09_DATA_ANALYTICS/9.$sub"
+  d "09_DATA_ANALYTICS/$sub"
 done
 
 # ═══════════════════════════════════════════════════════════════
 # 10 — PARTENAIRES B2B
 # ═══════════════════════════════════════════════════════════════
-for sub in banques telecoms gouvernements entreprises; do d "10_PARTENAIRES_B2B/10.$sub"; done
+for sub in banques telecoms gouvernements entreprises; do d "10_PARTENAIRES_B2B/$sub"; done
 
 # ═══════════════════════════════════════════════════════════════
 # 11 — LEGAL
 # ═══════════════════════════════════════════════════════════════
-for sub in RGPD BCEAO CENTIF contrats propriete_intellectuelle; do d "11_LEGAL_CONFORMITE/11.$sub"; done
+for sub in rgpd bceao centif contrats propriete_intellectuelle; do d "11_LEGAL_CONFORMITE/$sub"; done
 
 # ═══════════════════════════════════════════════════════════════
 # 12 — DOCUMENTATION
@@ -204,7 +204,7 @@ d "12_DOCUMENTATION/diagrammes"
 # ═══════════════════════════════════════════════════════════════
 # 13 — TESTS
 # ═══════════════════════════════════════════════════════════════
-for sub in unitaires integration E2E securite charge; do d "13_TESTS_QA/13.$sub"; done
+for sub in unitaires integration e2e securite charge; do d "13_TESTS_QA/$sub"; done
 
 # ═══════════════════════════════════════════════════════════════
 # 14 — SCRIPTS
