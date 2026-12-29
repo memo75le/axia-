@@ -3,6 +3,8 @@
 **Identifiant et intitulé :** voir le chemin du dossier et `docs/company/AXIA-COMPONENT-REGISTER.json`.  
 **Statut :** SCAFFOLD_ONLY — coquille de conception, non déclarée opérationnelle.
 
+**Fiche détaillée :** consulter [`docs/architecture/AXIA-56-SYSTEMS-FILL-PLAN.md`](../../docs/architecture/AXIA-56-SYSTEMS-FILL-PLAN.md) pour la mission, les sous-dossiers, les fichiers présents et les livrables propres à ce système.
+
 ## Périmètre
 Le périmètre fonctionnel détaillé est défini dans Notion, « AXIA — Arborescence détaillée (systèmes 00 à 55) ». Les sources historiques et prototypes sont conservés ; ce fichier ne les remplace pas.
 
