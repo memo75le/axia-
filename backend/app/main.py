@@ -22,6 +22,7 @@ from .core.platform_engineering import build_platform_engineering_profile
 from .core.polyglot_catalog import list_polyglot_languages
 from .core.navigation import navigation_for_role
 from .core.architecture import architecture_summary
+from .enterprise.router import router as enterprise_v1_router
 from .platforms.domain_registry import DOMAIN_MODELS, preview_domain_payload
 from .platforms.sandbox_registry import (
     PlatformSandboxRegistry,
@@ -87,6 +88,19 @@ app.mount(
     StaticFiles(directory=str(catalogue_dir), html=True),
     name="axia-catalogue",
 )
+app.include_router(enterprise_v1_router)
+enterprise_dir = Path(
+    os.getenv(
+        "AXIA_ENTERPRISE_DIR",
+        str(Path(__file__).resolve().parents[2] / "apps" / "axia-enterprise"),
+    )
+)
+if (enterprise_dir / "index.html").is_file():
+    app.mount(
+        "/enterprise",
+        StaticFiles(directory=str(enterprise_dir), html=True),
+        name="axia-enterprise",
+    )
 
 
 class LabComponentInput(BaseModel):
