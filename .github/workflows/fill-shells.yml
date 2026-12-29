@@ -1,0 +1,50 @@
+name: AXIA fill shells
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - axia/fill-shells-v1
+    paths:
+      - 'scripts/fill-shells/**'
+      - '.github/workflows/fill-shells.yml'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: axia/fill-shells-v1
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fill empty AXIA SCAFFOLD ONLY shells
+        run: python3 scripts/fill-shells/fill_shells.py --root AXIA_IMPERIUM_KIMIA_GLOBAL
+      - name: Commit and push the filled shells when something changed
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add AXIA_IMPERIUM_KIMIA_GLOBAL docs/status/SHELL-FILL-REPORT.md
+          if git diff --cached --quiet; then
+            echo "Aucune coquille à remplir."
+          else
+            git commit -m "chore(axia): fill SCAFFOLD_ONLY shells with honest reference content"
+            git push origin HEAD:axia/fill-shells-v1
+          fi
+      - name: Open pull request to main if not already open
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh pr list --head axia/fill-shells-v1 --state open --json number --jq '.[].number' | grep -q .; then
+            gh pr create --base main --head axia/fill-shells-v1 \
+              --title "Remplissage des coquilles vides AXIA_IMPERIUM_KIMIA_GLOBAL" \
+              --body "Remplit les fichiers encore marqués AXIA SCAFFOLD ONLY par des coquilles de référence honnêtes (contrats [À FOURNIR], aucun secret, aucune logique métier inventée). Script : scripts/fill-shells/fill_shells.py. Rapport : docs/status/SHELL-FILL-REPORT.md."
+          fi
