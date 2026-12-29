@@ -7,6 +7,7 @@ export const CONNECTOR_MODES = Object.freeze(["sandbox", "live"]);
 export const CONNECTOR_STATES = Object.freeze([
   "planned",
   "credentials_missing",
+  "configured",
   "sandbox_ready",
   "verified",
   "live_approved",
@@ -53,6 +54,9 @@ export function getConnectorsByCategory(category) {
   return CONNECTOR_REGISTRY.filter((connector) => connector.category === category);
 }
 
+// Presence of the required environment variables proves configuration only, never readiness:
+// a provider still has to be developed or validated against its sandbox before it can be
+// reported "sandbox_ready" (see docs/CONNECTORS-REGISTER.md, règle 3).
 export function assessConnector(id, env = {}) {
   const connector = getConnector(id);
   if (!connector) throw new Error(`Unknown AXIA connector: ${id}`);
@@ -63,6 +67,7 @@ export function assessConnector(id, env = {}) {
     missingEnv: Object.freeze(missingEnv),
     mode: "sandbox",
     liveEnabled: false,
-    state: missingEnv.length ? "credentials_missing" : "sandbox_ready",
+    state: missingEnv.length ? "credentials_missing" : "configured",
+    ready: false,
   });
 }
