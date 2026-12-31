@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+const root=new URL("../",import.meta.url),read=p=>readFile(new URL(p,root),"utf8");
+const [html,js,css,rt,at]=await Promise.all([read("apps/axia-console-dev/index.html"),read("apps/axia-console-dev/console-dev.js"),read("apps/axia-console-dev/console-dev.css"),read("docs/company/AXIA-COMPONENT-REGISTER.json"),read("agents/registry/agent-controls.json")]);
+const r=JSON.parse(rt),a=JSON.parse(at);
+test("Console-Dev exposes all canonical read-only views",()=>{for(const v of ["overview","systems","platforms","entities","services","agents","spaces"])assert.match(html,new RegExp('data-view="'+v+'"'));assert.match(html,/aria-live="polite"/);});
+test("Console-Dev reads canonical registries and verifies counts",()=>{assert.match(js,/AXIA-COMPONENT-REGISTER\.json/);assert.match(js,/agent-controls\.json/);assert.equal(r.systems.length,56);assert.equal(r.platforms.length,20);assert.equal(r.entities.length,12);assert.equal(r.spaces.length,3);assert.equal(r.transversal_services.length,8);assert.equal(a.agents.length,54);});
+test("Agent runtime and permissions remain closed by default",()=>{assert.equal(a.runtime_connected,false);assert.equal(a.defaults.tools.length,0);assert.equal(a.defaults.data_access.length,0);assert.equal(a.defaults.permissions.length,0);assert.match(js,/a\.runtime_connected!==false/);});
+test("Console-Dev has no client-side persistence or write requests",()=>{assert.doesNotMatch(js,/localStorage|sessionStorage|method\s*:\s*["'](?:POST|PUT|PATCH|DELETE)/i);assert.match(html,/READ ONLY/);});
+test("Console-Dev escapes registry values and respects reduced motion",()=>{assert.match(js,/const esc=/);assert.match(css,/prefers-reduced-motion/);assert.match(css,/max-width:760px/);assert.match(css,/\.orb/);});
