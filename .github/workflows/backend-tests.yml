@@ -2,15 +2,17 @@ name: AXIA backend tests
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'foundation/**']
+    branches: [main, 'foundation/**', 'axia/**']
     paths:
       - 'backend/**'
       - 'database/**'
+      - 'apps/axia-enterprise/**'
       - '.github/workflows/backend-tests.yml'
   pull_request:
     paths:
       - 'backend/**'
       - 'database/**'
+      - 'apps/axia-enterprise/**'
       - '.github/workflows/backend-tests.yml'
 permissions:
   contents: read
@@ -44,11 +46,12 @@ jobs:
           cache: pip
           cache-dependency-path: backend/requirements.txt
       - run: pip install -r requirements.txt
-      - name: Apply core schema and canonical platform seed
+      - name: Apply core schema, canonical platform seed and enterprise schema
         working-directory: .
         run: |
           PGPASSWORD=axia_test psql -h localhost -U axia_test -d axia_test -v ON_ERROR_STOP=1 -f database/migrations/0001_core.sql
           PGPASSWORD=axia_test psql -h localhost -U axia_test -d axia_test -v ON_ERROR_STOP=1 -f database/seeds/0001_platforms.sql
           PGPASSWORD=axia_test psql -h localhost -U axia_test -d axia_test -v ON_ERROR_STOP=1 -f database/migrations/0002_runtime.sql
+          PGPASSWORD=axia_test psql -h localhost -U axia_test -d axia_test -v ON_ERROR_STOP=1 -f database/migrations/0003_enterprise_core.sql
       - name: Run unit, API and PostgreSQL integration tests
         run: PYTHONPATH=. pytest -q
