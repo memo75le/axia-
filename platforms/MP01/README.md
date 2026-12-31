@@ -1,6 +1,17 @@
 # MP01 — AXIA Finance
 
-Identifiant canonique du registre AXIA ; il reste stable.
+Identifiant canonique de la plateforme financière AXIA ; il reste stable.
+
+## Positionnement dans le groupe
+
+MP01 AXIA Finance est une **plateforme technique et métier financière mutualisée** du groupe. Elle n'est pas la filiale AXIA Banques et ne remplace pas la propriété métier de ses applications.
+
+- **AXIA Banques** est une filiale d'AXIA.
+- **KimiaPay** est l'application financière appartenant à AXIA Banques.
+- Les services Banque, Wallet, Paiements, Transferts, Trading, Investissement, Crypto, Crédit et Banque Pro sont proposés sous la responsabilité métier d'AXIA Banques.
+- MP01 fournit les capacités financières mutualisées, notamment le Payment Core, le grand livre, les écritures, le rapprochement et les règlements, selon les droits et contrats validés.
+
+Voir [la décision de propriété AXIA Banques / KimiaPay](../../docs/architecture/AXIA-BANQUES-KIMIAPAY-OWNERSHIP.md).
 
 ## Périmètre métier documenté
 
