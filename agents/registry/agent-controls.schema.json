@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://axia.example/schemas/agent-controls-1.0.0.json",
+  "title": "AXIA Agent Controls Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "title",
+    "source",
+    "agent_count",
+    "runtime_status",
+    "runtime_connected",
+    "defaults",
+    "agents"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "agent_catalog",
+        "sources_of_truth"
+      ],
+      "properties": {
+        "agent_catalog": {
+          "const": "backend/app/core/agent_catalog.py"
+        },
+        "sources_of_truth": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "agent_count": {
+      "const": 54
+    },
+    "runtime_status": {
+      "const": "NOT_CONNECTED"
+    },
+    "runtime_connected": {
+      "const": false
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data_access",
+        "tools",
+        "permissions",
+        "limits",
+        "human_escalation",
+        "approval_required_for_sensitive_actions",
+        "logging",
+        "evaluation",
+        "specification_status"
+      ],
+      "properties": {
+        "data_access": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "tools": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "permissions": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "limits": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "human_escalation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approval_required_for_sensitive_actions": {
+          "const": true
+        },
+        "logging": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "required",
+            "destination",
+            "events",
+            "retention"
+          ],
+          "properties": {
+            "required": {
+              "const": true
+            },
+            "destination": {
+              "type": "string",
+              "minLength": 1
+            },
+            "events": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "retention": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "evaluation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dataset",
+            "criteria",
+            "run_status"
+          ],
+          "properties": {
+            "dataset": {
+              "type": "string",
+              "minLength": 1
+            },
+            "criteria": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "run_status": {
+              "const": "NOT_RUN"
+            }
+          }
+        },
+        "specification_status": {
+          "const": "SPECIFIED"
+        }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "minItems": 54,
+      "maxItems": 54,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "purpose",
+          "mode",
+          "scope_note",
+          "access_profile",
+          "inherits_defaults"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AG-[0-9]{3}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mode": {
+            "enum": [
+              "consultation",
+              "action"
+            ]
+          },
+          "scope_note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "access_profile": {
+            "const": "DENY_BY_DEFAULT"
+          },
+          "inherits_defaults": {
+            "const": true
+          }
+        }
+      }
+    }
+  }
+}
