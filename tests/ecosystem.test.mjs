@@ -2,6 +2,7 @@ import {readFileSync} from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {platformSuites,domains,financeModules,sharedServices} from "../src/ecosystem.js";
+import {businessEntities} from "../src/business-entities.js";
 import {paymentCore,paymentState} from "../src/payment-architecture.js";
 import {commerceSystems,commercePaymentRules} from "../src/commerce-modules.js";
 import {visualIdentity} from "../src/visual-identity.js";
@@ -39,12 +40,28 @@ test("Pôle A renders commerce systems and every suite exposes the central payme
   assert.ok(app.includes("${paymentPanel()}"));
 });
 
-test("AXIA Finance is the single payment system of record for all suites",()=>{
+test("AXIA Finance is the shared technical payment system of record, while AXIA Banques owns KimiaPay",()=>{
   assert.equal(paymentCore.owner,"MP01 Finance");
   assert.equal(paymentCore.systemOfRecord,"AXIA Finance");
+  assert.equal(paymentCore.businessEntityOwner,"banques");
+  assert.equal(paymentCore.application,"KimiaPay");
+  assert.equal(paymentCore.applicationOwner,"banques");
   assert.equal(paymentState.productionEnabled,false);
   assert.equal(paymentState.liveProviders.length,0);
   assert.ok(paymentCore.consumers.some(x=>x.suite==="Pôle A"));
+});
+
+test("AXIA Banques owns the KimiaPay financial service catalogue",()=>{
+  const bank=businessEntities.find(entity=>entity.id==="banques");
+  assert.ok(bank);
+  assert.equal(bank.application,"KimiaPay");
+  for(const service of ["Banque : comptes, dépôts, épargne et cartes","Wallet : portefeuille virtuel et soldes par devise","Paiements et transferts","Trading et accès aux marchés","Investissement et gestion de portefeuille","Crypto-actifs et services associés","Crédit et financement","Banque Pro : entreprises et commerçants"]) {
+    assert.ok(bank.modules.includes(service),service);
+  }
+  const doc=readFileSync(new URL("../docs/architecture/AXIA-BANQUES-KIMIAPAY-OWNERSHIP.md",import.meta.url),"utf8");
+  assert.match(doc,/AXIA Banques est une filiale/);
+  assert.match(doc,/KimiaPay est une application financière d'AXIA Banques/);
+  assert.match(doc,/businessEntityOwner = "banques"/);
 });
 
 test("shared services are present and uniquely named",()=>{
