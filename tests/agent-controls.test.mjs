@@ -14,6 +14,8 @@ test("le registre décrit exactement les 54 agents historiques sans doublon", ()
     Array.from({ length: 54 }, (_, index) => `AG-${String(index + 1).padStart(3, "0")}`),
   );
   assert.equal(new Set(registry.agents.map((agent) => agent.id)).size, 54);
+  assert.equal(registry.agents.filter((agent) => agent.mode === "action").length, 18);
+  assert.equal(registry.agents.filter((agent) => agent.mode === "consultation").length, 36);
 });
 
 test("chaque fiche hérite des champs de contrôle obligatoires", () => {
@@ -70,4 +72,15 @@ test("les sources et statuts ne présentent pas les spécifications comme des ag
   assert.equal(registry.runtime_connected, false);
   assert.ok(registry.sources_of_truth.includes("agents/hierarchy/registry.json"));
   assert.ok(registry.sources_of_truth.includes("agents/business/registry.json"));
+});
+
+test("le schéma JSON documente le contrat strict du registre", async () => {
+  const schema = JSON.parse(
+    await readFile(new URL("../agents/registry/agent-controls.schema.json", import.meta.url), "utf8"),
+  );
+  assert.equal(schema.properties.agent_count.const, 54);
+  assert.equal(schema.properties.runtime_connected.const, false);
+  assert.equal(schema.properties.defaults.properties.data_access.maxItems, 0);
+  assert.equal(schema.properties.defaults.properties.tools.maxItems, 0);
+  assert.equal(schema.properties.defaults.properties.permissions.maxItems, 0);
 });
