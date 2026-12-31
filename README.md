@@ -19,7 +19,7 @@ Ce dépôt rassemble les applications, le socle backend, le registre des platefo
 - AXIA Groupe : site institutionnel.
 - AXIA Hub : portail de navigation.
 - AXIA Pilot : espace de pilotage de démonstration.
-- KimiaPay : parcours informatif, sans opération financière réelle.
+- **KimiaPay : application financière appartenant à la filiale AXIA Banques** ; elle regroupe les services Banque, Wallet, Paiements, Transferts, Trading, Investissement, Crypto, Crédit et Banque Pro. L'interface actuelle reste en préparation, sans opérations réelles.
 - AFRI-K Shop : vitrine catalogue, sans paiement.
 - AXIA Services : catalogue et domaines d'intégration.
 - `apps/axia-catalogue/` : catalogue public progressif.
@@ -53,6 +53,7 @@ Le portefeuille comprend **20 plateformes publiques AXIA**, regroupées par **4 
 Références :
 - [Architecture technique](docs/ARCHITECTURE.md)
 - [État réel du socle](docs/STATUS-REAL.md)
+- [Propriété AXIA Banques / KimiaPay](docs/architecture/AXIA-BANQUES-KIMIAPAY-OWNERSHIP.md)
 - [Plateformes MP01–MP20 et trois espaces](docs/AXIA-PLATEFORMES-MP01-MP20.md)
 - [Arborescence détaillée des systèmes 00 à 55](docs/AXIA-ARBORESCENCE-DETAILLEE.md)
 - [Parcours client](docs/AXIA-PARCOURS-CLIENT.md)
