@@ -133,7 +133,8 @@ def decrypt_pii(token: str, aes_key: bytes, associated_data: bytes = b"axia-kyc-
     if len(aes_key) != 32:
         raise CryptoError("AES-256-GCM requires a 32-byte key")
     try:
-        raw = base64.urlsafe_b64decode(token.encode("ascii"))
+        # Strict decoding rejects ignored trailing data and non-Base64 characters.
+        raw = base64.b64decode(token.encode("ascii"), altchars=b"-_", validate=True)
         if len(raw) < 28:
             raise CryptoError("Encrypted payload too short")
         nonce, ciphertext = raw[:12], raw[12:]
