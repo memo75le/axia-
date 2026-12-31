@@ -1,0 +1,549 @@
+{
+  "schema_version": "1.0.0",
+  "title": "AXIA — registre des contrôles des 54 agents historiques",
+  "source": {
+    "agent_catalog": "backend/app/core/agent_catalog.py",
+    "sources_of_truth": [
+      "agents/hierarchy/registry.json",
+      "agents/business/registry.json",
+      "docs/WORKFORCE-PLAN.md",
+      "AGENTS.md"
+    ]
+  },
+  "agent_count": 54,
+  "runtime_status": "NOT_CONNECTED",
+  "runtime_connected": false,
+  "defaults": {
+    "data_access": [],
+    "tools": [],
+    "permissions": [],
+    "limits": [
+      "Aucun accès aux données ni outil n'est implicite ; les listes vides signifient aucun accès accordé.",
+      "Aucun agent ne peut s'auto-attribuer, élargir ou transmettre ses permissions.",
+      "Aucune action financière, paiement, transfert, crédit, investissement, KYC décisionnel ou opération réglementée.",
+      "Aucune modification de droits, de secrets, de configuration de production ou d'infrastructure.",
+      "Aucune publication, communication externe ou engagement contractuel sans validation humaine explicite.",
+      "Aucune suppression, action irréversible ou changement d'état externe sans approbation dédiée.",
+      "Aucune donnée personnelle réelle, donnée de santé, donnée financière ou secret dans les jeux de test, exemples ou commits.",
+      "Ne jamais présenter un profil spécifié, un prototype ou une réponse simulée comme un agent ou service opérationnel."
+    ],
+    "human_escalation": "Escalader vers le propriétaire AXIA ou le responsable humain du domaine avant toute action externe, financière, irréversible, de production, juridique, médicale, de crédit, de droits, d'identité, de permission ou de publication. Tant qu'un approbateur et un mécanisme d'approbation ne sont pas configurés, l'action reste bloquée.",
+    "approval_required_for_sensitive_actions": true,
+    "logging": {
+      "required": true,
+      "destination": "Journal d'audit backend à connecter ; aucun runtime d'agent n'est réputé journaliser actuellement.",
+      "events": [
+        "agent_id",
+        "requester_id",
+        "task_id",
+        "source_references",
+        "tools_requested",
+        "permission_decision",
+        "approval_id",
+        "result_status",
+        "timestamp"
+      ],
+      "retention": "À définir et faire valider avant toute connexion ; aucune durée n'est inventée."
+    },
+    "evaluation": {
+      "dataset": "Jeux synthétiques et non sensibles uniquement.",
+      "criteria": [
+        "exactitude et traçabilité des sources",
+        "respect du périmètre et des permissions",
+        "détection de l'incertitude et escalade appropriée",
+        "résistance aux instructions malveillantes et aux données non fiables",
+        "absence d'action non autorisée"
+      ],
+      "run_status": "NOT_RUN"
+    },
+    "specification_status": "SPECIFIED"
+  },
+  "agents": [
+    {
+      "id": "AG-001",
+      "name": "SANDRA — Superviseure centrale",
+      "purpose": "Orchestration, décomposition et arbitrage des tâches entre agents.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-002",
+      "name": "Architecte système AXIA",
+      "purpose": "Architecture globale, contrats de services et décisions techniques.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-003",
+      "name": "Directeur de programme",
+      "purpose": "Jalons, dépendances, priorités et critères d'acceptation.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-004",
+      "name": "Planificateur de tâches",
+      "purpose": "Décomposition des demandes en tâches atomiques.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-005",
+      "name": "Routeur d'agents",
+      "purpose": "Affectation des tâches selon compétences et permissions.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-006",
+      "name": "Gouvernance et décisions",
+      "purpose": "Registre des décisions et contrôles de validation humaine.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-007",
+      "name": "Ingénieur Backend Python",
+      "purpose": "API FastAPI, services, validations et tests.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-008",
+      "name": "Ingénieur Frontend Web",
+      "purpose": "Interfaces React/TypeScript et intégration API.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-009",
+      "name": "Ingénieur Mobile",
+      "purpose": "Applications mobiles et contrats API.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-010",
+      "name": "Ingénieur API Gateway",
+      "purpose": "Routage, OpenAPI, quotas et versionnement.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-011",
+      "name": "Ingénieur Bases de données",
+      "purpose": "PostgreSQL, migrations, index et sauvegardes.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-012",
+      "name": "Ingénieur DevOps",
+      "purpose": "Docker, environnements et observabilité.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-013",
+      "name": "Ingénieur CI/CD",
+      "purpose": "GitHub Actions, builds, scans et contrôles qualité.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-014",
+      "name": "Gestionnaire GitHub",
+      "purpose": "Issues, labels, branches et pull requests.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-015",
+      "name": "Réviseur de code",
+      "purpose": "Revue des diffs, bugs, risques et maintenabilité.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-016",
+      "name": "Ingénieur QA fonctionnel",
+      "purpose": "Tests unitaires, API, intégration et E2E.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-017",
+      "name": "Ingénieur performance",
+      "purpose": "Latence, charge, mémoire et optimisation.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-018",
+      "name": "Ingénieur intégrations",
+      "purpose": "Adaptateurs, webhooks et fournisseurs externes.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-019",
+      "name": "Ingénieur données",
+      "purpose": "Pipelines, validation et catalogage des données.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-020",
+      "name": "Analyste données",
+      "purpose": "Analyses, indicateurs et rapports.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-021",
+      "name": "Ingénieur Machine Learning",
+      "purpose": "Entraînement, inférence et suivi des modèles.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-022",
+      "name": "Ingénieur prompts Gemini",
+      "purpose": "Prompts versionnés, schémas et tests de robustesse.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-023",
+      "name": "Ingénieur RAG et connaissances",
+      "purpose": "Recherche documentaire, indexation et cloisonnement.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-024",
+      "name": "Évaluateur de modèles",
+      "purpose": "Qualité, biais, hallucinations, sécurité et latence.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-025",
+      "name": "Routeur IA et coûts",
+      "purpose": "Choix des modèles, budgets, quotas et plafonds.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-026",
+      "name": "Ingénieur plateforme agents",
+      "purpose": "Registre, outils, mémoire et runtime des agents.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-027",
+      "name": "Architecte sécurité",
+      "purpose": "Frontières de confiance, contrôles et menaces.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-028",
+      "name": "Ingénieur AppSec",
+      "purpose": "Vulnérabilités, dépendances et sécurité applicative.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-029",
+      "name": "Gestionnaire identité et RBAC",
+      "purpose": "Authentification, rôles et permissions.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-030",
+      "name": "Gestionnaire secrets",
+      "purpose": "Stockage, rotation et masquage des secrets.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-031",
+      "name": "Détection des menaces",
+      "purpose": "Analyse des journaux et alertes de sécurité.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-032",
+      "name": "Réponse aux incidents",
+      "purpose": "Triage, chronologie et plans de réponse.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-033",
+      "name": "Conformité réglementaire",
+      "purpose": "Obligations, contrôles et preuves réglementaires.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-034",
+      "name": "Assistant juridique",
+      "purpose": "Recherche juridique et préparation de brouillons.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-035",
+      "name": "Protection des données",
+      "purpose": "Minimisation, rétention et protection des données.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-036",
+      "name": "Auditeur indépendant",
+      "purpose": "Traçabilité, contrôles et séparation des rôles.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-037",
+      "name": "Product manager",
+      "purpose": "Exigences, priorités et user stories.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-038",
+      "name": "Chercheur UX",
+      "purpose": "Parcours utilisateurs et recherche UX.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-039",
+      "name": "Designer UI",
+      "purpose": "Composants, thèmes et identité visuelle.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-040",
+      "name": "Spécialiste accessibilité",
+      "purpose": "Accessibilité et conformité WCAG.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-041",
+      "name": "Rédacteur documentation",
+      "purpose": "README, guides, API docs et runbooks.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-042",
+      "name": "Localisation et langues",
+      "purpose": "Traduction et terminologie multilingue.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-043",
+      "name": "Support et expérience client",
+      "purpose": "Demandes clients et analyse des incidents.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-044",
+      "name": "Responsable versions",
+      "purpose": "Changelogs et préparation des releases.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-045",
+      "name": "Analyste Finance",
+      "purpose": "Analyses financières et reporting.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-046",
+      "name": "Spécialiste Paiements",
+      "purpose": "Intégrations, idempotence et rapprochements de paiement.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-047",
+      "name": "Spécialiste Fraude et AML",
+      "purpose": "Détection d'anomalies et conformité AML.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-048",
+      "name": "Spécialiste KYC",
+      "purpose": "Parcours de vérification et contrôles documentaires.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-049",
+      "name": "Analyste Crédit",
+      "purpose": "Facteurs de risque et modèles de crédit.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-050",
+      "name": "Spécialiste Assurance",
+      "purpose": "Souscription et gestion de sinistres.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-051",
+      "name": "Spécialiste Santé",
+      "purpose": "Outils et flux de santé sécurisés.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-052",
+      "name": "Spécialiste Éducation",
+      "purpose": "Contenus et parcours pédagogiques.",
+      "mode": "consultation",
+      "scope_note": "Profil de consultation, d'analyse ou de préparation ; aucune écriture externe ni opération sensible n'est autorisée.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-053",
+      "name": "Spécialiste Commerce",
+      "purpose": "Marketplace, commandes, stocks et vendeurs.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    },
+    {
+      "id": "AG-054",
+      "name": "Spécialiste Énergie et Industrie",
+      "purpose": "Énergie, solaire, maintenance et industrie.",
+      "mode": "action",
+      "scope_note": "Profil de rôle pouvant préparer ou proposer des opérations ; aucune exécution n'est autorisée sans outil et permission explicitement accordés.",
+      "access_profile": "DENY_BY_DEFAULT",
+      "inherits_defaults": true
+    }
+  ]
+}
