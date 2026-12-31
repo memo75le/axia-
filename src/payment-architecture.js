@@ -4,8 +4,13 @@
  */
 export const paymentCore = {
   id:"axia-payment-core",
+  // Technical platform responsible for the shared payment ledger and payment core.
   owner:"MP01 Finance",
   systemOfRecord:"AXIA Finance",
+  // Business entity that owns the KimiaPay application and its financial service offer.
+  businessEntityOwner:"banques",
+  application:"KimiaPay",
+  applicationOwner:"banques",
   responsibilities:[
     "Créer et suivre les intentions de paiement",
     "Orchestrer les moyens de paiement autorisés",
@@ -20,7 +25,8 @@ export const paymentCore = {
     "AXIA Finance retourne un identifiant de paiement et les instructions du moyen de paiement sélectionné.",
     "Le module métier ne marque jamais une commande comme payée sur la seule base d'une redirection navigateur.",
     "Seule une confirmation serveur vérifiée par AXIA Finance autorise le statut payé.",
-    "Les remboursements sont initiés depuis le module métier mais exécutés et comptabilisés par AXIA Finance."
+    "Les remboursements sont initiés depuis le module métier mais exécutés et comptabilisés par AXIA Finance.",
+    "AXIA Banques owns KimiaPay and its banking, wallet, payment, transfer, trading, investment, crypto and credit service offer; MP01 remains the shared technical financial system of record."
   ],
   methods:[
     {id:"mobile-money",label:"Mobile Money",examples:["MTN MoMo","Airtel Money","Moov Money","Orange Money","M-Pesa","Wave"],status:"provider-contract-required"},
