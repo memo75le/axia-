@@ -54,6 +54,7 @@ test("aucun accès aux données, outil ou permission n'est accordé implicitemen
   assert.deepEqual(registry.defaults.tools, []);
   assert.deepEqual(registry.defaults.permissions, []);
   assert.equal(registry.runtime_status, "NOT_CONNECTED");
+  assert.equal(registry.runtime_connected, false);
   assert.equal(registry.defaults.specification_status, "SPECIFIED");
 });
 
@@ -70,8 +71,8 @@ test("les agents d'action exigent une escalade humaine et une journalisation", (
 test("les sources et statuts ne présentent pas les spécifications comme des agents actifs", () => {
   assert.equal(registry.source.agent_catalog, "backend/app/core/agent_catalog.py");
   assert.equal(registry.runtime_connected, false);
-  assert.ok(registry.sources_of_truth.includes("agents/hierarchy/registry.json"));
-  assert.ok(registry.sources_of_truth.includes("agents/business/registry.json"));
+  assert.ok(registry.source.sources_of_truth.includes("agents/hierarchy/registry.json"));
+  assert.ok(registry.source.sources_of_truth.includes("agents/business/registry.json"));
 });
 
 test("le schéma JSON documente le contrat strict du registre", async () => {
