@@ -1,0 +1,69 @@
+flowchart TB
+  subgraph N0["N0 — ORIGINE & SOUVERAINETÉ"]
+    H["Humain"] <--> A["AXIA"]
+  end
+
+  subgraph N1["N1 — NOYAU GLOBAL 🔴"]
+    QG["QG de travail — 00_QG_DIGITAL<br/>Direction · KPI temps réel · Reporting · Stratégie"]
+  end
+
+  subgraph N2["N2 — ORCHESTRATION & SYSTÈME DE TRAVAIL"]
+    ORCH["Orchestrateur système + Système de travail<br/>16_WORKFLOWS · 31_EVENTS · 18_QUEUES · 32_CACHE"]
+    SEC["Secteurs — 02_ADMINISTRATION<br/>11 départements"]
+    GOV["Gouvernance · Audit · Risques · Compliance<br/>51_GOUVERNANCE · 43 · 53"]
+  end
+
+  subgraph N3["N3 — ENTITÉS & FILIALES 🔴"]
+    ENT["AXIA Filiale Entité — 12 entités commerciales"]
+    FIL["Filiales 1…N"]
+  end
+
+  subgraph N4["N4 — MINI-NOYAU LOCAL 🧩🔴"]
+    MN["Mini-noyau local (1 par filiale/plateforme)<br/>Sous-noyau · Système exploitation · Système/Sous-systèmes · 09–55<br/>🧠 IA & agents locaux · Sécurité/Audit local · File/Cache<br/>🔌 Port Connecteur : API + Events/Sagas + SDK"]
+  end
+
+  subgraph N5["N5 — AUTORITÉS & SERVICES TRANSVERSES 🔴"]
+    MP01["MP01 Finance 🔴<br/>Grand livre & paiements uniques"]
+    KIMIA["KIMIA IA & Agents 🔴<br/>06_IA_SYSTEMES"]
+    ID["AXIA ID 🔴"]
+    TR["8 services transverses<br/>AXIA ID · Gateway · Data · AI Studio · Search · Notify · Documents · Audit & Security"]
+    MP["MP02–MP20<br/>Plateformes métier"]
+    SM["Services métier mutualisés<br/>Banque · Wallet · Trading · Investissement · etc."]
+  end
+
+  subgraph N6["N6 — EXPOSITION & CANAUX"]
+    ESP["3 Espaces + AXIA Lab"]
+    APPS["Apps · Mobile · Web · Desktop · Sites · Outils"]
+    B2C["Sortie Particulier (B2C)"]
+    B2B["Connecteur App & Service Partenaire (B2B)"]
+  end
+
+  subgraph N7["N7 — SOCLE TECHNIQUE & U-ARCH"]
+    UARCH["U-ARCH platform-01…20 (infra)"]
+    INFRA["08_INFRA · 41_DEVOPS · 42_OBSERVABILITE · 13_TESTS_QA"]
+  end
+
+  A --> QG
+  QG --> ORCH
+  QG --> SEC
+  QG --> GOV
+  ORCH --> ENT
+  SEC --> ENT
+  ENT --> FIL
+  FIL --> MN
+  MN <-->|API + Events/Sagas| MP01
+  MN <-->|API + Modèles| KIMIA
+  MN <-->|API| ID
+  MN <-->|API/Events| TR
+  MN <-->|Services déclinés| SM
+  SM --- MP
+  MN --> ESP
+  MN --> APPS
+  APPS --> B2C
+  MN --> B2B
+  B2C -.->|KPI/Audit/Events| ORCH
+  B2B -.->|KPI/Audit/Events| ORCH
+  ORCH -.->|Reporting| QG
+  UARCH -.-> MN
+  INFRA -.-> MN
+  GOV -.->|Audit| QG
