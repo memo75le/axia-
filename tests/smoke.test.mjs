@@ -20,8 +20,9 @@ test("content pillars and principles exist", () => {
 test("KimiaPay remains a non-transactional preparation interface", () => {
   const html = readFileSync(new URL("../apps/kimia-pay/index.html", import.meta.url), "utf8");
   const js = readFileSync(new URL("../apps/kimia-pay/app.js", import.meta.url), "utf8");
-  assert.match(html, /Aucun compte, solde ou prestataire de paiement n'est connecté/);
-  assert.match(html, /Aucun dépôt, retrait ou transfert ne peut être effectué/);
+  assert.match(html, /Aucun compte, solde ou prestataire n'est connecté/);
+  assert.match(html, /Aucun dépôt, retrait, transfert, ordre de trading ou investissement réel ne peut être effectué/);
+  assert.match(html, /Tous ces services relèvent d'AXIA Banques et sont regroupés dans KimiaPay/);
   assert.match(js, /aucun service financier connecté/);
   assert.doesNotMatch(html, /<form\b|type=["']submit["']/i);
 });
