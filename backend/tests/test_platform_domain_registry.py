@@ -382,7 +382,7 @@ def test_navigation_covers_every_platform(code):
         assert all(item["icon"] and item["label"] for item in body["items"])
         assert len(body["breadcrumbs"]) <= 3
         assert len(body["settings_levels"]) == 5
-        assert body["settings_levels"][-1]["configurable"] is True
+        assert all(level["configurable"] is False for level in body["settings_levels"])
     finally:
         app.dependency_overrides.clear()
 
