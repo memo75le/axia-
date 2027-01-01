@@ -119,7 +119,9 @@ def identity_config():
 
 
 @router.get("/login")
-def login(profile_type: str = "personal"):
+def login(profile_type: str = "personal", invite_token: str | None = None):
+    if invite_token is not None and not 32 <= len(invite_token) <= 256:
+        raise HTTPException(status_code=422, detail="Invalid invitation token length")
     if profile_type not in {"personal", "developer", "company", "nonprofit", "public", "partner", "seller"}:
         raise HTTPException(status_code=422, detail="Unsupported customer profile type")
     organization_type = "personal" if profile_type in {"personal", "developer"} else profile_type
@@ -131,6 +133,7 @@ def login(profile_type: str = "personal"):
     sealed = _seal_state({
         "state": state, "nonce": nonce, "verifier": verifier,
         "profile_type": organization_type,
+        "invite_token": invite_token,
         "exp": int(datetime.now(timezone.utc).timestamp()) + 600,
     })
     query = urlencode({
@@ -193,16 +196,22 @@ def callback(request: Request, code: str | None = None, state: str | None = None
     email_verified = claims.get("email_verified") is True
     if settings.require_verified_email and not email_verified:
         raise HTTPException(status_code=403, detail="A verified email address is required")
+    invite_token = payload.get("invite_token")
+    invite_hash = hashlib.sha256(invite_token.encode()).hexdigest() if invite_token else None
+    invited_signup = bool(invite_hash and email and email_verified
+                          and db.has_valid_organization_invitation(invite_hash, email))
     identity = db.upsert_oidc_identity(
         auth_provider=settings.oidc_issuer, subject=claims["sub"],
         email=email, email_verified=email_verified,
         display_name=claims.get("name") or claims.get("preferred_username"),
         username=claims.get("preferred_username"),
-        allow_registration=settings.allow_registration,
+        allow_registration=settings.allow_registration or invited_signup,
         organization_type=payload.get("profile_type", "personal"),
     )
     if identity is None:
         raise HTTPException(status_code=403, detail="Registration is closed or this identity is suspended")
+    if invite_hash and db.accept_organization_invitation(invite_hash, identity["identity_id"]) is None:
+        raise HTTPException(status_code=403, detail="Invitation is invalid, expired, revoked or not addressed to this verified email")
     session_token = secrets.token_urlsafe(48)
     csrf_token = secrets.token_urlsafe(32)
     expires_at = datetime.now(timezone.utc) + timedelta(seconds=settings.session_ttl_seconds)
