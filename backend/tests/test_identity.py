@@ -81,3 +81,41 @@ def test_browser_session_rejects_csrf_not_bound_to_session(monkeypatch):
     with pytest.raises(HTTPException) as error:
         get_current_principal(_request(cookie="axia_session=opaque; axia_csrf=csrf", csrf="csrf"), None)
     assert error.value.status_code == 403
+
+def test_organization_invitation_is_admin_only_and_token_is_hashed(monkeypatch):
+    from app.core.authentication import Principal
+    calls = []
+    monkeypatch.setattr(identity.db, "create_organization_invitation",
+                        lambda org, email, role, token_hash, invited_by, expires: calls.append(
+                            (org, email, role, token_hash, invited_by, expires)
+                        ) or {"invitation_id": "invite-1", "expires_at": "2030-01-01T00:00:00+00:00"})
+    payload = identity.InvitationInput(email="Client@Example.com", role_code="viewer")
+    owner = Principal("identity-1", "subject-1", "org-1", "owner")
+    result = identity.create_invitation("org-1", payload, owner)
+    assert result["delivery"] == "manual_copy_required"
+    assert result["token"]
+    assert calls[0][1] == "client@example.com"
+    assert calls[0][3] == hashlib.sha256(result["token"].encode()).hexdigest()
+
+
+def test_organization_invitation_rejects_non_admin(monkeypatch):
+    from app.core.authentication import Principal
+    payload = identity.InvitationInput(email="client@example.com", role_code="viewer")
+    viewer = Principal("identity-1", "subject-1", "org-1", "viewer")
+    with pytest.raises(HTTPException) as error:
+        identity.create_invitation("org-1", payload, viewer)
+    assert error.value.status_code == 403
+
+
+def test_invitation_acceptance_uses_hashed_one_time_token(monkeypatch):
+    from app.core.authentication import Principal
+    seen = []
+    monkeypatch.setattr(identity.db, "accept_organization_invitation",
+                        lambda token_hash, identity_id: seen.append((token_hash, identity_id))
+                        or {"organization_id": "org-2", "role": "viewer"})
+    result = identity.accept_invitation(
+        identity.InvitationAcceptInput(token="one-time-invitation-token-value"),
+        Principal("identity-1", "subject-1", "org-1", "owner"),
+    )
+    assert result["accepted"] is True
+    assert seen == [(hashlib.sha256(b"one-time-invitation-token-value").hexdigest(), "identity-1")]
