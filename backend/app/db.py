@@ -163,7 +163,8 @@ def upsert_runtime_component(
 
 def upsert_oidc_identity(auth_provider: str, subject: str, email: str | None,
                          email_verified: bool, display_name: str | None,
-                         username: str | None, allow_registration: bool) -> dict | None:
+                         username: str | None, allow_registration: bool,
+                         organization_type: str = "personal") -> dict | None:
     """Resolve an OIDC subject and create a personal organization on first signup."""
     with connection() as conn:
         with conn.cursor() as cur:
@@ -206,6 +207,22 @@ def upsert_oidc_identity(auth_provider: str, subject: str, email: str | None,
                        VALUES (%s::uuid,%s::uuid,'owner')""",
                     (organization_id, identity_id),
                 )
+                if organization_type in {"company", "nonprofit", "public", "partner", "seller"}:
+                    org_status = "active" if organization_type in {"company", "nonprofit"} else "pending"
+                    org_label = label if organization_type == "company" else f"{label} — {organization_type}"
+                    cur.execute(
+                        """INSERT INTO axia.organizations
+                           (legal_name,display_name,status,organization_type)
+                           VALUES (%s,%s,%s,%s) RETURNING id::text""",
+                        (org_label, org_label, org_status, organization_type),
+                    )
+                    extra_org_id = cur.fetchone()[0]
+                    cur.execute(
+                        """INSERT INTO axia.organization_memberships
+                           (organization_id,user_identity_id,role_code)
+                           VALUES (%s::uuid,%s::uuid,'owner')""",
+                        (extra_org_id, identity_id),
+                    )
             cur.execute(
                 """SELECT org.id::text FROM axia.organizations org
                    JOIN axia.organization_memberships om ON om.organization_id=org.id
