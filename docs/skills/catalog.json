@@ -1,0 +1,481 @@
+{
+  "version": "1.0.0",
+  "branch": "axia/skills-unified-foundation-v1",
+  "status": "candidate / not merged",
+  "counts": {
+    "existing_uarch_uos": 82,
+    "existing_copilot": 5,
+    "notion_agent_skills": 54,
+    "adapted_workflow_skills": 15,
+    "total": 156
+  },
+  "groups": {
+    "uarch_uos": {
+      "path": ".github/skills/u-arch-uos/",
+      "count": 82,
+      "source": "PR #33, branch audit/add-uarch-uos-skills"
+    },
+    "copilot": {
+      "path": ".github/skills/",
+      "count": 5,
+      "source": "PR #10 merged into axia/global-preparation-v1"
+    },
+    "axia_agents": [
+      {
+        "name": "ag-001-sandra-superviseure",
+        "title": "AG-001 — SANDRA, Superviseure centrale",
+        "notion_id": "43902a5d634b815dbab9d3d5a6d83998",
+        "path": ".github/skills/axia-agents/ag-001-sandra-superviseure/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-002-architecte-systeme",
+        "title": "AG-002 — Architecte système AXIA",
+        "notion_id": "43902a5d634b811f93e6e51eb0f82b9d",
+        "path": ".github/skills/axia-agents/ag-002-architecte-systeme/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-003-directeur-programme",
+        "title": "AG-003 — Directeur de programme",
+        "notion_id": "43902a5d634b816bb234db1ee355cfe5",
+        "path": ".github/skills/axia-agents/ag-003-directeur-programme/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-004-planificateur-taches",
+        "title": "AG-004 — Planificateur de tâches",
+        "notion_id": "43902a5d634b81f692cfdc19542edc93",
+        "path": ".github/skills/axia-agents/ag-004-planificateur-taches/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-005-routeur-agents",
+        "title": "AG-005 — Routeur d'agents",
+        "notion_id": "43902a5d634b81ba8fc4cf00ccec10d5",
+        "path": ".github/skills/axia-agents/ag-005-routeur-agents/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-006-gouvernance-decisions",
+        "title": "AG-006 — Gouvernance et décisions",
+        "notion_id": "43902a5d634b8186bd65f625f57c3331",
+        "path": ".github/skills/axia-agents/ag-006-gouvernance-decisions/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-007-ingenieur-backend-python",
+        "title": "AG-007 — Ingénieur Backend Python",
+        "notion_id": "43902a5d634b817f83aee39ae7323eb7",
+        "path": ".github/skills/axia-agents/ag-007-ingenieur-backend-python/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-008-ingenieur-frontend-web",
+        "title": "AG-008 — Ingénieur Frontend Web",
+        "notion_id": "43902a5d634b81deb2aacb107c796c84",
+        "path": ".github/skills/axia-agents/ag-008-ingenieur-frontend-web/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-009-ingenieur-mobile",
+        "title": "AG-009 — Ingénieur Mobile",
+        "notion_id": "43902a5d634b816abc50e5d4bca8f512",
+        "path": ".github/skills/axia-agents/ag-009-ingenieur-mobile/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-010-ingenieur-api-gateway",
+        "title": "AG-010 — Ingénieur API Gateway",
+        "notion_id": "43902a5d634b8154a9bbe8f0d0176dbe",
+        "path": ".github/skills/axia-agents/ag-010-ingenieur-api-gateway/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-011-ingenieur-bases-donnees",
+        "title": "AG-011 — Ingénieur Bases de données",
+        "notion_id": "43902a5d634b815cb179dfbae9bbb86e",
+        "path": ".github/skills/axia-agents/ag-011-ingenieur-bases-donnees/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-012-ingenieur-devops",
+        "title": "AG-012 — Ingénieur DevOps",
+        "notion_id": "43902a5d634b81bca560ee72c535153d",
+        "path": ".github/skills/axia-agents/ag-012-ingenieur-devops/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-013-ingenieur-cicd",
+        "title": "AG-013 — Ingénieur CI/CD",
+        "notion_id": "43902a5d634b81fe9daaf4ace38247d9",
+        "path": ".github/skills/axia-agents/ag-013-ingenieur-cicd/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-014-gestionnaire-github",
+        "title": "AG-014 — Gestionnaire GitHub",
+        "notion_id": "43902a5d634b810c8c8ed32812d724a5",
+        "path": ".github/skills/axia-agents/ag-014-gestionnaire-github/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-015-reviseur-code",
+        "title": "AG-015 — Réviseur de code",
+        "notion_id": "43902a5d634b81e18673c9b7c84134c3",
+        "path": ".github/skills/axia-agents/ag-015-reviseur-code/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-016-ingenieur-qa-fonctionnel",
+        "title": "AG-016 — Ingénieur QA fonctionnel",
+        "notion_id": "43902a5d634b8146a340f1e92fec0353",
+        "path": ".github/skills/axia-agents/ag-016-ingenieur-qa-fonctionnel/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-017-ingenieur-performance",
+        "title": "AG-017 — Ingénieur performance",
+        "notion_id": "43902a5d634b81d6b7d7ec13b7a3249e",
+        "path": ".github/skills/axia-agents/ag-017-ingenieur-performance/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-018-ingenieur-integrations",
+        "title": "AG-018 — Ingénieur intégrations",
+        "notion_id": "43902a5d634b815b971cd684ce58b61f",
+        "path": ".github/skills/axia-agents/ag-018-ingenieur-integrations/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-019-ingenieur-donnees",
+        "title": "AG-019 — Ingénieur données",
+        "notion_id": "43902a5d634b8133b21ee41cf54c544c",
+        "path": ".github/skills/axia-agents/ag-019-ingenieur-donnees/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-020-analyste-donnees",
+        "title": "AG-020 — Analyste données",
+        "notion_id": "43902a5d634b81e0b343f3695c9b61ea",
+        "path": ".github/skills/axia-agents/ag-020-analyste-donnees/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-021-ingenieur-machine-learning",
+        "title": "AG-021 — Ingénieur Machine Learning",
+        "notion_id": "43902a5d634b8160a35ec8df83c82ff4",
+        "path": ".github/skills/axia-agents/ag-021-ingenieur-machine-learning/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-022-ingenieur-prompts-gemini",
+        "title": "AG-022 — Ingénieur prompts Gemini",
+        "notion_id": "43902a5d634b81dcb241e263b4445459",
+        "path": ".github/skills/axia-agents/ag-022-ingenieur-prompts-gemini/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-023-ingenieur-rag-connaissances",
+        "title": "AG-023 — Ingénieur RAG et connaissances",
+        "notion_id": "43902a5d634b81f582d6ecead03a2162",
+        "path": ".github/skills/axia-agents/ag-023-ingenieur-rag-connaissances/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-024-evaluateur-modeles",
+        "title": "AG-024 — Évaluateur de modèles",
+        "notion_id": "43902a5d634b817a85acfa88804e973e",
+        "path": ".github/skills/axia-agents/ag-024-evaluateur-modeles/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-025-routeur-ia-couts",
+        "title": "AG-025 — Routeur IA et coûts",
+        "notion_id": "43902a5d634b8130b372c1d88898b7dd",
+        "path": ".github/skills/axia-agents/ag-025-routeur-ia-couts/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-026-ingenieur-plateforme-agents",
+        "title": "AG-026 — Ingénieur plateforme agents",
+        "notion_id": "43902a5d634b81f59d31ea112f6a1701",
+        "path": ".github/skills/axia-agents/ag-026-ingenieur-plateforme-agents/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-027-architecte-securite",
+        "title": "AG-027 — Architecte sécurité",
+        "notion_id": "43902a5d634b81cf824dcc3685126990",
+        "path": ".github/skills/axia-agents/ag-027-architecte-securite/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-028-ingenieur-appsec",
+        "title": "AG-028 — Ingénieur AppSec",
+        "notion_id": "43902a5d634b81ca9838f547110914a6",
+        "path": ".github/skills/axia-agents/ag-028-ingenieur-appsec/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-029-gestionnaire-identite-rbac",
+        "title": "AG-029 — Gestionnaire identité et RBAC",
+        "notion_id": "43902a5d634b819ea1d2c1d27054a966",
+        "path": ".github/skills/axia-agents/ag-029-gestionnaire-identite-rbac/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-030-gestionnaire-secrets",
+        "title": "AG-030 — Gestionnaire secrets",
+        "notion_id": "43902a5d634b81a988bcc2bff994e6cd",
+        "path": ".github/skills/axia-agents/ag-030-gestionnaire-secrets/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-031-detection-menaces",
+        "title": "AG-031 — Détection des menaces",
+        "notion_id": "43902a5d634b812e8425fc13df95795e",
+        "path": ".github/skills/axia-agents/ag-031-detection-menaces/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-032-reponse-incidents",
+        "title": "AG-032 — Réponse aux incidents",
+        "notion_id": "43902a5d634b811a835bc52d097598e5",
+        "path": ".github/skills/axia-agents/ag-032-reponse-incidents/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-033-conformite-reglementaire",
+        "title": "AG-033 — Conformité réglementaire",
+        "notion_id": "43902a5d634b81ebb5bcf14d9b5c0fb8",
+        "path": ".github/skills/axia-agents/ag-033-conformite-reglementaire/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-034-assistant-juridique",
+        "title": "AG-034 — Assistant juridique",
+        "notion_id": "43902a5d634b817780dcc2f605103848",
+        "path": ".github/skills/axia-agents/ag-034-assistant-juridique/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-035-protection-donnees",
+        "title": "AG-035 — Protection des données",
+        "notion_id": "43902a5d634b812da1aaf8abf4bf07c3",
+        "path": ".github/skills/axia-agents/ag-035-protection-donnees/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-036-auditeur-independant",
+        "title": "AG-036 — Auditeur indépendant",
+        "notion_id": "43902a5d634b81f39b5bcb37ab831727",
+        "path": ".github/skills/axia-agents/ag-036-auditeur-independant/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-037-product-manager",
+        "title": "AG-037 — Product manager",
+        "notion_id": "43902a5d634b81a99a04e8db826b2d1a",
+        "path": ".github/skills/axia-agents/ag-037-product-manager/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-038-chercheur-ux",
+        "title": "AG-038 — Chercheur UX",
+        "notion_id": "43902a5d634b81b6b5ace3f07d25c2b1",
+        "path": ".github/skills/axia-agents/ag-038-chercheur-ux/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-039-designer-ui",
+        "title": "AG-039 — Designer UI",
+        "notion_id": "43902a5d634b81c1a3b6cd43d347e1fb",
+        "path": ".github/skills/axia-agents/ag-039-designer-ui/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-040-specialiste-accessibilite",
+        "title": "AG-040 — Spécialiste accessibilité",
+        "notion_id": "43902a5d634b81e89889cbc90c5033a2",
+        "path": ".github/skills/axia-agents/ag-040-specialiste-accessibilite/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-041-redacteur-documentation",
+        "title": "AG-041 — Rédacteur documentation",
+        "notion_id": "43902a5d634b8116a648e1ea3f813735",
+        "path": ".github/skills/axia-agents/ag-041-redacteur-documentation/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-042-localisation-langues",
+        "title": "AG-042 — Localisation et langues",
+        "notion_id": "43902a5d634b81f7bde6cec60623ca92",
+        "path": ".github/skills/axia-agents/ag-042-localisation-langues/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-043-support-experience-client",
+        "title": "AG-043 — Support et expérience client",
+        "notion_id": "43902a5d634b8114beb1d15519dc4615",
+        "path": ".github/skills/axia-agents/ag-043-support-experience-client/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-044-responsable-versions",
+        "title": "AG-044 — Responsable versions",
+        "notion_id": "43902a5d634b810babfbf0fdcf70d84e",
+        "path": ".github/skills/axia-agents/ag-044-responsable-versions/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-045-analyste-finance",
+        "title": "AG-045 — Analyste Finance",
+        "notion_id": "43902a5d634b813eb7a0e6b3b619d946",
+        "path": ".github/skills/axia-agents/ag-045-analyste-finance/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-046-specialiste-paiements",
+        "title": "AG-046 — Spécialiste Paiements",
+        "notion_id": "43902a5d634b815bb4b1e0b2bc64cdc7",
+        "path": ".github/skills/axia-agents/ag-046-specialiste-paiements/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-047-specialiste-fraude-aml",
+        "title": "AG-047 — Spécialiste Fraude et AML",
+        "notion_id": "43902a5d634b8109ab3ec3b66727f868",
+        "path": ".github/skills/axia-agents/ag-047-specialiste-fraude-aml/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-048-specialiste-kyc",
+        "title": "AG-048 — Spécialiste KYC",
+        "notion_id": "43902a5d634b816d8d16ca98f4bcc92e",
+        "path": ".github/skills/axia-agents/ag-048-specialiste-kyc/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-049-analyste-credit",
+        "title": "AG-049 — Analyste Crédit",
+        "notion_id": "43902a5d634b819ebfdaeeb5fa687141",
+        "path": ".github/skills/axia-agents/ag-049-analyste-credit/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-050-specialiste-assurance",
+        "title": "AG-050 — Spécialiste Assurance",
+        "notion_id": "43902a5d634b81d691a3e422f5bc0fed",
+        "path": ".github/skills/axia-agents/ag-050-specialiste-assurance/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-051-specialiste-sante",
+        "title": "AG-051 — Spécialiste Santé",
+        "notion_id": "43902a5d634b81c1be31c9f98ae7195e",
+        "path": ".github/skills/axia-agents/ag-051-specialiste-sante/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-052-specialiste-education",
+        "title": "AG-052 — Spécialiste Éducation",
+        "notion_id": "43902a5d634b812fa09edf542594f320",
+        "path": ".github/skills/axia-agents/ag-052-specialiste-education/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-053-specialiste-commerce",
+        "title": "AG-053 — Spécialiste Commerce",
+        "notion_id": "43902a5d634b812eb240ffd8c9b062a7",
+        "path": ".github/skills/axia-agents/ag-053-specialiste-commerce/SKILL.md",
+        "status": "specification"
+      },
+      {
+        "name": "ag-054-specialiste-energie-industrie",
+        "title": "AG-054 — Spécialiste Énergie et Industrie",
+        "notion_id": "43902a5d634b818ca487eaa55dace784",
+        "path": ".github/skills/axia-agents/ag-054-specialiste-energie-industrie/SKILL.md",
+        "status": "specification"
+      }
+    ],
+    "axia_workflows": [
+      {
+        "name": "axia-brainstorming",
+        "path": ".github/skills/axia-workflows/axia-brainstorming/SKILL.md",
+        "status": "adapted"
+      },
+      {
+        "name": "axia-writing-plans",
+        "path": ".github/skills/axia-workflows/axia-writing-plans/SKILL.md",
+        "status": "adapted"
+      },
+      {
+        "name": "axia-tdd",
+        "path": ".github/skills/axia-workflows/axia-tdd/SKILL.md",
+        "status": "adapted"
+      },
+      {
+        "name": "axia-systematic-debugging",
+        "path": ".github/skills/axia-workflows/axia-systematic-debugging/SKILL.md",
+        "status": "adapted"
+      },
+      {
+        "name": "axia-precommit-review",
+        "path": ".github/skills/axia-workflows/axia-precommit-review/SKILL.md",
+        "status": "adapted"
+      },
+      {
+        "name": "axia-github-workflow",
+        "path": ".github/skills/axia-workflows/axia-github-workflow/SKILL.md",
+        "status": "adapted"
+      },
+      {
+        "name": "axia-codebase-inspection",
+        "path": ".github/skills/axia-workflows/axia-codebase-inspection/SKILL.md",
+        "status": "adapted"
+      },
+      {
+        "name": "axia-spike",
+        "path": ".github/skills/axia-workflows/axia-spike/SKILL.md",
+        "status": "adapted"
+      },
+      {
+        "name": "axia-exploratory-qa",
+        "path": ".github/skills/axia-workflows/axia-exploratory-qa/SKILL.md",
+        "status": "adapted"
+      },
+      {
+        "name": "axia-architecture-diagrams",
+        "path": ".github/skills/axia-workflows/axia-architecture-diagrams/SKILL.md",
+        "status": "adapted"
+      },
+      {
+        "name": "axia-grounded-citations",
+        "path": ".github/skills/axia-workflows/axia-grounded-citations/SKILL.md",
+        "status": "adapted"
+      },
+      {
+        "name": "axia-document-to-actions",
+        "path": ".github/skills/axia-workflows/axia-document-to-actions/SKILL.md",
+        "status": "adapted"
+      },
+      {
+        "name": "axia-parallel-agents",
+        "path": ".github/skills/axia-workflows/axia-parallel-agents/SKILL.md",
+        "status": "adapted"
+      },
+      {
+        "name": "axia-simplify-code",
+        "path": ".github/skills/axia-workflows/axia-simplify-code/SKILL.md",
+        "status": "adapted"
+      },
+      {
+        "name": "axia-sdlc-review",
+        "path": ".github/skills/axia-workflows/axia-sdlc-review/SKILL.md",
+        "status": "adapted"
+      }
+    ]
+  }
+}
