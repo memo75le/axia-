@@ -119,11 +119,12 @@ def test_public_console_page_serves_html_with_identity_gate():
 
 
 def test_identity_config_is_fail_closed_when_provider_is_not_configured(monkeypatch):
-    from app.config import settings
-    monkeypatch.setattr(settings, "oidc_issuer", "")
-    monkeypatch.setattr(settings, "oidc_client_id", "")
-    monkeypatch.setattr(settings, "oidc_redirect_uri", "")
-    monkeypatch.setattr(settings, "session_secret", "")
+    from types import SimpleNamespace
+    import app.identity as identity
+    monkeypatch.setattr(identity, "settings", SimpleNamespace(
+        oidc_issuer="", oidc_client_id="", oidc_redirect_uri="", session_secret="",
+        allow_registration=False, require_verified_email=True,
+    ))
     with TestClient(app) as client:
         response = client.get("/api/v1/identity/config")
     assert response.status_code == 200
