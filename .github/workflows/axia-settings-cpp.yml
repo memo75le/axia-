@@ -1,0 +1,22 @@
+name: AXIA C++ settings engine
+on:
+  pull_request:
+    paths:
+      - 'packages/axia-settings-cpp/**'
+      - '.github/workflows/axia-settings-cpp.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'packages/axia-settings-cpp/**'
+      - '.github/workflows/axia-settings-cpp.yml'
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S packages/axia-settings-cpp -B build/axia-settings -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build/axia-settings --parallel 2
+      - name: Test
+        run: ctest --test-dir build/axia-settings --output-on-failure
