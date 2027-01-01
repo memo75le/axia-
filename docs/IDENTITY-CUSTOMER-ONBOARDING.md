@@ -131,7 +131,7 @@ L’interface doit afficher l’état réel et ne jamais simuler une connexion, 
 Le backend expose maintenant les routes suivantes sous `/api/v1/identity` :
 
 - `GET /config` : indique si le fournisseur OIDC est configuré et si l’inscription est ouverte.
-- `GET /login` et `GET /callback` : Authorization Code + PKCE, state signé, nonce, validation de l’ID token RS256.
+- `GET /login`, `POST /login` pour les invitations et `GET /callback` : Authorization Code + PKCE, state signé, nonce, validation de l’ID token RS256. Le jeton d’invitation est transmis au backend par POST, puis conservé dans le state signé, pas dans l’URL du fournisseur.
 - `POST /logout` : révocation de la session serveur et suppression des cookies.
 - `GET /me` et `GET /organizations` : identité, profil (nom affiché, pseudo, vérifications), espace actif et appartenances.
 - `PUT /profile` : modifier le nom affiché et le pseudo AXIA.
@@ -157,7 +157,7 @@ Un realm de développement Keycloak est fourni dans `infra/identity/keycloak/rea
 ## 13. Éléments restant à raccorder
 
 - SMS OTP et numéro de téléphone vérifié : colonnes préparées, fournisseur SMS et flux OTP non implémentés.
-- Envoi e-mail automatique d’invitations : non raccordé ; création, listing, acceptation par adresse vérifiée et révocation d’un jeton à usage unique sont disponibles côté API. Le lien/jeton doit encore être transmis manuellement.
+- Envoi e-mail automatique d’invitations : non raccordé ; création, listing, acceptation par adresse vérifiée et révocation d’un jeton à usage unique sont disponibles côté API. Le lien d’invitation est à transmettre manuellement pour l’instant.
 - Approbation administrative des demandes et création d’entitlements actifs : demandes persistées, console d’approbation à construire.
 - Profil client modifiable, pseudo unique, récupération, fermeture/export et gestion des sessions/appareils : à compléter.
 - Abonnements et facturation : restent liés aux systèmes financiers et au fournisseur de facturation, non activés.
