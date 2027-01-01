@@ -368,10 +368,6 @@ def platform_implementations(
     }
 
 
-@app.get(
-    settings.api_prefix + "/platforms/{code}/navigation",
-    tags=["platform navigation"],
-)
 def _filter_platform_navigation_items(items: list[dict], principal: Principal) -> list[dict]:
     visible = []
     for item in items:
@@ -385,15 +381,22 @@ def _filter_platform_navigation_items(items: list[dict], principal: Principal) -
     return visible
 
 
-def platform_navigation(
-    code: str,
-    principal: Principal = Depends(require(Permission.PLATFORM_READ)),
-):
+@app.get(
+    settings.api_prefix + "/platforms/{code}/navigation",
+    tags=["platform navigation"],
+)
+def platform_navigation(code: str):
+    """Public catalogue navigation; permission metadata is never exposed."""
     try:
         menu = platform_navigation_settings.navigation(code)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail="platform not found") from exc
-    return {**menu, "items": _filter_platform_navigation_items(menu["items"], principal)}
+    public_keys = {"key", "icon", "label", "status"}
+    public_items = [
+        {key: value for key, value in item.items() if key in public_keys}
+        for item in menu["items"]
+    ]
+    return {**menu, "items": public_items}
 
 
 @app.get(settings.api_prefix + "/navigation", tags=["navigation"])
