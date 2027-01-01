@@ -66,3 +66,15 @@ test("registration carries the selected customer profile into AXIA ID", () => {
   assert.match(js, /profile_type=/);
   assert.match(identity, /"profile_type": organization_type/);
 });
+
+test("invited customers can enter signup through a one-time invitation link", () => {
+  const accountJs = read("../apps/axia-account/account.js");
+  const consoleHtml = read("../apps/axia-console/index.html");
+  const identity = read("../backend/app/identity.py");
+  const db = read("../backend/app/db.py");
+  assert.match(accountJs, /get\("invite"\)/);
+  assert.match(accountJs, /invite_token=/);
+  assert.match(consoleHtml, /account\/\?invite=/);
+  assert.match(identity, /has_valid_organization_invitation/);
+  assert.match(db, /def has_valid_organization_invitation/);
+});
