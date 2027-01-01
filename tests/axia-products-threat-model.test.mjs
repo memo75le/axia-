@@ -19,5 +19,5 @@ test("product threat model records the unauthenticated navigation issue and corr
 test("product threat model distinguishes documentation from production security evidence", () => {
   assert.match(doc, /ni un audit indépendant/);
   assert.match(doc, /\[À FOURNIR\]/);
-  assert.match(doc, /aucune surface ne passe en production/);
+  assert.match(doc, /Aucune surface ne passe en production/i);
 });
