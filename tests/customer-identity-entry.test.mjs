@@ -35,3 +35,23 @@ test("backend and container serve the account entry point", () => {
   assert.ok(dockerfile.includes("COPY apps/axia-account ./apps/axia-account"));
   assert.match(apiTests, /test_public_account_page_serves_html/);
 });
+
+test("customer identity migration and compose wiring are present", () => {
+  const migration = read("../database/migrations/0003_customer_identity.sql");
+  const compose = read("../docker-compose.yml");
+  for (const table of ["identity_sessions", "organization_invitations", "platform_entitlements", "platform_access_requests"]) {
+    assert.ok(migration.includes(`axia.${table}`), `missing table ${table}`);
+  }
+  assert.ok(compose.includes("0003_customer_identity.sql"));
+  assert.ok(compose.includes("AXIA_OIDC_ISSUER"));
+  assert.ok(compose.includes("AXIA_SESSION_SECRET"));
+});
+
+test("AXIA ID implements OIDC, organization and platform access endpoints", () => {
+  const identity = read("../backend/app/identity.py");
+  for (const route of ['@router.get("/login")', '@router.get("/callback")', '@router.post("/logout")', '@router.post("/organizations")', '@router.post("/organizations/{organization_id}/invitations"', '@router.post("/invitations/accept")', '@router.post("/platform-access"']) {
+    assert.ok(identity.includes(route), `missing route ${route}`);
+  }
+  assert.match(identity, /code_challenge_method.*S256/);
+  assert.match(identity, /nonce mismatch/);
+});
