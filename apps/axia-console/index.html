@@ -81,9 +81,23 @@ async function account(){
     if(!response.ok)throw new Error("Impossible de charger votre identité.");
     const data=await response.json();
     const rows=data.organizations.map(org=>[`<b>${esc(org.name)}</b><div class="muted">${esc(org.type)}</div>`,esc(org.role),org.organization_id===data.organization_id?'<span class="tag">Espace actif</span>':`<button class="btn secondary" data-switch-org="${esc(org.organization_id)}">Ouvrir cet espace</button>`]);
+    const invitationPanel=["owner","admin"].includes(data.role)?'<div class="panel"><h2>Inviter un membre</h2><label for="invite-email">Adresse e-mail vérifiée du membre</label><input id="invite-email" type="email" maxlength="254" placeholder="membre@entreprise.com"><label for="invite-role">Rôle proposé</label><select id="invite-role"><option value="viewer">Lecteur</option><option value="operator">Opérateur</option><option value="admin">Administrateur</option></select><p><button class="btn" id="send-invite">Créer une invitation</button></p><p class="muted" id="invite-message">Le lien à usage unique sera affiché une seule fois ; l’envoi e-mail automatique n’est pas encore raccordé.</p><div id="invite-list"></div></div>':"";
     page("Mon compte & organisations",`Identité AXIA : ${esc(data.identity_id)} · Rôle actif : ${esc(data.role)}`,
       '<h2 class="section-title">Mes organisations</h2>'+table(["Organisation","Mon rôle","Espace"],rows,"Aucune organisation active.")+
-      '<div class="panel"><h2>Créer une organisation</h2><label for="new-org-name">Nom de l’organisation</label><input id="new-org-name" maxlength="160" placeholder="Nom de votre entreprise ou organisation"><label for="new-org-type">Type</label><select id="new-org-type"><option value="company">Entreprise</option><option value="nonprofit">Association / organisation sans but lucratif</option><option value="public">Organisme public</option><option value="partner">Partenaire</option><option value="seller">Vendeur</option></select><p><button class="btn" id="create-org">Créer l’espace</button></p><p class="muted" id="org-message">Vous deviendrez propriétaire de l’espace créé.</p></div>');
+      '<div class="panel"><h2>Créer une organisation</h2><label for="new-org-name">Nom de l’organisation</label><input id="new-org-name" maxlength="160" placeholder="Nom de votre entreprise ou organisation"><label for="new-org-type">Type</label><select id="new-org-type"><option value="company">Entreprise</option><option value="nonprofit">Association / organisation sans but lucratif</option><option value="public">Organisme public</option><option value="partner">Partenaire</option><option value="seller">Vendeur</option></select><p><button class="btn" id="create-org">Créer l’espace</button></p><p class="muted" id="org-message">Vous deviendrez propriétaire de l’espace créé.</p></div>'+invitationPanel);
+    if(["owner","admin"].includes(data.role)){
+      const invitationResponse=await fetch(`/api/v1/identity/organizations/${encodeURIComponent(data.organization_id)}/invitations`,{credentials:"same-origin"});
+      if(invitationResponse.ok){
+        const invitationData=await invitationResponse.json();
+        $("invite-list").innerHTML=table(["E-mail","Rôle","Expiration","État"],invitationData.items.map(item=>[esc(item.email),esc(item.role),new Date(item.expires_at).toLocaleString("fr-FR"),item.accepted_at?"Acceptée":item.revoked_at?"Révoquée":"En attente"]),"Aucune invitation.");
+      }
+      $("view").querySelector("#send-invite")?.addEventListener("click",async()=>{
+        const email=$("invite-email").value.trim();if(!email){$("invite-email").focus();return;}
+        const csrf=document.cookie.split("; ").find(x=>x.startsWith("axia_csrf="))?.split("=").slice(1).join("=")||"";
+        const result=await fetch(`/api/v1/identity/organizations/${encodeURIComponent(data.organization_id)}/invitations`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF-Token":decodeURIComponent(csrf)},body:JSON.stringify({email,role_code:$("invite-role").value})});
+        if(result.ok){const invite=await result.json();$("invite-message").textContent="Copiez ce jeton à transmettre au membre : "+invite.token;}else{$("invite-message").textContent="Invitation impossible : "+(await result.text());}
+      });
+    }
     $("view").querySelector("#create-org")?.addEventListener("click",async()=>{
       const name=$("new-org-name").value.trim();if(name.length<2){$("new-org-name").focus();return;}
       const csrf=document.cookie.split("; ").find(x=>x.startsWith("axia_csrf="))?.split("=").slice(1).join("=")||"";
