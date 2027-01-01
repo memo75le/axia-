@@ -356,3 +356,81 @@ def list_platform_access(organization_id: str) -> dict:
                 for row in cur.fetchall()
             ]
             return {"entitlements": entitlements, "requests": requests}
+
+def create_organization_invitation(organization_id: str, email: str, role_code: str,
+                                  token_hash: str, invited_by: str, expires_at) -> dict:
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """INSERT INTO axia.organization_invitations
+                   (organization_id,email,role_code,token_hash,invited_by,expires_at)
+                   VALUES (%s::uuid,%s,%s,%s,%s::uuid,%s)
+                   RETURNING id::text,expires_at""",
+                (organization_id, email.lower(), role_code, token_hash, invited_by, expires_at),
+            )
+            row = cur.fetchone()
+            return {"invitation_id": row[0], "expires_at": row[1].isoformat()}
+
+
+def accept_organization_invitation(token_hash: str, identity_id: str) -> dict | None:
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """SELECT inv.id,inv.organization_id::text,inv.role_code
+                   FROM axia.organization_invitations inv
+                   JOIN axia.user_identities ui ON ui.id=%s::uuid
+                   JOIN axia.organizations org ON org.id=inv.organization_id
+                   WHERE inv.token_hash=%s AND inv.accepted_at IS NULL
+                     AND inv.revoked_at IS NULL AND inv.expires_at>NOW()
+                     AND ui.status='active' AND ui.email_verified=TRUE
+                     AND lower(ui.email)=lower(inv.email) AND org.status='active'
+                   FOR UPDATE OF inv""",
+                (identity_id, token_hash),
+            )
+            row = cur.fetchone()
+            if row is None:
+                return None
+            cur.execute(
+                """INSERT INTO axia.organization_memberships
+                   (organization_id,user_identity_id,role_code)
+                   VALUES (%s,%s::uuid,%s)
+                   ON CONFLICT (organization_id,user_identity_id)
+                   DO UPDATE SET role_code=EXCLUDED.role_code""",
+                (row[1], identity_id, row[2]),
+            )
+            cur.execute(
+                "UPDATE axia.organization_invitations SET accepted_at=NOW() WHERE id=%s",
+                (row[0],),
+            )
+            return {"organization_id": row[1], "role": row[2]}
+
+
+def list_organization_invitations(organization_id: str) -> list[dict]:
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """SELECT id::text,email,role_code,expires_at,accepted_at,revoked_at,created_at
+                   FROM axia.organization_invitations
+                   WHERE organization_id=%s::uuid ORDER BY created_at DESC""",
+                (organization_id,),
+            )
+            return [
+                {"invitation_id": row[0], "email": row[1], "role": row[2],
+                 "expires_at": row[3].isoformat(), "accepted_at": row[4].isoformat() if row[4] else None,
+                 "revoked_at": row[5].isoformat() if row[5] else None,
+                 "created_at": row[6].isoformat()}
+                for row in cur.fetchall()
+            ]
+
+
+def revoke_organization_invitation(organization_id: str, invitation_id: str) -> bool:
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """UPDATE axia.organization_invitations SET revoked_at=NOW()
+                   WHERE id=%s::uuid AND organization_id=%s::uuid
+                     AND accepted_at IS NULL AND revoked_at IS NULL
+                   RETURNING id""",
+                (invitation_id, organization_id),
+            )
+            return cur.fetchone() is not None
