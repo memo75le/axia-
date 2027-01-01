@@ -8,7 +8,7 @@ Tests unitaires, intégration et contrats pour AXIA Énergie.
 - Données synthétiques uniquement.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Tests de contrat disponibles.** Ils couvrent uniquement les valeurs déclaratives du catalogue, sans contrôle physique ou transactionnel.
 
 ## Fiche plateforme
 
