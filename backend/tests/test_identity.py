@@ -1,0 +1,83 @@
+from datetime import datetime, timezone
+import hashlib
+
+import pytest
+from fastapi import HTTPException
+from starlette.requests import Request
+
+from app import identity
+from app.config import settings
+from app.core.authentication import get_current_principal
+
+
+def _request(method="POST", cookie="axia_session=opaque; axia_csrf=csrf", csrf="csrf"):
+    headers = [(b"cookie", cookie.encode("ascii"))]
+    if csrf is not None:
+        headers.append((b"x-csrf-token", csrf.encode("ascii")))
+    scope = {
+        "type": "http", "http_version": "1.1", "method": method,
+        "scheme": "https", "path": "/api/v1/identity/organizations",
+        "raw_path": b"/api/v1/identity/organizations", "query_string": b"",
+        "headers": headers, "server": ("test", 443), "client": ("test", 1234),
+    }
+    return Request(scope)
+
+
+def test_identity_config_does_not_claim_login_when_oidc_is_unconfigured(monkeypatch):
+    monkeypatch.setattr(settings, "oidc_issuer", "")
+    monkeypatch.setattr(settings, "oidc_client_id", "")
+    monkeypatch.setattr(settings, "oidc_redirect_uri", "")
+    monkeypatch.setattr(settings, "session_secret", "")
+    result = identity.identity_config()
+    assert result["login_available"] is False
+    assert result["registration_available"] is False
+    assert result["methods"] == []
+
+
+def test_oidc_login_fails_closed_without_provider_configuration(monkeypatch):
+    monkeypatch.setattr(settings, "oidc_issuer", "")
+    monkeypatch.setattr(settings, "oidc_client_id", "")
+    monkeypatch.setattr(settings, "oidc_redirect_uri", "")
+    monkeypatch.setattr(settings, "session_secret", "")
+    with pytest.raises(HTTPException) as error:
+        identity.login()
+    assert error.value.status_code == 503
+
+
+def test_oidc_state_is_signed_and_round_trips(monkeypatch):
+    monkeypatch.setattr(settings, "session_secret", "test-only-secret")
+    payload = {"state": "state-value", "exp": int(datetime.now(timezone.utc).timestamp()) + 60}
+    sealed = identity._seal_state(payload)
+    assert identity._open_state(sealed) == payload
+
+
+def test_oidc_state_rejects_tampering(monkeypatch):
+    monkeypatch.setattr(settings, "session_secret", "test-only-secret")
+    sealed = identity._seal_state({"state": "state-value", "exp": int(datetime.now(timezone.utc).timestamp()) + 60})
+    tampered = sealed[:-1] + ("A" if sealed[-1] != "A" else "B")
+    with pytest.raises(HTTPException) as error:
+        identity._open_state(tampered)
+    assert error.value.status_code == 400
+
+
+def test_browser_session_requires_matching_stored_csrf_hash(monkeypatch):
+    csrf_hash = hashlib.sha256(b"csrf").hexdigest()
+    monkeypatch.setattr("app.core.authentication.db.find_identity_session", lambda token_hash: {
+        "identity_id": "identity-1", "provider_subject": "subject-1",
+        "organization_id": "00000000-0000-0000-0000-000000000002",
+        "role": "owner", "csrf_hash": csrf_hash,
+    })
+    principal = get_current_principal(_request(), None)
+    assert principal.identity_id == "identity-1"
+    assert principal.role == "owner"
+
+
+def test_browser_session_rejects_csrf_not_bound_to_session(monkeypatch):
+    monkeypatch.setattr("app.core.authentication.db.find_identity_session", lambda token_hash: {
+        "identity_id": "identity-1", "provider_subject": "subject-1",
+        "organization_id": "00000000-0000-0000-0000-000000000002",
+        "role": "owner", "csrf_hash": hashlib.sha256(b"actual").hexdigest(),
+    })
+    with pytest.raises(HTTPException) as error:
+        get_current_principal(_request(cookie="axia_session=opaque; axia_csrf=csrf", csrf="csrf"), None)
+    assert error.value.status_code == 403
