@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">AXIA Commerce</title>
+  <desc id="desc">Symbole original de la plateforme AXIA Commerce dans l’identité AXIA.</desc>
+  <circle cx="64" cy="64" r="53" fill="#101318" stroke="#D8B65C" stroke-width="2.5"/>
+  <circle cx="64" cy="64" r="45" fill="none" stroke="#D8B65C" stroke-opacity=".22" stroke-width="1"/>
+  <g fill="none" stroke="#E6A45D" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 46h68l-6 51H36z"/><path d="M45 48V39c0-11 8-19 19-19s19 8 19 19v9"/></g>
+  <path d="M57 9h14" stroke="#D8B65C" stroke-width="3" stroke-linecap="round"/>
+</svg>

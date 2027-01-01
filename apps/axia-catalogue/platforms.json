@@ -4,25 +4,145 @@
   "generated_at": "2026-12-17",
   "notice": "A public listing does not mean the service is operational. Statuses must be updated only after implementation and verification.",
   "items": [
-    {"code":"MP01","name":"AXIA Finance","description":"Services financiers et gestion multi-devises. Les fonctions financières réelles restent désactivées ; prototype sandbox uniquement.","status":"development"},
-    {"code":"MP02","name":"AXIA Assurance","description":"Solutions d’assurance, gestion des contrats et parcours de déclaration. Fonctionnalités à construire.","status":"planned"},
-    {"code":"MP03","name":"AXIA Santé","description":"Services de santé, orientation et parcours de soins. Fonctionnalités à construire et valider.","status":"planned"},
-    {"code":"MP04","name":"AXIA Science","description":"Recherche, données et outils scientifiques. Catalogue public en préparation.","status":"planned"},
-    {"code":"MP05","name":"AXIA Éducation","description":"Apprentissage, formation et certification. Parcours et contenus à développer.","status":"planned"},
-    {"code":"MP06","name":"AXIA Territoire","description":"Services territoriaux, immobilier et informations locales. Fonctionnalités à construire.","status":"planned"},
-    {"code":"MP07","name":"AXIA Tech","description":"Outils technologiques, développement et services numériques. Fonctionnalités à construire.","status":"planned"},
-    {"code":"MP08","name":"AXIA Intelligence","description":"Écosystème KIMIA et services d’intelligence artificielle. Connexions IA réelles non activées.","status":"planned"},
-    {"code":"MP09","name":"AXIA Connect","description":"Connectivité, communications et intégrations de services. Fonctionnalités à construire.","status":"planned"},
-    {"code":"MP10","name":"AXIA Industrie","description":"Solutions industrielles, opérations et chaîne de valeur. Fonctionnalités à construire.","status":"planned"},
-    {"code":"MP11","name":"AXIA Énergie","description":"Énergie, solaire et suivi des équipements. Services et intégrations à valider.","status":"planned"},
-    {"code":"MP12","name":"AXIA Défense","description":"Outils institutionnels et de protection. Accès et périmètre soumis à validation dédiée.","status":"planned"},
-    {"code":"MP13","name":"AXIA Planète","description":"Agriculture, environnement et durabilité. Données et services à connecter.","status":"planned"},
-    {"code":"MP14","name":"AXIA Mobilité","description":"Mobilité, livraison et suivi de colis. Prototype sandbox uniquement ; aucun suivi réel connecté.","status":"development"},
-    {"code":"MP15","name":"AXIA Média","description":"Médias, contenus et diffusion. Fonctionnalités à construire.","status":"planned"},
-    {"code":"MP16","name":"AXIA Commerce","description":"Commerce numérique, annonces et parcours marchands. Prototype sandbox uniquement ; aucun paiement réel.","status":"development"},
-    {"code":"MP17","name":"AXIA État","description":"Services institutionnels et administratifs. Périmètre et partenariats à valider.","status":"planned"},
-    {"code":"MP18","name":"AXIA Social","description":"Communautés, échanges et espaces sociaux. Fonctionnalités à construire.","status":"planned"},
-    {"code":"MP19","name":"AXIA Loisirs","description":"Loisirs, activités et expériences. Catalogue et services à développer.","status":"planned"},
-    {"code":"MP20","name":"AXIA Exploration","description":"Découverte, exploration et projets émergents. Fonctionnalités à construire.","status":"planned"}
+    {
+      "code": "MP01",
+      "name": "AXIA Finance",
+      "description": "Services financiers et gestion multi-devises. Les fonctions financières réelles restent désactivées ; prototype sandbox uniquement.",
+      "status": "development",
+      "logo": "./assets/platform-logos/mp01-finance.svg"
+    },
+    {
+      "code": "MP02",
+      "name": "AXIA Assurance",
+      "description": "Solutions d’assurance, gestion des contrats et parcours de déclaration. Fonctionnalités à construire.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp02-assurance.svg"
+    },
+    {
+      "code": "MP03",
+      "name": "AXIA Santé",
+      "description": "Services de santé, orientation et parcours de soins. Fonctionnalités à construire et valider.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp03-sante.svg"
+    },
+    {
+      "code": "MP04",
+      "name": "AXIA Science",
+      "description": "Recherche, données et outils scientifiques. Catalogue public en préparation.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp04-science.svg"
+    },
+    {
+      "code": "MP05",
+      "name": "AXIA Éducation",
+      "description": "Apprentissage, formation et certification. Parcours et contenus à développer.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp05-education.svg"
+    },
+    {
+      "code": "MP06",
+      "name": "AXIA Territoire",
+      "description": "Services territoriaux, immobilier et informations locales. Fonctionnalités à construire.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp06-territoire.svg"
+    },
+    {
+      "code": "MP07",
+      "name": "AXIA Tech",
+      "description": "Outils technologiques, développement et services numériques. Fonctionnalités à construire.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp07-tech.svg"
+    },
+    {
+      "code": "MP08",
+      "name": "AXIA Intelligence",
+      "description": "Écosystème KIMIA et services d’intelligence artificielle. Connexions IA réelles non activées.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp08-intelligence.svg"
+    },
+    {
+      "code": "MP09",
+      "name": "AXIA Connect",
+      "description": "Connectivité, communications et intégrations de services. Fonctionnalités à construire.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp09-connect.svg"
+    },
+    {
+      "code": "MP10",
+      "name": "AXIA Industrie",
+      "description": "Solutions industrielles, opérations et chaîne de valeur. Fonctionnalités à construire.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp10-industrie.svg"
+    },
+    {
+      "code": "MP11",
+      "name": "AXIA Énergie",
+      "description": "Énergie, solaire et suivi des équipements. Services et intégrations à valider.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp11-energie.svg"
+    },
+    {
+      "code": "MP12",
+      "name": "AXIA Défense",
+      "description": "Outils institutionnels et de protection. Accès et périmètre soumis à validation dédiée.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp12-defense.svg"
+    },
+    {
+      "code": "MP13",
+      "name": "AXIA Planète",
+      "description": "Agriculture, environnement et durabilité. Données et services à connecter.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp13-planete.svg"
+    },
+    {
+      "code": "MP14",
+      "name": "AXIA Mobilité",
+      "description": "Mobilité, livraison et suivi de colis. Prototype sandbox uniquement ; aucun suivi réel connecté.",
+      "status": "development",
+      "logo": "./assets/platform-logos/mp14-mobilite.svg"
+    },
+    {
+      "code": "MP15",
+      "name": "AXIA Média",
+      "description": "Médias, contenus et diffusion. Fonctionnalités à construire.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp15-media.svg"
+    },
+    {
+      "code": "MP16",
+      "name": "AXIA Commerce",
+      "description": "Commerce numérique, annonces et parcours marchands. Prototype sandbox uniquement ; aucun paiement réel.",
+      "status": "development",
+      "logo": "./assets/platform-logos/mp16-commerce.svg"
+    },
+    {
+      "code": "MP17",
+      "name": "AXIA État",
+      "description": "Services institutionnels et administratifs. Périmètre et partenariats à valider.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp17-etat.svg"
+    },
+    {
+      "code": "MP18",
+      "name": "AXIA Social",
+      "description": "Communautés, échanges et espaces sociaux. Fonctionnalités à construire.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp18-social.svg"
+    },
+    {
+      "code": "MP19",
+      "name": "AXIA Loisirs",
+      "description": "Loisirs, activités et expériences. Catalogue et services à développer.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp19-loisirs.svg"
+    },
+    {
+      "code": "MP20",
+      "name": "AXIA Exploration",
+      "description": "Découverte, exploration et projets émergents. Fonctionnalités à construire.",
+      "status": "planned",
+      "logo": "./assets/platform-logos/mp20-exploration.svg"
+    }
   ]
 }

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">AXIA</title>
+  <circle cx="64" cy="64" r="53" fill="#101318" stroke="#D8B65C" stroke-width="2.5"/>
+  <circle cx="64" cy="64" r="45" fill="none" stroke="#D8B65C" stroke-opacity=".22"/>
+  <path d="M34 88 64 34l30 54M47 65h34" fill="none" stroke="#E5B94B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

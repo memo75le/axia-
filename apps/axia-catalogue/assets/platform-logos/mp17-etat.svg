@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">AXIA État</title>
+  <desc id="desc">Symbole original de la plateforme AXIA État dans l’identité AXIA.</desc>
+  <circle cx="64" cy="64" r="53" fill="#101318" stroke="#D8B65C" stroke-width="2.5"/>
+  <circle cx="64" cy="64" r="45" fill="none" stroke="#D8B65C" stroke-opacity=".22" stroke-width="1"/>
+  <g fill="none" stroke="#8DA9C9" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 49 42-24 42 24zM30 91h68M25 101h78"/><path d="M35 51v38m19-38v38m20-38v38m19-38v38"/></g>
+  <path d="M57 9h14" stroke="#D8B65C" stroke-width="3" stroke-linecap="round"/>
+</svg>
