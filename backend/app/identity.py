@@ -13,7 +13,7 @@ from urllib.parse import urlencode
 import httpx
 import jwt
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
-from fastapi.responses import RedirectResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from . import db
@@ -24,6 +24,11 @@ router = APIRouter(prefix="/api/v1/identity", tags=["AXIA ID"])
 SESSION_COOKIE = "axia_session"
 CSRF_COOKIE = "axia_csrf"
 STATE_COOKIE = "axia_oidc_state"
+
+
+class LoginStartInput(BaseModel):
+    profile_type: str = "personal"
+    invite_token: str = Field(min_length=32, max_length=256)
 
 
 class ProfileInput(BaseModel):
@@ -118,8 +123,7 @@ def identity_config():
     }
 
 
-@router.get("/login")
-def login(profile_type: str = "personal", invite_token: str | None = None):
+def _start_oidc_login(profile_type: str, invite_token: str | None = None):
     if invite_token is not None and not 32 <= len(invite_token) <= 256:
         raise HTTPException(status_code=422, detail="Invalid invitation token length")
     if profile_type not in {"personal", "developer", "company", "nonprofit", "public", "partner", "seller"}:
@@ -132,25 +136,34 @@ def login(profile_type: str = "personal", invite_token: str | None = None):
     challenge = _b64(hashlib.sha256(verifier.encode("ascii")).digest())
     sealed = _seal_state({
         "state": state, "nonce": nonce, "verifier": verifier,
-        "profile_type": organization_type,
-        "invite_token": invite_token,
+        "profile_type": organization_type, "invite_token": invite_token,
         "exp": int(datetime.now(timezone.utc).timestamp()) + 600,
     })
     query = urlencode({
-        "client_id": settings.oidc_client_id,
-        "response_type": "code",
-        "scope": "openid profile email",
-        "redirect_uri": settings.oidc_redirect_uri,
-        "state": state,
-        "nonce": nonce,
-        "code_challenge": challenge,
+        "client_id": settings.oidc_client_id, "response_type": "code",
+        "scope": "openid profile email", "redirect_uri": settings.oidc_redirect_uri,
+        "state": state, "nonce": nonce, "code_challenge": challenge,
         "code_challenge_method": "S256",
     })
-    response = RedirectResponse(metadata["authorization_endpoint"] + "?" + query, status_code=302)
+    return metadata["authorization_endpoint"] + "?" + query, sealed
+
+
+@router.get("/login")
+def login(profile_type: str = "personal"):
+    authorization_url, sealed = _start_oidc_login(profile_type)
+    response = RedirectResponse(authorization_url, status_code=302)
     response.set_cookie(STATE_COOKIE, sealed, max_age=600, httponly=True,
                         secure=settings.environment != "development", samesite="lax", path="/api/v1/identity")
     return response
 
+
+@router.post("/login")
+def login_with_invitation(payload: LoginStartInput):
+    authorization_url, sealed = _start_oidc_login(payload.profile_type, payload.invite_token)
+    response = JSONResponse({"authorization_url": authorization_url})
+    response.set_cookie(STATE_COOKIE, sealed, max_age=600, httponly=True,
+                        secure=settings.environment != "development", samesite="lax", path="/api/v1/identity")
+    return response
 
 @router.get("/callback")
 def callback(request: Request, code: str | None = None, state: str | None = None,
