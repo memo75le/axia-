@@ -8,7 +8,9 @@ Modèle métier et règles du domaine AXIA Santé.
 - Décisions réglementaires ou métier à documenter.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Contrat de prévisualisation disponible — non opérationnel.** [`backend/app/platforms/mp03/domain.py`](../../../backend/app/platforms/mp03/domain.py) valide les formes d'une demande de rendez-vous sans stockage.
+
+Les contrôles portent sur les références, les bornes de durée, le fuseau horaire obligatoire et la présence d'un indicateur de consentement. Ils ne constituent pas une validation clinique, une preuve de consentement, une réservation ou un diagnostic.
 
 ## Fiche plateforme
 
