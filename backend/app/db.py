@@ -485,3 +485,18 @@ def update_identity_profile(identity_id: str, display_name: str, username: str |
                 raise LookupError("identity not found or inactive")
             return dict(zip(("identity_id","email","email_verified","phone_number",
                              "phone_verified","display_name","username","status"), row))
+
+def has_valid_organization_invitation(token_hash: str, email: str) -> bool:
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """SELECT EXISTS (
+                     SELECT 1 FROM axia.organization_invitations inv
+                     JOIN axia.organizations org ON org.id=inv.organization_id
+                     WHERE inv.token_hash=%s AND lower(inv.email)=lower(%s)
+                       AND inv.accepted_at IS NULL AND inv.revoked_at IS NULL
+                       AND inv.expires_at>NOW() AND org.status='active'
+                   )""",
+                (token_hash, email),
+            )
+            return bool(cur.fetchone()[0])
