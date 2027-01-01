@@ -17,7 +17,9 @@ Offres santé, décès, moto et boutique ; déclaration de sinistre par photo et
 
 ## État réel
 
-**Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
+**Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder.
+
+Le contrat MP02 valide actuellement le code produit, la catégorie, la prime, la limite de garantie, la périodicité et la devise. Aucun tarif réglementaire, police, sinistre, assureur ou règlement réel n'est connecté.
 
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
