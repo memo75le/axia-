@@ -55,3 +55,14 @@ test("AXIA ID implements OIDC, organization and platform access endpoints", () =
   assert.match(identity, /code_challenge_method.*S256/);
   assert.match(identity, /nonce mismatch/);
 });
+
+test("registration carries the selected customer profile into AXIA ID", () => {
+  const html = read("../apps/axia-account/index.html");
+  const js = read("../apps/axia-account/account.js");
+  const identity = read("../backend/app/identity.py");
+  for (const profile of ["personal", "company", "nonprofit", "developer", "partner", "seller", "public"]) {
+    assert.ok(html.includes(`value="${profile}"`), `missing profile type ${profile}`);
+  }
+  assert.match(js, /profile_type=/);
+  assert.match(identity, /"profile_type": organization_type/);
+});
