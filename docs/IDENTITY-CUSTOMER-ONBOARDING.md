@@ -133,7 +133,9 @@ Le backend expose maintenant les routes suivantes sous `/api/v1/identity` :
 - `GET /config` : indique si le fournisseur OIDC est configuré et si l’inscription est ouverte.
 - `GET /login` et `GET /callback` : Authorization Code + PKCE, state signé, nonce, validation de l’ID token RS256.
 - `POST /logout` : révocation de la session serveur et suppression des cookies.
-- `GET /me` et `GET /organizations` : identité, espace actif et appartenances.
+- `GET /me` et `GET /organizations` : identité, profil (nom affiché, pseudo, vérifications), espace actif et appartenances.
+- `PUT /profile` : modifier le nom affiché et le pseudo AXIA.
+- `GET /login?profile_type=...` : conserver le choix de profil (particulier, développeur, entreprise, association, partenaire, vendeur ou organisme public) pendant l’inscription ; les organisations partenaires, vendeurs et publiques sont créées en attente de vérification.
 - `POST /organizations` et `POST /organizations/switch` : créer une organisation et changer d’espace.
 - `GET /platform-access` et `POST /platform-access` : consulter les autorisations et demander un accès MP.
 
