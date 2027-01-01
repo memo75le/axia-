@@ -8,8 +8,9 @@ Cette branche rassemble les Skills AXIA et les procédures de développement des
 - **5 Skills Copilot** existants dans `.github/skills/`.
 - **54 Skills d'agents AXIA** AG-001 à AG-054, dérivés des fiches individuelles Notion.
 - **15 Skills de workflow AXIA**, adaptés de procédures de développement, vérification, documentation et coordination.
+- **30 Skills AXIA déjà présents dans main**, conservés sans écrasement.
 
-Total attendu : **156 fichiers SKILL.md**. Le script `npm run verify:skill-inventory` contrôle les nombres, les frontmatters et les doublons de noms.
+Total attendu : **186 fichiers SKILL.md**. Le script `npm run verify:skill-inventory` contrôle les nombres, les frontmatters et les doublons de noms.
 
 ## Structure
 
