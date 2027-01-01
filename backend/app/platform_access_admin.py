@@ -51,6 +51,8 @@ def decide_access_request(
             decision=payload.decision,
             note=payload.note.strip(),
         )
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail="AXIA platform administrator access required") from exc
     except ValueError as exc:
         raise HTTPException(status_code=422, detail="Invalid access request identifier") from exc
     except Exception as exc:
