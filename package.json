@@ -9,6 +9,7 @@
     "check:backend": "node scripts/check-backend-registry.mjs",
     "check:platforms": "node scripts/check-platform-specifications.mjs",
     "check:company": "node scripts/check-company-scaffolds.mjs",
+    "check:empty-files": "node scripts/check-empty-files.mjs",
     "complete:platforms": "node scripts/complete-platform-manifests.mjs",
     "create:platform-web": "node scripts/create-platform-web-slices.mjs",
     "verify:skill-inventory": "node scripts/verify-skill-inventory.mjs"

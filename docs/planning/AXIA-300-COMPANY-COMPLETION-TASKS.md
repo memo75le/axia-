@@ -71,9 +71,9 @@
 
 ## REPO — Dépôt, sources et fichiers vides
 - [x] AXIA-046 — Actualiser l’inventaire complet du dépôt et enregistrer le commit source.
-  Preuve locale : inventaire Git du 1 janvier 2027 sur `83ebd9b`, avec 6 945 fichiers suivis.
-- [ ] AXIA-047 — Recalculer les fichiers vides en distinguant marqueurs intentionnels et candidats.
-  État actuel : 4 fichiers suivis sont actuellement vides ; leur nature individuelle reste à classifier avant clôture.
+  Preuve locale : inventaire Git du 1 janvier 2027 sur la branche `work/axia-completion-baseline-v1`, avec 7 007 fichiers suivis.
+- [x] AXIA-047 — Recalculer les fichiers vides en distinguant marqueurs intentionnels et candidats.
+  Preuve locale : `npm run check:empty-files` reconnaît 4 exceptions autorisées et zéro fichier vide non classé.
 - [ ] AXIA-048 — Préserver les 138 marqueurs .gitkeep tant qu'ils restent utiles.
 - [ ] AXIA-049 — Préserver les fichiers __init__.py nécessaires aux paquets Python.
 - [ ] AXIA-050 — Comparer chaque candidat vide à ses sources originales.

@@ -11,3 +11,15 @@ test("empty-file audit manifest is internally consistent", () => {
   assert.equal(manifest.entries.length, 546);
   assert.ok(manifest.entries.every((entry) => entry.size === 0 && !entry.path.endsWith(".gitkeep") && !entry.path.endsWith("__init__.py")));
 });
+
+test("current empty-file allowlist rejects unknown zero-byte files", async () => {
+  const { execFile } = await import("node:child_process");
+  const { promisify } = await import("node:util");
+  const execFileAsync = promisify(execFile);
+  const { stdout } = await execFileAsync(
+    process.execPath,
+    ["scripts/check-empty-files.mjs"],
+    { cwd: new URL("../", import.meta.url) },
+  );
+  assert.match(stdout, /0 unexpected/);
+});
