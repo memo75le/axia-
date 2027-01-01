@@ -161,14 +161,17 @@ def test_customer_identity_database_lifecycle():
 
         token = secrets.token_urlsafe(32)
         expires_at = datetime.now(timezone.utc) + timedelta(hours=1)
+        invitation_hash = hashlib.sha256(token.encode()).hexdigest()
         invitation = db.create_organization_invitation(
             company["organization_id"], email_b, "viewer",
-            hashlib.sha256(token.encode()).hexdigest(), owner["identity_id"], expires_at,
+            invitation_hash, owner["identity_id"], expires_at,
         )
+        assert db.has_valid_organization_invitation(invitation_hash, email_b) is True
         accepted = db.accept_organization_invitation(
             hashlib.sha256(token.encode()).hexdigest(), member["identity_id"],
         )
         assert accepted == {"organization_id": company["organization_id"], "role": "viewer"}
+        assert db.has_valid_organization_invitation(invitation_hash, email_b) is False
         assert any(item["organization_id"] == company["organization_id"]
                    for item in db.list_identity_organizations(member["identity_id"]))
 
