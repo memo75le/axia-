@@ -14,6 +14,7 @@ services:
       - ./database/migrations/0001_core.sql:/docker-entrypoint-initdb.d/001_core.sql:ro
       - ./database/seeds/0001_platforms.sql:/docker-entrypoint-initdb.d/002_platforms.sql:ro
       - ./database/migrations/0002_runtime.sql:/docker-entrypoint-initdb.d/003_runtime.sql:ro
+      - ./database/migrations/0003_customer_identity.sql:/docker-entrypoint-initdb.d/004_customer_identity.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-axia_dev} -d ${POSTGRES_DB:-axia_dev}"]
       interval: 10s
@@ -32,6 +33,15 @@ services:
       AXIA_MP16_MARKET_SANDBOX: ${AXIA_MP16_MARKET_SANDBOX:-false}
       AXIA_MP14_MOBILITY_SANDBOX: ${AXIA_MP14_MOBILITY_SANDBOX:-false}
       AXIA_PLATFORM_SANDBOX: ${AXIA_PLATFORM_SANDBOX:-false}
+      AXIA_OIDC_ISSUER: ${AXIA_OIDC_ISSUER:-}
+      AXIA_OIDC_CLIENT_ID: ${AXIA_OIDC_CLIENT_ID:-}
+      AXIA_OIDC_CLIENT_SECRET: ${AXIA_OIDC_CLIENT_SECRET:-}
+      AXIA_OIDC_REDIRECT_URI: ${AXIA_OIDC_REDIRECT_URI:-}
+      AXIA_SESSION_SECRET: ${AXIA_SESSION_SECRET:-}
+      AXIA_SESSION_TTL_SECONDS: ${AXIA_SESSION_TTL_SECONDS:-43200}
+      AXIA_ALLOW_REGISTRATION: ${AXIA_ALLOW_REGISTRATION:-false}
+      AXIA_REQUIRE_VERIFIED_EMAIL: ${AXIA_REQUIRE_VERIFIED_EMAIL:-true}
+      AXIA_CONSOLE_URL: ${AXIA_CONSOLE_URL:-/console/}
     ports:
       - "${AXIA_API_PORT:-8000}:8000"
     depends_on:
