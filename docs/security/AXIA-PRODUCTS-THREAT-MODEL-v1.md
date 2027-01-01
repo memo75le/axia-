@@ -10,7 +10,7 @@
 
 Les interfaces actuellement présentes sont principalement des prototypes statiques ou locaux. Les parcours commerciaux et financiers ne sont pas reliés à des prestataires réels. Le backend FastAPI contient une authentification JWT RS256 et des contrôles de permissions par rôle, ainsi que des sandboxes de développement explicitement désactivées par défaut.
 
-La route GET /api/v1/platforms/{code}/navigation est consommée sans jeton par le catalogue public. Elle reste donc publique, mais son payload est désormais limité aux champs de présentation et n'expose plus les permissions internes. La route privée /api/v1/platforms/{code}/navigation/menu exige platform:read et filtre les éléments selon les permissions du principal.
+La route GET /api/v1/platforms/{code}/navigation est consommée sans jeton par le catalogue public. Elle reste donc publique, mais son payload est désormais limité aux champs de présentation et n'expose plus les permissions internes et marque les niveaux de réglage comme non configurables depuis le catalogue public. La route privée /api/v1/platforms/{code}/navigation/menu exige platform:read et filtre les éléments selon les permissions du principal.
 
 ## 2. Inventaire des surfaces et état constaté
 
