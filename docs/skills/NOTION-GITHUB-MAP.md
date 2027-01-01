@@ -13,7 +13,7 @@ Branche de travail : `axia/skills-catalogue-reconciliation-v1`
 | Agents AXIA AG-001 à AG-054 | 54 | `.github/skills/axia-agents/` | Spécifications dérivées des fiches Notion |
 | Workflows AXIA adaptés | 15 | `.github/skills/axia-workflows/` | Procédures adaptées et versionnées |
 | Skills AXIA déjà présents dans main | 30 | `.github/skills/axia-*` et `.github/skills/promethee-6k/` | Préservés |
-| **Total après réconciliation** | **186** | | **Candidat, PR en attente** |
+| **Total après réconciliation** | **186** | | **Candidat, PR #85 ouverte** |
 
 ## Référentiel Notion des agents
 
