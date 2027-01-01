@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 from . import db
 from .config import settings
+from .identity import router as identity_router
 from .core.agent_catalog import AGENTS, AGENT_BY_ID
 from .core.authentication import Principal, get_current_principal, require
 from .core.authorization import Permission, has_permission
@@ -74,6 +75,7 @@ async def lifespan(_: FastAPI):
 
 
 app = FastAPI(title=settings.app_name, version="0.1.0", lifespan=lifespan)
+app.include_router(identity_router)
 catalogue_dir = Path(
     os.getenv(
         "AXIA_CATALOGUE_DIR",
@@ -86,6 +88,24 @@ app.mount(
     "/catalogue",
     StaticFiles(directory=str(catalogue_dir), html=True),
     name="axia-catalogue",
+)
+
+account_dir = Path(os.getenv("AXIA_ACCOUNT_DIR", str(Path(__file__).resolve().parents[2] / "apps" / "axia-account")))
+if not (account_dir / "index.html").is_file():
+    raise RuntimeError(f"AXIA account assets not found: {account_dir}")
+app.mount(
+    "/account",
+    StaticFiles(directory=str(account_dir), html=True),
+    name="axia-account",
+)
+
+console_dir = Path(os.getenv("AXIA_CONSOLE_DIR", str(Path(__file__).resolve().parents[2] / "apps" / "axia-console")))
+if not (console_dir / "index.html").is_file():
+    raise RuntimeError(f"AXIA Console assets not found: {console_dir}")
+app.mount(
+    "/console",
+    StaticFiles(directory=str(console_dir), html=True),
+    name="axia-console",
 )
 
 
