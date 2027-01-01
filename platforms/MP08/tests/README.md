@@ -8,7 +8,7 @@ Tests unitaires, intégration et contrats pour AXIA Intelligence.
 - Données synthétiques uniquement.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Tests de contrat disponibles.** Ils couvrent les bornes du score et les formes déclaratives, pas la qualité d'un modèle.
 
 ## Fiche plateforme
 
