@@ -114,3 +114,47 @@ def test_delivery_event_timestamps_cannot_move_backwards():
             actor_id="courier-1",
             now=now - timedelta(seconds=1),
         )
+
+
+def test_delivery_cancellation_is_only_available_before_pickup():
+    tracker = DeliveryTracker()
+    delivery = tracker.create(
+        sender_id="sender-1",
+        recipient_id="recipient-1",
+        actor_id="sender-1",
+    )
+    cancelled = tracker.transition(
+        delivery_id=delivery.delivery_id,
+        status="cancelled",
+        actor_id="sender-1",
+    )
+    assert cancelled.status == "cancelled"
+
+    with pytest.raises(InvalidDeliveryTransition):
+        tracker.transition(
+            delivery_id=cancelled.delivery_id,
+            status="accepted",
+            actor_id="courier-1",
+        )
+
+
+def test_delivery_rejects_duplicate_parties_and_blank_actor():
+    tracker = DeliveryTracker()
+    with pytest.raises(DeliveryError, match="must differ"):
+        tracker.create(
+            sender_id="same-user",
+            recipient_id="same-user",
+            actor_id="same-user",
+        )
+
+    delivery = tracker.create(
+        sender_id="sender-1",
+        recipient_id="recipient-1",
+        actor_id="sender-1",
+    )
+    with pytest.raises(DeliveryError, match="actor_id is required"):
+        tracker.transition(
+            delivery_id=delivery.delivery_id,
+            status="accepted",
+            actor_id=" ",
+        )

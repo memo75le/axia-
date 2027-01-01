@@ -19,6 +19,8 @@ Taxi/VTC, livraison, suivi de colis et usages de drones.
 
 **Prototype sandbox limité.** Le suivi des livraisons est relié au backend, sans GPS, dispatch ni stockage durable. Le contrat métier peut aussi être prévisualisé sans sauvegarde.
 
+La machine d'état exige l'ordre création → acceptation → prise en charge → transit → livraison; une annulation n'est possible qu'avant la prise en charge. La chronologie est monotone et horodatée en UTC. Les acteurs sont des références déclarées, pas des identités authentifiées dans cette machine.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt
