@@ -67,3 +67,18 @@ Ce document est un registre de travail vérifiable. Une fiche, un dossier, un pr
 Le service d'administration des demandes d'accès aux plateformes utilise une table séparée `axia.platform_admins`. Les administrateurs AXIA doivent être provisionnés explicitement par un opérateur de base de données de confiance. Les propriétaires et administrateurs clients ne peuvent ni lister ni approuver les demandes globales.
 
 L'approbation active un entitlement pour l'organisation et la plateforme ; elle ne rend pas une plateforme planifiée opérationnelle et n'active aucun paiement.
+
+### Provisionnement contrôlé d'un administrateur AXIA
+
+La migration ne crée aucun administrateur par défaut. Après validation de l'identité du personnel AXIA, un opérateur de base de données autorisé peut enregistrer son UUID d'identité (jamais un UUID fourni librement par un client) :
+
+```sql
+INSERT INTO axia.platform_admins (user_identity_id, granted_by, note)
+VALUES ('<UUID_IDENTITE_AXIA_VERIFIEE>', '<UUID_IDENTITE_AUTORISATEUR>', 'Provisionnement initial validé')
+ON CONFLICT (user_identity_id)
+DO UPDATE SET revoked_at = NULL, granted_by = EXCLUDED.granted_by,
+              granted_at = NOW(), note = EXCLUDED.note;
+```
+
+Pour révoquer : renseigner `revoked_at = NOW()` sur l'entrée concernée. Cette opération reste réservée à l'opérateur DB ; aucun endpoint public ne peut s'accorder le rôle.
+
