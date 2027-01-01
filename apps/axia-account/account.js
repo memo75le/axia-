@@ -1,3 +1,40 @@
-// No credentials are collected and no local session is created on this entry page.
-const registrationButton=document.querySelector("#start-registration");
-if(registrationButton){registrationButton.addEventListener("click",()=>document.querySelector("#inscription .status")?.focus?.());}
+// AXIA ID controls whether account actions are available; this page never collects credentials.
+const registrationButton = document.querySelector("#start-registration");
+const loginButton = document.querySelector("#start-login");
+const registrationStatus = document.querySelector("#inscription .status");
+const loginStatus = document.querySelector("#login-status");
+
+async function loadIdentityConfig() {
+  try {
+    const response = await fetch("/api/v1/identity/config", { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error("AXIA ID indisponible");
+    const config = await response.json();
+
+    if (config.login_available) {
+      loginButton.disabled = false;
+      loginButton.textContent = "Se connecter avec AXIA ID";
+      loginButton.addEventListener("click", () => { window.location.assign("/api/v1/identity/login"); });
+      loginStatus.innerHTML = "<b>Connexion AXIA ID disponible.</b><p>Vous serez redirigé vers le fournisseur d’identité sécurisé.</p>";
+    } else {
+      loginStatus.innerHTML = "<b>Connexion en attente de configuration.</b><p>Le fournisseur d’identité n’est pas encore raccordé à cette instance.</p>";
+    }
+
+    if (config.registration_available) {
+      registrationButton.disabled = false;
+      registrationButton.textContent = "Créer mon compte";
+      registrationButton.addEventListener("click", () => { window.location.assign("/api/v1/identity/login"); });
+      registrationStatus.innerHTML = "<b>Création de compte ouverte.</b><p>La création et la vérification de votre identité se déroulent chez le fournisseur sécurisé AXIA ID.</p>";
+    } else if (config.login_available) {
+      registrationStatus.innerHTML = "<b>Inscription sur invitation.</b><p>Les comptes existants peuvent se connecter. Pour créer un compte, demandez une invitation à l’organisation qui vous accueille.</p>";
+      registrationButton.textContent = "Inscription sur invitation";
+    } else {
+      registrationStatus.innerHTML = "<b>Inscription en attente de configuration.</b><p>Aucun mot de passe ni document personnel n’est collecté sur cette page. Le compte sera créé par AXIA ID lorsque son fournisseur sera raccordé.</p>";
+      registrationButton.textContent = "Inscription bientôt disponible";
+    }
+  } catch {
+    registrationStatus.innerHTML = "<b>AXIA ID est momentanément indisponible.</b><p>Réessayez plus tard. Ne transmettez aucun mot de passe sur cette page.</p>";
+    loginStatus.innerHTML = "<b>Connexion momentanément indisponible.</b><p>Le service d’identité n’a pas répondu.</p>";
+  }
+}
+
+loadIdentityConfig();
