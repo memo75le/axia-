@@ -78,3 +78,12 @@ test("invited customers can enter signup through a one-time invitation link", ()
   assert.match(identity, /has_valid_organization_invitation/);
   assert.match(db, /def has_valid_organization_invitation/);
 });
+
+test("invitation login keeps the invitation token in a POST body", () => {
+  const accountJs = read("../apps/axia-account/account.js");
+  const identity = read("../backend/app/identity.py");
+  assert.match(accountJs, /method: "POST"/);
+  assert.match(accountJs, /invite_token: inviteToken/);
+  assert.match(identity, /@router\.post\("\/login"\)/);
+  assert.match(identity, /"invite_token": invite_token/);
+});
