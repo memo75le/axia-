@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "branch": "axia/skills-catalogue-reconciliation-v1",
-  "status": "candidate / PR pending / not merged",
+  "status": "candidate / PR #85 open / not merged",
   "counts": {
     "existing_uarch_uos": 82,
     "existing_copilot": 5,
