@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp17-etat"
+platform_code: "MP17"
 canonical_name: "AXIA État"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

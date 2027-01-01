@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp07-tech"
+platform_code: "MP07"
 canonical_name: "AXIA Tech"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

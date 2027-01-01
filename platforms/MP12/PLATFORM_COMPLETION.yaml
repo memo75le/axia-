@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp12-defense"
+platform_code: "MP12"
 canonical_name: "AXIA Défense"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

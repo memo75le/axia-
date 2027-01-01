@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp11-energie"
+platform_code: "MP11"
 canonical_name: "AXIA Énergie"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

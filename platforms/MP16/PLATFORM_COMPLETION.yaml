@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp16-commerce"
+platform_code: "MP16"
 canonical_name: "AXIA Commerce"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

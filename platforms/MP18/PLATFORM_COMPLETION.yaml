@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp18-social"
+platform_code: "MP18"
 canonical_name: "AXIA Social"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

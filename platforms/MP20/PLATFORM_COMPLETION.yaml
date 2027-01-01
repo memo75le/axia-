@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp20-exploration"
+platform_code: "MP20"
 canonical_name: "AXIA Exploration"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

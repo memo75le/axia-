@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp10-industrie"
+platform_code: "MP10"
 canonical_name: "AXIA Industrie"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

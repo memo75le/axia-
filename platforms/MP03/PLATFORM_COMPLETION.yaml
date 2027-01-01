@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp03-sante"
+platform_code: "MP03"
 canonical_name: "AXIA Santé"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

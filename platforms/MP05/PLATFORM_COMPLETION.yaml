@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp05-education"
+platform_code: "MP05"
 canonical_name: "AXIA Éducation"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

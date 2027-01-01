@@ -8,7 +8,9 @@ Tests unitaires, intégration et contrats pour AXIA Finance.
 - Données synthétiques uniquement.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Tests du noyau disponibles.** Le test principal du ledger est [`backend/tests/test_mp01_wallet.py`](../../../backend/tests/test_mp01_wallet.py).
+
+L'interface locale [`../web/index.html`](../web/index.html) est vérifiée par le test Node [`tests/mp01-platform-slice.test.mjs`](../../../tests/mp01-platform-slice.test.mjs). Aucun test ne revendique une opération financière réelle.
 
 ## Fiche plateforme
 

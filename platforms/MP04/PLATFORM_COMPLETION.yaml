@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp04-science"
+platform_code: "MP04"
 canonical_name: "AXIA Science"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

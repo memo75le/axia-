@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp09-connect"
+platform_code: "MP09"
 canonical_name: "AXIA Connect"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

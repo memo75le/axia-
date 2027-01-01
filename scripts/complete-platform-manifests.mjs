@@ -15,6 +15,7 @@ for (const specification of platformSpecifications) {
 
   const content = `# AXIA PLATFORM COMPLETION SPEC
 platform_id: "${specification.platformId}"
+platform_code: "${specification.code}"
 canonical_name: "${specification.name}"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

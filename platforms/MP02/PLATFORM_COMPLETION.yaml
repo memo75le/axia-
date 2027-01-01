@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp02-assurance"
+platform_code: "MP02"
 canonical_name: "AXIA Assurance"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

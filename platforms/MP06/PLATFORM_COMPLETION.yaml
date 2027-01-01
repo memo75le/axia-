@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp06-territoire"
+platform_code: "MP06"
 canonical_name: "AXIA Territoire"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

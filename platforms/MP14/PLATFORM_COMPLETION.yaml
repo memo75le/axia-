@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp14-mobilite"
+platform_code: "MP14"
 canonical_name: "AXIA Mobilité"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

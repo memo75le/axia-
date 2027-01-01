@@ -10,6 +10,7 @@
     "check:platforms": "node scripts/check-platform-specifications.mjs",
     "check:company": "node scripts/check-company-scaffolds.mjs",
     "complete:platforms": "node scripts/complete-platform-manifests.mjs",
+    "create:platform-web": "node scripts/create-platform-web-slices.mjs",
     "verify:skill-inventory": "node scripts/verify-skill-inventory.mjs"
   },
   "engines": {

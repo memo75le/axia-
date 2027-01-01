@@ -1,5 +1,6 @@
 # AXIA PLATFORM COMPLETION SPEC
 platform_id: "mp19-loisirs"
+platform_code: "MP19"
 canonical_name: "AXIA Loisirs"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED

@@ -10,6 +10,7 @@ test("all 20 platform manifests use canonical identities and remain non-operatio
     const content = fs.readFileSync(file, "utf8");
 
     assert.match(content, new RegExp(`platform_id: "${specification.platformId}"`));
+    assert.match(content, new RegExp(`platform_code: "${specification.code}"`));
     assert.match(content, new RegExp(`canonical_name: "${specification.name}"`));
     assert.match(content, /status: SCAFFOLD_ONLY/);
     assert.match(content, /provider_contracts_verified: false/);
