@@ -137,9 +137,9 @@ Le backend expose maintenant les routes suivantes sous `/api/v1/identity` :
 - `POST /organizations` et `POST /organizations/switch` : créer une organisation et changer d’espace.
 - `GET /platform-access` et `POST /platform-access` : consulter les autorisations et demander un accès MP.
 
-Les sessions navigateur sont des jetons opaques stockés sous forme de SHA-256 en base, en cookies HttpOnly/Secure selon l’environnement, avec cookie CSRF lié à la session. Les mutations exigent le jeton CSRF. Les transactions PostgreSQL sont validées explicitement dans l’adaptateur DB.
+Les sessions navigateur sont des jetons opaques stockés sous forme de SHA-256 en base, en cookies HttpOnly/Secure selon l’environnement, avec cookie CSRF lié à la session et vérifié contre la valeur conservée en base. Les mutations exigent le jeton CSRF. Le dépôt inclut un realm Keycloak local de développement ; il n’est ni lancé ni provisionné automatiquement. Les transactions PostgreSQL sont validées explicitement dans l’adaptateur DB.
 
-Migration : `database/migrations/0003_customer_identity.sql`. Le fichier est monté par le compose principal pour une base neuve. Pour une base déjà initialisée, appliquer explicitement la migration avant de démarrer la nouvelle version ; les scripts d’initialisation PostgreSQL ne rejouent pas automatiquement les fichiers sur un volume existant.
+Migration : `database/migrations/0003_customer_identity.sql`. Le fichier est monté par le compose principal pour une base neuve. Pour une base déjà initialisée, appliquer explicitement la migration avant de démarrer la nouvelle version ; les scripts d’initialisation PostgreSQL ne rejouent pas automatiquement les fichiers sur un volume existant. L’adaptateur PostgreSQL valide maintenant ses transactions d’écriture explicitement.
 
 ## 12. Fournisseur OIDC local
 
@@ -155,7 +155,7 @@ Un realm de développement Keycloak est fourni dans `infra/identity/keycloak/rea
 ## 13. Éléments restant à raccorder
 
 - SMS OTP et numéro de téléphone vérifié : colonnes préparées, fournisseur SMS et flux OTP non implémentés.
-- Invitations e-mail, acceptation d’invitation et révocation : schéma préparé, endpoints et envoi e-mail non encore raccordés.
+- Envoi e-mail automatique d’invitations : non raccordé ; création, listing, acceptation par adresse vérifiée et révocation d’un jeton à usage unique sont disponibles côté API. Le lien/jeton doit encore être transmis manuellement.
 - Approbation administrative des demandes et création d’entitlements actifs : demandes persistées, console d’approbation à construire.
 - Profil client modifiable, pseudo unique, récupération, fermeture/export et gestion des sessions/appareils : à compléter.
 - Abonnements et facturation : restent liés aux systèmes financiers et au fournisseur de facturation, non activés.
