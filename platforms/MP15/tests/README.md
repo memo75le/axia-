@@ -8,7 +8,7 @@ Tests unitaires, intégration et contrats pour AXIA Média.
 - Données synthétiques uniquement.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Tests de contrat disponibles.** Ils couvrent les statuts, la langue et le fuseau des dates sans publier de contenu.
 
 ## Fiche plateforme
 

@@ -8,7 +8,9 @@ Modèle métier et règles du domaine AXIA Média.
 - Décisions réglementaires ou métier à documenter.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Contrat éditorial validable — non opérationnel.** [`backend/app/platforms/mp15/domain.py`](../../../backend/app/platforms/mp15/domain.py) valide les champs déclaratifs d'un article sans diffusion.
+
+La référence auteur ne prouve pas l'identité, et le texte de droits ne constitue pas une autorisation de réutilisation.
 
 ## Fiche plateforme
 

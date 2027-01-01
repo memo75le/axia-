@@ -19,6 +19,8 @@ Périmètre métier à définir ; aucun détail spécifique n'est fourni dans le
 
 **Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
 
+Le contrat décrit les métadonnées d'un article, une déclaration de droits et un statut éditorial; une date de publication éventuelle doit inclure un fuseau. Le statut `published` ne diffuse aucun contenu et la déclaration de droits n'est pas vérifiée juridiquement.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt
