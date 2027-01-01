@@ -1,6 +1,6 @@
 # AXIA ID — identité, inscription et cycle de vie client
 
-**Statut au 1er janvier 2027 :** spécification et point d’entrée visuel ajoutés ; fournisseur d’identité, inscription réelle et sessions client non raccordés. Ce document ne déclare pas AXIA ID opérationnel.
+**Statut au 1er janvier 2027 :** point d’entrée client, flux OIDC, sessions révocables, organisations et demandes d’accès implémentés dans la PR #93 ; fournisseur OIDC et base de données restent à configurer/exécuter avant toute inscription réelle. Pas de déploiement ni d’activation de production.
 
 ## 1. Décision d’architecture
 
@@ -125,3 +125,41 @@ L’interface doit afficher l’état réel et ne jamais simuler une connexion, 
 - Tests E2E multi-organisation, sécurité, accessibilité et récupération.
 
 **État vérifié :** la base SQL existante possède organizations, user_identities et organization_memberships, et le backend sait vérifier un JWT RS256 puis résoudre un membership actif. Mais il n’existe pas encore de parcours public d’inscription/connexion ni de fournisseur OIDC configuré. C’est la lacune que ce lot rend visible et spécifie ; ce PR ne prétend pas la combler en production.
+
+## 11. Implémentation disponible dans la PR #93
+
+Le backend expose maintenant les routes suivantes sous `/api/v1/identity` :
+
+- `GET /config` : indique si le fournisseur OIDC est configuré et si l’inscription est ouverte.
+- `GET /login` et `GET /callback` : Authorization Code + PKCE, state signé, nonce, validation de l’ID token RS256.
+- `POST /logout` : révocation de la session serveur et suppression des cookies.
+- `GET /me` et `GET /organizations` : identité, espace actif et appartenances.
+- `POST /organizations` et `POST /organizations/switch` : créer une organisation et changer d’espace.
+- `GET /platform-access` et `POST /platform-access` : consulter les autorisations et demander un accès MP.
+
+Les sessions navigateur sont des jetons opaques stockés sous forme de SHA-256 en base, en cookies HttpOnly/Secure selon l’environnement, avec cookie CSRF lié à la session. Les mutations exigent le jeton CSRF. Les transactions PostgreSQL sont validées explicitement dans l’adaptateur DB.
+
+Migration : `database/migrations/0003_customer_identity.sql`. Le fichier est monté par le compose principal pour une base neuve. Pour une base déjà initialisée, appliquer explicitement la migration avant de démarrer la nouvelle version ; les scripts d’initialisation PostgreSQL ne rejouent pas automatiquement les fichiers sur un volume existant.
+
+## 12. Fournisseur OIDC local
+
+Un realm de développement Keycloak est fourni dans `infra/identity/keycloak/realm-axia-local.json` et le service dans `docker-compose.identity.yml`.
+
+- Démarrer le fournisseur : `docker compose -f docker-compose.identity.yml up -d`.
+- L’administration locale est disponible sur `http://localhost:8080`.
+- Le realm importé est `axia`, client public `axia-console`, flux Authorization Code et PKCE S256.
+- Pour le test local, le realm permet l’inscription et ne demande pas la vérification e-mail. Ce réglage est exclusivement destiné au développement.
+- Quand le backend est lancé directement sur l’hôte, configurer `AXIA_OIDC_ISSUER=http://localhost:8080/realms/axia`, `AXIA_OIDC_CLIENT_ID=axia-console`, `AXIA_OIDC_REDIRECT_URI=http://localhost:8000/api/v1/identity/callback`, un `AXIA_SESSION_SECRET` aléatoire et `AXIA_ALLOW_REGISTRATION=true`.
+- Ne pas réutiliser le realm de développement, son compte admin ou ses réglages en production. Une instance HTTPS, une vérification e-mail, MFA, SMTP/SMS et une configuration d’origine/callback de production sont nécessaires.
+
+## 13. Éléments restant à raccorder
+
+- SMS OTP et numéro de téléphone vérifié : colonnes préparées, fournisseur SMS et flux OTP non implémentés.
+- Invitations e-mail, acceptation d’invitation et révocation : schéma préparé, endpoints et envoi e-mail non encore raccordés.
+- Approbation administrative des demandes et création d’entitlements actifs : demandes persistées, console d’approbation à construire.
+- Profil client modifiable, pseudo unique, récupération, fermeture/export et gestion des sessions/appareils : à compléter.
+- Abonnements et facturation : restent liés aux systèmes financiers et au fournisseur de facturation, non activés.
+- Console-Dev doit utiliser une fédération et des rôles internes séparés ; un compte client ne doit jamais suffire à ouvrir les opérations internes.
+- Tests d’intégration contre un vrai fournisseur OIDC, PostgreSQL, e-mail/SMS et tests E2E navigateur restent nécessaires.
+
+Aucune route ne crédite de wallet, n’ouvre de compte bancaire, ne réalise de KYC, ne déclenche de transfert, de trading ou de paiement réel.
