@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir -r requirements.txt && useradd --create-home --ui
 COPY backend/app ./app
 COPY apps/axia-catalogue ./static/catalogue
 COPY apps/axia-account ./apps/axia-account
+COPY apps/axia-console ./apps/axia-console
 ENV AXIA_CATALOGUE_DIR=/app/static/catalogue
 USER axia
 EXPOSE 8000
