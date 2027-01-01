@@ -188,10 +188,10 @@ document.querySelector(".settings-levels").addEventListener("click", (event) => 
       project: "Membres, environnements et intégrations de projet : pas encore connectés.",
       organization: "RBAC, conformité et politiques organisationnelles : lecture/écriture non disponible dans ce prototype.",
       system: "Infrastructure, flags, observabilité et toolchains : réservés à Console-Dev, non configurés ici.",
-      module: "Paramètres de cette plateforme : seuls les champs sandbox ci-dessous sont disponibles.",
+      module: "Paramètres de cette plateforme : configuration réservée à un espace authentifié ; aucune écriture depuis le catalogue public.",
     };
     levelDescription.textContent = descriptions[button.dataset.settingLevel];
-    settingsForm.hidden = button.dataset.settingLevel !== "module";
+    settingsForm.hidden = button.dataset.settingLevel !== "module" || button.dataset.configurable !== "true";
   }
 });
 
