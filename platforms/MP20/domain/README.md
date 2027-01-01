@@ -8,7 +8,9 @@ Modèle métier et règles du domaine AXIA Exploration.
 - Décisions réglementaires ou métier à documenter.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Contrat de métadonnées validable — non opérationnel.** [`backend/app/platforms/mp20/domain.py`](../../../backend/app/platforms/mp20/domain.py) valide les bornes géographiques et temporelles déclarées sans ingestion.
+
+Les limites ne sont pas comparées à une source terrain; la licence reste une chaîne fournie par l'appelant.
 
 ## Fiche plateforme
 
