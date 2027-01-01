@@ -68,7 +68,30 @@ function spaces(){const p=current();const platformLink=`<div class="inline-actio
 function usage(){page("Utilisation","Mesures issues du service API — affichage en attente.",stats([["Requêtes · 30 jours","—"],["Jetons consommés","—"],["Erreurs","—"]])+'<p class="note">Les compteurs apparaîtront après connexion de la passerelle et du service d’analytique.</p>')}
 function costs(){page("Coûts","Facturation d’usage non activée.",stats([["Coût du mois","—"],["Coût cumulé","—"],["Devise","XAF"]])+'<div class="notice">Aucun coût n’est calculé sans tarifs validés et relevés d’utilisation du serveur.</div>')}
 function limits(){page("Limites","Plafonds à définir par contrat, rôle et environnement.",table(["Limite","Valeur","Source"],[["Requêtes par minute","À configurer","Politique API"],["Jetons par jour","À configurer","Politique IA"],["Budget mensuel maximal","À configurer","Contrat"]],"Aucune limite."))}
-function members(){const rows=state.members.map(m=>[esc(m.email),esc(m.role),'<span class="tag">Invitation locale non envoyée</span>']);page("Membres","Gestion des membres en attente d’un service d’identité sécurisé.",table(["Adresse","Rôle","Statut"],rows,"Aucun membre ajouté.")+'<div class="panel" style="max-width:480px;margin-top:18px"><h2 class="section-title">Préparer une invitation</h2><label for="member-email">Adresse e-mail</label><input id="member-email" type="email" placeholder="nom@entreprise.com"><label for="member-role">Rôle demandé</label><select id="member-role"><option>Administrateur</option><option>Développeur</option><option>Lecteur</option></select><p><button class="btn" id="add-member">Enregistrer un brouillon</button></p><p class="note">Aucun e-mail n’est envoyé depuis cette maquette.</p></div>')}
+async function members(){
+  page("Membres","Invitations et appartenances de l’organisation active.",'<div class="empty">Chargement des membres…</div>');
+  try{
+    const meResponse=await fetch("/api/v1/identity/me",{credentials:"same-origin"});if(!meResponse.ok)throw new Error("Session indisponible.");
+    const me=await meResponse.json();
+    if(!["owner","admin"].includes(me.role)){page("Membres","Gestion réservée aux propriétaires et administrateurs.",'<div class="notice warn">Votre rôle ne permet pas de gérer les invitations.</div>');return;}
+    const response=await fetch(`/api/v1/identity/organizations/${encodeURIComponent(me.organization_id)}/invitations`,{credentials:"same-origin"});if(!response.ok)throw new Error("Impossible de charger les invitations.");
+    const data=await response.json();
+    const rows=data.items.map(item=>[esc(item.email),esc(item.role),item.accepted_at?"Acceptée":item.revoked_at?"Révoquée":"En attente",item.accepted_at||item.revoked_at?"—":`<button class="btn secondary" data-revoke-invite="${esc(item.invitation_id)}">Révoquer</button>`]);
+    page("Membres","Invitations de l’organisation active. Le rôle est appliqué après acceptation avec une adresse e-mail vérifiée.",table(["Adresse","Rôle","Statut","Action"],rows,"Aucune invitation.")+
+      '<div class="panel" style="max-width:480px;margin-top:18px"><h2 class="section-title">Inviter un membre</h2><label for="member-email">Adresse e-mail</label><input id="member-email" type="email" placeholder="nom@entreprise.com"><label for="member-role">Rôle demandé</label><select id="member-role"><option value="viewer">Lecteur</option><option value="operator">Opérateur</option><option value="admin">Administrateur</option></select><p><button class="btn" id="add-member">Créer l’invitation</button></p><p class="note" id="member-message">Le jeton à usage unique sera affiché une fois. Aucun e-mail automatique n’est encore envoyé.</p></div>');
+    $("view").querySelector("#add-member")?.addEventListener("click",async()=>{
+      const email=$("member-email").value.trim();if(!email){$("member-email").focus();return;}
+      const csrf=document.cookie.split("; ").find(x=>x.startsWith("axia_csrf="))?.split("=").slice(1).join("=")||"";
+      const result=await fetch(`/api/v1/identity/organizations/${encodeURIComponent(me.organization_id)}/invitations`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF-Token":decodeURIComponent(csrf)},body:JSON.stringify({email,role_code:$("member-role").value})});
+      if(result.ok){const invite=await result.json();$("member-message").textContent="Jeton à transmettre au membre : "+invite.token;}else{$("member-message").textContent="Échec : "+(await result.text());}
+    });
+    $("view").querySelectorAll("[data-revoke-invite]").forEach(button=>button.addEventListener("click",async()=>{
+      const csrf=document.cookie.split("; ").find(x=>x.startsWith("axia_csrf="))?.split("=").slice(1).join("=")||"";
+      const result=await fetch(`/api/v1/identity/organizations/${encodeURIComponent(me.organization_id)}/invitations/${encodeURIComponent(button.dataset.revokeInvite)}`,{method:"DELETE",credentials:"same-origin",headers:{"X-CSRF-Token":decodeURIComponent(csrf)}});
+      if(result.ok){await members();}else{button.textContent="Échec";button.disabled=true;}
+    }));
+  }catch(error){page("Membres","Service AXIA ID",`<div class="notice warn">${esc(error.message)}</div>`);}
+}
 function billing(){page("Facturation","Factures et moyens de paiement — connecteur à mettre en place.",'<div class="notice warn"><b>Facturation non activée</b><p>Les montants, taxes, soldes et moyens de paiement ne sont pas simulés. Ils nécessitent un système comptable et des prestataires validés.</p></div>'+table(["Élément","État"],[["Factures","Backend requis"],["Mobile Money","Partenaire à contractualiser"],["Carte bancaire","Prestataire à contractualiser"]],""))}
 function logs(){const rows=state.logs.map(x=>[esc(x.date),esc(x.message)]);page("Journaux","Événements de cette console sur cet appareil.",table(["Date","Événement"],rows,"Aucun événement local."))}
 function settings(){const p=current();page("Paramètres","Informations de configuration de la plateforme sélectionnée.",table(["Champ","Valeur"],[["Plateforme",esc(p.name)],["Identifiant",esc(p.id)],["Domaines",esc(p.domains.join(", "))],["Organisation","Groupe AXIA Imperium Kimia Global"],["Environnement","Prototype local"]],""))}
