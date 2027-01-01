@@ -119,7 +119,7 @@ def test_invitation_acceptance_uses_hashed_one_time_token(monkeypatch):
         Principal("identity-1", "subject-1", "org-1", "owner"),
     )
     assert result["accepted"] is True
-    assert seen == [(hashlib.sha256(b"one-time-invitation-token-value").hexdigest(), "identity-1")]
+    assert seen == [(hashlib.sha256(b"one-time-invitation-token-value-long-enough").hexdigest(), "identity-1")]
 
 def test_customer_identity_database_lifecycle():
     import secrets
