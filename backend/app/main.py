@@ -88,6 +88,15 @@ app.mount(
     name="axia-catalogue",
 )
 
+account_dir = Path(__file__).resolve().parents[2] / "apps" / "axia-account"
+if not (account_dir / "index.html").is_file():
+    raise RuntimeError(f"AXIA account assets not found: {account_dir}")
+app.mount(
+    "/account",
+    StaticFiles(directory=str(account_dir), html=True),
+    name="axia-account",
+)
+
 
 class LabComponentInput(BaseModel):
     component_key: str = Field(min_length=2, max_length=100, pattern=r"^[a-z0-9][a-z0-9._-]+$")
