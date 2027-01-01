@@ -49,7 +49,7 @@ test("customer identity migration and compose wiring are present", () => {
 
 test("AXIA ID implements OIDC, organization and platform access endpoints", () => {
   const identity = read("../backend/app/identity.py");
-  for (const route of ['@router.get("/login")', '@router.get("/callback")', '@router.post("/logout")', '@router.post("/organizations")', '@router.post("/organizations/{organization_id}/invitations"', '@router.post("/invitations/accept")', '@router.post("/platform-access"']) {
+  for (const route of ['@router.get("/login")', '@router.get("/callback")', '@router.post("/logout")', '@router.post("/organizations", status_code=201)', '@router.post("/organizations/{organization_id}/invitations"', '@router.post("/invitations/accept")', '@router.post("/platform-access"']) {
     assert.ok(identity.includes(route), `missing route ${route}`);
   }
   assert.match(identity, /code_challenge_method.*S256/);
