@@ -5,6 +5,7 @@ import base64
 import hashlib
 import hmac
 import json
+import re
 import secrets
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
@@ -32,6 +33,15 @@ class OrganizationInput(BaseModel):
 
 class OrganizationSwitchInput(BaseModel):
     organization_id: str = Field(min_length=36, max_length=36)
+
+
+class InvitationInput(BaseModel):
+    email: str = Field(min_length=5, max_length=254)
+    role_code: str = Field(default="viewer", pattern="^(admin|operator|viewer)$")
+
+
+class InvitationAcceptInput(BaseModel):
+    token: str = Field(min_length=32, max_length=256)
 
 
 class PlatformAccessInput(BaseModel):
@@ -242,6 +252,54 @@ def switch_organization(payload: OrganizationSwitchInput, request: Request,
     if not db.set_session_organization(token_hash, principal.identity_id, payload.organization_id):
         raise HTTPException(status_code=403, detail="No active membership in this organization")
     return {"organization_id": payload.organization_id, "switched": True}
+
+
+
+@router.get("/organizations/{organization_id}/invitations")
+def list_invitations(organization_id: str, principal: Principal = Depends(get_current_principal)):
+    if organization_id != principal.organization_id or principal.role not in {"owner", "admin"}:
+        raise HTTPException(status_code=403, detail="Organization administrator role required")
+    return {"items": db.list_organization_invitations(organization_id)}
+
+
+@router.post("/organizations/{organization_id}/invitations", status_code=201)
+def create_invitation(organization_id: str, payload: InvitationInput,
+                      principal: Principal = Depends(get_current_principal)):
+    if organization_id != principal.organization_id or principal.role not in {"owner", "admin"}:
+        raise HTTPException(status_code=403, detail="Organization administrator role required")
+    email = payload.email.strip().lower()
+    if not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", email):
+        raise HTTPException(status_code=422, detail="A valid email address is required")
+    raw_token = secrets.token_urlsafe(32)
+    expires_at = datetime.now(timezone.utc) + timedelta(days=7)
+    invitation = db.create_organization_invitation(
+        organization_id, email, payload.role_code,
+        hashlib.sha256(raw_token.encode()).hexdigest(),
+        principal.identity_id, expires_at,
+    )
+    # Email delivery is not configured; return the one-time token only to the authorized inviter.
+    return {**invitation, "token": raw_token, "delivery": "manual_copy_required"}
+
+
+@router.post("/invitations/accept")
+def accept_invitation(payload: InvitationAcceptInput,
+                      principal: Principal = Depends(get_current_principal)):
+    invitation = db.accept_organization_invitation(
+        hashlib.sha256(payload.token.encode()).hexdigest(), principal.identity_id,
+    )
+    if invitation is None:
+        raise HTTPException(status_code=404, detail="Invitation is invalid, expired, revoked or not addressed to this verified email")
+    return {"accepted": True, **invitation}
+
+
+@router.delete("/organizations/{organization_id}/invitations/{invitation_id}")
+def revoke_invitation(organization_id: str, invitation_id: str,
+                      principal: Principal = Depends(get_current_principal)):
+    if organization_id != principal.organization_id or principal.role not in {"owner", "admin"}:
+        raise HTTPException(status_code=403, detail="Organization administrator role required")
+    if not db.revoke_organization_invitation(organization_id, invitation_id):
+        raise HTTPException(status_code=404, detail="Invitation not found or already closed")
+    return {"revoked": True, "invitation_id": invitation_id}
 
 
 @router.get("/platform-access")
