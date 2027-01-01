@@ -11,7 +11,8 @@
 </style>
 </head>
 <body>
-<div id="app">
+<section id="auth-gate" style="max-width:620px;margin:12vh auto;padding:28px;border:1px solid #e5e6e2;border-radius:12px;font:15px/1.6 system-ui,sans-serif"><h1>Votre espace AXIA</h1><p id="auth-message">Vérification de votre session sécurisée…</p><a class="btn" href="/account/">Créer un compte ou se connecter</a></section>
+<div id="app" style="display:none">
 <header><button id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button><span class="logo">AXIA</span><span class="org">Groupe AXIA Imperium Kimia Global</span><a class="toplink" href="/account/">Compte AXIA</a><select id="platform" aria-label="Choisir une plateforme"></select><span class="sp"></span><a class="toplink" href="../../index.html">Site du Groupe</a><a class="toplink" href="#docs" data-page="docs">Documentation</a><a class="toplink" href="#support" data-page="support">Support</a></header>
 <div id="layout"><nav id="nav" aria-label="Navigation console"></nav><main id="view" tabindex="-1"></main></div>
 </div>
@@ -80,5 +81,33 @@ $("burger").addEventListener("click",()=>{const open=$("nav").classList.toggle("
 document.querySelectorAll("[data-page]").forEach(a=>a.addEventListener("click",()=>{state.page=a.dataset.page;render()}));
 $("view").addEventListener("click",e=>{const req=e.target.closest("[data-request]");if(req){const s=services.find(x=>x[0]===req.dataset.request);if(!s)return;state.requests.push({entity_id:state.platform,service:s[0],name:s[1],date:new Date().toLocaleString("fr-FR")});save("requests",state.requests);log("Brouillon de demande : "+s[1]);render();return}if(e.target.id==="add-member"){const email=$("member-email").value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $("member-email").focus();return}state.members.push({entity_id:state.platform,email,role:$("member-role").value});save("members",state.members);log("Brouillon d’invitation : "+email);render();return}if(e.target.id==="clear-chat"){$("messages").innerHTML='<div class="empty">Conversation effacée. Le service IA reste à connecter.</div>'}});
 render();
+</script>
+<script>
+(async()=>{
+  const app=document.getElementById("app");
+  const gate=document.getElementById("auth-gate");
+  try{
+    const response=await fetch("/api/v1/identity/me",{credentials:"same-origin",headers:{Accept:"application/json"}});
+    if(!response.ok) throw new Error("Session AXIA absente ou expirée");
+    const identity=await response.json();
+    const active=identity.organizations.find(item=>item.organization_id===identity.organization_id);
+    const label=document.querySelector(".org");
+    if(label&&active) label.textContent=active.name+" · "+active.role;
+    app.style.display="flex";
+    gate.hidden=true;
+    const logout=document.createElement("button");
+    logout.type="button";logout.className="btn secondary";logout.textContent="Déconnexion";
+    logout.addEventListener("click",async()=>{
+      const csrf=document.cookie.split("; ").find(item=>item.startsWith("axia_csrf="))?.split("=").slice(1).join("=")||"";
+      const result=await fetch("/api/v1/identity/logout",{method:"POST",credentials:"same-origin",headers:{"X-CSRF-Token":decodeURIComponent(csrf)}});
+      if(result.ok) location.assign("/account/");
+    });
+    document.querySelector("header .sp")?.before(logout);
+  }catch(error){
+    app.style.display="none";
+    gate.hidden=false;
+    document.getElementById("auth-message").textContent="Connexion requise. "+error.message;
+  }
+})();
 </script>
 </body></html>
