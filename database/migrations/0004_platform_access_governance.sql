@@ -14,6 +14,9 @@ CREATE TABLE IF NOT EXISTS axia.platform_admins (
 CREATE INDEX IF NOT EXISTS idx_platform_admins_active
   ON axia.platform_admins (user_identity_id) WHERE revoked_at IS NULL;
 
+ALTER TABLE axia.platform_access_requests
+  ADD COLUMN IF NOT EXISTS review_note TEXT NOT NULL DEFAULT '';
+
 CREATE INDEX IF NOT EXISTS idx_platform_access_requests_review
   ON axia.platform_access_requests (status, created_at ASC);
 
