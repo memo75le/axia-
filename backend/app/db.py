@@ -13,6 +13,10 @@ def connection():
     conn = psycopg.connect(settings.database_url, connect_timeout=3)
     try:
         yield conn
+        conn.commit()
+    except Exception:
+        conn.rollback()
+        raise
     finally:
         conn.close()
 
@@ -232,7 +236,7 @@ def find_identity_session(token_hash: str) -> dict | None:
         with conn.cursor() as cur:
             cur.execute(
                 """SELECT s.user_identity_id::text, ui.provider_subject,
-                          s.organization_id::text, om.role_code
+                          s.organization_id::text, om.role_code, s.csrf_hash
                    FROM axia.identity_sessions s
                    JOIN axia.user_identities ui ON ui.id=s.user_identity_id
                    JOIN axia.organizations org ON org.id=s.organization_id
@@ -246,7 +250,7 @@ def find_identity_session(token_hash: str) -> dict | None:
             if row is None:
                 return None
             return {"identity_id": row[0], "provider_subject": row[1],
-                    "organization_id": row[2], "role": row[3]}
+                    "organization_id": row[2], "role": row[3], "csrf_hash": row[4]}
 
 
 def revoke_identity_session(token_hash: str) -> None:
