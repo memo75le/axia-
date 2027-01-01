@@ -19,6 +19,8 @@ AXIA Market et e-commerce : annonces temporaires de 7/15/30 jours, négociation,
 
 **Prototype sandbox limité.** Les annonces temporaires et offres sont reliées au backend, sans paiement, livraison automatisée ni stockage durable. Le contrat métier peut aussi être prévisualisé sans sauvegarde.
 
+Une offre acceptée réserve l'annonce dans le stockage mémoire; elle ne crée ni commande payée, ni transfert, ni livraison. Le vendeur ne peut pas faire d'offre sur sa propre annonce et les annonces expirées cessent d'accepter des offres.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt

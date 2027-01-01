@@ -19,6 +19,8 @@ Périmètre métier à définir ; aucun détail spécifique n'est fourni dans le
 
 **Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
 
+Le schéma décrit une fiche de politique avec périmètre, responsable référencé et état de revue. Un état `approved` est une valeur déclarative du modèle, pas une approbation vérifiée ni un droit d'exécution. Aucun contenu opérationnel sensible n'est requis ou enregistré ici.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt

@@ -8,7 +8,7 @@ Tests unitaires, intégration et contrats pour AXIA Défense.
 - Données synthétiques uniquement.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Tests de contrat disponibles.** Ils couvrent les valeurs de métadonnées synthétiques et ne déclenchent aucune action opérationnelle.
 
 ## Fiche plateforme
 

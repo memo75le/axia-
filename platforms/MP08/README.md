@@ -19,6 +19,8 @@ KIMIA (LLM, Vision et Agent) et SANDRA. Le dépôt contient un registre d'agents
 
 **Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
 
+Le contrat de métadonnées décrit un artefact, son type de tâche, une provenance déclarée et un score de 0 à 1. La validation ne mesure pas ce score, ne vérifie pas la provenance, n'exécute pas de modèle et n'accorde aucun accès à un agent.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt

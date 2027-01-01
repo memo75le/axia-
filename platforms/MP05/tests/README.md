@@ -8,7 +8,7 @@ Tests unitaires, intégration et contrats pour AXIA Éducation.
 - Données synthétiques uniquement.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Tests de contrat disponibles.** Les tests partagés valident la prévisualisation des cours avec données synthétiques; aucun résultat scolaire ou certificat n'est produit.
 
 ## Fiche plateforme
 

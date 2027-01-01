@@ -8,7 +8,9 @@ Modèle métier et règles du domaine AXIA Loisirs.
 - Décisions réglementaires ou métier à documenter.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Contrat d'événement validable — non opérationnel.** [`backend/app/platforms/mp19/domain.py`](../../../backend/app/platforms/mp19/domain.py) valide les métadonnées et les dates sans réservation.
+
+La capacité et l'indicateur d'accessibilité sont des valeurs déclarées, pas des inventaires ou audits vérifiés.
 
 ## Fiche plateforme
 

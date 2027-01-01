@@ -8,7 +8,7 @@ Tests unitaires, intégration et contrats pour AXIA Loisirs.
 - Données synthétiques uniquement.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Tests de contrat disponibles.** Ils couvrent les bornes d'horaires et de capacité sans créer de réservations ou paiements.
 
 ## Fiche plateforme
 

@@ -8,7 +8,7 @@ Tests unitaires, intégration et contrats pour AXIA Connect.
 - Données synthétiques uniquement.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Tests de contrat disponibles.** Ils vérifient le format des références sans accéder à un gestionnaire de secrets ni appeler un fournisseur.
 
 ## Fiche plateforme
 

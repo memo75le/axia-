@@ -8,7 +8,9 @@ Modèle métier et règles du domaine AXIA État.
 - Décisions réglementaires ou métier à documenter.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Contrat de catalogue validable — non opérationnel.** [`backend/app/platforms/mp17/domain.py`](../../../backend/app/platforms/mp17/domain.py) valide les métadonnées déclarées d'un service public.
+
+L'URL et l'agence déclarées ne sont pas vérifiées auprès d'une source gouvernementale; aucune identité de citoyen n'est demandée par ce modèle.
 
 ## Fiche plateforme
 

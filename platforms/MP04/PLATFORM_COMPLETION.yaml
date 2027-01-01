@@ -1,18 +1,19 @@
 # AXIA PLATFORM COMPLETION SPEC
-platform_id: "SEE_MPXX_DIRECTORY"
-canonical_name: "SEE_PLATFORM_COMPLETION_REGISTER"
+platform_id: "mp04-science"
+platform_code: "MP04"
+canonical_name: "AXIA Science"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED
 product_owner: null
-business_scope: []
+business_scope: ["drug-design", "genomics", "biotechnology", "clinical-research", "fundamental-research", "humanities"]
 user_roles: []
 user_journeys: []
-web_application: "platforms/MPXX/web"
-api_contracts: "platforms/MPXX/api"
-domain_model: "platforms/MPXX/domain"
-tests: "platforms/MPXX/tests"
-required_transversal_services: [AXIA-ID, AXIA-GATEWAY, AXIA-DATA, AXIA-AUDIT-SECURITY]
-data_classification: null
+web_application: "platforms/MP04/web"
+api_contracts: "À FOURNIR — source API originale requise"
+domain_model: "platforms/MP04/domain"
+tests: "platforms/MP04/tests"
+required_transversal_services: ["AXIA ID", "AXIA Data", "AXIA Documents", "AXIA Search", "AXIA AI Studio", "AXIA Audit & Security"]
+data_classification: ["research", "health", "sensitive"]
 jurisdictions: []
 external_providers: []
 provider_contracts_verified: false

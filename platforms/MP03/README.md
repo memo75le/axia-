@@ -19,6 +19,8 @@ Télémédecine, triage assisté par IA, consultation vidéo, ordonnance et livr
 
 **Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
 
+Le contrat de prévisualisation couvre une demande de rendez-vous avec références opaques, durée bornée de 10 à 180 minutes, date de début avec fuseau explicite et indicateur de consentement fourni par l'appelant. Il n'effectue ni triage, ni diagnostic, ni prescription, ni réservation ou transmission de données de santé.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt

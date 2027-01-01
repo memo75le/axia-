@@ -1,18 +1,19 @@
 # AXIA PLATFORM COMPLETION SPEC
-platform_id: "SEE_MPXX_DIRECTORY"
-canonical_name: "SEE_PLATFORM_COMPLETION_REGISTER"
+platform_id: "mp08-intelligence"
+platform_code: "MP08"
+canonical_name: "AXIA Intelligence"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED
 product_owner: null
-business_scope: []
+business_scope: ["data", "artificial-intelligence", "agents", "3d", "engineering", "neurotechnology", "observability"]
 user_roles: []
 user_journeys: []
-web_application: "platforms/MPXX/web"
-api_contracts: "platforms/MPXX/api"
-domain_model: "platforms/MPXX/domain"
-tests: "platforms/MPXX/tests"
-required_transversal_services: [AXIA-ID, AXIA-GATEWAY, AXIA-DATA, AXIA-AUDIT-SECURITY]
-data_classification: null
+web_application: "platforms/MP08/web"
+api_contracts: "À FOURNIR — source API originale requise"
+domain_model: "platforms/MP08/domain"
+tests: "platforms/MP08/tests"
+required_transversal_services: ["AXIA ID", "AXIA Gateway", "AXIA Data", "AXIA AI Studio", "AXIA Search", "AXIA Audit & Security"]
+data_classification: ["data", "model", "technical"]
 jurisdictions: []
 external_providers: []
 provider_contracts_verified: false

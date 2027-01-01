@@ -8,7 +8,9 @@ Modèle métier et règles du domaine AXIA Industrie.
 - Décisions réglementaires ou métier à documenter.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Contrat descriptif validable — non opérationnel.** [`backend/app/platforms/mp10/domain.py`](../../../backend/app/platforms/mp10/domain.py) valide les formes d'une déclaration d'actif sans intégration industrielle.
+
+L'horodatage, lorsqu'il est présent, doit inclure un fuseau. Aucun état de machine réel n'est lu ou modifié.
 
 ## Fiche plateforme
 

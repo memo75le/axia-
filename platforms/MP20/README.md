@@ -19,6 +19,8 @@ Périmètre métier à définir ; aucun détail spécifique n'est fourni dans le
 
 **Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
 
+Le contrat vérifie une collection, une licence déclarée, une boîte géographique dans les bornes longitude/latitude et un intervalle temporel zoné. Il ne récolte ni ne publie de données, ne vérifie pas les droits de licence et n'atteste aucune provenance scientifique ou archéologique.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt

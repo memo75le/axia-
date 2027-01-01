@@ -8,7 +8,7 @@ Tests unitaires, intégration et contrats pour AXIA Exploration.
 - Données synthétiques uniquement.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Tests de contrat disponibles.** Ils couvrent les bornes déclaratives et les dates avec des données synthétiques, sans import de collection.
 
 ## Fiche plateforme
 

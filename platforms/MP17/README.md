@@ -19,6 +19,8 @@ Périmètre métier à définir ; aucun détail spécifique n'est fourni dans le
 
 **Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
 
+Le contrat décrit des métadonnées et une URL publique à partir des valeurs fournies. Il ne vérifie pas l'identité de l'administration, l'exactitude du contenu ou la disponibilité du lien et ne soumet aucune démarche officielle.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt

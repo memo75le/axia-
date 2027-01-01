@@ -8,7 +8,7 @@ Tests unitaires, intégration et contrats pour AXIA Commerce.
 - Données synthétiques uniquement.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Tests du marché sandbox disponibles.** [`backend/tests/test_mp16_marketplace.py`](../../../backend/tests/test_mp16_marketplace.py) couvre annonces, offres, expiration et frontières sans paiement ni livraison réels.
 
 ## Fiche plateforme
 

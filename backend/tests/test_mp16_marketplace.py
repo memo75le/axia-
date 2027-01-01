@@ -122,3 +122,49 @@ def test_seller_cannot_accept_offer_after_listing_expiration():
             accept=True,
             now=listing.expires_at,
         )
+
+
+def test_seller_cannot_make_offer_on_own_listing():
+    marketplace = Marketplace()
+    listing = marketplace.create_listing(
+        seller_id="seller-1",
+        title="Instrument",
+        description="A used instrument",
+        price_units=10_000,
+        currency="XAF",
+        duration_days=7,
+    )
+
+    with pytest.raises(MarketplaceError, match="seller cannot"):
+        marketplace.create_offer(
+            listing_id=listing.listing_id,
+            buyer_id="seller-1",
+            amount_units=9_000,
+        )
+
+
+def test_accepting_offer_only_reserves_listing_and_does_not_create_payment():
+    marketplace = Marketplace()
+    listing = marketplace.create_listing(
+        seller_id="seller-1",
+        title="Instrument",
+        description="A used instrument",
+        price_units=10_000,
+        currency="XAF",
+        duration_days=7,
+    )
+    offer = marketplace.create_offer(
+        listing_id=listing.listing_id,
+        buyer_id="buyer-1",
+        amount_units=9_000,
+    )
+
+    accepted = marketplace.decide_offer(
+        listing_id=listing.listing_id,
+        offer_id=offer.offer_id,
+        seller_id="seller-1",
+        accept=True,
+    )
+
+    assert accepted.status == "accepted"
+    assert marketplace.list_active() == []

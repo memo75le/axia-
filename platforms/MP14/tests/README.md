@@ -8,7 +8,7 @@ Tests unitaires, intégration et contrats pour AXIA Mobilité.
 - Données synthétiques uniquement.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Tests du suivi sandbox disponibles.** [`backend/tests/test_mp14_delivery.py`](../../../backend/tests/test_mp14_delivery.py) couvre l'ordre des états, les événements chronologiques et les rejets de transitions.
 
 ## Fiche plateforme
 

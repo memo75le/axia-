@@ -12,6 +12,8 @@ La logique des annonces temporaires et des offres est dans [`backend/app/platfor
 
 **Limite :** prototype en mémoire ; les routes sandbox sont réservées au développement et désactivées par défaut. Aucun paiement, livraison ou stockage durable n'est connecté.
 
+Les tests couvrent les durées, l'expiration, les offres du vendeur et la réservation après acceptation; cette réservation n'est pas une vente finalisée.
+
 ## Fiche plateforme
 
 Fiche plateforme : [MP16 — AXIA Commerce](../README.md).

@@ -19,6 +19,8 @@ Kits solaires 150 W et 500 W, paiement à l'usage, suivi IoT et crédits carbone
 
 **Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
 
+Le contrat décrit les références des kits de 150 W ou 500 W et une disponibilité déclarée. Il ne prouve ni stock, ni conformité électrique, ni rendement, ni déploiement, et ne commande aucun équipement.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt

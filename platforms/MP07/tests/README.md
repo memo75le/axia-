@@ -8,7 +8,7 @@ Tests unitaires, intégration et contrats pour AXIA Tech.
 - Données synthétiques uniquement.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Tests de contrat disponibles.** Les tests partagés vérifient la forme des métadonnées; aucune route ou autorisation n'est activée par ces tests.
 
 ## Fiche plateforme
 

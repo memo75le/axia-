@@ -8,7 +8,7 @@ Tests unitaires, intégration et contrats pour AXIA État.
 - Données synthétiques uniquement.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Tests de contrat disponibles.** Ils valident uniquement la forme des métadonnées synthétiques; aucune requête n'est envoyée à un service public.
 
 ## Fiche plateforme
 

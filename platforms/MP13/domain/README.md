@@ -8,7 +8,9 @@ Modèle métier et règles du domaine AXIA Planète.
 - Décisions réglementaires ou métier à documenter.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Contrat descriptif validable — non opérationnel.** [`backend/app/platforms/mp13/domain.py`](../../../backend/app/platforms/mp13/domain.py) valide les métadonnées déclarées d'un plan cultural.
+
+Les données de région, saison, date et surface ne sont ni vérifiées par une source terrain, ni utilisées pour recommander une culture.
 
 ## Fiche plateforme
 

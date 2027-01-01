@@ -8,7 +8,9 @@ Modèle métier et règles du domaine AXIA Social.
 - Décisions réglementaires ou métier à documenter.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Contrat de communauté validable — non opérationnel.** [`backend/app/platforms/mp18/domain.py`](../../../backend/app/platforms/mp18/domain.py) valide les métadonnées et les choix de visibilité/modération sans persistance.
+
+Les contrôles d'accès, consentements, signalements et modération effective ne sont pas implémentés par ce modèle.
 
 ## Fiche plateforme
 

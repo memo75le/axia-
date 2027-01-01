@@ -8,7 +8,9 @@ Modèle métier et règles du domaine AXIA Tech.
 - Décisions réglementaires ou métier à documenter.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Contrat descriptif validable — non opérationnel.** [`backend/app/platforms/mp07/domain.py`](../../../backend/app/platforms/mp07/domain.py) valide des métadonnées de produit API sans publier de route.
+
+Les scopes sont des chaînes déclaratives seulement; elles n'accordent aucun accès.
 
 ## Fiche plateforme
 

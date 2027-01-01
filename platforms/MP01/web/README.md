@@ -8,7 +8,9 @@ Interface web et parcours utilisateurs de AXIA Finance.
 - Accessibilité, responsive et tests E2E.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Interface locale disponible — prototype non transactionnel.** [`index.html`](index.html) présente les capacités, l'état sandbox et les documents du domaine.
+
+Cette interface ne collecte pas de données financières réelles, ne propose aucun prestataire live et ne déclare aucune opération effectuée.
 
 ## Fiche plateforme
 

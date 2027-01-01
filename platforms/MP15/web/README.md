@@ -1,14 +1,12 @@
-# MP15 — Interface web
+# MP15 — AXIA Média
 
-Interface web et parcours utilisateurs de AXIA Média.
+## Interface locale
 
-## Responsabilités
-- Pages, composants et navigation du domaine.
-- Thème visuel propre à la plateforme.
-- Accessibilité, responsive et tests E2E.
+[index.html](index.html) présente la mission, les capacités, les frontières et l'état prudent de la plateforme.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+
+**Prototype ou cadrage sandbox — non-production.** Aucun fournisseur live, opération sensible ou intégration réelle n'est activé depuis cette interface.
 
 ## Fiche plateforme
 

@@ -1,18 +1,19 @@
 # AXIA PLATFORM COMPLETION SPEC
-platform_id: "SEE_MPXX_DIRECTORY"
-canonical_name: "SEE_PLATFORM_COMPLETION_REGISTER"
+platform_id: "mp09-connect"
+platform_code: "MP09"
+canonical_name: "AXIA Connect"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED
 product_owner: null
-business_scope: []
+business_scope: ["telecommunications", "messaging", "communities", "super-app", "xr", "spatial"]
 user_roles: []
 user_journeys: []
-web_application: "platforms/MPXX/web"
-api_contracts: "platforms/MPXX/api"
-domain_model: "platforms/MPXX/domain"
-tests: "platforms/MPXX/tests"
-required_transversal_services: [AXIA-ID, AXIA-GATEWAY, AXIA-DATA, AXIA-AUDIT-SECURITY]
-data_classification: null
+web_application: "platforms/MP09/web"
+api_contracts: "À FOURNIR — source API originale requise"
+domain_model: "platforms/MP09/domain"
+tests: "platforms/MP09/tests"
+required_transversal_services: ["AXIA ID", "AXIA Gateway", "AXIA Notify", "AXIA Documents", "AXIA Audit & Security"]
+data_classification: ["identity", "communications", "personal"]
 jurisdictions: []
 external_providers: []
 provider_contracts_verified: false
