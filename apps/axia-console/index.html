@@ -80,7 +80,7 @@ async function account(){
     const response=await fetch("/api/v1/identity/me",{credentials:"same-origin"});
     if(!response.ok)throw new Error("Impossible de charger votre identité.");
     const data=await response.json();
-    const rows=data.organizations.map(org=>[`<b>${esc(org.name)}</b><div class="muted">${esc(org.type)}</div>`,esc(org.role),org.organization_id===data.organization_id?'<span class="tag">Espace actif</span>':`<button class="btn secondary" data-switch-org="${esc(org.organization_id)}">Ouvrir cet espace</button>`]).join("");
+    const rows=data.organizations.map(org=>[`<b>${esc(org.name)}</b><div class="muted">${esc(org.type)}</div>`,esc(org.role),org.organization_id===data.organization_id?'<span class="tag">Espace actif</span>':`<button class="btn secondary" data-switch-org="${esc(org.organization_id)}">Ouvrir cet espace</button>`]);
     page("Mon compte & organisations",`Identité AXIA : ${esc(data.identity_id)} · Rôle actif : ${esc(data.role)}`,
       '<h2 class="section-title">Mes organisations</h2>'+table(["Organisation","Mon rôle","Espace"],rows,"Aucune organisation active.")+
       '<div class="panel"><h2>Créer une organisation</h2><label for="new-org-name">Nom de l’organisation</label><input id="new-org-name" maxlength="160" placeholder="Nom de votre entreprise ou organisation"><label for="new-org-type">Type</label><select id="new-org-type"><option value="company">Entreprise</option><option value="nonprofit">Association / organisation sans but lucratif</option><option value="public">Organisme public</option><option value="partner">Partenaire</option><option value="seller">Vendeur</option></select><p><button class="btn" id="create-org">Créer l’espace</button></p><p class="muted" id="org-message">Vous deviendrez propriétaire de l’espace créé.</p></div>');
@@ -116,7 +116,7 @@ async function platformAccess(){
     });
   }catch(error){page("Mes plateformes","Service AXIA ID",`<div class="notice warn">${esc(error.message)}</div>`);}
 }
-function render(){nav();$("platform").value=state.platform;const f={dashboard,atelier,library,security,espaces,catalogue,access,usage,costs,limits,members,billing,logs,settings,docs,support}[state.page]||dashboard;f();$("nav").classList.remove("open");$("burger").setAttribute("aria-expanded","false")}
+function render(){nav();$("platform").value=state.platform;const f={dashboard,atelier,library,security,espaces,catalogue,access,usage,costs,limits,members,billing,logs,settings,docs,support,account,platformAccess}[state.page]||dashboard;f();$("nav").classList.remove("open");$("burger").setAttribute("aria-expanded","false")}
 $("platform").innerHTML=platforms.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");$("platform").addEventListener("change",e=>{state.platform=e.target.value;render()});
 $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b){state.page=b.dataset.page;render()}});
 $("burger").addEventListener("click",()=>{const open=$("nav").classList.toggle("open");$("burger").setAttribute("aria-expanded",String(open))});
