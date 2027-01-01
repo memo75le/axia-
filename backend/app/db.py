@@ -500,3 +500,131 @@ def has_valid_organization_invitation(token_hash: str, email: str) -> bool:
                 (token_hash, email),
             )
             return bool(cur.fetchone()[0])
+
+
+def is_platform_admin(identity_id: str) -> bool:
+    """Customer organization roles never imply global AXIA platform administration."""
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """SELECT EXISTS (
+                     SELECT 1 FROM axia.platform_admins
+                     WHERE user_identity_id=%s::uuid AND revoked_at IS NULL
+                   )""",
+                (identity_id,),
+            )
+            return bool(cur.fetchone()[0])
+
+
+def list_platform_access_requests(status: str = "pending", limit: int = 100) -> list[dict]:
+    """List global platform access requests for an explicitly provisioned AXIA admin."""
+    safe_limit = max(1, min(int(limit), 200))
+    with connection() as conn:
+        with conn.cursor() as cur:
+            sql = """SELECT r.id::text, r.organization_id::text, org.display_name,
+                            r.requested_by::text, COALESCE(ui.display_name, ui.email, ''),
+                            r.platform_code, p.name, r.use_case, r.status,
+                            r.created_at, r.reviewed_at, r.review_note
+                     FROM axia.platform_access_requests r
+                     JOIN axia.organizations org ON org.id=r.organization_id
+                     JOIN axia.user_identities ui ON ui.id=r.requested_by
+                     JOIN axia.platform_catalog p ON p.code=r.platform_code"""
+            params: list = []
+            if status != "all":
+                sql += " WHERE r.status=%s"
+                params.append(status)
+            sql += " ORDER BY r.created_at ASC, r.id ASC LIMIT %s"
+            params.append(safe_limit)
+            cur.execute(sql, tuple(params))
+            columns = (
+                "request_id", "organization_id", "organization_name",
+                "requested_by", "requester_name", "platform_code",
+                "platform_name", "use_case", "status", "created_at",
+                "reviewed_at", "review_note",
+            )
+            return [
+                {
+                    **dict(zip(columns, row)),
+                    "created_at": row[9].isoformat(),
+                    "reviewed_at": row[10].isoformat() if row[10] else None,
+                }
+                for row in cur.fetchall()
+            ]
+
+
+def review_platform_access_request(
+    request_id: str,
+    reviewer_identity_id: str,
+    decision: str,
+    note: str = "",
+) -> dict | None:
+    """Atomically decide one pending request and write an audit event."""
+    from psycopg.types.json import Jsonb
+
+    if decision not in {"approved", "rejected"}:
+        raise ValueError("unsupported access decision")
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """SELECT EXISTS (
+                     SELECT 1 FROM axia.platform_admins
+                     WHERE user_identity_id=%s::uuid AND revoked_at IS NULL
+                   )""",
+                (reviewer_identity_id,),
+            )
+            if not cur.fetchone()[0]:
+                raise PermissionError("AXIA platform administrator access required")
+            cur.execute(
+                """SELECT organization_id::text, platform_code, status
+                   FROM axia.platform_access_requests
+                   WHERE id=%s::uuid FOR UPDATE""",
+                (request_id,),
+            )
+            row = cur.fetchone()
+            if row is None or row[2] != "pending":
+                return None
+            organization_id, platform_code = row[0], row[1]
+            cur.execute(
+                """UPDATE axia.platform_access_requests
+                   SET status=%s, reviewed_by=%s::uuid, reviewed_at=NOW(), review_note=%s
+                   WHERE id=%s::uuid AND status='pending'
+                   RETURNING id::text, reviewed_at""",
+                (decision, reviewer_identity_id, note[:1000], request_id),
+            )
+            updated = cur.fetchone()
+            if updated is None:
+                return None
+            entitlement_status = None
+            if decision == "approved":
+                cur.execute(
+                    """INSERT INTO axia.platform_entitlements
+                         (organization_id, platform_code, plan_code, environment,
+                          status, approved_by, approved_at)
+                       VALUES (%s::uuid, %s, 'free', 'production',
+                               'active', %s::uuid, NOW())
+                       ON CONFLICT (organization_id, platform_code, environment)
+                       DO UPDATE SET status='active', approved_by=EXCLUDED.approved_by,
+                                     approved_at=NOW()
+                       RETURNING status""",
+                    (organization_id, platform_code, reviewer_identity_id),
+                )
+                entitlement_status = cur.fetchone()[0]
+            cur.execute(
+                """INSERT INTO axia.audit_events
+                     (organization_id, actor_identity_id, event_type,
+                      resource_type, resource_id, metadata)
+                   VALUES (%s::uuid, %s::uuid, %s, 'platform_access_request', %s, %s)""",
+                (
+                    organization_id, reviewer_identity_id,
+                    "platform_access." + decision, request_id,
+                    Jsonb({"platform_code": platform_code, "note": note[:1000]}),
+                ),
+            )
+            return {
+                "request_id": updated[0],
+                "organization_id": organization_id,
+                "platform_code": platform_code,
+                "status": decision,
+                "reviewed_at": updated[1].isoformat(),
+                "entitlement_status": entitlement_status,
+            }

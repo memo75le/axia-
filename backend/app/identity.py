@@ -364,3 +364,8 @@ def request_platform_access(payload: PlatformAccessInput,
         principal.organization_id, principal.identity_id,
         payload.platform_code, payload.use_case,
     )
+
+
+# The global review API is mounted under AXIA ID but uses a separate AXIA admin registry.
+from .platform_access_admin import router as platform_access_admin_router
+router.include_router(platform_access_admin_router)
