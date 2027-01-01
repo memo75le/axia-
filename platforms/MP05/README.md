@@ -19,6 +19,8 @@ AXIA Academy, cours, évaluations, certificats Bronze à Diamant et récompenses
 
 **Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
 
+Le contrat de cours vérifie un identifiant, un titre, une locale au format déclaré, une durée positive plafonnée et un niveau parmi les trois valeurs du schéma. Il ne gère ni inscriptions, ni progression, ni notes, ni diplômes ou certificats.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt

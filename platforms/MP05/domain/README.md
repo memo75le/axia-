@@ -8,7 +8,9 @@ Modèle métier et règles du domaine AXIA Éducation.
 - Décisions réglementaires ou métier à documenter.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Contrat de cours validable — non opérationnel.** [`backend/app/platforms/mp05/domain.py`](../../../backend/app/platforms/mp05/domain.py) valide les métadonnées synthétiques d'un cours sans persistance.
+
+Les règles de progression, d'évaluation, d'éligibilité des mineurs et de certification restent à définir et ne sont pas couvertes par ce contrat.
 
 ## Fiche plateforme
 
