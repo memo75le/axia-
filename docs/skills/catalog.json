@@ -1,13 +1,14 @@
 {
   "version": "1.0.0",
-  "branch": "axia/skills-unified-foundation-v1",
-  "status": "candidate / not merged",
+  "branch": "axia/skills-catalogue-reconciliation-v1",
+  "status": "candidate / PR pending / not merged",
   "counts": {
     "existing_uarch_uos": 82,
     "existing_copilot": 5,
     "notion_agent_skills": 54,
     "adapted_workflow_skills": 15,
-    "total": 156
+    "existing_axia_project_skills": 30,
+    "total": 186
   },
   "groups": {
     "uarch_uos": {
@@ -18,7 +19,7 @@
     "copilot": {
       "path": ".github/skills/",
       "count": 5,
-      "source": "PR #10 merged into axia/global-preparation-v1"
+      "source": "5 existing Copilot Skills verified in main"
     },
     "axia_agents": [
       {
@@ -476,6 +477,43 @@
         "path": ".github/skills/axia-workflows/axia-sdlc-review/SKILL.md",
         "status": "adapted"
       }
-    ]
+    ],
+    "existing_axia_project_skills": {
+      "path": ".github/skills/",
+      "count": 30,
+      "files": [
+        ".github/skills/axia-assurance/SKILL.md",
+        ".github/skills/axia-ci-diagnosis/SKILL.md",
+        ".github/skills/axia-commerce/SKILL.md",
+        ".github/skills/axia-connect/SKILL.md",
+        ".github/skills/axia-defense/SKILL.md",
+        ".github/skills/axia-education/SKILL.md",
+        ".github/skills/axia-empty-file-completion/SKILL.md",
+        ".github/skills/axia-energie/SKILL.md",
+        ".github/skills/axia-etat/SKILL.md",
+        ".github/skills/axia-exploration/SKILL.md",
+        ".github/skills/axia-finance/SKILL.md",
+        ".github/skills/axia-hermes-runtime/SKILL.md",
+        ".github/skills/axia-industrie/SKILL.md",
+        ".github/skills/axia-intelligence/SKILL.md",
+        ".github/skills/axia-issue-triage/SKILL.md",
+        ".github/skills/axia-loisirs/SKILL.md",
+        ".github/skills/axia-media/SKILL.md",
+        ".github/skills/axia-mobilite/SKILL.md",
+        ".github/skills/axia-model-license-audit/SKILL.md",
+        ".github/skills/axia-planete/SKILL.md",
+        ".github/skills/axia-pr-review/SKILL.md",
+        ".github/skills/axia-release-handoff/SKILL.md",
+        ".github/skills/axia-repo-recon/SKILL.md",
+        ".github/skills/axia-sante/SKILL.md",
+        ".github/skills/axia-science/SKILL.md",
+        ".github/skills/axia-security-review/SKILL.md",
+        ".github/skills/axia-social/SKILL.md",
+        ".github/skills/axia-tech/SKILL.md",
+        ".github/skills/axia-territoire/SKILL.md",
+        ".github/skills/promethee-6k/SKILL.md"
+      ],
+      "source": "Existing main branch AXIA and Prométhée project Skills; preserved without overwrite."
+    }
   }
 }
