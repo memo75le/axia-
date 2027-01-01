@@ -10,7 +10,7 @@ test("builds 20 independent platform sites with six pages each",async()=>{
  try{
   const run=spawnSync(process.execPath,["scripts/build-platform-doc-sites.mjs","--output",out],{cwd:process.cwd(),encoding:"utf8"});
   assert.equal(run.status,0,run.stderr||run.stdout);
-  const dirs=(await readdir(out,{withFileTypes:true})).filter(x=>x.isDirectory()&&/^MP\\d{2}$/.test(x.name));
+  const dirs=(await readdir(out,{withFileTypes:true})).filter(x=>x.isDirectory()&&/^MP\d{2}$/.test(x.name));
   assert.equal(dirs.length,20);
   for(const d of dirs){
    const files=await readdir(path.join(out,d.name));
