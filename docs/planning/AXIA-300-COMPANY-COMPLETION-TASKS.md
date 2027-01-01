@@ -70,8 +70,10 @@
 - [ ] AXIA-045 — Faire valider le schéma canonique par tests de cohérence.
 
 ## REPO — Dépôt, sources et fichiers vides
-- [ ] AXIA-046 — Actualiser l'inventaire complet du dépôt et enregistrer le commit source.
+- [x] AXIA-046 — Actualiser l’inventaire complet du dépôt et enregistrer le commit source.
+  Preuve locale : inventaire Git du 1 janvier 2027 sur `83ebd9b`, avec 6 945 fichiers suivis.
 - [ ] AXIA-047 — Recalculer les fichiers vides en distinguant marqueurs intentionnels et candidats.
+  État actuel : 4 fichiers suivis sont actuellement vides ; leur nature individuelle reste à classifier avant clôture.
 - [ ] AXIA-048 — Préserver les 138 marqueurs .gitkeep tant qu'ils restent utiles.
 - [ ] AXIA-049 — Préserver les fichiers __init__.py nécessaires aux paquets Python.
 - [ ] AXIA-050 — Comparer chaque candidat vide à ses sources originales.
@@ -155,10 +157,14 @@
 - [ ] AXIA-120 — Ne marquer opérationnel qu'un agent connecté, testé et observable.
 
 ## QA — Qualité, tests et intégration continue
-- [ ] AXIA-121 — Établir le résultat de référence de npm test sur le commit courant.
-- [ ] AXIA-122 — Exécuter npm run check et archiver le résultat.
-- [ ] AXIA-123 — Exécuter npm run check:backend et archiver le résultat.
-- [ ] AXIA-124 — Exécuter npm run check:platforms et archiver le résultat.
+- [x] AXIA-121 — Établir le résultat de référence de npm test sur le commit courant.
+  Preuve locale : 75 tests réussis, 0 échec sur `83ebd9b`.
+- [x] AXIA-122 — Exécuter npm run check et archiver le résultat.
+  Preuve locale : succès sur `83ebd9b`.
+- [x] AXIA-123 — Exécuter npm run check:backend et archiver le résultat.
+  Preuve locale : succès sur `83ebd9b` ; opérations financières désactivées.
+- [x] AXIA-124 — Exécuter npm run check:platforms et archiver le résultat.
+  Preuve locale : succès sur `83ebd9b` ; 20 spécifications validées.
 - [ ] AXIA-125 — Vérifier que les workflows CI couvrent les chemins réellement modifiés.
 - [ ] AXIA-126 — Ajouter des tests unitaires aux règles métier prioritaires.
 - [ ] AXIA-127 — Ajouter des tests d'intégration entre frontend et backend.
@@ -168,7 +174,8 @@
 - [ ] AXIA-131 — Ajouter des tests de migration et de restauration.
 - [ ] AXIA-132 — Vérifier l'accessibilité clavier et les libellés des interfaces.
 - [ ] AXIA-133 — Tester les parcours mobiles sur tailles d'écran courantes.
-- [ ] AXIA-134 — Enregistrer les preuves de tests par commit SHA.
+- [x] AXIA-134 — Enregistrer les preuves de tests par commit SHA.
+  Preuve locale : section « Preuves locales vérifiées » de l’audit initial, rattachée à `83ebd9b`.
 - [ ] AXIA-135 — Bloquer les statuts terminés si les tests requis ne sont pas passés.
 
 ## OPS — DevOps, déploiement et observabilité
