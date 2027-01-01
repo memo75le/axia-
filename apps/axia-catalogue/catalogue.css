@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   font-family: system-ui, sans-serif;
   background: #0c0d0f;
   color: #f5f2e9;
@@ -472,4 +472,90 @@ kbd {
     font-size: 0.75rem;
     text-decoration: none;
   }
+}
+
+/* AXIA Catalogue — shared accessible interaction layer (v1). */
+:root {
+  --axia-bg: #0c0d0f;
+  --axia-surface: #15171a;
+  --axia-text: #f5f2e9;
+  --axia-muted: #c7c7c2;
+  --axia-border: #4a4d52;
+  --axia-accent: #e6c46a;
+  --axia-focus: #ffe08a;
+  --axia-platform-accent: var(--axia-accent);
+  color-scheme: dark;
+  scroll-padding-top: 1rem;
+}
+body { background: var(--axia-bg); color: var(--axia-text); }
+a { text-underline-offset: 0.18em; }
+a:hover { text-decoration: underline; }
+button, select, input, textarea, summary, a {
+  -webkit-tap-highlight-color: transparent;
+}
+button, select, summary, .breadcrumbs a, .platform-nav a, .platform-nav button,
+.site-header button, .mobile-bottom-nav button, .mobile-bottom-nav a {
+  min-height: 2.75rem;
+}
+summary, .breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0.5rem;
+}
+button:not(:disabled), summary, a { cursor: pointer; }
+:focus {
+  outline: 3px solid var(--axia-focus);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+/* Keep a visible fallback in browsers without :focus-visible support. */
+@supports selector(:focus-visible) {
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 3px solid var(--axia-focus);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+}
+:target { scroll-margin-block: 1.25rem; }
+button:disabled, select:disabled, input:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+.platform-card, .code-panel, #command-dialog {
+  border-color: var(--axia-border);
+}
+.platform-status {
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+@media (hover: hover) {
+  .platform-card:hover {
+    border-color: var(--axia-platform-accent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (forced-colors: active) {
+  .platform-card, .platform-nav a, .platform-nav button,
+  .site-header button, .mobile-bottom-nav button {
+    border: 1px solid ButtonText;
+  }
+  :focus-visible { outline: 3px solid Highlight; }
+  .platform-status { border: 1px solid currentColor; }
+}
+@media (max-width: 22rem) {
+  .site-header, main, footer {
+    width: calc(100% - 1rem);
+  }
+  .intro { padding-block: 2.5rem 1.5rem; }
+  .platform-card { padding: 1rem; }
 }
