@@ -19,6 +19,8 @@ AXIA Pulse, chat, groupes, communautés et parrainage.
 
 **Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
 
+Le contrat décrit le nom, la visibilité et le mode de modération d'une communauté. Il ne crée pas de groupe, ne gère aucun membre ni message et ne vérifie pas l'identité du propriétaire référencé.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt
