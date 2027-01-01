@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 import hashlib
+from types import SimpleNamespace
 
 import pytest
 from fastapi import HTTPException
@@ -24,10 +25,10 @@ def _request(method="POST", cookie="axia_session=opaque; axia_csrf=csrf", csrf="
 
 
 def test_identity_config_does_not_claim_login_when_oidc_is_unconfigured(monkeypatch):
-    monkeypatch.setattr(settings, "oidc_issuer", "")
-    monkeypatch.setattr(settings, "oidc_client_id", "")
-    monkeypatch.setattr(settings, "oidc_redirect_uri", "")
-    monkeypatch.setattr(settings, "session_secret", "")
+    monkeypatch.setattr(identity, "settings", SimpleNamespace(
+        oidc_issuer="", oidc_client_id="", oidc_redirect_uri="", session_secret="",
+        allow_registration=False, require_verified_email=True,
+    ))
     result = identity.identity_config()
     assert result["login_available"] is False
     assert result["registration_available"] is False
@@ -45,7 +46,7 @@ def test_oidc_login_fails_closed_without_provider_configuration(monkeypatch):
 
 
 def test_oidc_state_is_signed_and_round_trips(monkeypatch):
-    monkeypatch.setattr(settings, "session_secret", "test-only-secret")
+    monkeypatch.setattr(identity, "settings", SimpleNamespace(session_secret="test-only-secret"))
     payload = {"state": "state-value", "exp": int(datetime.now(timezone.utc).timestamp()) + 60}
     sealed = identity._seal_state(payload)
     assert identity._open_state(sealed) == payload
@@ -114,7 +115,7 @@ def test_invitation_acceptance_uses_hashed_one_time_token(monkeypatch):
                         lambda token_hash, identity_id: seen.append((token_hash, identity_id))
                         or {"organization_id": "org-2", "role": "viewer"})
     result = identity.accept_invitation(
-        identity.InvitationAcceptInput(token="one-time-invitation-token-value"),
+        identity.InvitationAcceptInput(token="one-time-invitation-token-value-long-enough"),
         Principal("identity-1", "subject-1", "org-1", "owner"),
     )
     assert result["accepted"] is True
