@@ -102,6 +102,14 @@ def test_public_catalogue_endpoint_returns_only_platform_display_fields(monkeypa
     }
 
 
+def test_public_account_page_serves_html():
+    with TestClient(app) as client:
+        response = client.get("/account/")
+    assert response.status_code == 200
+    assert "text/html" in response.headers["content-type"]
+    assert "Créer un compte AXIA" in response.text
+
+
 def test_public_catalogue_page_serves_html():
     with TestClient(app) as client:
         response = client.get("/catalogue/")
