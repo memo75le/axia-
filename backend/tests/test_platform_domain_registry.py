@@ -382,7 +382,7 @@ def test_navigation_covers_every_platform(code):
         assert all(item["icon"] and item["label"] for item in body["items"])
         assert len(body["breadcrumbs"]) <= 3
         assert len(body["settings_levels"]) == 5
-        assert body["settings_levels"][-1]["configurable"] is True
+        assert all(level["configurable"] is False for level in body["settings_levels"])
     finally:
         app.dependency_overrides.clear()
 
@@ -472,6 +472,25 @@ def test_unknown_navigation_and_settings_return_404():
             assert client.get("/api/v1/platforms/MP99/settings").status_code == 404
     finally:
         app.dependency_overrides.clear()
+
+
+def test_public_platform_navigation_omits_permission_metadata():
+    with TestClient(app) as client:
+        response = client.get("/api/v1/platforms/MP01/navigation")
+    assert response.status_code == 200
+    body = response.json()
+    assert body["platform_code"] == "MP01"
+    assert len(body["items"]) == 7
+    assert all({"key", "icon", "label", "status"} <= set(item) for item in body["items"])
+    assert all("permission" not in item for item in body["items"])
+    assert all("write_permission" not in item for item in body["items"])
+    assert all("can_manage" not in item for item in body["items"])
+
+
+def test_private_platform_navigation_menu_requires_authentication():
+    with TestClient(app) as client:
+        response = client.get("/api/v1/platforms/MP01/navigation/menu")
+    assert response.status_code == 401
 
 
 def test_platform_navigation_menu_filters_by_role_and_marks_manage_access():
