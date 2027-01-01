@@ -1,0 +1,37 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+
+test("public catalogue links to the AXIA account entry point", () => {
+  const html = read("../apps/axia-catalogue/index.html");
+  assert.match(html, /href="\/account\/"[^>]*>Créer un compte/);
+  assert.match(html, /href="\/account\/#connexion"[^>]*>Connexion/);
+});
+
+test("account entry point explains identity and organization onboarding", () => {
+  const html = read("../apps/axia-account/index.html");
+  for (const phrase of ["Créer un compte AXIA", "Particulier", "Entreprise / organisation", "Développeur", "Partenaire / vendeur", "Mes organisations", "Mes plateformes"]) {
+    assert.ok(html.includes(phrase), `missing onboarding content: ${phrase}`);
+  }
+  assert.match(html, /fournisseur d’identité non configuré/i);
+  assert.match(html, /disabled/);
+  assert.doesNotMatch(html, /type="password"/);
+});
+
+test("identity architecture defines global identity and platform entitlements", () => {
+  const doc = read("../docs/IDENTITY-CUSTOMER-ONBOARDING.md");
+  for (const phrase of ["AXIA ID", "Authorization Code + PKCE", "platform_entitlements", "organization_memberships", "Console-Dev", "Aucun accès plateforme n’est accordé implicitement"]) {
+    assert.ok(doc.includes(phrase), `missing identity contract: ${phrase}`);
+  }
+});
+
+test("backend and container serve the account entry point", () => {
+  const main = read("../backend/app/main.py");
+  const dockerfile = read("../backend/Dockerfile");
+  const apiTests = read("../backend/tests/test_api.py");
+  assert.match(main, /app\.mount\(\s*"\/account"/);
+  assert.match(dockerfile, /COPY apps\/axia-account \.\/static\/account/);
+  assert.match(apiTests, /test_public_account_page_serves_html/);
+});
