@@ -8,7 +8,9 @@ Modèle métier et règles du domaine AXIA Science.
 - Décisions réglementaires ou métier à documenter.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Contrat de métadonnées validable — non opérationnel.** [`backend/app/platforms/mp04/domain.py`](../../../backend/app/platforms/mp04/domain.py) valide une référence de dataset sans ingestion ni persistance.
+
+L'empreinte SHA-256 est seulement vérifiée au format hexadécimal sur 64 caractères. Sa valeur, la licence déclarée et l'URL source ne sont pas vérifiées auprès d'une source externe.
 
 ## Fiche plateforme
 
