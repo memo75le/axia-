@@ -83,7 +83,7 @@ async function members(){
       const email=$("member-email").value.trim();if(!email){$("member-email").focus();return;}
       const csrf=document.cookie.split("; ").find(x=>x.startsWith("axia_csrf="))?.split("=").slice(1).join("=")||"";
       const result=await fetch(`/api/v1/identity/organizations/${encodeURIComponent(me.organization_id)}/invitations`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF-Token":decodeURIComponent(csrf)},body:JSON.stringify({email,role_code:$("member-role").value})});
-      if(result.ok){const invite=await result.json();$("member-message").textContent="Jeton à transmettre au membre : "+invite.token;}else{$("member-message").textContent="Échec : "+(await result.text());}
+      if(result.ok){const invite=await result.json();$("member-message").textContent="Lien d’invitation à transmettre au membre : "+window.location.origin+"/account/?invite="+encodeURIComponent(invite.token);}else{$("member-message").textContent="Échec : "+(await result.text());}
     });
     $("view").querySelectorAll("[data-revoke-invite]").forEach(button=>button.addEventListener("click",async()=>{
       const csrf=document.cookie.split("; ").find(x=>x.startsWith("axia_csrf="))?.split("=").slice(1).join("=")||"";
@@ -120,7 +120,7 @@ async function account(){
         const email=$("invite-email").value.trim();if(!email){$("invite-email").focus();return;}
         const csrf=document.cookie.split("; ").find(x=>x.startsWith("axia_csrf="))?.split("=").slice(1).join("=")||"";
         const result=await fetch(`/api/v1/identity/organizations/${encodeURIComponent(data.organization_id)}/invitations`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF-Token":decodeURIComponent(csrf)},body:JSON.stringify({email,role_code:$("invite-role").value})});
-        if(result.ok){const invite=await result.json();$("invite-message").textContent="Copiez ce jeton à transmettre au membre : "+invite.token;}else{$("invite-message").textContent="Invitation impossible : "+(await result.text());}
+        if(result.ok){const invite=await result.json();$("invite-message").textContent="Lien d’invitation à transmettre au membre : "+window.location.origin+"/account/?invite="+encodeURIComponent(invite.token);}else{$("invite-message").textContent="Invitation impossible : "+(await result.text());}
       });
     }
     $("view").querySelector("#save-profile")?.addEventListener("click",async()=>{
