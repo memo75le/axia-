@@ -213,6 +213,8 @@ def callback(request: Request, code: str | None = None, state: str | None = None
     invite_hash = hashlib.sha256(invite_token.encode()).hexdigest() if invite_token else None
     invited_signup = bool(invite_hash and email and email_verified
                           and db.has_valid_organization_invitation(invite_hash, email))
+    if invite_hash and not invited_signup and not settings.allow_registration:
+        raise HTTPException(status_code=403, detail="Invitation is invalid, expired or not addressed to this verified email")
     identity = db.upsert_oidc_identity(
         auth_provider=settings.oidc_issuer, subject=claims["sub"],
         email=email, email_verified=email_verified,
@@ -223,7 +225,7 @@ def callback(request: Request, code: str | None = None, state: str | None = None
     )
     if identity is None:
         raise HTTPException(status_code=403, detail="Registration is closed or this identity is suspended")
-    if invite_hash and db.accept_organization_invitation(invite_hash, identity["identity_id"]) is None:
+    if invited_signup and db.accept_organization_invitation(invite_hash, identity["identity_id"]) is None:
         raise HTTPException(status_code=403, detail="Invitation is invalid, expired, revoked or not addressed to this verified email")
     session_token = secrets.token_urlsafe(48)
     csrf_token = secrets.token_urlsafe(32)
