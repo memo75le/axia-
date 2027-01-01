@@ -19,6 +19,8 @@ Services immobiliers : annonces, bail, loyer automatique et foncier.
 
 **Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
 
+Le contrat d'annonce contrôle les champs de description, le type de bien, la surface positive, un prix non négatif et un code devise au format ISO alphabétique à trois lettres. Il ne vérifie ni identité du vendeur, ni propriété, titre foncier, prix de marché, bail ou disponibilité du bien.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt
