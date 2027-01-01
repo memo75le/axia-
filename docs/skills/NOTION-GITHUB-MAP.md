@@ -12,7 +12,8 @@ Branche de travail : `axia/skills-unified-foundation-v1`
 | Copilot | 5 | `.github/skills/` | Déjà dans la branche de préparation issue du PR #10 fusionné |
 | Agents AXIA AG-001 à AG-054 | 54 | `.github/skills/axia-agents/` | Spécifications dérivées des fiches Notion |
 | Workflows AXIA adaptés | 15 | `.github/skills/axia-workflows/` | Procédures adaptées et versionnées |
-| **Total sur cette branche** | **156** | | **Candidat, non fusionné** |
+| Skills AXIA déjà présents dans main | 30 | `.github/skills/axia-*` et `.github/skills/promethee-6k/` | Préservés |
+| **Total après réconciliation** | **186** | | **Candidat, PR en attente** |
 
 ## Référentiel Notion des agents
 
