@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "source": {
+    "document": "AXIA_MEGA_CODE_NOTION.txt",
+    "compiled_at": "2026-12-18",
+    "notion_page": "https://app.notion.com/p/43a02a5d634b81a697b4f079dadc85c7",
+    "parts": 3,
+    "complete_source_lines": 6830
+  },
+  "normalization": "HTTP method + path; path parameter names normalized to {} for comparison",
+  "counts": {
+    "main_py_routes": 31,
+    "api_md_routes": 27,
+    "matching_routes": 25,
+    "main_only_routes": 6,
+    "documentation_only_routes": 2
+  },
+  "main_py": [
+    ["POST","/api/auth/register",151],["POST","/api/auth/login",163],["POST","/api/auth/logout",172],["POST","/api/auth/refresh",177],
+    ["GET","/api/wallet/balance",186],["GET","/api/wallet/qr",198],["GET","/api/transfer/history",204],["POST","/api/transfer/send",216],
+    ["GET","/api/user/total-balance",230],["GET","/api/mobilemoney/providers",244],["POST","/api/mobilemoney/deposit",255],["POST","/api/mobilemoney/withdraw",261],
+    ["GET","/api/mobilemoney/status/{ref}",266],["GET","/api/trading/prices",274],["POST","/api/trading/buy",294],["POST","/api/trading/sell",300],
+    ["POST","/api/trading/swap",306],["POST","/api/ai/chat",314],["POST","/api/ai/analyze-portfolio",327],["POST","/api/ai/investment-advice",338],
+    ["GET","/api/invest/projects",349],["POST","/api/invest/buy",357],["GET","/api/defi/pools",361],["POST","/api/defi/stake",370],
+    ["POST","/api/card/create",375],["POST","/api/kyc/submit",386],["GET","/api/kyc/status",390],["GET","/api/banking/iban",394],
+    ["GET","/api/user/profile",399],["GET","/api/loan/types",408],["GET","/health",416]
+  ],
+  "api_md": [
+    ["POST","/api/auth/register",18],["POST","/api/auth/login",33],["POST","/api/auth/refresh",38],["POST","/api/auth/logout",41],
+    ["GET","/api/wallet/balance",48],["GET","/api/wallet/qr",63],["POST","/api/transfer/send",70],["GET","/api/transfer/history",81],
+    ["GET","/api/mobilemoney/providers",88],["POST","/api/mobilemoney/deposit",91],["POST","/api/mobilemoney/withdraw",103],["GET","/api/mobilemoney/status/{reference}",106],
+    ["GET","/api/trading/prices",113],["GET","/api/trading/orderbook/{asset}",124],["POST","/api/trading/buy",127],["POST","/api/trading/sell",132],
+    ["POST","/api/trading/swap",137],["GET","/api/invest/projects",146],["POST","/api/invest/buy",158],["GET","/api/defi/pools",167],
+    ["POST","/api/defi/stake",180],["POST","/api/defi/claim/{stake_id}",185],["GET","/api/loan/types",191],["POST","/api/ai/chat",204],
+    ["POST","/api/ai/analyze-portfolio",209],["POST","/api/ai/investment-advice",212],["POST","/api/card/create",221]
+  ],
+  "main_only": [
+    ["GET","/api/user/total-balance"],["GET","/api/kyc/status"],["POST","/api/kyc/submit"],["GET","/api/banking/iban"],["GET","/api/user/profile"],["GET","/health"]
+  ],
+  "documentation_only": [
+    ["GET","/api/trading/orderbook/{asset}"],["POST","/api/defi/claim/{stake_id}"]
+  ],
+  "status": "HISTORICAL_INVENTORY_ONLY_NOT_A_PRODUCTION_API_CONTRACT"
+}
