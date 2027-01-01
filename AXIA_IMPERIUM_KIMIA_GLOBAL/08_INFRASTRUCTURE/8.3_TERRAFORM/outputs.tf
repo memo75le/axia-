@@ -1,2 +1,6 @@
-# AXIA SCAFFOLD ONLY — emplacement réservé, non implémenté.
-# TODO: définir contrat, données, propriétaire, validations, sécurité et tests avant activation.
+# AXIA — sorties Terraform (système 08 · Infrastructure)
+# Statut : SCAFFOLD_ONLY. [À FOURNIR] lorsque les ressources seront définies.
+output "environment" {
+  description = "Environnement en cours"
+  value       = var.environment
+}

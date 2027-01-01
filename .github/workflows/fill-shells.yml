@@ -1,0 +1,43 @@
+name: AXIA fill shells
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - axia/fill-shells-v1
+    paths:
+      - 'scripts/fill-shells/**'
+      - '.github/workflows/fill-shells.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: axia/fill-shells-v1
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fill empty AXIA SCAFFOLD ONLY shells
+        run: python3 scripts/fill-shells/fill_shells.py --root AXIA_IMPERIUM_KIMIA_GLOBAL
+      - name: Commit and push the filled shells when something changed
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add AXIA_IMPERIUM_KIMIA_GLOBAL docs/status/SHELL-FILL-REPORT.md
+          if git diff --cached --quiet; then
+            echo "Aucune coquille à remplir."
+          else
+            git commit -m "chore(axia): fill SCAFFOLD_ONLY shells with honest reference content"
+            git push origin HEAD:axia/fill-shells-v1
+          fi
+      - name: Remind to open the pull request
+        shell: bash
+        run: |
+          echo "Le jeton GITHUB_TOKEN ne peut pas créer de pull request (permission GitHub Actions désactivée). Ouvrir ou mettre à jour la PR manuellement : axia/fill-shells-v1 -> main."
