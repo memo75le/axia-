@@ -15,7 +15,7 @@
 1. Présentation et état réel.
 2. Premiers pas — BLOCKED tant que les parcours utilisateur et rôles ne sont pas renseignés.
 3. Guides — contenu extrait des README api, web, domain et tests.
-4. API — BLOCKED tant que les archives historiques de l'issue #4 ne sont pas importées et vérifiées.
+4. API — BLOCKED tant que les contrats canoniques issus de l'archive retrouvée ne sont pas réconciliés, revus et approuvés.
 5. Versions — BLOCKED tant qu'aucune release plateforme n'est prouvée.
 6. Assistance — lien vers les issues GitHub filtrées par identifiant de plateforme.
 
