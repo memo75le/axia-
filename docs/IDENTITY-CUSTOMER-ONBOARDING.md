@@ -141,7 +141,7 @@ Le backend expose maintenant les routes suivantes sous `/api/v1/identity` :
 
 Les sessions navigateur sont des jetons opaques stockés sous forme de SHA-256 en base, en cookies HttpOnly/Secure selon l’environnement, avec cookie CSRF lié à la session et vérifié contre la valeur conservée en base. Les mutations exigent le jeton CSRF. Le dépôt inclut un realm Keycloak local de développement ; il n’est ni lancé ni provisionné automatiquement. Les transactions PostgreSQL sont validées explicitement dans l’adaptateur DB.
 
-Migration : `database/migrations/0003_customer_identity.sql`. Le fichier est monté par le compose principal pour une base neuve. Pour une base déjà initialisée, appliquer explicitement la migration avant de démarrer la nouvelle version ; les scripts d’initialisation PostgreSQL ne rejouent pas automatiquement les fichiers sur un volume existant. L’adaptateur PostgreSQL valide maintenant ses transactions d’écriture explicitement.
+Migration : `database/migrations/0003_customer_identity.sql`. Le fichier est monté par le compose principal pour une base neuve. Pour une base déjà initialisée, appliquer explicitement la migration avant de démarrer la nouvelle version avec `bash scripts/identity-migrate.sh` ; les scripts d’initialisation PostgreSQL ne rejouent pas automatiquement les fichiers sur un volume existant. L’adaptateur PostgreSQL valide maintenant ses transactions d’écriture explicitement.
 
 ## 12. Fournisseur OIDC local
 
