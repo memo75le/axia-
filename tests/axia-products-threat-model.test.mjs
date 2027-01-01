@@ -13,7 +13,7 @@ test("product threat model covers every requested AXIA product surface", () => {
 test("product threat model records the unauthenticated navigation issue and correction", () => {
   assert.match(doc, /GET \/api\/v1\/platforms\/\{code\}\/navigation/);
   assert.match(doc, /menu privé authentifié et filtré/);
-  assert.match(doc, /filtre chaque élément selon sa permission/);
+  assert.match(doc, /filtre les éléments selon les permissions du principal/);
 });
 
 test("product threat model distinguishes documentation from production security evidence", () => {
