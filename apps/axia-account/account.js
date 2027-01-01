@@ -22,7 +22,7 @@ async function loadIdentityConfig() {
     if (config.registration_available) {
       registrationButton.disabled = false;
       registrationButton.textContent = "Créer mon compte";
-      registrationButton.addEventListener("click", () => { window.location.assign("/api/v1/identity/login"); });
+      registrationButton.addEventListener("click", () => { const profileType=document.querySelector("#profile-type")?.value||"personal"; window.location.assign("/api/v1/identity/login?profile_type="+encodeURIComponent(profileType)); });
       registrationStatus.innerHTML = "<b>Création de compte ouverte.</b><p>La création et la vérification de votre identité se déroulent chez le fournisseur sécurisé AXIA ID.</p>";
     } else if (config.login_available) {
       registrationStatus.innerHTML = "<b>Inscription sur invitation.</b><p>Les comptes existants peuvent se connecter. Pour créer un compte, demandez une invitation à l’organisation qui vous accueille.</p>";
