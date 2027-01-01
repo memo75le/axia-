@@ -28,6 +28,6 @@ test("generated platform pages do not claim real operations are enabled",async()
   const run=spawnSync(process.execPath,["scripts/build-platform-doc-sites.mjs","--output",out],{cwd:process.cwd(),encoding:"utf8"});
   assert.equal(run.status,0,run.stderr||run.stdout);
   const page=await readFile(path.join(out,"MP01","index.html"),"utf8");
-  assert.match(page,/opérations réelles : désactivées/);
+  assert.match(page,/Opérations réelles : désactivées/i);
  }finally{await rm(out,{recursive:true,force:true});}
 });
