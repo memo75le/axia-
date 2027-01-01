@@ -10,7 +10,7 @@
 
 Les interfaces actuellement présentes sont principalement des prototypes statiques ou locaux. Les parcours commerciaux et financiers ne sont pas reliés à des prestataires réels. Le backend FastAPI contient une authentification JWT RS256 et des contrôles de permissions par rôle, ainsi que des sandboxes de développement explicitement désactivées par défaut.
 
-Un défaut de cohérence a été constaté : la route GET /api/v1/platforms/{code}/navigation renvoyait un menu de plateforme sans dépendance d'authentification, alors que le menu global et la route /navigation/menu sont protégés. Ce lot ajoute l'authentification et filtre les éléments de menu selon les permissions du principal.
+La route GET /api/v1/platforms/{code}/navigation est consommée sans jeton par le catalogue public. Elle reste donc publique, mais son payload est désormais limité aux champs de présentation et n'expose plus les permissions internes. La route privée /api/v1/platforms/{code}/navigation/menu exige platform:read et filtre les éléments selon les permissions du principal.
 
 ## 2. Inventaire des surfaces et état constaté
 
@@ -70,7 +70,7 @@ Le prototype lit des registres JSON en lecture seule. Il n'a pas de contrôle d'
 
 ### Correction livrée dans cette branche
 
-La route GET /api/v1/platforms/{code}/navigation n'exigeait pas d'identité alors qu'elle retournait les chemins, niveaux de configuration et éléments de navigation internes. Elle exige désormais platform:read et filtre chaque élément selon sa permission ; le champ can_manage est calculé côté serveur. La route /navigation/menu réutilise le même filtrage.
+La route GET /api/v1/platforms/{code}/navigation reste publique pour le catalogue, mais renvoie uniquement les champs key, icon, label et status pour chaque entrée ; les permissions internes et write_permission sont retirées. La route GET /api/v1/platforms/{code}/navigation/menu est privée, exige platform:read, filtre les éléments selon le rôle et calcule can_manage côté serveur.
 
 ### Points à traiter avant production
 
@@ -87,7 +87,7 @@ La route GET /api/v1/platforms/{code}/navigation n'exigeait pas d'identité alor
 | ID | Surface | Risque | Priorité | Contrôle attendu |
 |---|---|---|---|---|
 | AX-SEC-01 | Console / Console-Dev | Accès non autorisé à un espace interne | Critique avant production | AXIA ID, RBAC/ABAC serveur, MFA et isolation tenant |
-| AX-SEC-02 | Backend navigation | Divulgation de menus et niveaux de configuration sans identité | Élevée | Authentification et filtrage par permission (corrigé dans cette PR) |
+| AX-SEC-02 | Backend navigation | Divulgation de métadonnées d'autorisation via le catalogue public | Élevée | Payload public limité aux champs de présentation ; menu privé authentifié et filtré |
 | AX-SEC-03 | Console | Exposition de brouillons localStorage sur appareil partagé ou via XSS | Élevée | Ne pas y stocker de secrets ; backend autoritaire et protection XSS |
 | AX-SEC-04 | KimiaPay | Falsification/rejeu d'un paiement ou webhook | Critique avant toute transaction | Signature, anti-rejeu, idempotence, rapprochement MP01 |
 | AX-SEC-05 | AFRI-K Shop | Vendeur, annonce, stock ou commande frauduleux | Élevée avant ouverture | Vérification vendeur, règles serveur, modération et journal |
@@ -100,9 +100,9 @@ La route GET /api/v1/platforms/{code}/navigation n'exigeait pas d'identité alor
 ## 5. Tests et preuves
 
 Tests ajoutés dans ce lot :
-- GET /api/v1/platforms/{code}/navigation renvoie 401 sans identité.
+- Le catalogue public reçoit les sept éléments de navigation sans métadonnées permission, write_permission ou can_manage.
+- GET /api/v1/platforms/{code}/navigation/menu renvoie 401 sans identité.
 - Un viewer authentifié ne reçoit que les éléments autorisés par platform:read ; les éléments audit et réglages système sont filtrés.
-- Les rôles disposant des permissions correspondantes conservent les éléments autorisés.
 
 Ces tests vérifient le contrôle de route ciblé. Ils ne constituent pas un audit complet des applications, du backend, des dépendances ou de l'infrastructure.
 
