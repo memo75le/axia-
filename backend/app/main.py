@@ -396,7 +396,11 @@ def platform_navigation(code: str):
         {key: value for key, value in item.items() if key in public_keys}
         for item in menu["items"]
     ]
-    return {**menu, "items": public_items}
+    public_levels = [
+        {"key": level["key"], "label": level["label"], "configurable": False}
+        for level in menu["settings_levels"]
+    ]
+    return {**menu, "items": public_items, "settings_levels": public_levels}
 
 
 @app.get(settings.api_prefix + "/navigation", tags=["navigation"])
