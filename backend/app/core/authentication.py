@@ -70,6 +70,11 @@ def get_current_principal(
         raise HTTPException(status_code=503, detail="Identity session service unavailable") from exc
     if session is None:
         raise HTTPException(status_code=401, detail="Session expired or revoked")
+    if request.method not in {"GET", "HEAD", "OPTIONS"}:
+        expected_csrf = session.get("csrf_hash", "")
+        actual_csrf = hashlib.sha256(request.cookies.get("axia_csrf", "").encode("utf-8")).hexdigest()
+        if not expected_csrf or not hmac.compare_digest(expected_csrf, actual_csrf):
+            raise HTTPException(status_code=403, detail="Invalid CSRF token")
     return Principal(
         identity_id=session["identity_id"],
         subject=session["provider_subject"],
