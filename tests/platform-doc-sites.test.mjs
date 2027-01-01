@@ -16,7 +16,7 @@ test("builds 20 independent platform sites with six pages each",async()=>{
    const files=await readdir(path.join(out,d.name));
    for(const f of ["index.html","getting-started.html","guides.html","api.html","changelog.html","support.html"])assert.ok(files.includes(f),d.name+" missing "+f);
    const api=await readFile(path.join(out,d.name,"api.html"),"utf8");
-   assert.match(api,/BLOCKED/);assert.match(api,/archive API historique absente/);
+   assert.match(api,/BLOCKED/);assert.match(api,/contrats API canoniques non validés/);
   }
   const index=await readFile(path.join(out,"index.html"),"utf8");
   assert.match(index,/20 plateformes AXIA/);assert.match(index,/Publication non effectuée/);
