@@ -1,13 +1,19 @@
 # AXIA — réconciliation de l'API historique et audit de sécurité KIMIA v1
 
 **Date d'analyse :** 1er janvier 2027  
-**Source primaire :** `AXIA_MEGA_CODE_NOTION.txt`, compilé le 18 décembre 2026, présent dans Notion en trois pièces jointes contiguës.  
+**Source primaire :** `AXIA_MEGA_CODE_NOTION.txt`, compilé le 18 décembre 2026, archivé dans GitHub sur `main` sous `AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/legacy/source/AXIA_MEGA_CODE_NOTION.txt` (import PR #30 fusionnée) et disponible dans Notion en trois pièces jointes contiguës.  
 **Périmètre :** `main.py`, `API.md`, `KIMIA_VAULT_SUPREME.py`, `kimia_os_complete.py`.  
 **Nature :** analyse statique documentaire du code fourni ; pas un audit de sécurité indépendant ni un test de production.
 
-## 1. Correction de provenance
+## 1. Provenance vérifiée
 
-L'archive historique complète n'est pas absente : la page Notion « AXIA — Méga fichier code & plateformes » contient trois pièces jointes contiguës qui reconstituent le TXT de 6 830 lignes. Cette source permet maintenant de réconcilier les API historiques. Les anciennes notes qui indiquaient que l'archive n'était pas disponible doivent être mises à jour.
+L'archive historique complète est bien conservée dans GitHub main :
+- Import : [PR #30 — import du méga-code et rangement des prototypes](https://github.com/memo75le/axia-/pull/30), fusionnée le 18 décembre 2026.
+- Fichier source : `AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/legacy/source/AXIA_MEGA_CODE_NOTION.txt`.
+- Manifest : `AXIA_IMPERIUM_KIMIA_GLOBAL/12_DOCUMENTATION/legacy/manifest.json`.
+- Le manifest indique 6 830 lignes, 34 marqueurs de fichiers extraits, alors que la page Notion déclare 35 fichiers ; l'écart est conservé comme point de réconciliation, sans fabriquer un 35e extrait.
+
+Les anciennes notes indiquant que l'archive était absente de GitHub sont donc corrigées. Le code importé est classé prototype hérité non audité ; l'import n'a exécuté aucun script et n'a déployé aucun service.
 
 ## 2. Inventaire des routes
 
@@ -102,6 +108,7 @@ Le code décrit un kernel et un sandbox, mais l'exécution Python utilise `subpr
 
 ## 7. Statut honnête
 
+- Archive historique : **PRESENT_IN_GITHUB_MAIN**.
 - Inventaire historique des routes : **EXTRACTED**.
 - Réconciliation de la documentation et du code : **PARTIAL — écarts listés**.
 - Handlers financiers historiques : **DEMO / NOT PRODUCTION**.
