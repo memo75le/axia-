@@ -14,10 +14,12 @@
 - Page du catalogue web statique à `/catalogue/`, connectée au registre public ; client Go standard library dans `packages/go/axia-client`.
 - MP16 : catalogue sandbox d'annonces temporaires et négociation d'offres en mémoire ; sans paiement/livraison, persistance ou activation par défaut.
 - MP14 : suivi sandbox des livraisons par transitions d'état ; aucun GPS, dispatch ni pilotage de drone.
+- Authentification par jeton JWT RS256 (`app/core/authentication.py`) et autorisation à refus par défaut (`app/core/authorization.py`, rôles et permissions). Exige un fournisseur OIDC réel configuré (issuer, audience, clé publique) ; sans lui, les routes protégées répondent 503.
+- Navigation et paramètres de plateforme (`app/platforms/navigation_settings.py`) : 5 niveaux de paramètres, seul le niveau Module/Plateforme est modifiable en mémoire (`GET/PUT /api/v1/platforms/{code}/settings`).
 
 ## Lancer en local
 À la racine : `cp .env.example .env`, définir un mot de passe local, puis `docker compose up --build`.
 L'API écoute sur `http://localhost:8000`; documentation OpenAPI sur `/docs`.
 
 ## Limites connues
-Le bus et la mémoire sont locaux au processus (pas distribués). L'authentification, RBAC, RLS, files persistantes, IA/LLM, exécution d'agents, chiffrement applicatif et déploiement de production ne sont pas inclus. Ne pas exposer publiquement avant revue sécurité.
+Le bus et la mémoire sont locaux au processus (pas distribués). Les files persistantes, l'IA/LLM en exécution d'agents, le chiffrement applicatif, la RLS multi-organisation, un fournisseur OIDC de production et le déploiement de production ne sont pas inclus. L'authentification et l'autorisation existent en code mais n'ont pas été validées contre un fournisseur réel ni par une revue sécurité : ne pas exposer publiquement avant ces validations. Voir `docs/status/STATUS-REFRESH-2026-12-29.md`.
