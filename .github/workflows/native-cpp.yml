@@ -1,0 +1,36 @@
+name: AXIA native C++ build and tests
+
+on:
+  pull_request:
+    paths:
+      - 'native/cpp/**'
+      - '.github/workflows/native-cpp.yml'
+  push:
+    branches:
+      - main
+      - 'axia/cpp-native-strengthening-v1'
+    paths:
+      - 'native/cpp/**'
+      - '.github/workflows/native-cpp.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S native/cpp -B native/cpp/build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build native/cpp/build --parallel
+      - name: Test
+        run: ctest --test-dir native/cpp/build --output-on-failure
+      - name: Validate MP01 example definitions
+        run: ./native/cpp/build/settings_engine/axia-settings validate native/cpp/settings_engine/examples/mp01.def
+      - name: Generate a small scaffold and re-validate it
+        run: |
+          ./native/cpp/build/tools/axia-gen-params --platform MP01 --count 500 --out /tmp/mp01-gen.def
+          ./native/cpp/build/settings_engine/axia-settings stats /tmp/mp01-gen.def
