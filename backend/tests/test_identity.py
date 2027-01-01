@@ -145,6 +145,7 @@ def test_customer_identity_database_lifecycle():
         )
         assert owner and member
         created_identity_ids.extend([owner["identity_id"], member["identity_id"]])
+        created_org_ids.extend(item["organization_id"] for item in db.list_identity_organizations(member["identity_id"]))
 
         owner_orgs = db.list_identity_organizations(owner["identity_id"])
         company = next(item for item in owner_orgs if item["type"] == "company")
