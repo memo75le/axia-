@@ -27,8 +27,8 @@
 ## Corrections incluses
 
 - Correction de color-scheme : dark, cohérent avec le fond sombre.
-- Focus clavier visible et renforcé.
-- Cibles tactiles minimales de 44 px sur les contrôles de navigation ciblés.
+- Focus clavier visible et renforcé, avec indicateur de repli pour les navigateurs sans `:focus-visible`.
+- Cibles tactiles minimales de 44 px sur les boutons, résumés interactifs (Aide/Profil) et liens du fil d’Ariane ciblés.
 - Indication de focus et états désactivés plus visibles.
 - Support prefers-reduced-motion et forced-colors.
 - Ajustements pour écrans très étroits.
@@ -36,7 +36,7 @@
 
 ## Critères de vérification
 
-- Navigation clavier complète : NOT_RUN.
+- Navigation clavier complète : NOT_RUN ; un indicateur de focus de repli est néanmoins conservé pour les navigateurs anciens.
 - Contraste WCAG AA de tous les couples texte/fond : NOT_RUN ; mesures à automatiser.
 - Lecteur d'écran (NVDA/VoiceOver/TalkBack) : NOT_RUN.
 - Tests 320 px, 360 px, 768 px et desktop : NOT_RUN.
