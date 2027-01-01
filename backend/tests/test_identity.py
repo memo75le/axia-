@@ -119,3 +119,89 @@ def test_invitation_acceptance_uses_hashed_one_time_token(monkeypatch):
     )
     assert result["accepted"] is True
     assert seen == [(hashlib.sha256(b"one-time-invitation-token-value").hexdigest(), "identity-1")]
+
+def test_customer_identity_database_lifecycle():
+    import secrets
+    from datetime import timedelta
+    from uuid import uuid4
+    import psycopg
+    from app import db
+    from app.config import settings
+
+    suffix = uuid4().hex
+    issuer = "https://identity.test/" + suffix
+    email_a = "owner-" + suffix + "@example.test"
+    email_b = "member-" + suffix + "@example.test"
+    created_identity_ids = []
+    created_org_ids = []
+    try:
+        owner = db.upsert_oidc_identity(
+            issuer, "subject-owner-" + suffix, email_a, True, "AXIA Test Owner",
+            "owner_" + suffix[:12], True, "company",
+        )
+        member = db.upsert_oidc_identity(
+            issuer, "subject-member-" + suffix, email_b, True, "AXIA Test Member",
+            "member_" + suffix[:12], True, "personal",
+        )
+        assert owner and member
+        created_identity_ids.extend([owner["identity_id"], member["identity_id"]])
+
+        owner_orgs = db.list_identity_organizations(owner["identity_id"])
+        company = next(item for item in owner_orgs if item["type"] == "company")
+        created_org_ids.extend(item["organization_id"] for item in owner_orgs)
+        assert company["status"] == "active"
+        profile = db.get_identity_profile(owner["identity_id"])
+        assert profile["email"] == email_a and profile["email_verified"] is True
+
+        username = "axia_" + suffix[:16]
+        updated = db.update_identity_profile(owner["identity_id"], "Updated Owner", username)
+        assert updated["username"] == username
+
+        token = secrets.token_urlsafe(32)
+        expires_at = datetime.now(timezone.utc) + timedelta(hours=1)
+        invitation = db.create_organization_invitation(
+            company["organization_id"], email_b, "viewer",
+            hashlib.sha256(token.encode()).hexdigest(), owner["identity_id"], expires_at,
+        )
+        accepted = db.accept_organization_invitation(
+            hashlib.sha256(token.encode()).hexdigest(), member["identity_id"],
+        )
+        assert accepted == {"organization_id": company["organization_id"], "role": "viewer"}
+        assert any(item["organization_id"] == company["organization_id"]
+                   for item in db.list_identity_organizations(member["identity_id"]))
+
+        request = db.request_platform_access(
+            company["organization_id"], owner["identity_id"], "MP01",
+            "Need access to the AXIA Finance development catalogue.",
+        )
+        assert request["status"] == "pending"
+        access = db.list_platform_access(company["organization_id"])
+        assert access["requests"][0]["platform_code"] == "MP01"
+
+        session_token = secrets.token_urlsafe(48)
+        csrf_token = secrets.token_urlsafe(32)
+        db.create_identity_session(
+            owner["identity_id"], owner["organization_id"],
+            hashlib.sha256(session_token.encode()).hexdigest(),
+            hashlib.sha256(csrf_token.encode()).hexdigest(),
+            expires_at, "AXIA integration test",
+        )
+        session = db.find_identity_session(hashlib.sha256(session_token.encode()).hexdigest())
+        assert session["identity_id"] == owner["identity_id"]
+        assert session["csrf_hash"] == hashlib.sha256(csrf_token.encode()).hexdigest()
+        db.revoke_identity_session(hashlib.sha256(session_token.encode()).hexdigest())
+        assert db.find_identity_session(hashlib.sha256(session_token.encode()).hexdigest()) is None
+    finally:
+        with psycopg.connect(settings.database_url) as conn:
+            with conn.cursor() as cur:
+                if created_org_ids:
+                    cur.execute(
+                        "DELETE FROM axia.organizations WHERE id = ANY(%s::uuid[])",
+                        (created_org_ids,),
+                    )
+                if created_identity_ids:
+                    cur.execute(
+                        "DELETE FROM axia.user_identities WHERE id = ANY(%s::uuid[])",
+                        (created_identity_ids,),
+                    )
+            conn.commit()
