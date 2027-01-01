@@ -372,11 +372,28 @@ def platform_implementations(
     settings.api_prefix + "/platforms/{code}/navigation",
     tags=["platform navigation"],
 )
-def platform_navigation(code: str):
+def _filter_platform_navigation_items(items: list[dict], principal: Principal) -> list[dict]:
+    visible = []
+    for item in items:
+        if not has_permission(principal.role, item["permission"]):
+            continue
+        write_permission = item.get("write_permission")
+        visible.append({
+            **item,
+            "can_manage": has_permission(principal.role, write_permission) if write_permission else False,
+        })
+    return visible
+
+
+def platform_navigation(
+    code: str,
+    principal: Principal = Depends(require(Permission.PLATFORM_READ)),
+):
     try:
-        return platform_navigation_settings.navigation(code)
+        menu = platform_navigation_settings.navigation(code)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail="platform not found") from exc
+    return {**menu, "items": _filter_platform_navigation_items(menu["items"], principal)}
 
 
 @app.get(settings.api_prefix + "/navigation", tags=["navigation"])
@@ -409,22 +426,7 @@ def platform_navigation_menu(
         menu = platform_navigation_settings.navigation(code)
     except KeyError as exc:
         raise HTTPException(status_code=404, detail="platform not found") from exc
-    items = []
-    for item in menu["items"]:
-        permission = item["permission"]
-        if not has_permission(principal.role, permission):
-            continue
-        write_permission = item.get("write_permission")
-        items.append(
-            {
-                **item,
-                "can_manage": (
-                    has_permission(principal.role, write_permission)
-                    if write_permission
-                    else False
-                ),
-            }
-        )
+    items = _filter_platform_navigation_items(menu["items"], principal)
     return {"platform_code": menu["platform_code"], "items": items}
 
 
