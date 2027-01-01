@@ -32,6 +32,6 @@ test("backend and container serve the account entry point", () => {
   const dockerfile = read("../backend/Dockerfile");
   const apiTests = read("../backend/tests/test_api.py");
   assert.match(main, /app\.mount\(\s*"\/account"/);
-  assert.match(dockerfile, /COPY apps\\/axia-account \\.\\/apps\\/axia-account/);
+  assert.ok(dockerfile.includes("COPY apps/axia-account ./apps/axia-account"));
   assert.match(apiTests, /test_public_account_page_serves_html/);
 });
