@@ -1,8 +1,8 @@
 # Cartographie Notion ↔ GitHub des Skills AXIA
 
-Date de préparation : 20 décembre 2026  
+Date de réconciliation : 1 janvier 2027  
 Dépôt : https://github.com/memo75le/axia-  
-Branche de travail : `axia/skills-unified-foundation-v1`
+Branche de travail : `axia/skills-catalogue-reconciliation-v1`
 
 ## Inventaire
 
