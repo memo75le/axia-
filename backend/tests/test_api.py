@@ -110,6 +110,27 @@ def test_public_account_page_serves_html():
     assert "Créer un compte AXIA" in response.text
 
 
+def test_public_console_page_serves_html_with_identity_gate():
+    with TestClient(app) as client:
+        response = client.get("/console/")
+    assert response.status_code == 200
+    assert "auth-gate" in response.text
+    assert "/api/v1/identity/me" in response.text
+
+
+def test_identity_config_is_fail_closed_when_provider_is_not_configured(monkeypatch):
+    from app.config import settings
+    monkeypatch.setattr(settings, "oidc_issuer", "")
+    monkeypatch.setattr(settings, "oidc_client_id", "")
+    monkeypatch.setattr(settings, "oidc_redirect_uri", "")
+    monkeypatch.setattr(settings, "session_secret", "")
+    with TestClient(app) as client:
+        response = client.get("/api/v1/identity/config")
+    assert response.status_code == 200
+    assert response.json()["login_available"] is False
+    assert response.json()["registration_available"] is False
+
+
 def test_public_catalogue_page_serves_html():
     with TestClient(app) as client:
         response = client.get("/catalogue/")
