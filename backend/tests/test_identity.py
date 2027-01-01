@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 import hashlib
+import json
 from types import SimpleNamespace
 
 import pytest
@@ -210,3 +211,26 @@ def test_customer_identity_database_lifecycle():
                         (created_identity_ids,),
                     )
             conn.commit()
+
+def test_invited_login_keeps_bearer_invitation_out_of_authorization_url(monkeypatch):
+    monkeypatch.setattr(identity, "settings", SimpleNamespace(
+        oidc_issuer="https://id.example.test/realms/axia",
+        oidc_client_id="axia-console",
+        oidc_redirect_uri="https://axia.example.test/api/v1/identity/callback",
+        session_secret="test-only-secret",
+        environment="development",
+    ))
+    monkeypatch.setattr(identity, "_discovery", lambda: {
+        "authorization_endpoint": "https://id.example.test/authorize"
+    })
+    token = "one-time-invitation-token-value-long-enough"
+    response = identity.login_with_invitation(
+        identity.LoginStartInput(profile_type="personal", invite_token=token)
+    )
+    body = json.loads(response.body)
+    assert token not in body["authorization_url"]
+    state_cookie = response.headers["set-cookie"]
+    sealed = state_cookie.split("=", 1)[1].split(";", 1)[0]
+    state = identity._open_state(sealed)
+    assert state["invite_token"] == token
+    assert "code_challenge_method=S256" in body["authorization_url"]
