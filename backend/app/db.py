@@ -435,3 +435,36 @@ def revoke_organization_invitation(organization_id: str, invitation_id: str) -> 
                 (invitation_id, organization_id),
             )
             return cur.fetchone() is not None
+
+def get_identity_profile(identity_id: str) -> dict | None:
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """SELECT id::text,email,email_verified,phone_number,phone_verified,
+                          display_name,username,status
+                   FROM axia.user_identities WHERE id=%s::uuid""",
+                (identity_id,),
+            )
+            row = cur.fetchone()
+            if row is None:
+                return None
+            return dict(zip(("identity_id","email","email_verified","phone_number",
+                             "phone_verified","display_name","username","status"), row))
+
+
+def update_identity_profile(identity_id: str, display_name: str, username: str | None) -> dict:
+    with connection() as conn:
+        with conn.cursor() as cur:
+            cur.execute(
+                """UPDATE axia.user_identities
+                   SET display_name=%s,username=%s
+                   WHERE id=%s::uuid AND status='active'
+                   RETURNING id::text,email,email_verified,phone_number,phone_verified,
+                             display_name,username,status""",
+                (display_name, username, identity_id),
+            )
+            row = cur.fetchone()
+            if row is None:
+                raise LookupError("identity not found or inactive")
+            return dict(zip(("identity_id","email","email_verified","phone_number",
+                             "phone_verified","display_name","username","status"), row))
