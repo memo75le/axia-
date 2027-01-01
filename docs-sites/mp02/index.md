@@ -13,11 +13,25 @@ Cette page décrit le périmètre de catalogue, pas une promesse de services dé
 
 ## Navigation
 
-- [Premiers pas](./getting-started.md)
-- [Guides](./guides.md)
-- [Référence API](./api.md)
-- [Changelog](./changelog.md)
-- [Support](./support.md)
+## Premiers pas
+
+[À FOURNIR] URL de démonstration, conditions d'accès, rôles et parcours testés. Ne pas utiliser de données réelles dans un prototype.
+
+## Guides
+
+[À FOURNIR] Guides utilisateur, administrateur et intégrateur validés.
+
+## Référence API
+
+**BLOCKED** — aucune route de production spécifique n'est publiée ici. Les contrats doivent être approuvés et testés.
+
+## Changelog
+
+- 2027-01-01 : structure documentaire initiale ; aucune disponibilité nouvelle déclarée.
+
+## Support
+
+[À FOURNIR] Canal officiel et responsable. Pour les anomalies techniques non sensibles, utiliser les issues GitHub sans publier de secrets ou données personnelles.
 
 ## Dépendances transverses prévues
 
