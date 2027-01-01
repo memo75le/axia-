@@ -8,7 +8,9 @@ Modèle métier et règles du domaine AXIA Connect.
 - Décisions réglementaires ou métier à documenter.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Contrat de connecteur validable — non opérationnel.** [`backend/app/platforms/mp09/domain.py`](../../../backend/app/platforms/mp09/domain.py) valide les métadonnées et le format de référence uniquement.
+
+Aucun secret, fournisseur, canal de communication ou connexion n'est activé par ce modèle.
 
 ## Fiche plateforme
 
