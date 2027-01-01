@@ -1,0 +1,13 @@
+entity_id,entity_name,sector,primary_platform_candidate,secondary_platform_candidates,customer_application,legal_status,ownership_mapping_status,mini_core_id,source
+banques,AXIA Banques,Finance,MP01 AXIA Finance,,KimiaPay,NOT_VERIFIED,PROPOSED_FROM_DOMAIN,NOT_ASSIGNED,src/business-entities.js
+imna,IMNA Services,Immobilier et services,MP06 AXIA Territoire,,NOT_SPECIFIED,NOT_VERIFIED,PROPOSED_FROM_DOMAIN,NOT_ASSIGNED,src/business-entities.js
+solar,A-I Kimia Solar,Énergie solaire,MP11 AXIA Énergie,,NOT_SPECIFIED,NOT_VERIFIED,PROPOSED_FROM_DOMAIN,NOT_ASSIGNED,src/business-entities.js
+ia,AXIA IA,Intelligence artificielle,MP08 AXIA Intelligence,,NOT_SPECIFIED,NOT_VERIFIED,PROPOSED_FROM_DOMAIN,NOT_ASSIGNED,src/business-entities.js
+asj,Africa Services Juridiques,Services juridiques,NONE_UNASSIGNED,,NOT_SPECIFIED,NOT_VERIFIED,NO_EXCLUSIVE_PLATFORM,NOT_ASSIGNED,src/business-entities.js
+invest,AXIA Investissements,Investissement,MP01 AXIA Finance,,NOT_SPECIFIED,NOT_VERIFIED,PROPOSED_FROM_DOMAIN,NOT_ASSIGNED,src/business-entities.js
+dev,Africa Développement AXIA,Éducation et développement,MP05 AXIA Éducation,,NOT_SPECIFIED,NOT_VERIFIED,PROPOSED_FROM_DOMAIN,NOT_ASSIGNED,src/business-entities.js
+adt,AXIA Dev Technologie (ADT),Technologie et recherche,MP07 AXIA Tech,MP04 AXIA Science,NOT_SPECIFIED,NOT_VERIFIED,PROPOSED_FROM_DOMAIN,NOT_ASSIGNED,src/business-entities.js
+shop,AFRI-K Shop,Commerce,MP16 AXIA Commerce,,AFRI-K Shop,NOT_VERIFIED,PROPOSED_FROM_DOMAIN,NOT_ASSIGNED,src/business-entities.js
+agri,AXIA Agri-Tech,Agriculture,MP13 AXIA Planète,,NOT_SPECIFIED,NOT_VERIFIED,PROPOSED_FROM_DOMAIN,NOT_ASSIGNED,src/business-entities.js
+btp,AXIA Énergie et BTP,Énergie et construction,MP06 AXIA Territoire,MP10 AXIA Industrie; MP11 AXIA Énergie,NOT_SPECIFIED,NOT_VERIFIED,PROPOSED_FROM_DOMAIN,NOT_ASSIGNED,src/business-entities.js
+media,AXIA Média et Finance,Médias et information financière,MP15 AXIA Média,MP01 AXIA Finance,NOT_SPECIFIED,NOT_VERIFIED,PROPOSED_FROM_DOMAIN,NOT_ASSIGNED,src/business-entities.js
