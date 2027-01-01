@@ -73,7 +73,7 @@ test("invited customers can enter signup through a one-time invitation link", ()
   const identity = read("../backend/app/identity.py");
   const db = read("../backend/app/db.py");
   assert.match(accountJs, /get\("invite"\)/);
-  assert.match(accountJs, /invite_token=/);
+  assert.match(accountJs, /invite_token: inviteToken/);
   assert.match(consoleHtml, /account\/\?invite=/);
   assert.match(identity, /has_valid_organization_invitation/);
   assert.match(db, /def has_valid_organization_invitation/);
