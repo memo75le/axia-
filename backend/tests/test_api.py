@@ -74,6 +74,27 @@ def test_global_navigation_is_filtered_for_viewer_role():
         app.dependency_overrides.clear()
 
 
+def test_platform_navigation_requires_authentication():
+    with TestClient(app) as client:
+        response = client.get("/api/v1/platforms/MP01/navigation")
+    assert response.status_code == 401
+
+
+def test_platform_navigation_filters_items_by_role():
+    app.dependency_overrides[get_current_principal] = lambda: _principal("viewer")
+    try:
+        with TestClient(app) as client:
+            response = client.get("/api/v1/platforms/MP01/navigation")
+        assert response.status_code == 200
+        body = response.json()
+        assert body["platform_code"] == "MP01"
+        keys = {item["key"] for item in body["items"]}
+        assert keys == {"overview", "catalogue", "domain", "sandbox"}
+        assert all(item["can_manage"] is False for item in body["items"])
+    finally:
+        app.dependency_overrides.clear()
+
+
 def test_public_catalogue_endpoint_returns_only_platform_display_fields(monkeypatch):
     platforms = [
         {
