@@ -68,7 +68,7 @@ Ne pas promouvoir un statut sans preuve. La présence d'un fichier SKILL.md ne r
 
 ## État de cet import
 
-Branche : `axia/skills-unified-foundation-v1`  
-PR brouillon : https://github.com/memo75le/axia-/pull/39  
+Branche : `axia/skills-catalogue-reconciliation-v1`  
+PR brouillon : PR à créer après vérification des 186 Skills  
 Dépendance : PR #33, base `audit/add-uarch-uos-skills`.  
 Aucune fusion dans `main` ni aucun déploiement n'a été effectué.
