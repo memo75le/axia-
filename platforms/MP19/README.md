@@ -19,6 +19,8 @@ Périmètre métier à définir ; aucun détail spécifique n'est fourni dans le
 
 **Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
 
+Le contrat vérifie les champs déclaratifs d'un événement, les dates zonées, un intervalle strictement positif et une capacité supérieure à zéro. Il ne réserve pas de place, ne vérifie pas l'accessibilité du lieu et ne crée aucun billet.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt
