@@ -42,12 +42,13 @@ AXIA possède une base technique réelle et une documentation importante, mais l
 
 | Vérification | Résultat observé | Portée |
 |---|---|---|
-| `npm test` sur `83ebd9b` | 75 tests réussis, 0 échec | Tests Node du dépôt |
+| `npm test` sur la branche d’audit | 76 tests réussis, 0 échec | Tests Node du dépôt |
 | `npm run check` | Succès | Structure du projet et contrôles principaux |
 | `npm run check:backend` | Succès | 20 plateformes, 8 services transverses, opérations financières désactivées |
 | `npm run check:platforms` | Succès | 20 spécifications de plateformes |
 | `npm run check:company` | Succès | Inventaire des coquilles d’entreprise, sans prétention de runtime |
 | Inventaire Git | 6 945 fichiers suivis | 4 fichiers suivis actuellement vides |
+| `npm run complete:platforms` | Succès | Les 20 manifestes MP01–MP20 sont réconciliés avec les identités, missions, capacités, données et services transverses canoniques |
 
 Ces commandes permettent de fermer les tâches AXIA-121 à AXIA-124 uniquement comme preuves locales de référence. Elles ne prouvent ni une intégration frontend/backend, ni l’isolation multi-organisation, ni une inférence LLM, ni un déploiement, ni une conformité réglementaire.
 

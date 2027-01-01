@@ -1,18 +1,18 @@
 # AXIA PLATFORM COMPLETION SPEC
-platform_id: "SEE_MPXX_DIRECTORY"
-canonical_name: "SEE_PLATFORM_COMPLETION_REGISTER"
+platform_id: "mp17-etat"
+canonical_name: "AXIA État"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED
 product_owner: null
-business_scope: []
+business_scope: ["administration", "citizen-services", "elections", "diplomacy", "police", "justice", "international-relations"]
 user_roles: []
 user_journeys: []
-web_application: "platforms/MPXX/web"
-api_contracts: "platforms/MPXX/api"
-domain_model: "platforms/MPXX/domain"
-tests: "platforms/MPXX/tests"
-required_transversal_services: [AXIA-ID, AXIA-GATEWAY, AXIA-DATA, AXIA-AUDIT-SECURITY]
-data_classification: null
+web_application: "platforms/MP17/web"
+api_contracts: "À FOURNIR — source API originale requise"
+domain_model: "platforms/MP17/domain"
+tests: "platforms/MP17/tests"
+required_transversal_services: ["AXIA ID", "AXIA Gateway", "AXIA Documents", "AXIA Notify", "AXIA Audit & Security"]
+data_classification: ["government", "restricted", "personal"]
 jurisdictions: []
 external_providers: []
 provider_contracts_verified: false

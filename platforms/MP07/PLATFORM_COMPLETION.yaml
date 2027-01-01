@@ -1,18 +1,18 @@
 # AXIA PLATFORM COMPLETION SPEC
-platform_id: "SEE_MPXX_DIRECTORY"
-canonical_name: "SEE_PLATFORM_COMPLETION_REGISTER"
+platform_id: "mp07-tech"
+canonical_name: "AXIA Tech"
 status: SCAFFOLD_ONLY
 implementation_status: NOT_STARTED
 product_owner: null
-business_scope: []
+business_scope: ["it", "cloud", "cybersecurity", "developer-tools", "networks", "open-source", "quantum"]
 user_roles: []
 user_journeys: []
-web_application: "platforms/MPXX/web"
-api_contracts: "platforms/MPXX/api"
-domain_model: "platforms/MPXX/domain"
-tests: "platforms/MPXX/tests"
-required_transversal_services: [AXIA-ID, AXIA-GATEWAY, AXIA-DATA, AXIA-AUDIT-SECURITY]
-data_classification: null
+web_application: "platforms/MP07/web"
+api_contracts: "À FOURNIR — source API originale requise"
+domain_model: "platforms/MP07/domain"
+tests: "platforms/MP07/tests"
+required_transversal_services: ["AXIA ID", "AXIA Gateway", "AXIA Data", "AXIA AI Studio", "AXIA Search", "AXIA Audit & Security"]
+data_classification: ["infrastructure", "security", "technical"]
 jurisdictions: []
 external_providers: []
 provider_contracts_verified: false
