@@ -90,7 +90,7 @@ app.mount(
     name="axia-catalogue",
 )
 
-account_dir = Path(__file__).resolve().parents[2] / "apps" / "axia-account"
+account_dir = Path(os.getenv("AXIA_ACCOUNT_DIR", str(Path(__file__).resolve().parents[2] / "apps" / "axia-account")))
 if not (account_dir / "index.html").is_file():
     raise RuntimeError(f"AXIA account assets not found: {account_dir}")
 app.mount(
@@ -99,7 +99,7 @@ app.mount(
     name="axia-account",
 )
 
-console_dir = Path(__file__).resolve().parents[2] / "apps" / "axia-console"
+console_dir = Path(os.getenv("AXIA_CONSOLE_DIR", str(Path(__file__).resolve().parents[2] / "apps" / "axia-console")))
 if not (console_dir / "index.html").is_file():
     raise RuntimeError(f"AXIA Console assets not found: {console_dir}")
 app.mount(
