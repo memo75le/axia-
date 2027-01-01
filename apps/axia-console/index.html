@@ -45,7 +45,7 @@ const services=[
 ["btp","AXIA Énergie et BTP","Industrie","Construction, équipements et infrastructures."],
 ["media","AXIA Média et Finance","Médias","Analyses, dépêches et veille."]
 ];
-const pages=[["atelier","AXIA Nolva"],["library","Bibliothèque AXIA"],["security","AXIA Security"],["dashboard","Tableau de bord"],["espaces","Espaces des entités"],["catalogue","Catalogue de services"],["access","Demandes d’accès"],["usage","Utilisation"],["costs","Coûts"],["limits","Limites"],["members","Membres"],["billing","Facturation"],["logs","Journaux"],["settings","Paramètres"],["docs","Documentation"],["support","Support"]];
+const pages=[["atelier","AXIA Nolva"],["library","Bibliothèque AXIA"],["security","AXIA Security"],["dashboard","Tableau de bord"],["espaces","Espaces des entités"],["catalogue","Catalogue de services"],["access","Demandes d’accès"],["usage","Utilisation"],["costs","Coûts"],["limits","Limites"],["members","Membres"],["billing","Facturation"],["logs","Journaux"],["settings","Paramètres"],["docs","Documentation"],["support","Support"],["account","Mon compte & organisations"],["platform-access","Mes plateformes"]];
 const state={platform:"banques",page:"dashboard",messages:[],requests:[],members:[],logs:[]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -74,6 +74,48 @@ function logs(){const rows=state.logs.map(x=>[esc(x.date),esc(x.message)]);page(
 function settings(){const p=current();page("Paramètres","Informations de configuration de la plateforme sélectionnée.",table(["Champ","Valeur"],[["Plateforme",esc(p.name)],["Identifiant",esc(p.id)],["Domaines",esc(p.domains.join(", "))],["Organisation","Groupe AXIA Imperium Kimia Global"],["Environnement","Prototype local"]],""))}
 function docs(){page("Documentation","Repères techniques de la console AXIA.",'<h2 class="section-title">Démarrage</h2><ol><li>Choisir une entité AXIA.</li><li>Consulter les domaines et services.</li><li>Préparer une demande d’accès.</li><li>Raccorder la passerelle API et le service d’identité avant d’activer les clés.</li></ol><h2 class="section-title">Sécurité</h2><p class="muted">Aucun secret ne doit être stocké dans le navigateur. Les opérations sensibles doivent être validées côté serveur, journalisées et protégées par des rôles.</p><p><a href="../../index.html#/ecosystem">Voir l’architecture de l’écosystème AXIA ↗</a></p>')}
 function support(){page("Support","Centre d’aide AXIA.",'<div class="notice"><b>Support technique</b><p>Le canal officiel de support reste à renseigner avant ouverture aux utilisateurs.</p></div>'+table(["Sujet","Procédure"],[["Accès","Préparer une demande puis attendre validation"],["Clés API","Aucune clé ne doit être partagée dans un ticket"],["Incident","Ajouter date, plateforme et identifiant de requête lorsque le backend sera actif"]],""))}
+async function account(){
+  page("Mon compte & organisations","Votre identité AXIA, vos espaces et les organisations auxquelles vous appartenez.",'<div class="empty">Chargement de votre compte…</div>');
+  try{
+    const response=await fetch("/api/v1/identity/me",{credentials:"same-origin"});
+    if(!response.ok)throw new Error("Impossible de charger votre identité.");
+    const data=await response.json();
+    const rows=data.organizations.map(org=>[`<b>${esc(org.name)}</b><div class="muted">${esc(org.type)}</div>`,esc(org.role),org.organization_id===data.organization_id?'<span class="tag">Espace actif</span>':`<button class="btn secondary" data-switch-org="${esc(org.organization_id)}">Ouvrir cet espace</button>`]).join("");
+    page("Mon compte & organisations",`Identité AXIA : ${esc(data.identity_id)} · Rôle actif : ${esc(data.role)}`,
+      '<h2 class="section-title">Mes organisations</h2>'+table(["Organisation","Mon rôle","Espace"],rows,"Aucune organisation active.")+
+      '<div class="panel"><h2>Créer une organisation</h2><label for="new-org-name">Nom de l’organisation</label><input id="new-org-name" maxlength="160" placeholder="Nom de votre entreprise ou organisation"><label for="new-org-type">Type</label><select id="new-org-type"><option value="company">Entreprise</option><option value="nonprofit">Association / organisation sans but lucratif</option><option value="public">Organisme public</option><option value="partner">Partenaire</option><option value="seller">Vendeur</option></select><p><button class="btn" id="create-org">Créer l’espace</button></p><p class="muted" id="org-message">Vous deviendrez propriétaire de l’espace créé.</p></div>');
+    $("view").querySelector("#create-org")?.addEventListener("click",async()=>{
+      const name=$("new-org-name").value.trim();if(name.length<2){$("new-org-name").focus();return;}
+      const csrf=document.cookie.split("; ").find(x=>x.startsWith("axia_csrf="))?.split("=").slice(1).join("=")||"";
+      const result=await fetch("/api/v1/identity/organizations",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF-Token":decodeURIComponent(csrf)},body:JSON.stringify({name,organization_type:$("new-org-type").value})});
+      if(result.ok){await account();}else{$("org-message").textContent="Création impossible : "+(await result.text());}
+    });
+    $("view").querySelectorAll("[data-switch-org]").forEach(button=>button.addEventListener("click",async()=>{
+      const csrf=document.cookie.split("; ").find(x=>x.startsWith("axia_csrf="))?.split("=").slice(1).join("=")||"";
+      const result=await fetch("/api/v1/identity/organizations/switch",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF-Token":decodeURIComponent(csrf)},body:JSON.stringify({organization_id:button.dataset.switchOrg})});
+      if(result.ok){location.reload();}else{button.textContent="Accès refusé";button.disabled=true;}
+    }));
+  }catch(error){page("Mon compte & organisations","Service AXIA ID",`<div class="notice warn">${esc(error.message)}</div>`);}
+}
+async function platformAccess(){
+  page("Mes plateformes","Demandez l’accès à une plateforme et suivez les autorisations accordées à votre organisation.",'<div class="empty">Chargement des accès…</div>');
+  try{
+    const response=await fetch("/api/v1/identity/platform-access",{credentials:"same-origin"});if(!response.ok)throw new Error("Impossible de charger les accès.");
+    const data=await response.json();
+    const entitlements=data.entitlements.map(x=>[esc(x.platform_code),esc(x.plan),esc(x.environment),`<span class="tag">${esc(x.status)}</span>`]);
+    const requests=data.requests.map(x=>[esc(x.platform_code),esc(x.use_case),`<span class="tag">${esc(x.status)}</span>`,new Date(x.created_at).toLocaleString("fr-FR")]);
+    page("Mes plateformes","Une inscription AXIA ne donne pas automatiquement accès aux plateformes. Chaque accès doit être accordé.",
+      '<h2 class="section-title">Accès accordés</h2>'+table(["Plateforme","Offre","Environnement","État"],entitlements,"Aucun accès n’a encore été accordé.")+
+      '<h2 class="section-title">Mes demandes</h2>'+table(["Plateforme","Usage demandé","État","Date"],requests,"Aucune demande.")+
+      '<div class="panel"><h2>Demander un accès</h2><label for="platform-code">Plateforme</label><select id="platform-code">'+Array.from({length:20},(_,i)=>`<option>MP${String(i+1).padStart(2,"0")}</option>`).join("")+'</select><label for="platform-use">Que souhaitez-vous faire ?</label><textarea id="platform-use" rows="3" maxlength="2000" placeholder="Décrivez votre besoin (10 caractères minimum)"></textarea><p><button class="btn" id="request-platform">Envoyer la demande</button></p><p class="muted" id="platform-message">La demande sera enregistrée en attente d’examen ; elle n’active pas le service.</p></div>');
+    $("view").querySelector("#request-platform")?.addEventListener("click",async()=>{
+      const use_case=$("platform-use").value.trim();if(use_case.length<10){$("platform-use").focus();return;}
+      const csrf=document.cookie.split("; ").find(x=>x.startsWith("axia_csrf="))?.split("=").slice(1).join("=")||"";
+      const result=await fetch("/api/v1/identity/platform-access",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-CSRF-Token":decodeURIComponent(csrf)},body:JSON.stringify({platform_code:$("platform-code").value,use_case})});
+      if(result.ok){await platformAccess();}else{$("platform-message").textContent="Demande impossible : "+(await result.text());}
+    });
+  }catch(error){page("Mes plateformes","Service AXIA ID",`<div class="notice warn">${esc(error.message)}</div>`);}
+}
 function render(){nav();$("platform").value=state.platform;const f={dashboard,atelier,library,security,espaces,catalogue,access,usage,costs,limits,members,billing,logs,settings,docs,support}[state.page]||dashboard;f();$("nav").classList.remove("open");$("burger").setAttribute("aria-expanded","false")}
 $("platform").innerHTML=platforms.map(p=>`<option value="${p.id}">${p.name}</option>`).join("");$("platform").addEventListener("change",e=>{state.platform=e.target.value;render()});
 $("nav").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b){state.page=b.dataset.page;render()}});
