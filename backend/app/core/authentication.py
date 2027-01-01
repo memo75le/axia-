@@ -5,9 +5,11 @@ The JWT establishes identity; the database membership establishes the role.
 """
 from dataclasses import dataclass
 from uuid import UUID
+import hashlib
+import hmac
 
 import jwt
-from fastapi import Depends, HTTPException
+from fastapi import Depends, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from ..config import settings
@@ -26,37 +28,53 @@ class Principal:
 
 
 def get_current_principal(
+    request: Request,
     credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
 ) -> Principal:
-    if credentials is None or credentials.scheme.lower() != "bearer":
-        raise HTTPException(status_code=401, detail="Bearer token required", headers={"WWW-Authenticate": "Bearer"})
-    if not settings.jwt_public_key or not settings.jwt_issuer or not settings.jwt_audience:
-        raise HTTPException(status_code=503, detail="Identity provider is not configured")
-    try:
-        claims = jwt.decode(
-            credentials.credentials,
-            settings.jwt_public_key,
-            algorithms=["RS256"],
-            issuer=settings.jwt_issuer,
-            audience=settings.jwt_audience,
-            options={"require": ["exp", "iat", "sub", "iss", "aud"]},
-        )
-        subject = claims["sub"]
-        organization_id = str(UUID(claims["org_id"]))
-    except (jwt.PyJWTError, KeyError, ValueError, TypeError):
-        raise HTTPException(status_code=401, detail="Invalid access token", headers={"WWW-Authenticate": "Bearer"})
+    # Bearer tokens remain supported for server-to-server clients.
+    if credentials is not None and credentials.scheme.lower() == "bearer":
+        if not settings.jwt_public_key or not settings.jwt_issuer or not settings.jwt_audience:
+            raise HTTPException(status_code=503, detail="Bearer identity provider is not configured")
+        try:
+            claims = jwt.decode(
+                credentials.credentials,
+                settings.jwt_public_key,
+                algorithms=["RS256"],
+                issuer=settings.jwt_issuer,
+                audience=settings.jwt_audience,
+                options={"require": ["exp", "iat", "sub", "iss", "aud"]},
+            )
+            subject = claims["sub"]
+            organization_id = str(UUID(claims["org_id"]))
+        except (jwt.PyJWTError, KeyError, ValueError, TypeError):
+            raise HTTPException(status_code=401, detail="Invalid access token", headers={"WWW-Authenticate": "Bearer"})
+        try:
+            membership = db.find_membership(settings.jwt_issuer, subject, organization_id)
+        except Exception as exc:
+            raise HTTPException(status_code=503, detail="Identity membership service unavailable") from exc
+        if membership is None:
+            raise HTTPException(status_code=403, detail="No active membership for this organization")
+        return Principal(str(membership["identity_id"]), subject, organization_id, membership["role"])
 
+    session_token = request.cookies.get("axia_session")
+    if not session_token:
+        raise HTTPException(status_code=401, detail="Authentication required")
+    if request.method not in {"GET", "HEAD", "OPTIONS"}:
+        csrf_cookie = request.cookies.get("axia_csrf", "")
+        csrf_header = request.headers.get("x-csrf-token", "")
+        if not csrf_cookie or not csrf_header or not hmac.compare_digest(csrf_cookie, csrf_header):
+            raise HTTPException(status_code=403, detail="CSRF token required")
     try:
-        membership = db.find_membership(settings.jwt_issuer, subject, organization_id)
+        session = db.find_identity_session(hashlib.sha256(session_token.encode("utf-8")).hexdigest())
     except Exception as exc:
-        raise HTTPException(status_code=503, detail="Identity membership service unavailable") from exc
-    if membership is None:
-        raise HTTPException(status_code=403, detail="No active membership for this organization")
+        raise HTTPException(status_code=503, detail="Identity session service unavailable") from exc
+    if session is None:
+        raise HTTPException(status_code=401, detail="Session expired or revoked")
     return Principal(
-        identity_id=str(membership["identity_id"]),
-        subject=subject,
-        organization_id=organization_id,
-        role=membership["role"],
+        identity_id=session["identity_id"],
+        subject=session["provider_subject"],
+        organization_id=session["organization_id"],
+        role=session["role"],
     )
 
 
