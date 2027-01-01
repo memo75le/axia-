@@ -36,10 +36,10 @@ def test_identity_config_does_not_claim_login_when_oidc_is_unconfigured(monkeypa
 
 
 def test_oidc_login_fails_closed_without_provider_configuration(monkeypatch):
-    monkeypatch.setattr(settings, "oidc_issuer", "")
-    monkeypatch.setattr(settings, "oidc_client_id", "")
-    monkeypatch.setattr(settings, "oidc_redirect_uri", "")
-    monkeypatch.setattr(settings, "session_secret", "")
+    monkeypatch.setattr(identity, "settings", SimpleNamespace(
+        oidc_issuer="", oidc_client_id="", oidc_redirect_uri="", session_secret="",
+        allow_registration=False, require_verified_email=True,
+    ))
     with pytest.raises(HTTPException) as error:
         identity.login()
     assert error.value.status_code == 503
@@ -53,7 +53,7 @@ def test_oidc_state_is_signed_and_round_trips(monkeypatch):
 
 
 def test_oidc_state_rejects_tampering(monkeypatch):
-    monkeypatch.setattr(settings, "session_secret", "test-only-secret")
+    monkeypatch.setattr(identity, "settings", SimpleNamespace(session_secret="test-only-secret"))
     sealed = identity._seal_state({"state": "state-value", "exp": int(datetime.now(timezone.utc).timestamp()) + 60})
     tampered = sealed[:-1] + ("A" if sealed[-1] != "A" else "B")
     with pytest.raises(HTTPException) as error:
