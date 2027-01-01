@@ -1,10 +1,10 @@
 # AXIA — audit initial de la base de finition
 
-**Date :** 25 décembre 2026  
-**Dépôt :** `memo75le/axia-`  
-**Branche de référence :** `main`  
-**Commit observé pour le backlog des tâches vides :** `969205fb3ff773e49ae0b31c65f4a804e8d39f4a`  
-**Nature :** audit documentaire GitHub ; aucune exécution locale ou production revendiquée.
+**Date :** 1 janvier 2027
+**Dépôt :** `memo75le/axia-`
+**Branche d’audit :** `completion/axia-full-audit-v1`
+**Commit observé :** `83ebd9b`
+**Nature :** audit documentaire et exécution locale reproductible ; aucune exécution réglementée ou production revendiquée.
 
 ## Résumé exécutif
 
@@ -37,6 +37,19 @@ AXIA possède une base technique réelle et une documentation importante, mais l
 - `docs/AXIA-CODE-EXISTANT.md`
 - `docs/ENGINEERING-STANDARDS.md`
 - PR #54 et les PR ouvertes visibles dans le dépôt.
+
+## Preuves locales vérifiées le 1 janvier 2027
+
+| Vérification | Résultat observé | Portée |
+|---|---|---|
+| `npm test` sur `83ebd9b` | 75 tests réussis, 0 échec | Tests Node du dépôt |
+| `npm run check` | Succès | Structure du projet et contrôles principaux |
+| `npm run check:backend` | Succès | 20 plateformes, 8 services transverses, opérations financières désactivées |
+| `npm run check:platforms` | Succès | 20 spécifications de plateformes |
+| `npm run check:company` | Succès | Inventaire des coquilles d’entreprise, sans prétention de runtime |
+| Inventaire Git | 6 945 fichiers suivis | 4 fichiers suivis actuellement vides |
+
+Ces commandes permettent de fermer les tâches AXIA-121 à AXIA-124 uniquement comme preuves locales de référence. Elles ne prouvent ni une intégration frontend/backend, ni l’isolation multi-organisation, ni une inférence LLM, ni un déploiement, ni une conformité réglementaire.
 
 ## Écart majeur — fichiers vides
 
