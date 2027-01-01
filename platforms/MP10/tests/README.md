@@ -8,7 +8,7 @@ Tests unitaires, intégration et contrats pour AXIA Industrie.
 - Données synthétiques uniquement.
 
 ## État
-**Structure initiale — à implémenter et valider.** Ce dossier ne signifie pas que le service est déjà opérationnel.
+**Tests de contrat disponibles.** Ils utilisent des références synthétiques et ne se connectent à aucun équipement ou réseau industriel.
 
 ## Fiche plateforme
 

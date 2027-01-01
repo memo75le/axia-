@@ -19,6 +19,8 @@ Périmètre métier à définir ; aucun détail spécifique n'est fourni dans le
 
 **Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
 
+Le contrat décrit des références d'actif et de site, un statut fourni par l'appelant et une date d'observation facultative avec fuseau explicite. Il ne communique pas avec des automates, capteurs, réseaux OT ou systèmes de commande; le statut déclaré n'est pas une télémétrie vérifiée.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt
