@@ -270,7 +270,7 @@ def list_identity_organizations(identity_id: str) -> list[dict]:
                           om.role_code, org.status
                    FROM axia.organizations org JOIN axia.organization_memberships om
                      ON om.organization_id=org.id
-                   WHERE om.user_identity_id=%s::uuid AND org.status='active'
+                   WHERE om.user_identity_id=%s::uuid AND org.status IN ('active','pending')
                    ORDER BY org.created_at ASC""",
                 (identity_id,),
             )
@@ -281,11 +281,12 @@ def list_identity_organizations(identity_id: str) -> list[dict]:
 def create_customer_organization(identity_id: str, name: str, organization_type: str) -> dict:
     with connection() as conn:
         with conn.cursor() as cur:
+            org_status = "active" if organization_type in {"company", "nonprofit"} else "pending"
             cur.execute(
                 """INSERT INTO axia.organizations
                    (legal_name,display_name,status,organization_type)
-                   VALUES (%s,%s,'active',%s) RETURNING id::text""",
-                (name, name, organization_type),
+                   VALUES (%s,%s,%s,%s) RETURNING id::text""",
+                (name, name, org_status, organization_type),
             )
             organization_id = cur.fetchone()[0]
             cur.execute(
@@ -295,7 +296,7 @@ def create_customer_organization(identity_id: str, name: str, organization_type:
                 (organization_id, identity_id),
             )
             return {"organization_id": organization_id, "name": name,
-                    "type": organization_type, "role": "owner", "status": "active"}
+                    "type": organization_type, "role": "owner", "status": org_status}
 
 
 def set_session_organization(token_hash: str, identity_id: str, organization_id: str) -> bool:
