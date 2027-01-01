@@ -1,17 +1,5 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AXIA Console-Dev — Coquille</title></head>
-<body>
-  <main>
-    <h1>AXIA Console-Dev</h1>
-    <p>Coquille d'interface — SCAFFOLD_ONLY.</p>
-    <p>Espace privé développeurs et administrateurs. AXIA Lab y est rattaché.</p>
-    <ul>
-      <li>Projets et dépôts</li><li>Systèmes 00–55 et plateformes MP01–MP20</li>
-      <li>Applications, API et environnements</li><li>Agents, modèles et évaluations</li>
-      <li>Tests, CI/CD, déploiements et journaux</li><li>Sécurité, gouvernance et audit</li>
-    </ul>
-    <p>Aucun service backend n'est connecté par cette page. Ne pas publier comme interface opérationnelle.</p>
-  </main>
-</body>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#090d17"><meta name="description" content="AXIA Console-Dev — poste de pilotage interne en lecture seule des registres AXIA."><title>AXIA Console-Dev</title><link rel="stylesheet" href="./console-dev.css"><script type="module" src="./console-dev.js"></script></head>
+<body><div class="shell"><aside class="sidebar" aria-label="Navigation Console-Dev"><a class="brand" href="../../index.html"><span class="brand-mark" aria-hidden="true">A</span><span><b>AXIA</b><small>CONSOLE-DEV</small></span></a><p class="side-label">PILOTAGE INTERNE</p><nav id="navigation"><button class="nav active" data-view="overview" type="button">◈ <span>Vue générale</span></button><button class="nav" data-view="systems" type="button">▦ <span>Systèmes 00–55</span></button><button class="nav" data-view="platforms" type="button">◫ <span>Plateformes MP01–MP20</span></button><button class="nav" data-view="entities" type="button">◇ <span>Entités commerciales</span></button><button class="nav" data-view="services" type="button">⟡ <span>Services transverses</span></button><button class="nav" data-view="agents" type="button">✣ <span>Agents KIMIA</span></button><button class="nav" data-view="spaces" type="button">▣ <span>Espaces AXIA</span></button></nav><div class="side-foot"><i></i><span>Registres locaux chargés</span><small>Mode lecture seule</small></div></aside>
+<main class="main"><header class="topbar"><div class="crumb">AXIA <span>/</span> Console-Dev <span>/</span> <b id="current-view">Vue générale</b></div><div class="tools"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Rechercher…" aria-label="Rechercher dans le registre affiché"></label><span class="readonly"><i></i> READ ONLY</span></div></header><section id="view" class="content" tabindex="-1" aria-live="polite"><p class="loading">Chargement des registres AXIA…</p></section><footer><span>AXIA IMPERIUM KIMIA GLOBAL</span><span id="source-stamp">Registres versionnés · aucune action externe</span></footer></main></div></body></html>
