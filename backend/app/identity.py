@@ -26,6 +26,11 @@ CSRF_COOKIE = "axia_csrf"
 STATE_COOKIE = "axia_oidc_state"
 
 
+class ProfileInput(BaseModel):
+    display_name: str = Field(min_length=2, max_length=100)
+    username: str | None = Field(default=None, min_length=3, max_length=30, pattern="^[a-zA-Z0-9_]+$")
+
+
 class OrganizationInput(BaseModel):
     name: str = Field(min_length=2, max_length=160)
     organization_type: str = Field(default="company", pattern="^(company|nonprofit|public|partner|seller)$")
@@ -228,8 +233,24 @@ def current_identity(principal: Principal = Depends(get_current_principal)):
         "identity_id": principal.identity_id,
         "organization_id": principal.organization_id,
         "role": principal.role,
+        "profile": db.get_identity_profile(principal.identity_id),
         "organizations": db.list_identity_organizations(principal.identity_id),
     }
+
+
+@router.put("/profile")
+def update_profile(payload: ProfileInput, principal: Principal = Depends(get_current_principal)):
+    try:
+        return db.update_identity_profile(
+            principal.identity_id, payload.display_name.strip(),
+            payload.username.strip().lower() if payload.username else None,
+        )
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="Identity not found") from exc
+    except Exception as exc:
+        if getattr(exc, "sqlstate", None) == "23505":
+            raise HTTPException(status_code=409, detail="This username is already in use") from exc
+        raise HTTPException(status_code=503, detail="Profile update unavailable") from exc
 
 
 @router.get("/organizations")
