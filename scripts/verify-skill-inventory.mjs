@@ -14,18 +14,26 @@ const files = walk(skillsRoot);
 const relative = files.map((file) => path.relative(root, file).replaceAll(path.sep, "/"));
 const count = (prefix) => relative.filter((file) => file.startsWith(prefix)).length;
 const expected = {
-  total: 156,
+  total: 186,
   uarch: 82,
   agents: 54,
   workflows: 15,
   copilot: 5,
+  existingAxia: 30,
 };
 const actual = {
   total: files.length,
   uarch: count(".github/skills/u-arch-uos/"),
   agents: count(".github/skills/axia-agents/"),
   workflows: count(".github/skills/axia-workflows/"),
-  copilot: count(".github/skills/") - count(".github/skills/u-arch-uos/") - count(".github/skills/axia-agents/") - count(".github/skills/axia-workflows/"),
+  copilot: [
+    ".github/skills/atomic-qa-auditor/SKILL.md",
+    ".github/skills/city-3d-choreographer/SKILL.md",
+    ".github/skills/corner-video-producer/SKILL.md",
+    ".github/skills/media-finance-analyst/SKILL.md",
+    ".github/skills/ui-design-system-keeper/SKILL.md",
+  ].filter((file) => relative.includes(file)).length,
+  existingAxia: count(".github/skills/") - count(".github/skills/u-arch-uos/") - count(".github/skills/axia-agents/") - count(".github/skills/axia-workflows/") - 5,
 };
 const names = [];
 for (const file of files) {
