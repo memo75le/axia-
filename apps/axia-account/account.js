@@ -20,11 +20,25 @@ async function loadIdentityConfig() {
     }
 
     const inviteToken = new URLSearchParams(window.location.search).get("invite");
+    if (inviteToken) window.history.replaceState(null, "", "/account/");
     if (inviteToken && inviteToken.length >= 32 && inviteToken.length <= 256 && config.login_available) {
       registrationButton.disabled = false;
       registrationButton.textContent = "Accepter l’invitation et créer mon compte";
-      registrationButton.addEventListener("click", () => {
-        window.location.assign("/api/v1/identity/login?profile_type=personal&invite_token=" + encodeURIComponent(inviteToken));
+      registrationButton.addEventListener("click", async () => {
+        registrationButton.disabled = true;
+        try {
+          const response = await fetch("/api/v1/identity/login", {
+            method: "POST", credentials: "same-origin",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ profile_type: "personal", invite_token: inviteToken })
+          });
+          if (!response.ok) throw new Error("Invitation AXIA invalide ou expirée.");
+          const result = await response.json();
+          window.location.assign(result.authorization_url);
+        } catch (error) {
+          registrationStatus.innerHTML = "<b>Invitation impossible.</b><p>" + error.message + "</p>";
+          registrationButton.disabled = false;
+        }
       });
       registrationStatus.innerHTML = "<b>Invitation détectée.</b><p>Connectez-vous ou créez votre identité avec la même adresse e-mail vérifiée que celle de l’invitation.</p>";
     } else if (config.registration_available) {
