@@ -19,7 +19,15 @@ async function loadIdentityConfig() {
       loginStatus.innerHTML = "<b>Connexion en attente de configuration.</b><p>Le fournisseur d’identité n’est pas encore raccordé à cette instance.</p>";
     }
 
-    if (config.registration_available) {
+    const inviteToken = new URLSearchParams(window.location.search).get("invite");
+    if (inviteToken && inviteToken.length >= 32 && inviteToken.length <= 256 && config.login_available) {
+      registrationButton.disabled = false;
+      registrationButton.textContent = "Accepter l’invitation et créer mon compte";
+      registrationButton.addEventListener("click", () => {
+        window.location.assign("/api/v1/identity/login?profile_type=personal&invite_token=" + encodeURIComponent(inviteToken));
+      });
+      registrationStatus.innerHTML = "<b>Invitation détectée.</b><p>Connectez-vous ou créez votre identité avec la même adresse e-mail vérifiée que celle de l’invitation.</p>";
+    } else if (config.registration_available) {
       registrationButton.disabled = false;
       registrationButton.textContent = "Créer mon compte";
       registrationButton.addEventListener("click", () => { const profileType=document.querySelector("#profile-type")?.value||"personal"; window.location.assign("/api/v1/identity/login?profile_type="+encodeURIComponent(profileType)); });
