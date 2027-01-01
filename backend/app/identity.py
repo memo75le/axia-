@@ -119,7 +119,10 @@ def identity_config():
 
 
 @router.get("/login")
-def login():
+def login(profile_type: str = "personal"):
+    if profile_type not in {"personal", "developer", "company", "nonprofit", "public", "partner", "seller"}:
+        raise HTTPException(status_code=422, detail="Unsupported customer profile type")
+    organization_type = "personal" if profile_type in {"personal", "developer"} else profile_type
     metadata = _discovery()
     state = secrets.token_urlsafe(32)
     nonce = secrets.token_urlsafe(32)
@@ -127,6 +130,7 @@ def login():
     challenge = _b64(hashlib.sha256(verifier.encode("ascii")).digest())
     sealed = _seal_state({
         "state": state, "nonce": nonce, "verifier": verifier,
+        "profile_type": organization_type,
         "exp": int(datetime.now(timezone.utc).timestamp()) + 600,
     })
     query = urlencode({
@@ -195,6 +199,7 @@ def callback(request: Request, code: str | None = None, state: str | None = None
         display_name=claims.get("name") or claims.get("preferred_username"),
         username=claims.get("preferred_username"),
         allow_registration=settings.allow_registration,
+        organization_type=payload.get("profile_type", "personal"),
     )
     if identity is None:
         raise HTTPException(status_code=403, detail="Registration is closed or this identity is suspended")
