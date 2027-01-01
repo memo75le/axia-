@@ -19,6 +19,8 @@ Services agro : catalogue des cultures, météo, prix du marché et crédits car
 
 **Contrat métier validable uniquement.** L'API peut prévisualiser et normaliser les données selon ce contrat, sans les sauvegarder. Les workflows métier décrits ci-dessus ne sont pas implémentés.
 
+Le contrat de plan cultural vérifie les références, la saison choisie, une date et une surface positive plafonnée. Il ne valide pas les conditions météorologiques, la pertinence agronomique, les droits fonciers, les prix ni les crédits carbone.
+
 Les mouvements financiers réels, paiements et transferts restent désactivés tant que les intégrations, contrôles et validations requis ne sont pas terminés.
 
 ## Chemins existants dans le dépôt
